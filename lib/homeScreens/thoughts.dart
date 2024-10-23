@@ -7,7 +7,7 @@ class ThoughtsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Center(
       child: Text(
-        'Thoughts Section',
+        'Thoughts Sectionn',
         style: TextStyle(fontSize: 18),
       ),
     );
