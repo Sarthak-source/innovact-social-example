@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "29099234399",
+    "project_id": "bytedocker",
+    "storage_bucket": "bytedocker.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:29099234399:android:7b6fc64f5dc819f63477ea",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfNBXiDNbwUFoAkS4biByiE9UdM64cuXA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
