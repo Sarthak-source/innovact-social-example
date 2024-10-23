@@ -4,6 +4,7 @@ import 'package:myapp/homeScreens/profile/profile.dart';
 import 'package:myapp/homeScreens/projects.dart';
 import 'package:myapp/homeScreens/thoughts.dart';
 
+// Main HomePage widget, a StatefulWidget
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -11,18 +12,20 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
+// State class for HomePage
 class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
-  late TabController _tabController;
+  late TabController _tabController; // Controller for the TabBar
 
   @override
   void initState() {
     super.initState();
-    _tabController =
-        TabController(length: 4, vsync: this); // 3 is the number of tabs
+    // Initialize the TabController with 4 tabs
+    _tabController = TabController(length: 4, vsync: this);
   }
 
   @override
   void dispose() {
+    // Dispose of the TabController when not needed
     _tabController.dispose();
     super.dispose();
   }
@@ -31,17 +34,18 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        // Set the AppBar background color
         backgroundColor: const Color.fromRGBO(255, 255, 255, 1),
+        
+        // Leading icon that navigates to ProfileScreen when tapped
         leading: InkWell(
           onTap: () {
-                     // Navigate to the Projects page when text is clicked
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) =>  ProfileScreen()),
-                      );
-                    },
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => ProfileScreen()),
+            );
+          },
           child: Container(
-            
             margin: const EdgeInsets.fromLTRB(15, 10, 0, 5),
             child: const CircleAvatar(
               backgroundImage: AssetImage('assets/Group 198.png'),
@@ -49,63 +53,72 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
             ),
           ),
         ),
+
+        // Title search bar
         title: Container(
           height: 35,
           margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
           decoration: BoxDecoration(
-              color: const Color.fromRGBO(242, 242, 242, 1),
-              borderRadius: BorderRadius.circular(10)),
+            color: const Color.fromRGBO(242, 242, 242, 1),
+            borderRadius: BorderRadius.circular(10),
+          ),
           child: Center(
             child: Container(
               margin: const EdgeInsets.fromLTRB(0, 10, 15, 4),
               child: const TextField(
                 decoration: InputDecoration(
-                  hintText: 'Search',
-                  prefixIcon: Icon(Icons.search, color: Colors.grey),
-                  border: InputBorder.none,
+                  hintText: 'Search', // Placeholder text
+                  prefixIcon: Icon(Icons.search, color: Colors.grey), // Search icon
+                  border: InputBorder.none, // No border for the TextField
                 ),
               ),
             ),
           ),
         ),
+
+        // Action button for notifications
         actions: [
           Container(
             margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
             decoration: BoxDecoration(
-                color: const Color.fromRGBO(242, 242, 242, 1),
-                borderRadius: BorderRadius.circular(22)),
+              color: const Color.fromRGBO(242, 242, 242, 1),
+              borderRadius: BorderRadius.circular(22),
+            ),
             child: IconButton(
               icon: const Icon(
                 Icons.notifications_outlined,
-                color: Colors.black,
+                color: Colors.black, // Notification icon color
               ),
-              onPressed: () {},
+              onPressed: () {}, // Placeholder for notification action
             ),
           ),
         ],
+
+        // TabBar at the bottom of the AppBar
         bottom: TabBar(
           controller: _tabController,
+          labelColor: const Color.fromRGBO(15, 111, 255, 1), // Selected tab color
+          unselectedLabelColor: Colors.grey, // Unselected tab color
+          indicatorColor: const Color.fromRGBO(15, 111, 255, 1), // Indicator color
+          indicatorWeight: 4.0, // Thickness of the indicator line
 
-          labelColor: const Color.fromRGBO(15, 111, 255, 1),
-          unselectedLabelColor: Colors.grey,
-          indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
-          // dividerColor: Colors.blue,
-          indicatorWeight: 4.0,
-
+          // Define the tabs
           tabs: const [
-            Tab(text: "Projects"),
-            Tab(text: "Ideas"),
-            Tab(text: "Thoughts"),
-            SizedBox(),
+            Tab(text: "Projects"), // First tab
+            Tab(text: "Ideas"),    // Second tab
+            Tab(text: "Thoughts"),  // Third tab
+            SizedBox(), // Placeholder for the fourth tab (empty)
           ],
         ),
       ),
+
+      // TabBarView to display the corresponding content for each tab
       body: TabBarView(
         controller: _tabController, // Link the TabController here too
         children: const [
-          ProjectsView(),
-          IdeasView(),
-          ThoughtsView(),
+          ProjectsView(), // Content for the Projects tab
+          IdeasView(),    // Content for the Ideas tab
+          ThoughtsView(), // Content for the Thoughts tab
         ],
       ),
     );

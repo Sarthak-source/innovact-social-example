@@ -12,7 +12,7 @@ class _PostState extends State<Post> {
   Widget build(BuildContext context) {
     return const Scaffold(
       
-      body: Center(child: Text("hi2")),
+      body: Center(child: Text("Post")),
    
     );
   }

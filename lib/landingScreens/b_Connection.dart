@@ -12,7 +12,7 @@ class _ConnectionState extends State<Connection> {
   Widget build(BuildContext context) {
       return const Scaffold(
       
-      body: Center(child: Text("hi1")),
+      body: Center(child: Text("Connections")),
    
     );
   }

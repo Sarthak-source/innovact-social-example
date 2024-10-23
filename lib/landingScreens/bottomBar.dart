@@ -29,9 +29,9 @@ class _BottomBarState extends State<BottomBar> {
     const Connection(),
     const Post(),
     const Group(),
-  //  ProfileScreen(),
-  Trial()
-    //const Message(),
+// ProfileScreen(),
+ // Trial()
+    const Message(),
   ];
 
   void _onItemTapped(int index) {
@@ -56,6 +56,7 @@ class _BottomBarState extends State<BottomBar> {
           showSelectedLabels: false,
           showUnselectedLabels: false,
           items: const [
+            //will update the icons
             BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
             BottomNavigationBarItem(
                 icon: Icon(Icons.public), label: "Community"),

@@ -12,7 +12,7 @@ class _MessageState extends State<Message> {
   Widget build(BuildContext context) {
     return const Scaffold(
       body: Center(
-        child: Text("Connection"),
+        child: Text("Messages"),
       ),
     );
   }
