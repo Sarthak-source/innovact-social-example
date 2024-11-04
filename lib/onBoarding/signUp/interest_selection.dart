@@ -34,6 +34,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
          backgroundColor: Colors.white,
         title: Text("Choose your area of interest"),
         leading: IconButton(
+          
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),

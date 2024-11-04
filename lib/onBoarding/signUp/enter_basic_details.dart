@@ -32,9 +32,9 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
         //  mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            
-            SizedBox(height: 20),
+          
             ProgressIndicatorWidget(currentStep: 1),
+             SizedBox(height: 20),
             TextField(
               controller: firstNameController,
               decoration: InputDecoration(
