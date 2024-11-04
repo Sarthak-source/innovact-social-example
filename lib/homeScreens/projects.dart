@@ -1,7 +1,7 @@
 // ignore_for_file: unused_import
 
 import 'package:flutter/material.dart';
-import 'package:myapp/homeScreens/projectInfo/projectInfo.dart';
+import 'package:myapp/homeScreens/projectInfo/project_Info.dart';
 
 class ProjectsView extends StatefulWidget {
   const ProjectsView({super.key});

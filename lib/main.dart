@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:myapp/landingScreens/bottomBar.dart';
+import 'package:myapp/landingScreens/bottom_bar.dart';
 
 
 import 'package:firebase_core/firebase_core.dart';

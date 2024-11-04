@@ -1,0 +1,101 @@
+// ignore_for_file: unused_import
+
+import 'package:flutter/material.dart';
+import 'package:myapp/onBoarding/signUp/create_your_account.dart';
+import 'package:myapp/onBoarding/signUp/interest_selection.dart';
+import 'package:myapp/onBoarding/signUp/project_indicator.dart';
+
+class MoreAboutYouScreen extends StatefulWidget {
+  const MoreAboutYouScreen({super.key});
+
+  @override
+  _MoreAboutYouScreenState createState() => _MoreAboutYouScreenState();
+}
+
+class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
+  TextEditingController instituteController = TextEditingController();
+  TextEditingController locationController = TextEditingController();
+  String? selectedDegree;
+  int? graduationYear;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+       appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Text("Tell us more about you"),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: Column(
+        //  mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ProgressIndicatorWidget(currentStep: 2),
+            SizedBox(height: 20),
+       
+            TextField(
+              controller: instituteController,
+              decoration: InputDecoration(labelText: "Institute name"),
+            ),
+            SizedBox(height: 20),
+            DropdownButtonFormField<String>(
+              value: selectedDegree,
+              items: [
+                DropdownMenuItem(
+                  value: "B.Sc in Computer Science",
+                  child: Text("B.Sc in Computer Science"),
+                ),
+                DropdownMenuItem(
+                  value: "B.A in Business Management",
+                  child: Text("B.A in Business Management"),
+                ),
+                // Add more degrees here
+              ],
+              onChanged: (value) {
+                setState(() {
+                  selectedDegree = value;
+                });
+              },
+              decoration: InputDecoration(labelText: "Select your degree"),
+            ),
+            SizedBox(height: 20),
+            TextField(
+              decoration: InputDecoration(labelText: "Year of graduation"),
+              keyboardType: TextInputType.number,
+              onChanged: (value) {
+                setState(() {
+                  graduationYear = int.tryParse(value);
+                });
+              },
+            ),
+            SizedBox(height: 20),
+            TextField(
+              controller: locationController,
+              decoration: InputDecoration(labelText: "Where are you from"),
+            ),
+            SizedBox(height: 30),
+           ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => InterestSelectionScreen()),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  minimumSize: Size(double.infinity, 48),
+                ),
+                child: Text("Save and Continue",style: TextStyle(color: Colors.white),),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

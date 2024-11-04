@@ -50,20 +50,21 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCUoFLQlzzqIxPFOiMh6b6hH43c2PKT-QE',
-    appId: '1:29099234399:web:8fd23735211f7d943477ea',
-    messagingSenderId: '29099234399',
-    projectId: 'bytedocker',
-    authDomain: 'bytedocker.firebaseapp.com',
-    storageBucket: 'bytedocker.appspot.com',
+    apiKey: 'AIzaSyAFPFPJ0JDj0bskBIUR3A_xxkIIgSu_3dI',
+    appId: '1:696224122993:web:593a08e867a4f96becf3d0',
+    messagingSenderId: '696224122993',
+    projectId: 'bytedocker-meet',
+    authDomain: 'bytedocker-meet.firebaseapp.com',
+    storageBucket: 'bytedocker-meet.appspot.com',
+    measurementId: 'G-7JWTCXEYD0',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCfNBXiDNbwUFoAkS4biByiE9UdM64cuXA',
-    appId: '1:29099234399:android:7b6fc64f5dc819f63477ea',
-    messagingSenderId: '29099234399',
-    projectId: 'bytedocker',
-    storageBucket: 'bytedocker.appspot.com',
+    apiKey: 'AIzaSyDd9wxsvHrPmacw-jCPLTzTl78Yhr6NdpQ',
+    appId: '1:696224122993:android:26d2552c0f387e32ecf3d0',
+    messagingSenderId: '696224122993',
+    projectId: 'bytedocker-meet',
+    storageBucket: 'bytedocker-meet.appspot.com',
   );
 
 }

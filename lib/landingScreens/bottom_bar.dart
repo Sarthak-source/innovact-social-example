@@ -7,7 +7,13 @@ import 'package:myapp/landingScreens/b_Connection.dart';
 import 'package:myapp/landingScreens/c_post.dart';
 import 'package:myapp/landingScreens/d_Groups.dart';
 import 'package:myapp/landingScreens/e_Messages.dart';
+import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
+import 'package:myapp/onBoarding/signUp/create_your_account.dart';
+import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
+import 'package:myapp/onBoarding/splash_screen.dart';
+
 import 'package:myapp/waste/trial.dart';
+import 'package:myapp/waste/trial2.dart';
 
 // import 'package:myapp/Landing_screens/_2_Connection.dart';
 // import 'package:myapp/Landing_screens/3_posts.dart';
@@ -23,15 +29,21 @@ class BottomBar extends StatefulWidget {
 }
 
 class _BottomBarState extends State<BottomBar> {
-  int _selectedIndex = 0;
+  int _selectedIndex = 3;
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-    const Connection(),
-    const Post(),
-    const Group(),
+    UserInfoForm(),
+ //   const Connection(),
+ //   const Post(),
+  //  const Group(),
+  CreateAccountScreen(),
+  
 // ProfileScreen(),
- // Trial()
-    const Message(),
+    // Trial2(),
+WelcomeScreen()
+ ,
+     ConfirmationScreen(),
+    //const Message(),
   ];
 
   void _onItemTapped(int index) {
@@ -51,19 +63,50 @@ class _BottomBarState extends State<BottomBar> {
           currentIndex: _selectedIndex,
           onTap: _onItemTapped,
           selectedItemColor: const Color.fromARGB(255, 0, 0, 0),
-          unselectedItemColor: const Color.fromARGB(255, 120, 120, 120),
+          unselectedItemColor: const Color.fromARGB(255, 62, 62, 62),
           type: BottomNavigationBarType.fixed,
           showSelectedLabels: false,
           showUnselectedLabels: false,
-          items: const [
+          items: [
             //will update the icons
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+            // BottomNavigationBarItem(
+            //     icon: ImageIcon(
+            //       AssetImage("assets/Menu 3.png"),
+            //     ),
+            //     label: 'Home'),
+            // BottomNavigationBarItem(
+            //     icon: ImageIcon(
+            //       AssetImage("assets/Menu 4.png"),
+            //     ),
+            //     label: 'Home'),
+            // BottomNavigationBarItem(
+            //     icon: ImageIcon(
+            //       AssetImage("assets/Menu 6.png"),
+            //     ),
+            //     label: 'Home'),
+            // BottomNavigationBarItem(
+            //     icon: ImageIcon(
+            //       AssetImage("assets/Users Group Rounded.png"),
+            //     ),
+            //     label: 'Home'),
+            // BottomNavigationBarItem(
+            //     icon: ImageIcon(
+            //       AssetImage("assets/Menu 8.png"),
+            //     ),
+            //     label: 'Home'),
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: "Community"),
             BottomNavigationBarItem(
                 icon: Icon(Icons.public), label: "Community"),
+
             BottomNavigationBarItem(
                 icon: Icon(Icons.add_box_outlined), label: "Post"),
             BottomNavigationBarItem(
-                icon: Icon(Icons.people_alt_outlined), label: "Groups"),
+                icon: ImageIcon(
+                  AssetImage("assets/Users Group Rounded.png"),
+                ),
+                label: 'Home'),
+            // BottomNavigationBarItem(
+            //     icon: Icon(Icons.people_alt_outlined), label: "Groups"),
             BottomNavigationBarItem(
                 icon: Icon(Icons.message_outlined), label: "Chats")
           ]),

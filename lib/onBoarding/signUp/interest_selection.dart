@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
+import 'package:myapp/onBoarding/signUp/project_indicator.dart';
+
+class InterestSelectionScreen extends StatefulWidget {
+  const InterestSelectionScreen({super.key});
+
+  @override
+  _InterestSelectionScreenState createState() => _InterestSelectionScreenState();
+}
+
+class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
+  List<String> interests = [
+    "IOS developer", "Backend engineer", "Designer", "Legal head",
+    "Marketer", "MongoDB","IOS developer", "Backend engineer", 
+  ];
+  List<String> selectedInterests = [];
+
+  void toggleInterest(String interest) {
+    setState(() {
+      if (selectedInterests.contains(interest)) {
+        selectedInterests.remove(interest);
+      } else {
+        selectedInterests.add(interest);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+         backgroundColor: Colors.white,
+        title: Text("Choose your area of interest"),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: Column(
+          children: [
+            SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ProgressIndicatorWidget(currentStep: 4),
+              ],
+            ),
+            SizedBox(height: 20),
+            Text(
+              "Select 3 or more to continue",
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 20),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: interests.map((interest) {
+                bool isSelected = selectedInterests.contains(interest);
+                return ChoiceChip(
+                  label: Text(interest),
+                  selected: isSelected,
+                  onSelected: (selected) => toggleInterest(interest),
+                  selectedColor: Colors.blue,
+                  backgroundColor: Colors.grey.shade200,
+                  labelStyle: TextStyle(
+                    color: isSelected ? Colors.white : Colors.black,
+                  ),
+                );
+              }).toList(),
+            ),
+            Spacer(),
+            ElevatedButton(
+              onPressed: selectedInterests.length >= 3
+                  ? () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => ConfirmationScreen()),
+                      );
+                    }
+                  : null,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                minimumSize: Size(double.infinity, 48),
+              ),
+              child: Text("Continue",style: TextStyle(color: Colors.white),),
+            ),
+            SizedBox(height: 30),
+          ],
+        ),
+      ),
+    );
+  }
+}
