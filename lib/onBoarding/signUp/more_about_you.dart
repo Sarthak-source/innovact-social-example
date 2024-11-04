@@ -84,7 +84,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
             SizedBox(height: 20),
             TextField(
               controller: locationController,
-              decoration: InputDecoration(labelText: "Where are you from"),
+              decoration: InputDecoration(hintText: "Where are you from", border: OutlineInputBorder(),),
             ),
             SizedBox(height: 30),
             ElevatedButton(

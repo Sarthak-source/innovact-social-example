@@ -32,7 +32,7 @@ class _BottomBarState extends State<BottomBar> {
   int _selectedIndex = 3;
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-    UserInfoForm(),
+  EntreprenuerSignupDetails(),
  //   const Connection(),
  //   const Post(),
   //  const Group(),

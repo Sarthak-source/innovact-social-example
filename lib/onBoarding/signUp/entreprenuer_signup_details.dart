@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class UserInfoForm extends StatefulWidget {
+class EntreprenuerSignupDetails extends StatefulWidget {
   @override
-  _UserInfoFormState createState() => _UserInfoFormState();
+  _EntreprenuerSignupDetailsState createState() => _EntreprenuerSignupDetailsState();
 }
 
-class _UserInfoFormState extends State<UserInfoForm> {
+class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
   final TextEditingController _instituteController = TextEditingController();
   final TextEditingController _graduationYearController = TextEditingController();
   final TextEditingController _companyController = TextEditingController();
@@ -47,6 +47,7 @@ class _UserInfoFormState extends State<UserInfoForm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text("Tell us more about you"),
         centerTitle: true,
@@ -59,21 +60,14 @@ class _UserInfoFormState extends State<UserInfoForm> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Expanded(child: Divider(color: Colors.blue, thickness: 2)),
-                Expanded(child: Divider(color: Colors.blue, thickness: 2)),
-                Expanded(child: Divider(color: Colors.blue, thickness: 2)),
-              ],
-            ),
+          
             SizedBox(height: 24),
             TextField(
               controller: _instituteController,
               focusNode: _instituteFocus,
               keyboardType: TextInputType.text,
               decoration: InputDecoration(
-                labelText: "Institute name",
+                hintText: "Institute name",
                 border: _getInputBorder(_instituteFocus),
                 focusedBorder: _getInputBorder(_instituteFocus),
               ),
@@ -93,7 +87,7 @@ class _UserInfoFormState extends State<UserInfoForm> {
                 });
               },
               decoration: InputDecoration(
-                labelText: "Select your degree",
+                hintText: "Select your degree",
                 border: OutlineInputBorder(),
               ),
             ),
@@ -145,7 +139,7 @@ class _UserInfoFormState extends State<UserInfoForm> {
               focusNode: _locationFocus,
               keyboardType: TextInputType.text,
               decoration: InputDecoration(
-                labelText: "Where are you from",
+       
                 hintText: "City, Country",
                 border: _getInputBorder(_locationFocus),
                 focusedBorder: _getInputBorder(_locationFocus),
@@ -156,7 +150,7 @@ class _UserInfoFormState extends State<UserInfoForm> {
               onPressed: () {
                 // Handle save and continue action
               },
-              child: Text("Save & Continue"),
+              child: Text("Save & Continue",style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 48), backgroundColor: Colors.blue,
               ),
