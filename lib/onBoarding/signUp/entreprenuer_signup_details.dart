@@ -97,7 +97,7 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               focusNode: _graduationYearFocus,
               keyboardType: TextInputType.text,
               decoration: InputDecoration(
-                labelText: "Year of graduation",
+                hintText: "Year of graduation",
                 border: _getInputBorder(_graduationYearFocus),
                 focusedBorder: _getInputBorder(_graduationYearFocus),
               ),

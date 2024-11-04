@@ -9,7 +9,7 @@ class ConfirmationScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        
+        backgroundColor: Colors.white,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -21,7 +21,7 @@ class ConfirmationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset('assets/images/congratulations.png', height: 150), // Add an asset image for the pink character
+              Image.asset('assets/conf_img.png', height: 150), // Add an asset image for the pink character
               SizedBox(height: 20),
               Text(
                 "🎉 You're Officially In!",
