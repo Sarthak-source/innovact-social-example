@@ -85,19 +85,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 "New-age social networking platform",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 26,
+                  fontSize: 23,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
               ),
-              SizedBox(height: 5),
+             
               Container(
-                margin: EdgeInsets.all(19),
+                margin: EdgeInsets.all(8),
                 child: Text(
                   "Connect, collaborate, and make things happen with like-minded innovators",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 17,
+                    fontSize: 15,
                     color: Colors.grey,
                   ),
                 ),
