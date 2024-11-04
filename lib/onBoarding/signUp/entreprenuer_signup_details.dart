@@ -17,6 +17,33 @@ class _UserInfoFormState extends State<UserInfoForm> {
   final List<String> _degrees = ['B.Sc in Computer Science', 'B.Tech', 'M.Sc', 'MBA'];
   final List<String> _roles = ['Founder', 'Engineer', 'Designer', 'Product Manager'];
 
+  final FocusNode _instituteFocus = FocusNode();
+  final FocusNode _graduationYearFocus = FocusNode();
+  final FocusNode _companyFocus = FocusNode();
+  final FocusNode _locationFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _instituteController.dispose();
+    _graduationYearController.dispose();
+    _companyController.dispose();
+    _locationController.dispose();
+    _instituteFocus.dispose();
+    _graduationYearFocus.dispose();
+    _companyFocus.dispose();
+    _locationFocus.dispose();
+    super.dispose();
+  }
+
+  OutlineInputBorder _getInputBorder(FocusNode focusNode) {
+    return OutlineInputBorder(
+      borderSide: BorderSide(
+        color: focusNode.hasFocus ? Colors.blue : Colors.grey,
+        width: 2,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,9 +70,12 @@ class _UserInfoFormState extends State<UserInfoForm> {
             SizedBox(height: 24),
             TextField(
               controller: _instituteController,
+              focusNode: _instituteFocus,
+              keyboardType: TextInputType.text,
               decoration: InputDecoration(
                 labelText: "Institute name",
-                border: OutlineInputBorder(),
+                border: _getInputBorder(_instituteFocus),
+                focusedBorder: _getInputBorder(_instituteFocus),
               ),
             ),
             SizedBox(height: 16),
@@ -70,19 +100,24 @@ class _UserInfoFormState extends State<UserInfoForm> {
             SizedBox(height: 16),
             TextField(
               controller: _graduationYearController,
-              keyboardType: TextInputType.number,
+              focusNode: _graduationYearFocus,
+              keyboardType: TextInputType.text,
               decoration: InputDecoration(
                 labelText: "Year of graduation",
-                border: OutlineInputBorder(),
+                border: _getInputBorder(_graduationYearFocus),
+                focusedBorder: _getInputBorder(_graduationYearFocus),
               ),
             ),
             SizedBox(height: 16),
             TextField(
               controller: _companyController,
+              focusNode: _companyFocus,
+              keyboardType: TextInputType.text,
               decoration: InputDecoration(
-                labelText: "I work at",
+          
                 hintText: "Company/Startup name",
-                border: OutlineInputBorder(),
+                border: _getInputBorder(_companyFocus),
+                focusedBorder: _getInputBorder(_companyFocus),
               ),
             ),
             SizedBox(height: 16),
@@ -107,10 +142,13 @@ class _UserInfoFormState extends State<UserInfoForm> {
             SizedBox(height: 16),
             TextField(
               controller: _locationController,
+              focusNode: _locationFocus,
+              keyboardType: TextInputType.text,
               decoration: InputDecoration(
                 labelText: "Where are you from",
                 hintText: "City, Country",
-                border: OutlineInputBorder(),
+                border: _getInputBorder(_locationFocus),
+                focusedBorder: _getInputBorder(_locationFocus),
               ),
             ),
             Spacer(),
@@ -127,14 +165,5 @@ class _UserInfoFormState extends State<UserInfoForm> {
         ),
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    _instituteController.dispose();
-    _graduationYearController.dispose();
-    _companyController.dispose();
-    _locationController.dispose();
-    super.dispose();
   }
 }

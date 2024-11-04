@@ -37,20 +37,26 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             ProgressIndicatorWidget(currentStep: 1),
             TextField(
               controller: firstNameController,
-              decoration: InputDecoration(labelText: "First name"),
+              decoration: InputDecoration(
+                hintText: "First name",
+                        border: OutlineInputBorder(),
+                
+              ),
             ),
+            
             SizedBox(height: 20),
             TextField(
               controller: lastNameController,
-              decoration: InputDecoration(labelText: "Last name"),
+              decoration: InputDecoration( hintText: "Last name",
+                        border: OutlineInputBorder(),),
             ),
             SizedBox(height: 20),
             TextField(
               controller: bioController,
               maxLines: 5,
               decoration: InputDecoration(
-                labelText: "Bio",
-                helperText: "0/500",
+                hintText: "Bio",
+                
                 border: OutlineInputBorder(),
               ),
             ),
@@ -64,6 +70,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   backgroundColor: Colors.blue,
                   minimumSize: Size(double.infinity, 48),
                 ),

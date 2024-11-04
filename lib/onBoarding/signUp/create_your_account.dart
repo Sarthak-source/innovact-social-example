@@ -19,7 +19,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Center(child: Text("Create your account")),
+        title: Text("Create your account"),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -44,7 +44,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     TextField(
                       controller: emailController,
                       decoration: InputDecoration(
-                        labelText: "Email address",
+                        hintText: "Email address",
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -58,7 +58,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       controller: passwordController,
                       obscureText: true,
                       decoration: InputDecoration(
-                        labelText: "Password",
+                        hintText: "Password",
                         border: OutlineInputBorder(),
                         suffixIcon: Icon(Icons.visibility),
                       ),
@@ -73,7 +73,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       controller: confirmPasswordController,
                       obscureText: true,
                       decoration: InputDecoration(
-                        labelText: "Confirm Password",
+                        hintText: "Confirm Password",
                         border: OutlineInputBorder(),
                         suffixIcon: Icon(Icons.visibility),
                       ),
@@ -90,7 +90,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   backgroundColor: Colors.blue,
                   minimumSize: Size(double.infinity, 48),
                 ),

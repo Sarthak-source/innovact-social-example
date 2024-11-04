@@ -138,6 +138,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     }
                  ,
               style: ElevatedButton.styleFrom(
+                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 backgroundColor: Colors.blue,
                 minimumSize: Size(double.infinity, 48),
               ),

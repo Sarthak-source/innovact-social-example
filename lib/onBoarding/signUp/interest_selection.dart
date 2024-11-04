@@ -12,7 +12,7 @@ class InterestSelectionScreen extends StatefulWidget {
 class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
   List<String> interests = [
     "IOS developer", "Backend engineer", "Designer", "Legal head",
-    "Marketer", "MongoDB","IOS developer", "Backend engineer", 
+    "Marketer", "MongoDB"," developer", "Backend engineer", 
   ];
   List<String> selectedInterests = [];
 
@@ -83,6 +83,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                     }
                   : null,
               style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 backgroundColor: Colors.blue,
                 minimumSize: Size(double.infinity, 48),
               ),

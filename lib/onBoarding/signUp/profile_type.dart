@@ -65,7 +65,7 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 backgroundColor: Colors.blue,
                 minimumSize: Size(double.infinity, 48),
               ),

@@ -22,7 +22,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-       appBar: AppBar(
+      appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Tell us more about you"),
         leading: IconButton(
@@ -33,14 +33,16 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-        //  mainAxisAlignment: MainAxisAlignment.center,
+          //  mainAxisAlignment: MainAxisAlignment.center,
           children: [
             ProgressIndicatorWidget(currentStep: 2),
             SizedBox(height: 20),
-       
             TextField(
               controller: instituteController,
-              decoration: InputDecoration(labelText: "Institute name"),
+              decoration: InputDecoration(
+                hintText: "Institute name",
+                border: OutlineInputBorder(),
+              ),
             ),
             SizedBox(height: 20),
             DropdownButtonFormField<String>(
@@ -61,11 +63,17 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                   selectedDegree = value;
                 });
               },
-              decoration: InputDecoration(labelText: "Select your degree"),
+              decoration: InputDecoration(
+                hintText: "Select your degree",
+                border: OutlineInputBorder(),
+              ),
             ),
             SizedBox(height: 20),
             TextField(
-              decoration: InputDecoration(labelText: "Year of graduation"),
+              decoration: InputDecoration(
+                hintText: "Year of graduation",
+                border: OutlineInputBorder(),
+              ),
               keyboardType: TextInputType.number,
               onChanged: (value) {
                 setState(() {
@@ -79,20 +87,25 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               decoration: InputDecoration(labelText: "Where are you from"),
             ),
             SizedBox(height: 30),
-           ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => InterestSelectionScreen()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  minimumSize: Size(double.infinity, 48),
-                ),
-                child: Text("Save and Continue",style: TextStyle(color: Colors.white),),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => InterestSelectionScreen()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                backgroundColor: Colors.blue,
+                minimumSize: Size(double.infinity, 48),
               ),
+              child: Text(
+                "Save and Continue",
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
           ],
         ),
       ),
