@@ -20,7 +20,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Enter basic details"),
+        title: Center(child: Text("Enter basic details")),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -34,6 +34,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
           children: [
             ProgressIndicatorWidget(currentStep: 1),
             SizedBox(height: 20),
+            Text('First Name'),
             TextField(
               controller: firstNameController,
               decoration: InputDecoration(
@@ -42,6 +43,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               ),
             ),
             SizedBox(height: 20),
+             Text('Last Name'),
             TextField(
               controller: lastNameController,
               decoration: InputDecoration(
@@ -50,11 +52,12 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               ),
             ),
             SizedBox(height: 20),
+             Text('Bio'),
             TextField(
               controller: bioController,
               maxLines: 5,
               decoration: InputDecoration(
-                hintText: "Bio",
+                hintText: "Tell people about yourself",
                 border: OutlineInputBorder(),
               ),
             ),
@@ -72,7 +75,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8)),
-                  backgroundColor: Colors.blue,
+                 backgroundColor: Color(0xff1070FF),
                   minimumSize: Size(double.infinity, 48),
                 ),
                 child: Text(
@@ -81,6 +84,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 ),
               ),
             ),
+            SizedBox(height: 30),
           ],
         ),
       ),

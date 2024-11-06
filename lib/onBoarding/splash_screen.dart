@@ -99,38 +99,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                 ),
               ),
-              // Spacer(),
-              // TextButton(
-              //   onPressed: () {
-              //     // Handle Join Team action
-              //     Navigator.push(
-              //       context,
-              //       MaterialPageRoute(
-              //           builder: (context) => CreateAccountScreen()),
-              //     );
-              //   },
-              //   style: TextButton.styleFrom(
-              //     foregroundColor: Colors.white,
-              //     backgroundColor: const Color.fromRGBO(
-              //         16, 112, 255, 1), // Button background color
-              //   ),
-              //   child: Center(
-              //     child: Container(
-              //       margin: EdgeInsets.all(10),
-              //       width: 90, // Fixed width for button
-              //       padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
-              //       child: Center(
-              //         child: Row(
-              //           children: [
-              //             // Join team icon
-              //             const SizedBox(width: 8),
-              //             const Text('Sign Up'), // Join team button text
-              //           ],
-              //         ),
-              //       ),
-              //     ),
-              //   ),
-              // ),
+              
               SizedBox(height: 100),
               Container(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
@@ -154,23 +123,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                 ),
               ),
-              // ElevatedButton(
-              //   onPressed: () {
-              //     // Navigate to sign up screen
-              //     Navigator.push(
-              //       context,
-              //       MaterialPageRoute(
-              //           builder: (context) => CreateAccountScreen()),
-              //     );
-              //   },
-              //   style: ElevatedButton.styleFrom(
-
-              //     maximumSize: Size(150, 40),//w,h
-              //     backgroundColor: Colors.blue,
-              //     padding: EdgeInsets.symmetric(vertical: 15, horizontal: 40),
-              //   ),
-              //   child: Text("Sign up",selectionColor: Colors.white,),
-              // ),
+           
               SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
