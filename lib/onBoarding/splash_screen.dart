@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 

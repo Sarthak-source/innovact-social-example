@@ -16,10 +16,15 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
    final TextEditingController _controller = TextEditingController();
   int _charCount = 0;
   final int _maxCharCount = 500;
+  final FocusNode _focusNode = FocusNode();
+  
 
   @override
   void initState() {
     super.initState();
+    _focusNode.addListener(() {
+      setState(() {});
+    });
     _controller.addListener(() {
       setState(() {
         _charCount = _controller.text.length;
@@ -28,6 +33,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
   }
   @override
   Widget build(BuildContext context) {
+     bool isFocused = _focusNode.hasFocus;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -49,33 +55,88 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             Text('First Name'),
             TextField(
               controller: firstNameController,
+              focusNode: _focusNode,
               decoration: InputDecoration(
-                hintText: "First name",
+                 hintText: "First Name",
                 border: OutlineInputBorder(),
+                filled: true,
+                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey, width: 2),
+                ),
+                counterText: '', // Hide default counter
               ),
+            
             ),
             SizedBox(height: 20),
              Text('Last Name'),
             TextField(
               controller: lastNameController,
+              focusNode: _focusNode,
               decoration: InputDecoration(
-                hintText: "Last name",
+                 hintText: "Last Name",
                 border: OutlineInputBorder(),
+                filled: true,
+                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey, width: 2),
+                ),
+                counterText: '', // Hide default counter
               ),
+        
             ),
             SizedBox(height: 20),
              Text('Bio'),
+            // TextField(
+            //   controller: _controller,
+            //   maxLines: 5,
+            //   decoration: InputDecoration(
+            //     suffixText: '$_charCount/$_maxCharCount', // Display count in right corner
+            //     suffixStyle: TextStyle(color: Colors.grey), // Style the counter text
+            //     hintText: "Tell people about yourself",
+            //     border: OutlineInputBorder(),
+            //   ),
+            // ),
+            Stack(
+          children: [
             TextField(
               controller: _controller,
-              maxLines: 5,
+              focusNode: _focusNode,
               decoration: InputDecoration(
-                suffixText: '$_charCount/$_maxCharCount', // Display count in right corner
-                suffixStyle: TextStyle(color: Colors.grey), // Style the counter text
-                hintText: "Tell people about yourself",
+                 hintText: "Tell people about yourself",
                 border: OutlineInputBorder(),
+                filled: true,
+                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey, width: 2),
+                ),
+                counterText: '', // Hide default counter
+              ),
+              maxLength: _maxCharCount,
+              maxLines: 5,
+            ),
+            Positioned(
+              right: 10,
+              bottom: 10,
+              child: Text(
+                '$_charCount/$_maxCharCount',
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
               ),
             ),
-            
+          ],
+        ),
             Spacer(),
             Container(
               margin: EdgeInsets.all(10),
