@@ -145,16 +145,16 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       }
                     : null,
                 style: ButtonStyle(
-                  shape: MaterialStateProperty.resolveWith<OutlinedBorder>(
-                    (Set<MaterialState> states) {
+                  shape: WidgetStateProperty.resolveWith<OutlinedBorder>(
+                    (Set<WidgetState> states) {
                       return RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
                             8), // Set your desired border radius here
                       );
                     },
                   ),
-                  minimumSize: MaterialStateProperty.resolveWith<Size>(
-                    (Set<MaterialState> states) {
+                  minimumSize: WidgetStateProperty.resolveWith<Size>(
+                    (Set<WidgetState> states) {
                       // Set your desired width and height here
                       return Size(
                           double.infinity, 48); // Width: 200, Height: 50

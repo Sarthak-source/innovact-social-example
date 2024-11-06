@@ -42,8 +42,8 @@ class _BottomBarState extends State<BottomBar> {
 // ProfileScreen(),
     // Trial2(),
     WelcomeScreen(),
-    CreateAccountScreen1()
-    // ConfirmationScreen(),
+   // CreateAccountScreen1()
+    ConfirmationScreen(),
     //const Message(),
   ];
 

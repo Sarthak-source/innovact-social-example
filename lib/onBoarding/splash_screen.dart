@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
+import 'package:myapp/onBoarding/signUp/profile_type.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -141,7 +142,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       // Navigate to login screen
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => LoginScreen()),
+                        // MaterialPageRoute(builder: (context) => LoginScreen()),
+                         MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
                       );
                     },
                     child: Text(

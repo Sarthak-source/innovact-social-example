@@ -13,7 +13,19 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
   TextEditingController bioController = TextEditingController();
+   final TextEditingController _controller = TextEditingController();
+  int _charCount = 0;
+  final int _maxCharCount = 500;
 
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(() {
+      setState(() {
+        _charCount = _controller.text.length;
+      });
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,7 +42,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
           //  mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ProgressIndicatorWidget(currentStep: 1),
             SizedBox(height: 20),
@@ -54,13 +66,16 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             SizedBox(height: 20),
              Text('Bio'),
             TextField(
-              controller: bioController,
+              controller: _controller,
               maxLines: 5,
               decoration: InputDecoration(
+                suffixText: '$_charCount/$_maxCharCount', // Display count in right corner
+                suffixStyle: TextStyle(color: Colors.grey), // Style the counter text
                 hintText: "Tell people about yourself",
                 border: OutlineInputBorder(),
               ),
             ),
+            
             Spacer(),
             Container(
               margin: EdgeInsets.all(10),

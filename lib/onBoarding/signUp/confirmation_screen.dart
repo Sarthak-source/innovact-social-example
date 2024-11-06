@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class ConfirmationScreen extends StatelessWidget {
@@ -21,7 +20,8 @@ class ConfirmationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset('assets/conf_img.png', height: 150), // Add an asset image for the pink character
+              Image.asset('assets/smiley1.svg',
+                  height: 150), // Add an asset image for the pink character
               SizedBox(height: 20),
               Text(
                 "🎉 You're Officially In!",
