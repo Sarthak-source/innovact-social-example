@@ -72,6 +72,13 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                   labelStyle: TextStyle(
                     color: isSelected ? Color(0xff1070FF) : Colors.black,
                   ),
+                   side: BorderSide(
+                    color: isSelected
+                        ? Color(0xff1070FF)
+                        : Colors
+                            .transparent, // Blue border when selected, transparent when not
+                    width: 1, // Border width
+                  ),
                 );
               }).toList(),
             ),

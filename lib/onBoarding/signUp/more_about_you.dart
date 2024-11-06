@@ -33,10 +33,11 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-          //  mainAxisAlignment: MainAxisAlignment.center,
+         mainAxisAlignment: MainAxisAlignment.center,
           children: [
             ProgressIndicatorWidget(currentStep: 2),
             SizedBox(height: 20),
+             Text('Institute name'),
             TextField(
               controller: instituteController,
               decoration: InputDecoration(
@@ -45,6 +46,8 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               ),
             ),
             SizedBox(height: 20),
+             Text('Select your degree'),
+
             DropdownButtonFormField<String>(
               value: selectedDegree,
               items: [
@@ -69,6 +72,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               ),
             ),
             SizedBox(height: 20),
+             Text('Year of graduation'),
             TextField(
               decoration: InputDecoration(
                 hintText: "Year of graduation",
@@ -82,6 +86,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               },
             ),
             SizedBox(height: 20),
+            Text('Where are you from'),
             TextField(
               controller: locationController,
               decoration: InputDecoration(
@@ -89,7 +94,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 border: OutlineInputBorder(),
               ),
             ),
-          
+           Spacer(),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(

@@ -62,10 +62,10 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 filled: true,
                 fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 2),
+                  borderSide: BorderSide(color: Colors.grey, width: 1),
                 ),
                 counterText: '', // Hide default counter
               ),
