@@ -24,7 +24,8 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Tell us more about you"),
+        title: Container(child: Text("Tell us more about you")),
+        centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -33,9 +34,10 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-         mainAxisAlignment: MainAxisAlignment.center,
+         mainAxisAlignment: MainAxisAlignment.start,
+         crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ProgressIndicatorWidget(currentStep: 2),
+           ProgressIndicatorWidget(currentStep: 2),
             SizedBox(height: 20),
              Text('Institute name'),
             TextField(
@@ -106,7 +108,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Colors.blue,
+                  backgroundColor: Color(0xff1070FF),
                 minimumSize: Size(double.infinity, 48),
               ),
               child: Text(

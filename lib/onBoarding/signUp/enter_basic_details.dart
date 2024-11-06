@@ -17,12 +17,20 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
   int _charCount = 0;
   final int _maxCharCount = 500;
   final FocusNode _focusNode = FocusNode();
+  final FocusNode _focusNode1 = FocusNode();
+  final FocusNode _focusNode2 = FocusNode();
   
 
   @override
   void initState() {
     super.initState();
     _focusNode.addListener(() {
+      setState(() {});
+    });
+    _focusNode1.addListener(() {
+      setState(() {});
+    });
+    _focusNode2.addListener(() {
       setState(() {});
     });
     _controller.addListener(() {
@@ -34,11 +42,14 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
   @override
   Widget build(BuildContext context) {
      bool isFocused = _focusNode.hasFocus;
+     bool isFocused1 = _focusNode1.hasFocus;
+     bool isFocused2 = _focusNode2.hasFocus;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Center(child: Text("Enter basic details")),
+        title: Text("Enter basic details"),
+        centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -75,12 +86,12 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
              Text('Last Name'),
             TextField(
               controller: lastNameController,
-              focusNode: _focusNode,
+              focusNode: _focusNode1,
               decoration: InputDecoration(
                  hintText: "Last Name",
                 border: OutlineInputBorder(),
                 filled: true,
-                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
                 ),
@@ -107,12 +118,12 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
           children: [
             TextField(
               controller: _controller,
-              focusNode: _focusNode,
+              focusNode: _focusNode2,
               decoration: InputDecoration(
                  hintText: "Tell people about yourself",
                 border: OutlineInputBorder(),
                 filled: true,
-                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
                 ),

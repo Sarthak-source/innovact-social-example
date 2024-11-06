@@ -42,10 +42,11 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
+           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             SizedBox(height: 20),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            //  mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 ProgressIndicatorWidget(currentStep: 4),
               ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/onBoarding/signUp/enter_basic_details.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
@@ -11,7 +12,11 @@ class ProfileTypeScreen extends StatefulWidget {
 
 class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
   int selectedIndex = -1;
-
+final List<Map<String, dynamic>> profileOptions = [
+    {"icon": Icons.school, "text": "I'm a student"},
+    {"icon": Icons.business_center, "text": "I'm an entrepreneur"},
+    {"icon": Icons.emoji_people, "text": "I can be a mentor"},
+  ];
   void selectProfileType(int index) {
     setState(() {
       selectedIndex = index;
@@ -30,68 +35,95 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+   body: Padding(
+        padding: const EdgeInsets.all(16.0),
         child: Column(
-          //  mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
+          
           children: [
-            Center(child: ProgressIndicatorWidget(currentStep: 0)),
-            SizedBox(height: 20),
-            ProfileOption(
-              icon: Icons.school,
-              label: "I'm a student",
-              isSelected: selectedIndex == 0,
-              onTap: () => selectProfileType(0),
-            ),
-            ProfileOption(
-              icon: Icons.business,
-              label: "I'm an entrepreneur",
-              isSelected: selectedIndex == 1,
-              onTap: () => selectProfileType(1),
-            ),
-            ProfileOption(
-              icon: Icons.person,
-              label: "I can be a mentor",
-              isSelected: selectedIndex == 2,
-              onTap: () => selectProfileType(2),
-            ),
-            SizedBox(height: 30),
-            Spacer(),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => BasicDetailsScreen()),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Color(0xff1070FF),
-                minimumSize: Size(double.infinity, 48),
+             ProgressIndicatorWidget(currentStep: 2),
+             SizedBox(
+              height: 40,
+             ),
+            // Profile options
+            Expanded(
+              child: ListView.builder(
+                itemCount: profileOptions.length,
+                itemBuilder: (context, index) {
+                  bool isSelected = selectedIndex == index;
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 16.0),
+                      decoration: BoxDecoration(
+                        color: isSelected ? Color(0xff1070FF) : Colors.white,
+                        borderRadius: BorderRadius.circular(12.0),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.2),
+                            spreadRadius: 2,
+                            blurRadius: 5,
+                            offset: Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: ListTile(
+                        leading: Icon(
+                          profileOptions[index]["icon"],
+                          color: isSelected ? Colors.white : Colors.black,
+                          size: 40,
+                        ),
+                        title: Text(
+                          profileOptions[index]["text"],
+                          style: TextStyle(
+                            color: isSelected ? Colors.white : Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
-              child: Text(
-                "Continue",
-                style: TextStyle(color: Colors.white),
+            ),
+            // Continue button
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: selectedIndex != -1 ? () {
+                  // Handle the "Continue" action
+                } : null,
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(vertical: 16.0), backgroundColor: Color(0xff1070FF),
+                  minimumSize: Size(double.infinity, 48),
+                ),
+                child: Text(
+                  'Continue',
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
             ),
-            SizedBox(height: 30),
           ],
         ),
       ),
-    );
+     );
   }
 }
 
 class ProfileOption extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final String? svgPath; // Add SVG path as an optional parameter
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const ProfileOption({
+  ProfileOption({
     super.key,
-    required this.icon,
+    this.icon,
+    this.svgPath,
     required this.label,
     required this.isSelected,
     required this.onTap,
@@ -101,25 +133,47 @@ class ProfileOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.all(16.0),
-        margin: EdgeInsets.symmetric(vertical: 8.0),
-        decoration: BoxDecoration(
-          color: isSelected ? Color(0xff1070FF): const Color.fromARGB(255, 255, 248, 248),
-          borderRadius: BorderRadius.circular(8.0),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: isSelected ? Colors.blue : Colors.grey),
-            SizedBox(width: 10),
-            Text(
-              label,
-              style: TextStyle(
-                color: isSelected ? const Color.fromARGB(255, 255, 255, 255) : Colors.black,
-                fontWeight: FontWeight.bold,
+      child: ElevatedButton(
+      onPressed: () {
+
+      },
+        child: Container(
+          padding: EdgeInsets.all(16.0),
+          margin: EdgeInsets.symmetric(vertical: 8.0),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? Color(0xff1070FF)
+                : const Color.fromARGB(255, 255, 248, 248),
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: Row(
+            children: [
+              if (svgPath != null)
+                SvgPicture.asset(
+                  svgPath!,
+                  height: 24.0,
+                  width: 24.0,
+                  color: isSelected ? Colors.blue : Colors.grey,
+                )
+              else if (icon != null)
+                Icon(
+                  icon,
+                  color: isSelected ? Colors.blue : Colors.grey,
+                ),
+              const SizedBox(width: 8),
+              Icon(icon, color: isSelected ? Colors.blue : Colors.grey),
+              SizedBox(width: 10),
+              Text(
+                label,
+                style: TextStyle(
+                  color: isSelected
+                      ? const Color.fromARGB(255, 255, 255, 255)
+                      : Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

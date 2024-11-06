@@ -46,12 +46,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
              SizedBox(height: 40),
               Center(
+
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(
                       8.0), // Rounded corners for the image
                   child:
-                      Image.asset('assets/splash_image.png'), // Project image
+                      Image.asset('assets/splash_image.png'),
+                       // Project image
                 ),
+                
               ),
               //     //   Positioned(
               //     //     top: 20,

@@ -60,6 +60,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Create your account"),
+        
+        centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
