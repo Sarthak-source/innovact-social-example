@@ -14,6 +14,7 @@ import 'package:myapp/onBoarding/splash_screen.dart';
 
 import 'package:myapp/waste/trial.dart';
 import 'package:myapp/waste/trial2.dart';
+import 'package:myapp/waste/trial3.dart';
 
 // import 'package:myapp/Landing_screens/_2_Connection.dart';
 // import 'package:myapp/Landing_screens/3_posts.dart';
@@ -32,17 +33,17 @@ class _BottomBarState extends State<BottomBar> {
   int _selectedIndex = 3;
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-  EntreprenuerSignupDetails(),
- //   const Connection(),
- //   const Post(),
-  //  const Group(),
-  CreateAccountScreen(),
-  
+    EntreprenuerSignupDetails(),
+    //   const Connection(),
+    //   const Post(),
+    //  const Group(),
+    CreateAccountScreen(),
+
 // ProfileScreen(),
     // Trial2(),
-WelcomeScreen()
- ,
-     ConfirmationScreen(),
+    WelcomeScreen(),
+    CreateAccountScreen1()
+    // ConfirmationScreen(),
     //const Message(),
   ];
 

@@ -9,9 +9,49 @@ class CreateAccountScreen extends StatefulWidget {
 }
 
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-  TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
+
+  bool _isPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
+  bool _isButtonEnabled = false;
+  @override
+  void initState() {
+    super.initState();
+    _emailController.addListener(_checkFieldsFilled);
+    _passwordController.addListener(_checkFieldsFilled);
+    _confirmPasswordController.addListener(_checkFieldsFilled);
+  }
+
+  void _checkFieldsFilled() {
+    setState(() {
+      _isButtonEnabled = _emailController.text.isNotEmpty &&
+          _passwordController.text.isNotEmpty &&
+          _confirmPasswordController.text.isNotEmpty;
+    });
+  }
+
+  void _togglePasswordVisibility() {
+    setState(() {
+      _isPasswordVisible = !_isPasswordVisible;
+    });
+  }
+
+  void _toggleConfirmPasswordVisibility() {
+    setState(() {
+      _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+    });
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +82,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
                     ),
                     TextField(
-                      controller: emailController,
+                      controller: _emailController,
                       decoration: InputDecoration(
                         hintText: "Email address",
                         border: OutlineInputBorder(),
@@ -55,12 +95,19 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
                     ),
                     TextField(
-                      controller: passwordController,
-                      obscureText: true,
+                      controller: _passwordController,
+                      obscureText: !_isPasswordVisible,
                       decoration: InputDecoration(
                         hintText: "Password",
                         border: OutlineInputBorder(),
-                        suffixIcon: Icon(Icons.visibility),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _isPasswordVisible
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                          ),
+                          onPressed: _togglePasswordVisibility,
+                        ),
                       ),
                     ),
                     SizedBox(height: 20),
@@ -70,31 +117,70 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
                     ),
                     TextField(
-                      controller: confirmPasswordController,
-                      obscureText: true,
+                      controller: _confirmPasswordController,
+                      obscureText: !_isConfirmPasswordVisible,
                       decoration: InputDecoration(
                         hintText: "Confirm Password",
                         border: OutlineInputBorder(),
-                        suffixIcon: Icon(Icons.visibility),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _isConfirmPasswordVisible
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                          ),
+                          onPressed: _toggleConfirmPasswordVisibility,
+                        ),
                       ),
                     ),
                   ]),
               SizedBox(height: 30),
-              
               ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ProfileTypeScreen()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                  backgroundColor: Colors.blue,
-                  minimumSize: Size(double.infinity, 48),
+                onPressed: _isButtonEnabled
+                    ? () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => ProfileTypeScreen()),
+                        );
+                      }
+                    : null,
+                style: ButtonStyle(
+                  shape: MaterialStateProperty.resolveWith<OutlinedBorder>(
+                    (Set<MaterialState> states) {
+                      return RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                            8), // Set your desired border radius here
+                      );
+                    },
+                  ),
+                  minimumSize: MaterialStateProperty.resolveWith<Size>(
+                    (Set<MaterialState> states) {
+                      // Set your desired width and height here
+                      return Size(
+                          double.infinity, 48); // Width: 200, Height: 50
+                    },
+                  ),
+                  backgroundColor: WidgetStateProperty.resolveWith<Color>(
+                    (Set<WidgetState> states) {
+                      return _isButtonEnabled ? Colors.blue : Colors.grey;
+                    },
+                  ),
+                  //minimumSize: Size(double.infinity, 48),
                 ),
-                child: Text("Continue",style: TextStyle(color: Colors.white),),
+                // style: ElevatedButton.styleFrom(
+                //   shape: RoundedRectangleBorder(
+                //       borderRadius: BorderRadius.circular(8)),
+                // //    backgroundColor: WidgetStateProperty.resolveWith<Color>(
+                // //   (Set<WidgetState> states) {
+                // //     return _isButtonEnabled ? Colors.blue : Colors.grey;
+                // //   },
+                // // ),
+                //   minimumSize: Size(double.infinity, 48),
+                // ),
+                child: Text(
+                  "Continue",
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
               SizedBox(height: 100),
             ],

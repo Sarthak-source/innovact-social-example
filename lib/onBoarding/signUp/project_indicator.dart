@@ -11,10 +11,10 @@ class ProgressIndicatorWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(3, (index) {
         return Container(
-          width: 50,
-          height: 4,
+          width: 100,
+          height: 5,
           margin: EdgeInsets.symmetric(horizontal: 4),
-          color: index < currentStep ? Colors.blue : Colors.grey.shade300,
+          color: index < currentStep ? Color(0xff1070FF) : Color(0xffBDD8FF),
         );
       }),
     );

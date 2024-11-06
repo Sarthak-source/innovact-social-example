@@ -1,21 +1,35 @@
 import 'package:flutter/material.dart';
 
 class EntreprenuerSignupDetails extends StatefulWidget {
+  const EntreprenuerSignupDetails({super.key});
+
   @override
-  _EntreprenuerSignupDetailsState createState() => _EntreprenuerSignupDetailsState();
+  _EntreprenuerSignupDetailsState createState() =>
+      _EntreprenuerSignupDetailsState();
 }
 
 class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
   final TextEditingController _instituteController = TextEditingController();
-  final TextEditingController _graduationYearController = TextEditingController();
+  final TextEditingController _graduationYearController =
+      TextEditingController();
   final TextEditingController _companyController = TextEditingController();
   final TextEditingController _locationController = TextEditingController();
 
   String? _selectedDegree;
   String? _selectedRole;
 
-  final List<String> _degrees = ['B.Sc in Computer Science', 'B.Tech', 'M.Sc', 'MBA'];
-  final List<String> _roles = ['Founder', 'Engineer', 'Designer', 'Product Manager'];
+  final List<String> _degrees = [
+    'B.Sc in Computer Science',
+    'B.Tech',
+    'M.Sc',
+    'MBA'
+  ];
+  final List<String> _roles = [
+    'Founder',
+    'Engineer',
+    'Designer',
+    'Product Manager'
+  ];
 
   final FocusNode _instituteFocus = FocusNode();
   final FocusNode _graduationYearFocus = FocusNode();
@@ -49,19 +63,21 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text("Tell us more about you"),
+        title: Text("Tell us more about youu"),
         centerTitle: true,
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      body: ListView(children: [
+        Column(
+      //    crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-          
             SizedBox(height: 24),
+            Text(
+              "Institute name ",
+              style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+            ),
             TextField(
               controller: _instituteController,
               focusNode: _instituteFocus,
@@ -73,6 +89,10 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               ),
             ),
             SizedBox(height: 16),
+            Text(
+              "Select your degree",
+              style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+            ),
             DropdownButtonFormField<String>(
               value: _selectedDegree,
               items: _degrees.map((degree) {
@@ -92,6 +112,10 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               ),
             ),
             SizedBox(height: 16),
+            Text(
+              "Year of graduation ",
+              style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+            ),
             TextField(
               controller: _graduationYearController,
               focusNode: _graduationYearFocus,
@@ -103,18 +127,25 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               ),
             ),
             SizedBox(height: 16),
+            Text(
+              "Company/Startup name ",
+              style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+            ),
             TextField(
               controller: _companyController,
               focusNode: _companyFocus,
               keyboardType: TextInputType.text,
               decoration: InputDecoration(
-          
                 hintText: "Company/Startup name",
                 border: _getInputBorder(_companyFocus),
                 focusedBorder: _getInputBorder(_companyFocus),
               ),
             ),
             SizedBox(height: 16),
+            Text(
+              "Role ",
+              style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+            ),
             DropdownButtonFormField<String>(
               value: _selectedRole,
               items: _roles.map((role) {
@@ -134,12 +165,15 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               ),
             ),
             SizedBox(height: 16),
+            Text(
+              "City, Country ",
+              style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+            ),
             TextField(
               controller: _locationController,
               focusNode: _locationFocus,
               keyboardType: TextInputType.text,
               decoration: InputDecoration(
-       
                 hintText: "City, Country",
                 border: _getInputBorder(_locationFocus),
                 focusedBorder: _getInputBorder(_locationFocus),
@@ -150,14 +184,16 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               onPressed: () {
                 // Handle save and continue action
               },
-              child: Text("Save & Continue",style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, 48), backgroundColor: Colors.blue,
+                minimumSize: Size(double.infinity, 48),
+                backgroundColor: Colors.blue,
               ),
+              child: Text("Save & Continue",
+                  style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
-      ),
+      ]),
     );
   }
 }

@@ -62,13 +62,15 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
               children: interests.map((interest) {
                 bool isSelected = selectedInterests.contains(interest);
                 return ChoiceChip(
+                  showCheckmark: false,
                   label: Text(interest),
                   selected: isSelected,
+                 
                   onSelected: (selected) => toggleInterest(interest),
-                  selectedColor: Colors.blue,
+                  selectedColor: Color(0xffE3EEFF),
                   backgroundColor: Colors.grey.shade200,
                   labelStyle: TextStyle(
-                    color: isSelected ? Colors.white : Colors.black,
+                    color: isSelected ? Color(0xff1070FF) : Colors.black,
                   ),
                 );
               }).toList(),
@@ -85,7 +87,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                   : null,
               style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Colors.blue,
+                backgroundColor: Color(0xff1070FF),
                 minimumSize: Size(double.infinity, 48),
               ),
               child: Text("Continue",style: TextStyle(color: Colors.white),),

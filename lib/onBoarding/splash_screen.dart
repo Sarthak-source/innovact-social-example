@@ -14,23 +14,22 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: ListView(
-      
-        children: [
-        
+      body: ListView(children: [
         Container(
           margin: EdgeInsets.all(5),
           child: Column(
-            
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              SizedBox(height: 20),
               Row(
+
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
+                  
+              Text(
                     "Inovact",
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 32,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                     ),
@@ -38,22 +37,20 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   Text(
                     " Social",
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 32,
                       fontWeight: FontWeight.bold,
                       color: const Color.fromARGB(255, 39, 103, 241),
                     ),
                   ),
                 ],
               ),
-              // SizedBox(height: 20),
-              // Stack(
-              //   alignment: Alignment.center,
-              //   children: [
+             SizedBox(height: 40),
               Center(
                 child: ClipRRect(
-                  borderRadius:
-                      BorderRadius.circular(8.0), // Rounded corners for the image
-                  child: Image.asset('assets/splash_image.png'), // Project image
+                  borderRadius: BorderRadius.circular(
+                      8.0), // Rounded corners for the image
+                  child:
+                      Image.asset('assets/splash_image.png'), // Project image
                 ),
               ),
               //     //   Positioned(
@@ -80,24 +77,24 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               //     //   ),
               //   ],
               // ),
-               SizedBox(height: 20),
+              SizedBox(height: 20),
               Text(
                 "New-age social networking platform",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 23,
+                  fontSize: 34,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
               ),
-             
+
               Container(
-                margin: EdgeInsets.all(8),
+                margin: EdgeInsets.all(12),
                 child: Text(
                   "Connect, collaborate, and make things happen with like-minded innovators",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: 16,
                     color: Colors.grey,
                   ),
                 ),
@@ -134,23 +131,27 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               //     ),
               //   ),
               // ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => CreateAccountScreen()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
-                  backgroundColor: Colors.blue,
-                  minimumSize: Size(double.infinity, 48),
-                ),
-                child: Text(
-                  "Sign Up",
-                  style: TextStyle(color: Colors.white),
+              SizedBox(height: 100),
+              Container(
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => CreateAccountScreen()),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
+                    backgroundColor: Color(0xff1070FF),
+                    minimumSize: Size(double.infinity, 48),
+                  ),
+                  child: Text(
+                    "Sign Up",
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
               ),
               // ElevatedButton(
@@ -163,7 +164,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               //     );
               //   },
               //   style: ElevatedButton.styleFrom(
-          
+
               //     maximumSize: Size(150, 40),//w,h
               //     backgroundColor: Colors.blue,
               //     padding: EdgeInsets.symmetric(vertical: 15, horizontal: 40),
@@ -177,6 +178,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   Text(
                     "Already have an account? ",
                     style: TextStyle(
+                      fontSize: 16,
                       color: const Color.fromARGB(255, 0, 0, 0),
                       //    fontWeight: FontWeight.bold,
                     ),
@@ -192,7 +194,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     child: Text(
                       "Log in",
                       style: TextStyle(
-                        color: Colors.blue,
+                        fontSize: 16,
+                        color: Color(0xff3E8BFF),
                         //fontWeight: FontWeight.bold,
                       ),
                     ),

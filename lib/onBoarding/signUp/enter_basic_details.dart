@@ -18,7 +18,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-       appBar: AppBar(
+      appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Enter basic details"),
         leading: IconButton(
@@ -29,26 +29,25 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-        //  mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
+          //  mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-          
             ProgressIndicatorWidget(currentStep: 1),
-             SizedBox(height: 20),
+            SizedBox(height: 20),
             TextField(
               controller: firstNameController,
               decoration: InputDecoration(
                 hintText: "First name",
-                        border: OutlineInputBorder(),
-                
+                border: OutlineInputBorder(),
               ),
             ),
-            
             SizedBox(height: 20),
             TextField(
               controller: lastNameController,
-              decoration: InputDecoration( hintText: "Last name",
-                        border: OutlineInputBorder(),),
+              decoration: InputDecoration(
+                hintText: "Last name",
+                border: OutlineInputBorder(),
+              ),
             ),
             SizedBox(height: 20),
             TextField(
@@ -56,12 +55,13 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               maxLines: 5,
               decoration: InputDecoration(
                 hintText: "Bio",
-                
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 30),
-            ElevatedButton(
+            Spacer(),
+            Container(
+              margin: EdgeInsets.all(10),
+              child: ElevatedButton(
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -70,12 +70,17 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8)),
                   backgroundColor: Colors.blue,
                   minimumSize: Size(double.infinity, 48),
                 ),
-                child: Text("Continue",style: TextStyle(color: Colors.white),),
+                child: Text(
+                  "Continue",
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
+            ),
           ],
         ),
       ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class MentorSignupDetails extends StatefulWidget {
+  const MentorSignupDetails({super.key});
+
   @override
   _MentorSignupDetailsState createState() => _MentorSignupDetailsState();
 }
@@ -158,12 +160,12 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
               onPressed: () {
                 // Handle save and continue action
               },
-              child: Text("Save & Continue",
-                  style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 48),
                 backgroundColor: Colors.blue,
               ),
+              child: Text("Save & Continue",
+                  style: TextStyle(color: Colors.white)),
             ),
           ],
         ),

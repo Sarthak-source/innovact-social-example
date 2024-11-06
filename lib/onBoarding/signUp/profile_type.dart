@@ -57,6 +57,7 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
               onTap: () => selectProfileType(2),
             ),
             SizedBox(height: 30),
+            Spacer(),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -66,7 +67,7 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
               },
               style: ElevatedButton.styleFrom(
                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Colors.blue,
+                backgroundColor: Color(0xff1070FF),
                 minimumSize: Size(double.infinity, 48),
               ),
               child: Text(
@@ -74,6 +75,7 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
                 style: TextStyle(color: Colors.white),
               ),
             ),
+            SizedBox(height: 30),
           ],
         ),
       ),

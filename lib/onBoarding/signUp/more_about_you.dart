@@ -84,9 +84,12 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
             SizedBox(height: 20),
             TextField(
               controller: locationController,
-              decoration: InputDecoration(hintText: "Where are you from", border: OutlineInputBorder(),),
+              decoration: InputDecoration(
+                hintText: "Where are you from",
+                border: OutlineInputBorder(),
+              ),
             ),
-            SizedBox(height: 30),
+          
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -106,6 +109,8 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 style: TextStyle(color: Colors.white),
               ),
             ),
+            SizedBox(height: 30),
+
           ],
         ),
       ),
