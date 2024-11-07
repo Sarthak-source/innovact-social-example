@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -86,14 +91,17 @@ class LoginScreen extends StatelessWidget {
               foregroundColor: Colors.black, backgroundColor: Colors.white,
               padding: EdgeInsets.symmetric(vertical: 15),
               side: BorderSide(color: Colors.grey),
+              minimumSize: Size(double.infinity, 48),
             ),
           ),
           Spacer(),
           Padding(
             padding: const EdgeInsets.only(bottom: 10.0),
-            child: Text(
-              "By logging in you agree to our Terms of Use",
-              style: TextStyle(color: Colors.grey),
+            child: Center(
+              child: Text(
+                "By logging in you agree to our Terms of Use",
+                style: TextStyle(color: Colors.grey),
+              ),
             ),
           ),
       
