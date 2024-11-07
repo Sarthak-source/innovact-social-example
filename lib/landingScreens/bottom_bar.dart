@@ -39,14 +39,14 @@ class _BottomBarState extends State<BottomBar> {
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
     //EntreprenuerSignupDetails(),
-    //   const Connection(),
-    //   const Post(),
-    //  const Group(),
-    CreateAccountScreen(),
+       const Connection(),
+      const Post(),
+     const Group(),
+    //CreateAccountScreen(),
 
-    ProfileScreen(),
+   // ProfileScreen(),
     // Trial2(),
-    WelcomeScreen(),
+    //WelcomeScreen(),
     // CreateAccountScreen1()
     // ProfileSelectionPage(),
     LoginScreen()

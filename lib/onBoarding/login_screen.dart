@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
+import 'package:myapp/landingScreens/bottom_bar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -51,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           TextField(
             decoration: InputDecoration(
-              labelText: "Email address",
+              hintText: "Email address",
               border: OutlineInputBorder(),
             ),
           ),
@@ -74,7 +75,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-         
           SizedBox(height: 30),
           Container(
             margin: EdgeInsets.all(10),
@@ -82,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
+                  MaterialPageRoute(builder: (context) => BottomBar()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -97,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-           SizedBox(height: 20),
+          SizedBox(height: 20),
           Align(
             alignment: Alignment.centerRight,
             child: GestureDetector(
