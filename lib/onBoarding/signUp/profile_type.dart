@@ -12,7 +12,7 @@ class ProfileTypeScreen extends StatefulWidget {
 
 class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
   int selectedIndex = -1;
-final List<Map<String, dynamic>> profileOptions = [
+  final List<Map<String, dynamic>> profileOptions = [
     {"icon": Icons.school, "text": "I'm a student"},
     {"icon": Icons.business_center, "text": "I'm an entrepreneur"},
     {"icon": Icons.emoji_people, "text": "I can be a mentor"},
@@ -30,20 +30,20 @@ final List<Map<String, dynamic>> profileOptions = [
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Select your profile type"),
+        centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
       ),
-   body: Padding(
+      body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          
           children: [
-             ProgressIndicatorWidget(currentStep: 2),
-             SizedBox(
+            ProgressIndicatorWidget(currentStep: 2),
+            SizedBox(
               height: 40,
-             ),
+            ),
             // Profile options
             Expanded(
               child: ListView.builder(
@@ -90,26 +90,34 @@ final List<Map<String, dynamic>> profileOptions = [
               ),
             ),
             // Continue button
-            SizedBox(
-              width: double.infinity,
+          Spacer(),
+            Container(
+              
               child: ElevatedButton(
-                onPressed: selectedIndex != -1 ? () {
-                  // Handle the "Continue" action
-                } : null,
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => BasicDetailsScreen()),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(vertical: 16.0), backgroundColor: Color(0xff1070FF),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8)),
+                 backgroundColor: Color(0xff1070FF),
                   minimumSize: Size(double.infinity, 48),
                 ),
                 child: Text(
-                  'Continue',
+                  "Continue",
                   style: TextStyle(color: Colors.white),
                 ),
               ),
             ),
+            SizedBox(height: 30),
           ],
         ),
       ),
-     );
+    );
   }
 }
 
@@ -120,7 +128,7 @@ class ProfileOption extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  ProfileOption({
+  const ProfileOption({
     super.key,
     this.icon,
     this.svgPath,
@@ -134,9 +142,7 @@ class ProfileOption extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: ElevatedButton(
-      onPressed: () {
-
-      },
+        onPressed: () {},
         child: Container(
           padding: EdgeInsets.all(16.0),
           margin: EdgeInsets.symmetric(vertical: 8.0),

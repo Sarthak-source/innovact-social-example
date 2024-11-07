@@ -242,3 +242,152 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
+
+
+// About Screen Widget
+class _AboutScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'About me',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              IconButton(
+                icon: const Icon(Icons.edit, color: Colors.grey),
+                onPressed: () {},
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          const Row(
+            children: [
+              Icon(Icons.coffee, color: Colors.grey),
+              SizedBox(width: 10),
+              Icon(Icons.linked_camera, color: Colors.grey),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium...',
+            style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+          ),
+          const SizedBox(height: 20),
+          const Row(
+            children: [
+              Icon(Icons.school, color: Colors.grey),
+              SizedBox(width: 8),
+              Text('Btech, CSE, 2025'),
+            ],
+          ),
+          const Row(
+            children: [
+              Icon(Icons.location_on, color: Colors.grey),
+              SizedBox(width: 8),
+              Text('Kolkata, India'),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Skills',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              IconButton(
+                icon: const Icon(Icons.edit, color: Colors.grey),
+                onPressed: () {},
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          _buildSkillLevel('Advanced', ['NodeJS', 'MongoDB'], 0.8),
+          const SizedBox(height: 10),
+          _buildSkillLevel('Intermediate', ['Figma'], 0.5),
+          const SizedBox(height: 10),
+          _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.2),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSkillLevel(String level, List<String> skills, double progress) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          level,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 6),
+        LinearProgressIndicator(
+          value: progress,
+          color: Colors.blue,
+          backgroundColor: Colors.blue[100],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8.0,
+          children: skills
+              .map((skill) => Chip(
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                          50), // Same border radius as Container
+                    ),
+                    label: Text(skill),
+                    backgroundColor: const Color.fromARGB(255, 255, 198, 198),
+                  ))
+              .toList(),
+        ),
+      ],
+    );
+  }
+}
+
+// Placeholder for Projects Screen
+class _ProjectsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        'Projects Screen',
+        style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+      ),
+    );
+  }
+}
+
+// Placeholder for Ideas Screen
+class _IdeasScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        'Ideas Screen',
+        style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+      ),
+    );
+  }
+}
+
+// Placeholder for Thoughts Screen
+class _ThoughtsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        'Thoughts Screen',
+        style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+      ),
+    );
+  }
+}

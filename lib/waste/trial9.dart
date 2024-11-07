@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ProfileSelectionPage extends StatefulWidget {
+  const ProfileSelectionPage({super.key});
+
   @override
   _ProfileSelectionPageState createState() => _ProfileSelectionPageState();
 }

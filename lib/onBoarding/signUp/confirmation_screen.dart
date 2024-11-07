@@ -20,7 +20,7 @@ class ConfirmationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset('assets/smiley1.svg',
+              Image.asset('assets/confirmation_image.png',
                   height: 150), // Add an asset image for the pink character
               SizedBox(height: 20),
               Text(

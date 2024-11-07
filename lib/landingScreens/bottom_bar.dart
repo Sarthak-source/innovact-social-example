@@ -31,21 +31,21 @@ class BottomBar extends StatefulWidget {
 }
 
 class _BottomBarState extends State<BottomBar> {
-  int _selectedIndex = 3;
+  int _selectedIndex = 2;
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-    EntreprenuerSignupDetails(),
+    //EntreprenuerSignupDetails(),
     //   const Connection(),
     //   const Post(),
     //  const Group(),
     CreateAccountScreen(),
 
-// ProfileScreen(),
+    ProfileScreen(),
     // Trial2(),
     WelcomeScreen(),
-   // CreateAccountScreen1()
-   ProfileSelectionPage()
-   // ConfirmationScreen(),
+    // CreateAccountScreen1()
+    ProfileSelectionPage()
+    // ConfirmationScreen(),
     //const Message(),
   ];
 
@@ -64,10 +64,7 @@ class _BottomBarState extends State<BottomBar> {
       ),
       bottomNavigationBar: Container(
         color: null,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(31)
-          
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(31)),
         margin: EdgeInsets.all(10),
         child: BottomNavigationBar(
             backgroundColor: const Color.fromRGBO(228, 228, 228, 0.69),
@@ -105,10 +102,11 @@ class _BottomBarState extends State<BottomBar> {
               //       AssetImage("assets/Menu 8.png"),
               //     ),
               //     label: 'Home'),
-              BottomNavigationBarItem(icon: Icon(Icons.home), label: "Community"),
+              BottomNavigationBarItem(
+                  icon: Icon(Icons.home), label: "Community"),
               BottomNavigationBarItem(
                   icon: Icon(Icons.public), label: "Community"),
-        
+
               BottomNavigationBarItem(
                   icon: Icon(Icons.add_box_outlined), label: "Post"),
               BottomNavigationBarItem(
@@ -118,8 +116,8 @@ class _BottomBarState extends State<BottomBar> {
                   label: 'Home'),
               BottomNavigationBarItem(
                   icon: Icon(Icons.people_alt_outlined), label: "Groups"),
-              BottomNavigationBarItem(
-                  icon: Icon(Icons.message_outlined), label: "Chats")
+              // BottomNavigationBarItem(
+              //     icon: Icon(Icons.message_outlined), label: "Chats")
             ]),
       ),
     );

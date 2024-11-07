@@ -63,6 +63,11 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
               children: interests.map((interest) {
                 bool isSelected = selectedInterests.contains(interest);
                 return ChoiceChip(
+                  padding: EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                    
+                          borderRadius: BorderRadius.circular(50), // Same border radius as Container
+                        ),
                   showCheckmark: false,
                   label: Text(interest),
                   selected: isSelected,
