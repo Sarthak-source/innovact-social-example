@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 
@@ -145,7 +146,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       Navigator.push(
                         context,
                         // MaterialPageRoute(builder: (context) => LoginScreen()),
-                         MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
+                         MaterialPageRoute(builder: (context) => LoginScreen()),
                       );
                     },
                     child: Text(

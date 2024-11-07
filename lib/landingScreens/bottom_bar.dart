@@ -1,31 +1,11 @@
-// ignore_for_file: unused_import
-
-import 'dart:math';
+// Import necessary packages and modules
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:myapp/homeScreens/profile/profile.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
-import 'package:myapp/landingScreens/b_Connection.dart';
-import 'package:myapp/landingScreens/c_post.dart';
-import 'package:myapp/landingScreens/d_Groups.dart';
-import 'package:myapp/landingScreens/e_Messages.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
-import 'package:myapp/onBoarding/signUp/create_your_account.dart';
-import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
-
-import 'package:myapp/waste/trial.dart';
-import 'package:myapp/waste/trial2.dart';
-import 'package:myapp/waste/trial3.dart';
-import 'package:myapp/waste/trial9.dart';
-
-// import 'package:myapp/Landing_screens/_2_Connection.dart';
-// import 'package:myapp/Landing_screens/3_posts.dart';
-// import 'package:myapp/Landing_screens/4_Groups.dart';
-// import 'package:myapp/Landing_screens/5_Messages.dart';
-// import 'package:myapp/Landing_screens/_1_home.dart';
 
 class BottomBar extends StatefulWidget {
   const BottomBar({super.key});
@@ -35,25 +15,20 @@ class BottomBar extends StatefulWidget {
 }
 
 class _BottomBarState extends State<BottomBar> {
-  int _selectedIndex = 2;
+  // Tracks the currently selected index of the bottom navigation bar
+  int _selectedIndex = 4;
+
+  // List of widgets to display based on the selected index
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-    //EntreprenuerSignupDetails(),
-       const Connection(),
-      const Post(),
-    // const Group(),
-    //CreateAccountScreen(),
-
-   // ProfileScreen(),
-    // Trial2(),
-    WelcomeScreen(),
-    // CreateAccountScreen1()
-    // ProfileSelectionPage(),
-    LoginScreen()
-    // ConfirmationScreen(),
-    //const Message(),
+    WelcomeScreen(),       // Home screen widget
+    ProfileScreen(),        // Profile screen widget
+          // Welcome screen widget
+    LoginScreen(),          // Login screen widget
+    ConfirmationScreen(),   // Confirmation screen widget
   ];
 
+  // Method to update the selected index on item tap
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
@@ -64,163 +39,92 @@ class _BottomBarState extends State<BottomBar> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(children: [
-        Center(
-          child: _widgetOptions[_selectedIndex],
-        ),
-        Positioned(
-          bottom: 12,
-          left: 12,
-          right: 12,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(31), // Rounded corners
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 7.0, sigmaY: 7.0),
-              child: Container(
-                // padding: EdgeInsets.all(10),
-                color: Color(0xffE0E0E0).withOpacity(0.2),
-                child: BottomNavigationBar(
-                  currentIndex: _selectedIndex,
-                  onTap: _onItemTapped,
-                  type: BottomNavigationBarType.fixed,
-                  selectedItemColor: const Color.fromARGB(255, 255, 255, 255),
-                  unselectedItemColor: Colors.black,
-                  showSelectedLabels: false,
-                  showUnselectedLabels: false,
-                  backgroundColor: Color(0xffE0E0E0).withOpacity(0.2),
-                  // items: [
-                  //   _buildNavItem("assets/icon2.png", "Feed", 0,10),
-                  //   _buildNavItem("assets/Icon3.png", "Explore", 1,0),
-                  //   _buildNavItem("assets/Icon1.png", "Add", 2,0),
-                  //   _buildNavItem("assets/icon4.png", "Friends", 3,0),
-                  //   _buildNavItem("assets/Dialog.png", "Messages", 4,10),
-                  // ],
-                  items: [
-                    _buildNavItem("assets/icon2.png", "a ", 0, 10),
-                    _buildNavItem("assets/Icon3.png", " a", 1, 0),
-                    _buildNavItem("assets/Icon1.png", "a ", 2, 0),
-                    _buildNavItem("assets/icon4.png", " a", 3, 0),
-                    _buildNavItem("assets/Dialog.png", "a ", 4, 10),
-                  ],
+      // Body displays the selected widget from _widgetOptions
+      body: Stack(
+        children: [
+          Center(
+            child: _widgetOptions[_selectedIndex],
+          ),
+          // Positioned widget for the custom BottomNavigationBar
+          Positioned(
+            bottom: 12,
+            left: 12,
+            right: 12,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(31), // Rounded corners
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 7.0, sigmaY: 7.0),
+                child: Container(
+                  color: Color(0xff001C45), // Bottom nav bar background color
+                  child: BottomNavigationBar(
+                    currentIndex: _selectedIndex, // Highlight the selected index
+                    onTap: _onItemTapped,         // Handle taps on items
+                    type: BottomNavigationBarType.fixed, // Fixed type to show all items
+                    selectedItemColor: Colors.white, // Color for selected item
+                    unselectedItemColor: Colors.white, // Color for unselected items
+                    showSelectedLabels: false,    // Hide selected labels
+                    showUnselectedLabels: false,  // Hide unselected labels
+                    backgroundColor: Color(0xff001C45), // Set nav bar background color
+                    // String imagePath, String label, int index,  marginLeft, marginRight
+                    items: [
+                      _buildNavItem("assets/icon2.png", "Feed", 0, 10, 0),
+                      _buildNavItem("assets/Icon3.png", "Explore", 1, 0, 0),
+                      _buildNavItem("assets/Icon1.png", "Add", 2, 0, 0),
+                      _buildNavItem("assets/icon4.png", "Friends", 3, 0, 0),
+                      _buildNavItem("assets/Dialog.png", "", 4, 0, 10),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ]),
-      // bottomNavigationBar:
-      //     // Container(
-
-      //     //   decoration: BoxDecoration(borderRadius: BorderRadius.circular(31), color: Color.fromRGBO(228, 228, 228, 0.69)),
-      //     //   margin: EdgeInsets.all(10),
-      //     //   child: BottomNavigationBar(
-      //     //       backgroundColor:  null,
-      //     //       currentIndex: _selectedIndex,
-      //     //       onTap: _onItemTapped,
-      //     //       selectedItemColor: const Color.fromARGB(255, 0, 0, 0),
-      //     //       unselectedItemColor: const Color.fromARGB(255, 62, 62, 62),
-      //     //       type: BottomNavigationBarType.fixed,
-      //     //       showSelectedLabels: true,
-      //     //       showUnselectedLabels: false,
-      //     //       items: [
-      //     //         //will update the icons
-      //     //         BottomNavigationBarItem(
-      //     //             icon:
-
-      //     //             label: 'Feed'),
-      //     //         BottomNavigationBarItem(
-      //     //             icon: ImageIcon(
-      //     //               AssetImage("assets/Icon3.png"),
-      //     //             ),
-      //     //             label: 'Home'),
-      //     //         BottomNavigationBarItem(
-      //     //             icon: ImageIcon(
-      //     //               AssetImage("assets/Icon1.png"),
-      //     //             ),
-      //     //             label: 'Home'),
-      //     //         BottomNavigationBarItem(
-      //     //             icon: ImageIcon(
-      //     //               AssetImage("assets/Dialog.png"),
-      //     //             ),
-      //     //             label: 'Home'),
-      //     //         // BottomNavigationBarItem(
-      //     //         //     icon: ImageIcon(
-      //     //         //       AssetImage("assets/Menu 8.png"),
-      //     //         //     ),
-      //     //         //     label: 'Home'),
-      //     //         // BottomNavigationBarItem(
-      //     //         //     icon: Icon(Icons.home), label: "Community"),
-      //     //
-
-      //     //
-      //     //       ]),
-      //     // ),
-
-      //     Positioned(
-      //         bottom: 12,
-      //         left: 12,
-      //         right: 12,
-      //       child: ClipRRect(
-      //         borderRadius: BorderRadius.circular(31), // Rounded corners
-      //         child: Container(
-      //          // padding: EdgeInsets.all(10),
-      //          // color: Color(0xffE0E0E0).withOpacity(0.1),
-      //           child: BottomNavigationBar(
-      //             currentIndex: _selectedIndex,
-      //             onTap: _onItemTapped,
-      //             type: BottomNavigationBarType.fixed,
-      //             selectedItemColor: const Color.fromARGB(255, 255, 255, 255),
-      //             unselectedItemColor: Colors.black,
-      //             showSelectedLabels: false,
-      //             showUnselectedLabels: false,
-      //             backgroundColor: Color(0xffE0E0E0).withOpacity(0.1),
-      //             items: [
-      //               _buildNavItem("assets/icon2.png", "Feed", 0),
-      //               _buildNavItem("assets/Icon3.png", "Explore", 1),
-      //               _buildNavItem("assets/Icon1.png", "Add", 2),
-      //               _buildNavItem("assets/icon4.png", "Friends", 3),
-      //               _buildNavItem("assets/Dialog.png", "Messages", 4),
-      //             ],
-      //           ),
-      //         ),
-      //       ),
-      //     ),
+        ],
+      ),
     );
   }
 
+  // Custom method to create a BottomNavigationBarItem with a custom design
   BottomNavigationBarItem _buildNavItem(
-      String imagePath, String label, int index, double margin) {
+    String imagePath, String label, int index, double marginLeft, double marginRight) {
+      
     return BottomNavigationBarItem(
-        icon: _selectedIndex == index
-            ? Container(
-                margin: EdgeInsets.fromLTRB(margin, 0, margin, 0),
-                //   constraints: BoxConstraints(minWidth: 150),
-
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      icon: _selectedIndex == index
+          ? Center(
+              child: Container(
+                // Apply margin based on parameters
+                margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
+                padding: EdgeInsets.all(6), // Padding around icon and label
                 decoration: BoxDecoration(
-                  color: Color(0xff1070FF),
-                  borderRadius: BorderRadius.circular(20),
+                  color: Color(0xff1070FF), // Background color for selected item
+                  borderRadius: BorderRadius.circular(20), // Rounded corners
                 ),
                 child: Row(
-                  //  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize: MainAxisSize.max,
                   children: [
+                    // Display the icon with custom color
                     Image.asset(
                       imagePath,
                       color: Colors.white,
-                      width: 24,
-                      height: 24,
+                      width: 22,
+                      height: 22,
                     ),
-                    SizedBox(width: 4),
-                    Text(label, style: TextStyle(color: Colors.white)),
+                    SizedBox(width: 2), // Space between icon and label
+                    // Label text with custom styling
+                    Text(
+                      label,
+                      style: TextStyle(color: Colors.white, fontSize: 12),
+                    ),
                   ],
                 ),
-              )
-            : Image.asset(
-                imagePath,
-                color: Colors.black,
-                width: 24,
-                height: 24,
               ),
-        label: label);
+            )
+          : Image.asset(
+              imagePath,
+              color: Colors.white, // Color for unselected icon
+              width: 24,
+              height: 24,
+            ),
+      label: label, // Label for the item
+    );
   }
 }

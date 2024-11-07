@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/landingScreens/a_Home.dart';
 import 'package:myapp/landingScreens/bottom_bar.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -122,12 +121,14 @@ class _LoginScreenState extends State<LoginScreen> {
             style: ElevatedButton.styleFrom(
               foregroundColor: Colors.black,
               backgroundColor: Colors.white,
-              padding: EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
               side: BorderSide(color: Colors.grey),
               minimumSize: Size(double.infinity, 48),
             ),
           ),
-          Spacer(),
+      
+          
           Padding(
             padding: const EdgeInsets.only(bottom: 10.0),
             child: Center(

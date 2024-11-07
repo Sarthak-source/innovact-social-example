@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 
 class CreateAccountScreen extends StatefulWidget {
@@ -164,7 +165,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   ),
                   backgroundColor: WidgetStateProperty.resolveWith<Color>(
                     (Set<WidgetState> states) {
-                      return _isButtonEnabled ? Colors.blue : Colors.grey;
+                      return _isButtonEnabled ? Color(0xff1070FF) : Colors.grey;
                     },
                   ),
                   //minimumSize: Size(double.infinity, 48),
@@ -194,6 +195,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               GestureDetector(
                 onTap: () {
                   // Navigate to login screen
+                  Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => LoginScreen()),
+                        );
                 },
                 child: Text(
                   " Log in",

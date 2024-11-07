@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/landingScreens/bottom_bar.dart';
 
 class ConfirmationScreen extends StatelessWidget {
   const ConfirmationScreen({super.key});
@@ -11,7 +12,10 @@ class ConfirmationScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => BottomBar()),
+                ),
         ),
       ),
       body: Center(
@@ -20,8 +24,12 @@ class ConfirmationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset('assets/confirmation_image.png',
-                  height: 150), // Add an asset image for the pink character
+              Image.asset('assets/confirmation_image.png', height: 150),
+              // SvgPicture.asset(
+              //   "assets/confirmation_screen_jelly.svg",
+                
+              // ),
+// Add an asset image for the pink character
               SizedBox(height: 20),
               Text(
                 "🎉 You're Officially In!",
