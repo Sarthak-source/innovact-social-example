@@ -169,16 +169,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   ),
                   //minimumSize: Size(double.infinity, 48),
                 ),
-                // style: ElevatedButton.styleFrom(
-                //   shape: RoundedRectangleBorder(
-                //       borderRadius: BorderRadius.circular(8)),
-                // //    backgroundColor: WidgetStateProperty.resolveWith<Color>(
-                // //   (Set<WidgetState> states) {
-                // //     return _isButtonEnabled ? Colors.blue : Colors.grey;
-                // //   },
-                // // ),
-                //   minimumSize: Size(double.infinity, 48),
-                // ),
                 child: Text(
                   "Continue",
                   style: TextStyle(color: Colors.white),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/landingScreens/a_Home.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -6,29 +7,23 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Text("Log in"),
+        
+        centerTitle: true,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
       body: ListView(
       padding: EdgeInsets.all(12),
         children: [
           SizedBox(height: 50),
-          Align(
-            alignment: Alignment.topLeft,
-            child: IconButton(
-              icon: Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-          ),
-          Spacer(),
-          Text(
-            "Log in",
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          SizedBox(height: 30),
+          
+         
           TextField(
             decoration: InputDecoration(
               labelText: "Email address",
@@ -58,16 +53,28 @@ class LoginScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: 30),
-          ElevatedButton(
-            onPressed: () {
-              // Login functionality
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              padding: EdgeInsets.symmetric(vertical: 15, horizontal: 40),
+             Container(
+              margin: EdgeInsets.all(10),
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => HomePage()),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8)),
+                 backgroundColor: Color(0xff1070FF),
+                  minimumSize: Size(double.infinity, 48),
+                ),
+                child: Text(
+                  "Log In",
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
             ),
-            child: Text("Login"),
-          ),
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () {
