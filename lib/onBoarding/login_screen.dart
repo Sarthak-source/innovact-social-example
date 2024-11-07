@@ -9,6 +9,25 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
+  bool _isPasswordVisible = false;
+  @override
+  void _togglePasswordVisibility() {
+    setState(() {
+      _isPasswordVisible = !_isPasswordVisible;
+    });
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,7 +35,6 @@ class _LoginScreenState extends State<LoginScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Log in"),
-        
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -24,11 +42,13 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
       body: ListView(
-      padding: EdgeInsets.all(12),
+        padding: EdgeInsets.all(12),
         children: [
           SizedBox(height: 50),
-          
-         
+          Text(
+            "Email address ",
+            style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+          ),
           TextField(
             decoration: InputDecoration(
               labelText: "Email address",
@@ -36,50 +56,62 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
           SizedBox(height: 20),
+          Text(
+            "Password ",
+            style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+          ),
           TextField(
-            obscureText: true,
+            controller: _passwordController,
+            obscureText: !_isPasswordVisible,
             decoration: InputDecoration(
-              labelText: "Password",
+              hintText: "Password",
               border: OutlineInputBorder(),
-              suffixIcon: Icon(Icons.visibility),
+              suffixIcon: IconButton(
+                icon: Icon(
+                  _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                ),
+                onPressed: _togglePasswordVisibility,
+              ),
             ),
           ),
-          SizedBox(height: 20),
+         
+          SizedBox(height: 30),
+          Container(
+            margin: EdgeInsets.all(10),
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomePage()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                backgroundColor: Color(0xff1070FF),
+                minimumSize: Size(double.infinity, 48),
+              ),
+              child: Text(
+                "Log In",
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ),
+           SizedBox(height: 20),
           Align(
             alignment: Alignment.centerRight,
             child: GestureDetector(
               onTap: () {
                 // Forgot password functionality
               },
-              child: Text(
-                "Forgot Password?",
-                style: TextStyle(color: Colors.blue),
+              child: Center(
+                child: Text(
+                  "Forgot Password?",
+                  style: TextStyle(color: Colors.blue),
+                ),
               ),
             ),
           ),
-          SizedBox(height: 30),
-             Container(
-              margin: EdgeInsets.all(10),
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => HomePage()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
-                 backgroundColor: Color(0xff1070FF),
-                  minimumSize: Size(double.infinity, 48),
-                ),
-                child: Text(
-                  "Log In",
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
-            ),
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () {
@@ -88,7 +120,8 @@ class _LoginScreenState extends State<LoginScreen> {
             icon: Icon(Icons.g_mobiledata, color: Colors.red),
             label: Text("Continue with Google"),
             style: ElevatedButton.styleFrom(
-              foregroundColor: Colors.black, backgroundColor: Colors.white,
+              foregroundColor: Colors.black,
+              backgroundColor: Colors.white,
               padding: EdgeInsets.symmetric(vertical: 15),
               side: BorderSide(color: Colors.grey),
               minimumSize: Size(double.infinity, 48),
@@ -104,8 +137,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-      
-        ],),
+        ],
+      ),
     );
   }
 }
