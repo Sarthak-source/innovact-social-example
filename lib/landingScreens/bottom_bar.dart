@@ -41,12 +41,12 @@ class _BottomBarState extends State<BottomBar> {
     //EntreprenuerSignupDetails(),
        const Connection(),
       const Post(),
-     const Group(),
+    // const Group(),
     //CreateAccountScreen(),
 
    // ProfileScreen(),
     // Trial2(),
-    //WelcomeScreen(),
+    WelcomeScreen(),
     // CreateAccountScreen1()
     // ProfileSelectionPage(),
     LoginScreen()
