@@ -8,8 +8,11 @@ import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
 
 class BottomBar extends StatefulWidget {
-   final int index;
-   const BottomBar({super.key,this.index=4,});
+  final int index;
+  const BottomBar({
+    super.key,
+    this.index = 4,
+  });
 
   @override
   _BottomBarState createState() => _BottomBarState();
@@ -22,17 +25,24 @@ class _BottomBarState extends State<BottomBar> {
   // List of widgets to display based on the selected index
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-    WelcomeScreen(),       // Home screen widget
-    ProfileScreen(),        // Profile screen widget
-    LoginScreen(),          // Login screen widget
-    ConfirmationScreen(),   // Confirmation screen widget
+    WelcomeScreen(), // Home screen widget
+    ProfileScreen(), // Profile screen widget
+    LoginScreen(), // Login screen widget
+    ConfirmationScreen(), // Confirmation screen widget
   ];
 
   // Method to update the selected index on item tap
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = widget.index;
+      _selectedIndex = index;
     });
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _selectedIndex = widget.index;
   }
 
   @override
@@ -57,14 +67,18 @@ class _BottomBarState extends State<BottomBar> {
                 child: Container(
                   color: Color(0xff001C45), // Bottom nav bar background color
                   child: BottomNavigationBar(
-                    currentIndex: _selectedIndex, // Highlight the selected index
-                    onTap: _onItemTapped,         // Handle taps on items
-                    type: BottomNavigationBarType.fixed, // Fixed type to show all items
+                    currentIndex:
+                        _selectedIndex, // Highlight the selected index
+                    onTap: _onItemTapped, // Handle taps on items
+                    type: BottomNavigationBarType
+                        .fixed, // Fixed type to show all items
                     selectedItemColor: Colors.white, // Color for selected item
-                    unselectedItemColor: Colors.white, // Color for unselected items
-                    showSelectedLabels: false,    // Hide selected labels
-                    showUnselectedLabels: false,  // Hide unselected labels
-                    backgroundColor: Color(0xff001C45), // Set nav bar background color
+                    unselectedItemColor:
+                        Colors.white, // Color for unselected items
+                    showSelectedLabels: false, // Hide selected labels
+                    showUnselectedLabels: false, // Hide unselected labels
+                    backgroundColor:
+                        Color(0xff001C45), // Set nav bar background color
                     // String imagePath, String label, int index,  marginLeft, marginRight
                     items: [
                       _buildNavItem("assets/icon2.png", "Feed", 0, 10, 0),
@@ -84,9 +98,8 @@ class _BottomBarState extends State<BottomBar> {
   }
 
   // Custom method to create a BottomNavigationBarItem with a custom design
-  BottomNavigationBarItem _buildNavItem(
-    String imagePath, String label, int index, double marginLeft, double marginRight) {
-      
+  BottomNavigationBarItem _buildNavItem(String imagePath, String label,
+      int index, double marginLeft, double marginRight) {
     return BottomNavigationBarItem(
       icon: _selectedIndex == index
           ? Center(
@@ -95,7 +108,8 @@ class _BottomBarState extends State<BottomBar> {
                 margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
                 padding: EdgeInsets.all(6), // Padding around icon and label
                 decoration: BoxDecoration(
-                  color: Color(0xff1070FF), // Background color for selected item
+                  color:
+                      Color(0xff1070FF), // Background color for selected item
                   borderRadius: BorderRadius.circular(20), // Rounded corners
                 ),
                 child: Row(

@@ -24,8 +24,6 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
-
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -48,27 +46,37 @@ class AuthenticationWrapper extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator(color: Colors.cyanAccent,strokeWidth: 2,));
+          return Center(
+              child: CircularProgressIndicator(
+            color: Colors.cyanAccent,
+            strokeWidth: 2,
+          ));
         }
         if (snapshot.hasData) {
           return FutureBuilder<DocumentSnapshot>(
-            future: FirebaseFirestore.instance.collection("users").doc(snapshot.data!.uid).get(),
+            future: FirebaseFirestore.instance
+                .collection("users")
+                .doc(snapshot.data!.uid)
+                .get(),
             builder: (context, userSnapshot) {
               if (userSnapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: CircularProgressIndicator());
               }
-              User? user=snapshot.data;
-              if(user==null){
+              User? user = snapshot.data;
+              if (user == null) {
                 return WelcomeScreen();
               }
-              if(user.emailVerified){
-                bool isProfileCompleted = userSnapshot.data?.get('isProfileCompleted') ?? false;
-                return isProfileCompleted ? BottomBar(index: 0,) : ProfileTypeScreen(uid: snapshot.data!.uid);
-              }else{
-                print("verify your email");
+              if (user.emailVerified) {
+                bool isProfileCompleted =
+                    userSnapshot.data?.get('isProfileCompleted') ?? false;
+                return isProfileCompleted
+                    ? BottomBar(
+                        index: 0,
+                      )
+                    : ProfileTypeScreen(uid: snapshot.data!.uid);
+              } else {
                 return LoginScreen();
               }
-
             },
           );
         } else {
