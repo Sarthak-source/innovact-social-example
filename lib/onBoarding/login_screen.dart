@@ -153,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
             alignment: Alignment.centerRight,
             child: GestureDetector(
               onTap: () {
-
+                _sendPasswordResetEmail();
               },
               child: Center(
                 child: Text("Forgot Password?", style: TextStyle(color: Colors.blue)),
@@ -259,11 +259,48 @@ class _LoginScreenState extends State<LoginScreen> {
         ));
       } else {
         print("Please verify your email");
+        showSnackbar(
+            "Please verify your email",
+            context);
       }
       return user;
     } catch (e) {
       print("Google sign-in failed: $e");
+      showSnackbar("Google sign-in failed: ",context);
       return null;
+    }
+  }
+  Future<void> _sendPasswordResetEmail() async {
+    if (_emailController.text.isEmpty) {
+      showSnackbar("Please enter your email address.", context);
+      return;
+    }
+
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(
+        email: _emailController.text,
+      );
+      showSnackbar(
+        "Password reset email sent! Please check your inbox.",
+        context,
+      );
+    } on FirebaseAuthException catch (e) {
+      String errorMessage;
+
+      switch (e.code) {
+        case 'invalid-email':
+          errorMessage = "Invalid email address.";
+          break;
+        case 'user-not-found':
+          errorMessage = "No user found with this email.";
+          break;
+        default:
+          errorMessage = "Failed to send reset email. ${e.message}";
+      }
+
+      showSnackbar(errorMessage, context);
+    } catch (e) {
+      showSnackbar("An unexpected error occurred. Please try again.", context);
     }
   }
 

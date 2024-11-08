@@ -37,12 +37,6 @@ class _BottomBarState extends State<BottomBar> {
       _selectedIndex = index;
     });
   }
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    _selectedIndex=widget.index;
-  }
 
   @override
   void initState() {
