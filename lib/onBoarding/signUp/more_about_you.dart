@@ -1,12 +1,14 @@
 // ignore_for_file: unused_import
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/interest_selection.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
 class MoreAboutYouScreen extends StatefulWidget {
-  const MoreAboutYouScreen({super.key});
+  const MoreAboutYouScreen({super.key, required this.uid});
+  final String uid;
 
   @override
   _MoreAboutYouScreenState createState() => _MoreAboutYouScreenState();
@@ -98,11 +100,17 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
             ),
            Spacer(),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
+                await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                  'institute': instituteController.text,
+                  'location': locationController.text,
+                  'degree': selectedDegree,
+                  'graduationYear': graduationYear
+                });
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => InterestSelectionScreen()),
+                      builder: (context) => InterestSelectionScreen(uid:widget.uid)),
                 );
               },
               style: ElevatedButton.styleFrom(

@@ -1,5 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
 import 'package:myapp/landingScreens/bottom_bar.dart';
+import 'package:myapp/onBoarding/signUp/profile_type.dart';
+import 'package:myapp/onBoarding/splash_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -11,6 +17,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  final GoogleSignIn googleSignIn = GoogleSignIn();
 
   bool _isPasswordVisible = false;
   @override
@@ -24,7 +31,6 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-
     super.dispose();
   }
 
@@ -50,6 +56,7 @@ class _LoginScreenState extends State<LoginScreen> {
             style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
           ),
           TextField(
+            controller: _emailController,
             decoration: InputDecoration(
               hintText: "Email address",
               border: OutlineInputBorder(),
@@ -78,15 +85,27 @@ class _LoginScreenState extends State<LoginScreen> {
           Container(
             margin: EdgeInsets.all(10),
             child: ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => BottomBar()),
-                );
+              onPressed: () async {
+                User? user = await loginWithEmail(_emailController.text, _passwordController.text);
+                if (user != null) {
+                  if (user.emailVerified) {
+                    DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
+                    bool isProfileCompleted = userSnapshot.data() != null ? userSnapshot.get('isProfileCompleted') ?? false : false;
+                    if (isProfileCompleted) {
+                      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => BottomBar(index: 0)));
+                    } else {
+                      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => ProfileTypeScreen(uid: user.uid)));
+                    }
+                  } else {
+                    print("Please verify your email");
+                  }
+                } else {
+                  print("Login failed, user not found");
+                  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WelcomeScreen()));
+                }
               },
               style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 backgroundColor: Color(0xff1070FF),
                 minimumSize: Size(double.infinity, 48),
               ),
@@ -113,8 +132,14 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           SizedBox(height: 20),
           ElevatedButton.icon(
-            onPressed: () {
+            onPressed: () async{
               // Google sign-in functionality
+              User? user =await loginWithGoogle();
+              if(user!=null){
+                Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => BottomBar(),));
+              }else{
+                //need to handle failed cases
+              }
             },
             icon: Icon(Icons.g_mobiledata, color: Colors.red),
             label: Text("Continue with Google"),
@@ -141,5 +166,32 @@ class _LoginScreenState extends State<LoginScreen> {
         ],
       ),
     );
+  }
+  Future<User?> loginWithEmail(String email, String password) async {
+    try {
+      print(email+" email"+password);
+      UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
+      return userCredential.user;
+    } catch (e) {
+      print("Login failed: $e");
+      return null;
+    }
+  }
+  Future<User?> loginWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      if (googleUser == null) return null;
+
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+      UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+      return userCredential.user;
+    } catch (e) {
+      print("Google sign-in failed: $e");
+      return null;
+    }
   }
 }

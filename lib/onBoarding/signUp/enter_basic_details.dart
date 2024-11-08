@@ -1,9 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/onBoarding/signUp/more_about_you.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
 class BasicDetailsScreen extends StatefulWidget {
-  const BasicDetailsScreen({super.key});
+  const BasicDetailsScreen({super.key, required this.uid});
+  final String uid;
 
   @override
   _BasicDetailsScreenState createState() => _BasicDetailsScreenState();
@@ -58,7 +60,6 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-          //  mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ProgressIndicatorWidget(currentStep: 1),
@@ -104,17 +105,17 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             ),
             SizedBox(height: 20),
              Text('Bio'),
-            // TextField(
-            //   controller: _controller,
-            //   maxLines: 5,
-            //   decoration: InputDecoration(
-            //     suffixText: '$_charCount/$_maxCharCount', // Display count in right corner
-            //     suffixStyle: TextStyle(color: Colors.grey), // Style the counter text
-            //     hintText: "Tell people about yourself",
-            //     border: OutlineInputBorder(),
-            //   ),
-            // ),
-            Stack(
+
+            Stack(// TextField(
+              //   controller: _controller,
+              //   maxLines: 5,
+              //   decoration: InputDecoration(
+              //     suffixText: '$_charCount/$_maxCharCount', // Display count in right corner
+              //     suffixStyle: TextStyle(color: Colors.grey), // Style the counter text
+              //     hintText: "Tell people about yourself",
+              //     border: OutlineInputBorder(),
+              //   ),
+              // ),
           children: [
             TextField(
               controller: _controller,
@@ -152,11 +153,16 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             Container(
               margin: EdgeInsets.all(10),
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: () async{
+                  await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                    'firstName': firstNameController.text,
+                    'lastName': lastNameController.text,
+                    'bio': bioController.text
+                  });
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => MoreAboutYouScreen()),
+                        builder: (context) => MoreAboutYouScreen(uid:widget.uid)),
                   );
                 },
                 style: ElevatedButton.styleFrom(

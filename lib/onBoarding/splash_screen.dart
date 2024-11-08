@@ -23,10 +23,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             children: [
               SizedBox(height: 20),
               Row(
-
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  
+
               Text(
                     "Inovact",
                     style: TextStyle(

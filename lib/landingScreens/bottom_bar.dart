@@ -8,7 +8,8 @@ import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
 
 class BottomBar extends StatefulWidget {
-  const BottomBar({super.key});
+   final int index;
+   const BottomBar({super.key,this.index=4,});
 
   @override
   _BottomBarState createState() => _BottomBarState();
@@ -23,7 +24,6 @@ class _BottomBarState extends State<BottomBar> {
     const HomePage(),
     WelcomeScreen(),       // Home screen widget
     ProfileScreen(),        // Profile screen widget
-          // Welcome screen widget
     LoginScreen(),          // Login screen widget
     ConfirmationScreen(),   // Confirmation screen widget
   ];
@@ -31,7 +31,7 @@ class _BottomBarState extends State<BottomBar> {
   // Method to update the selected index on item tap
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = index;
+      _selectedIndex = widget.index;
     });
   }
 

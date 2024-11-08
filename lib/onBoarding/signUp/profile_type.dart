@@ -1,10 +1,13 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/onBoarding/signUp/enter_basic_details.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
 class ProfileTypeScreen extends StatefulWidget {
-  const ProfileTypeScreen({super.key});
+  const ProfileTypeScreen({super.key, required this.uid});
+  final String uid;
 
   @override
   _ProfileTypeScreenState createState() => _ProfileTypeScreenState();
@@ -92,13 +95,15 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
             // Continue button
           Spacer(),
             Container(
-              
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
+                  await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                    'profileType': profileOptions[selectedIndex]['text']  // Replace 'desiredProfileType' with the actual value
+                  });
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => BasicDetailsScreen()),
+                        builder: (context) => BasicDetailsScreen( uid: widget.uid)),
                   );
                 },
                 style: ElevatedButton.styleFrom(

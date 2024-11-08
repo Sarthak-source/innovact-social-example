@@ -1,5 +1,8 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
+import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 
 class CreateAccountScreen extends StatefulWidget {
@@ -12,8 +15,7 @@ class CreateAccountScreen extends StatefulWidget {
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
@@ -139,12 +141,23 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               SizedBox(height: 30),
               ElevatedButton(
                 onPressed: _isButtonEnabled
-                    ? () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => ProfileTypeScreen()),
-                        );
+                    ? () async{
+                              User? user=await createAccountWithEmail(_emailController.text, _passwordController.text);
+                              if(user==null){
+                                print("Login failed");
+                              }else{
+                                final uid = user.uid;
+                                await FirebaseFirestore.instance.collection('users').doc(uid).set({
+                                  'email': user.email,
+                                  'uid': uid,
+                                  'isProfileCompleted':false
+                                });
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => LoginScreen()),
+                                  );
+                              }
                       }
                     : null,
                 style: ButtonStyle(
@@ -211,5 +224,22 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         ),
       ),
     );
+  }
+
+  Future<User?> createAccountWithEmail(String email, String password) async {
+    try {
+      UserCredential userCredential = await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email, password: password);
+      if(userCredential.user!=null){
+        print("Signup successfull");
+      }
+      FirebaseAuth.instance.currentUser?.sendEmailVerification();
+      print("confirmation email has sent");
+      await FirebaseAuth.instance.currentUser?.reload();
+      return userCredential.user;
+    } catch (e) {
+      print("Login failed: $e");
+      return null;
+    }
+    return null;
   }
 }

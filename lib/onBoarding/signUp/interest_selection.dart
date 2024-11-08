@@ -1,9 +1,13 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
+import '../../landingScreens/bottom_bar.dart';
+
 class InterestSelectionScreen extends StatefulWidget {
-  const InterestSelectionScreen({super.key});
+  const InterestSelectionScreen({super.key, required this.uid});
+  final String uid;
 
   @override
   _InterestSelectionScreenState createState() => _InterestSelectionScreenState();
@@ -91,10 +95,14 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
             Spacer(),
             ElevatedButton(
               onPressed: selectedInterests.length >= 3
-                  ? () {
+                  ? () async {
+                      await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                        'interests': selectedInterests,
+                        'isProfileCompleted':true
+                      });
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => ConfirmationScreen()),
+                        MaterialPageRoute(builder: (context) => BottomBar(index: 4,)),
                       );
                     }
                   : null,
