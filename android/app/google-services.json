@@ -2,7 +2,7 @@
   "project_info": {
     "project_number": "696224122993",
     "project_id": "bytedocker-meet",
-    "storage_bucket": "bytedocker-meet.appspot.com"
+    "storage_bucket": "bytedocker-meet.firebasestorage.app"
   },
   "client": [
     {
@@ -12,7 +12,12 @@
           "package_name": "com.example.myapp"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDd9wxsvHrPmacw-jCPLTzTl78Yhr6NdpQ"
@@ -20,7 +25,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

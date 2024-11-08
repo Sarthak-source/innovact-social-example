@@ -31,8 +31,14 @@ class _BottomBarState extends State<BottomBar> {
   // Method to update the selected index on item tap
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = widget.index;
+      _selectedIndex = index;
     });
+  }
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _selectedIndex=widget.index;
   }
 
   @override

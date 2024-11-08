@@ -17,10 +17,12 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final GoogleSignIn googleSignIn = GoogleSignIn();
+  final GoogleSignIn googleSignIn = GoogleSignIn(
+    clientId: "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+  );
 
   bool _isPasswordVisible = false;
-  @override
+
   void _togglePasswordVisibility() {
     setState(() {
       _isPasswordVisible = !_isPasswordVisible;
@@ -51,10 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
         padding: EdgeInsets.all(12),
         children: [
           SizedBox(height: 50),
-          Text(
-            "Email address ",
-            style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
-          ),
+          Text("Email address", style: TextStyle(color: Colors.black)),
           TextField(
             controller: _emailController,
             decoration: InputDecoration(
@@ -63,10 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
           SizedBox(height: 20),
-          Text(
-            "Password ",
-            style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
-          ),
+          Text("Password", style: TextStyle(color: Colors.black)),
           TextField(
             controller: _passwordController,
             obscureText: !_isPasswordVisible,
@@ -91,17 +87,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   if (user.emailVerified) {
                     DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
                     bool isProfileCompleted = userSnapshot.data() != null ? userSnapshot.get('isProfileCompleted') ?? false : false;
-                    if (isProfileCompleted) {
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => BottomBar(index: 0)));
-                    } else {
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => ProfileTypeScreen(uid: user.uid)));
-                    }
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                      builder: (context) => isProfileCompleted ? BottomBar(index: 0) : ProfileTypeScreen(uid: user.uid),
+                    ));
                   } else {
                     print("Please verify your email");
                   }
                 } else {
                   print("Login failed, user not found");
-                  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WelcomeScreen()));
                 }
               },
               style: ElevatedButton.styleFrom(
@@ -109,10 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 backgroundColor: Color(0xff1070FF),
                 minimumSize: Size(double.infinity, 48),
               ),
-              child: Text(
-                "Log In",
-                style: TextStyle(color: Colors.white),
-              ),
+              child: Text("Log In", style: TextStyle(color: Colors.white)),
             ),
           ),
           SizedBox(height: 20),
@@ -120,25 +110,19 @@ class _LoginScreenState extends State<LoginScreen> {
             alignment: Alignment.centerRight,
             child: GestureDetector(
               onTap: () {
-                // Forgot password functionality
+
               },
               child: Center(
-                child: Text(
-                  "Forgot Password?",
-                  style: TextStyle(color: Colors.blue),
-                ),
+                child: Text("Forgot Password?", style: TextStyle(color: Colors.blue)),
               ),
             ),
           ),
           SizedBox(height: 20),
           ElevatedButton.icon(
-            onPressed: () async{
-              // Google sign-in functionality
-              User? user =await loginWithGoogle();
-              if(user!=null){
-                Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => BottomBar(),));
-              }else{
-                //need to handle failed cases
+            onPressed: () async {
+              User? user = await loginWithGoogle();
+              if (user == null) {
+                print("Google login failed");
               }
             },
             icon: Icon(Icons.g_mobiledata, color: Colors.red),
@@ -146,30 +130,24 @@ class _LoginScreenState extends State<LoginScreen> {
             style: ElevatedButton.styleFrom(
               foregroundColor: Colors.black,
               backgroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               side: BorderSide(color: Colors.grey),
               minimumSize: Size(double.infinity, 48),
             ),
           ),
-      
-          
           Padding(
             padding: const EdgeInsets.only(bottom: 10.0),
             child: Center(
-              child: Text(
-                "By logging in you agree to our Terms of Use",
-                style: TextStyle(color: Colors.grey),
-              ),
+              child: Text("By logging in you agree to our Terms of Use", style: TextStyle(color: Colors.grey)),
             ),
           ),
         ],
       ),
     );
   }
+
   Future<User?> loginWithEmail(String email, String password) async {
     try {
-      print(email+" email"+password);
       UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
       return userCredential.user;
     } catch (e) {
@@ -177,6 +155,7 @@ class _LoginScreenState extends State<LoginScreen> {
       return null;
     }
   }
+
   Future<User?> loginWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
@@ -188,10 +167,32 @@ class _LoginScreenState extends State<LoginScreen> {
         idToken: googleAuth.idToken,
       );
       UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
-      return userCredential.user;
+      User? user = userCredential.user;
+      if(user==null) {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(
+            builder: (context) => WelcomeScreen()));
+      }
+      if (user !=null && user.emailVerified) {
+        DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
+        bool isProfileCompleted = userSnapshot.data() != null ? userSnapshot.get('isProfileCompleted') ?? false : false;
+        if(!isProfileCompleted){
+          await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+            'email': user.email,
+            'uid': user.uid,
+            'isProfileCompleted':false
+          });
+        }
+        Navigator.of(context).pushReplacement(MaterialPageRoute(
+          builder: (context) => isProfileCompleted ? BottomBar(index: 0) : ProfileTypeScreen(uid: user.uid),
+        ));
+      } else {
+        print("Please verify your email");
+      }
+      return user;
     } catch (e) {
       print("Google sign-in failed: $e");
       return null;
     }
   }
+
 }
