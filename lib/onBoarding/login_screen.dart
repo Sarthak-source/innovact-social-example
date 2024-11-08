@@ -6,6 +6,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:myapp/landingScreens/bottom_bar.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
+import 'package:myapp/utils/custom_dialog.dart';
+import 'package:myapp/utils/snackbar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -27,6 +29,42 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() {
       _isPasswordVisible = !_isPasswordVisible;
     });
+  }
+
+  void showEmailNotVerifiedDialog(BuildContext context, User user) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Email Not Verified"),
+          content: Text(
+              "Please verify your email. You can resend the verification email or continue without verification."),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+              child: Text("OK"),
+            ),
+            TextButton(
+              onPressed: () async {
+                try {
+                  // Resend the verification email
+                  await user.sendEmailVerification();
+                  showSnackbar("Verification email sent!", context);
+                  Navigator.of(context).pop(); // Close the dialog
+                } catch (e) {
+                  showSnackbar(
+                      "Failed to resend email verification. Please try again.",
+                      context);
+                }
+              },
+              child: Text("Resend Verification"),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -82,7 +120,8 @@ class _LoginScreenState extends State<LoginScreen> {
             margin: EdgeInsets.all(10),
             child: ElevatedButton(
               onPressed: () async {
-                User? user = await loginWithEmail(_emailController.text, _passwordController.text);
+                User? user = await loginWithEmail(
+                    _emailController.text, _passwordController.text);
                 if (user != null) {
                   if (user.emailVerified) {
                     DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
@@ -91,14 +130,18 @@ class _LoginScreenState extends State<LoginScreen> {
                       builder: (context) => isProfileCompleted ? BottomBar(index: 0) : ProfileTypeScreen(uid: user.uid),
                     ));
                   } else {
-                    print("Please verify your email");
+                    showEmailNotVerifiedDialog(context, user);
                   }
                 } else {
-                  print("Login failed, user not found");
+                  showCustomDialog(context, "Invalid credentials",
+                      "Please check your email or password and try again");
+                  Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (context) => WelcomeScreen()));
                 }
               },
               style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
                 backgroundColor: Color(0xff1070FF),
                 minimumSize: Size(double.infinity, 48),
               ),
@@ -120,9 +163,14 @@ class _LoginScreenState extends State<LoginScreen> {
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () async {
+              // Google sign-in functionality
               User? user = await loginWithGoogle();
-              if (user == null) {
-                print("Google login failed");
+              if (user != null) {
+                Navigator.of(context).pushReplacement(MaterialPageRoute(
+                  builder: (context) => BottomBar(),
+                ));
+              } else {
+                //need to handle failed cases
               }
             },
             icon: Icon(Icons.g_mobiledata, color: Colors.red),
@@ -130,7 +178,8 @@ class _LoginScreenState extends State<LoginScreen> {
             style: ElevatedButton.styleFrom(
               foregroundColor: Colors.black,
               backgroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
               side: BorderSide(color: Colors.grey),
               minimumSize: Size(double.infinity, 48),
             ),
@@ -148,10 +197,31 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<User?> loginWithEmail(String email, String password) async {
     try {
-      UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
+      UserCredential userCredential = await FirebaseAuth.instance
+          .signInWithEmailAndPassword(email: email, password: password);
       return userCredential.user;
+    } on FirebaseAuthException catch (e) {
+      String errorMessage;
+
+      switch (e.code) {
+        case 'invalid-email':
+          errorMessage =
+              "Invalid email format. Please enter a valid email address.";
+          break;
+        case 'user-not-found':
+          errorMessage = "No user found with this email. Please sign up first.";
+          break;
+        case 'wrong-password':
+          errorMessage = "Incorrect password. Please try again.";
+          break;
+        default:
+          errorMessage = "Login failed. ${e.message}";
+      }
+
+      showSnackbar(errorMessage, context);
+      return null;
     } catch (e) {
-      print("Login failed: $e");
+      showSnackbar("An unexpected error occurred. Please try again.", context);
       return null;
     }
   }
@@ -161,12 +231,14 @@ class _LoginScreenState extends State<LoginScreen> {
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
       if (googleUser == null) return null;
 
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
-      UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+      UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
       User? user = userCredential.user;
       if(user==null) {
         Navigator.of(context).pushReplacement(MaterialPageRoute(

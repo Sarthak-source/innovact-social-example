@@ -2,8 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
-import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
-import 'package:myapp/onBoarding/signUp/profile_type.dart';
+import 'package:myapp/utils/snackbar.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -15,11 +14,13 @@ class CreateAccountScreen extends StatefulWidget {
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   bool _isButtonEnabled = false;
+
   @override
   void initState() {
     super.initState();
@@ -48,6 +49,43 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     });
   }
 
+  bool _isEmailValid(String email) {
+    // Simple regex for email validation
+    String pattern = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
+    RegExp regex = RegExp(pattern);
+    return regex.hasMatch(email);
+  }
+
+  bool _isPasswordValid(String password) {
+    return password.length >= 6;
+  }
+
+  bool _isPasswordMatching() {
+    return _passwordController.text == _confirmPasswordController.text;
+  }
+
+  void _showCustomDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Email Verification Sent"),
+        content: Text("Please verify your email. After verifying, log in."),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => LoginScreen()),
+              );
+            },
+            child: Text("OK"),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -63,7 +101,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Create your account"),
-        
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -74,7 +111,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
-            //       mainAxisAlignment: MainAxisAlignment.start,
             children: [
               SizedBox(height: 20),
               Column(
@@ -141,47 +177,50 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               SizedBox(height: 30),
               ElevatedButton(
                 onPressed: _isButtonEnabled
-                    ? () async{
-                              User? user=await createAccountWithEmail(_emailController.text, _passwordController.text);
-                              if(user==null){
-                                print("Login failed");
-                              }else{
-                                final uid = user.uid;
-                                await FirebaseFirestore.instance.collection('users').doc(uid).set({
-                                  'email': user.email,
-                                  'uid': uid,
-                                  'isProfileCompleted':false
-                                });
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => LoginScreen()),
-                                  );
-                              }
+                    ? () async {
+                        if (!_isEmailValid(_emailController.text)) {
+                          showSnackbar(
+                              "Please enter a valid email address", context);
+                          return;
+                        }
+                        if (!_isPasswordValid(_passwordController.text)) {
+                          showSnackbar(
+                              "Password must be at least 6 characters long",
+                              context);
+                          return;
+                        }
+
+                        if (!_isPasswordMatching()) {
+                          showSnackbar("Passwords do not match", context);
+                          return;
+                        }
+                        User? user = await createAccountWithEmail(
+                            _emailController.text, _passwordController.text);
+                        if (user == null) {
+                          showSnackbar(
+                              "Something went wrong, Please try again!",
+                              context);
+                        } else {
+                          final uid = user.uid;
+                          await FirebaseFirestore.instance
+                              .collection('users')
+                              .doc(uid)
+                              .set({
+                            'email': user.email,
+                            'uid': uid,
+                            'isProfileCompleted': false
+                          });
+                          _showCustomDialog();
+                        }
                       }
                     : null,
-                style: ButtonStyle(
-                  shape: WidgetStateProperty.resolveWith<OutlinedBorder>(
-                    (Set<WidgetState> states) {
-                      return RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                            8), // Set your desired border radius here
-                      );
-                    },
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                  minimumSize: WidgetStateProperty.resolveWith<Size>(
-                    (Set<WidgetState> states) {
-                      // Set your desired width and height here
-                      return Size(
-                          double.infinity, 48); // Width: 200, Height: 50
-                    },
-                  ),
-                  backgroundColor: WidgetStateProperty.resolveWith<Color>(
-                    (Set<WidgetState> states) {
-                      return _isButtonEnabled ? Color(0xff1070FF) : Colors.grey;
-                    },
-                  ),
-                  //minimumSize: Size(double.infinity, 48),
+                  minimumSize: Size(double.infinity, 48),
+                  backgroundColor:
+                      _isButtonEnabled ? Color(0xff1070FF) : Colors.grey,
                 ),
                 child: Text(
                   "Continue",
@@ -207,12 +246,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               ),
               GestureDetector(
                 onTap: () {
-                  // Navigate to login screen
                   Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => LoginScreen()),
-                        );
+                    context,
+                    MaterialPageRoute(builder: (context) => LoginScreen()),
+                  );
                 },
                 child: Text(
                   " Log in",
@@ -228,18 +265,26 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   Future<User?> createAccountWithEmail(String email, String password) async {
     try {
-      UserCredential userCredential = await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email, password: password);
-      if(userCredential.user!=null){
-        print("Signup successfull");
-      }
+      UserCredential userCredential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(email: email, password: password);
       FirebaseAuth.instance.currentUser?.sendEmailVerification();
-      print("confirmation email has sent");
       await FirebaseAuth.instance.currentUser?.reload();
       return userCredential.user;
     } catch (e) {
-      print("Login failed: $e");
+      if (e is FirebaseAuthException) {
+        if (e.code == 'weak-password') {
+          showSnackbar("Password must be at least 6 characters long", context);
+        } else if (e.code == 'invalid-email') {
+          showSnackbar("Please enter a valid email address", context);
+        } else if (e.code == 'email-already-in-use') {
+          showSnackbar("Email is already registered. Please log in.", context);
+        } else {
+          showSnackbar("Signup Failed: " + e.message.toString(), context);
+        }
+      } else {
+        showSnackbar("Signup Failed: " + e.toString(), context);
+      }
       return null;
     }
-    return null;
   }
 }
