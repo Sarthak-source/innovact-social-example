@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import 'package:myapp/landingScreens/bottom_bar.dart';
@@ -20,7 +21,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final GoogleSignIn googleSignIn = GoogleSignIn(
-    clientId: "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+    clientId:
+        "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
   );
 
   bool _isPasswordVisible = false;
@@ -87,6 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       body: ListView(
         padding: EdgeInsets.all(12),
+        
         children: [
           SizedBox(height: 50),
           Text("Email address", style: TextStyle(color: Colors.black)),
@@ -125,10 +128,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 });
                 if (user != null) {
                   if (user.emailVerified) {
-                    DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
-                    bool isProfileCompleted = userSnapshot.data() != null ? userSnapshot.get('isProfileCompleted') ?? false : false;
+                    DocumentSnapshot userSnapshot = await FirebaseFirestore
+                        .instance
+                        .collection("users")
+                        .doc(user.uid)
+                        .get();
+                    bool isProfileCompleted = userSnapshot.data() != null
+                        ? userSnapshot.get('isProfileCompleted') ?? false
+                        : false;
                     Navigator.of(context).pushReplacement(MaterialPageRoute(
-                      builder: (context) => isProfileCompleted ? BottomBar(index: 0) : ProfileTypeScreen(uid: user.uid),
+                      builder: (context) => isProfileCompleted
+                          ? BottomBar(index: 0)
+                          : ProfileTypeScreen(uid: user.uid),
                     ));
                   } else {
                     showEmailNotVerifiedDialog(context, user);
@@ -157,7 +168,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 _sendPasswordResetEmail();
               },
               child: Center(
-                child: Text("Forgot Password?", style: TextStyle(color: Colors.blue)),
+                child: Text("Forgot Password?",
+                    style: TextStyle(color: Colors.blue)),
               ),
             ),
           ),
@@ -207,7 +219,8 @@ class _LoginScreenState extends State<LoginScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 10.0),
             child: Center(
-              child: Text("By logging in you agree to our Terms of Use", style: TextStyle(color: Colors.grey)),
+              child: Text("By logging in you agree to our Terms of Use",
+                  style: TextStyle(color: Colors.grey)),
             ),
           ),
         ],
@@ -254,9 +267,40 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
       User? user = userCredential.user;
+      if (user == null) {
+        Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (context) => WelcomeScreen()));
+      }
+      if (user != null && user.emailVerified) {
+        DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
+            .collection("users")
+            .doc(user.uid)
+            .get();
+        bool isProfileCompleted = userSnapshot.data() != null
+            ? userSnapshot.get('isProfileCompleted') ?? false
+            : false;
+        if (!isProfileCompleted) {
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(user.uid)
+              .set({
+            'email': user.email,
+            'uid': user.uid,
+            'isProfileCompleted': false
+          });
+        }
+        Navigator.of(context).pushReplacement(MaterialPageRoute(
+          builder: (context) => isProfileCompleted
+              ? BottomBar(index: 0)
+              : ProfileTypeScreen(uid: user.uid),
+        ));
+      } else {
+        print("Please verify your email");
+        showSnackbar("Please verify your email", context);
+      }
       return user;
     } catch (e) {
-      showSnackbar("Google sign-in failed", context);
+      showSnackbar("Google sign-in failed",  context);
       return null;
     }
   }

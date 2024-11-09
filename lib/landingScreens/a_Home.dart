@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/homeScreens/idea.dart';
-import 'package:myapp/homeScreens/profile/profile.dart';
+import 'package:myapp/profile/profile.dart';
 import 'package:myapp/homeScreens/projects.dart';
 import 'package:myapp/homeScreens/thoughts.dart';
 
@@ -67,7 +67,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
               margin: const EdgeInsets.fromLTRB(0, 10, 15, 4),
               child: const TextField(
                 decoration: InputDecoration(
-                  hintText: 'Search', // Placeholder text
+                  hintText: 'Searchh', // Placeholder text
                   prefixIcon: Icon(Icons.search, color: Colors.grey), // Search icon
                   border: InputBorder.none, // No border for the TextField
                 ),
