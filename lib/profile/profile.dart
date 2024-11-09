@@ -3,9 +3,12 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
+import 'package:myapp/profile/feedback_page.dart';
 import 'package:myapp/profile/selfView/self_about.dart';
+import 'package:myapp/profile/userView/user_view_profile.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -36,6 +39,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
+          
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
@@ -47,10 +51,57 @@ class _ProfileScreenState extends State<ProfileScreen> {
           elevation: 0,
           title: const Text('Profile', style: TextStyle(color: Colors.black)),
           actions: [
-            IconButton(
-              icon: const Icon(Icons.edit, color: Colors.grey),
-              onPressed: () {},
+            Container(
+              height: 32,
+            margin: const EdgeInsets.fromLTRB(0, 0, 10, 5),
+            decoration: BoxDecoration(
+           
+              color: const Color(0xffFFE65B),
+              borderRadius: BorderRadius.circular(22),
             ),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: SvgPicture.asset(
+                        "profile_coin.svg",
+                      ),
+                  onPressed: () {}, // Placeholder for notification action
+                ),
+                Container(
+                  padding: EdgeInsets.all(3),
+                  child: Text('$coins')),
+              ],
+            ),
+          ),
+            Container(
+            margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+            decoration: BoxDecoration(
+              color: const Color.fromRGBO(242, 242, 242, 1),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: IconButton(
+              icon: const Icon(
+                Icons.share,
+                color: Colors.black, // Notification icon color
+              ),
+              onPressed: () {}, // Placeholder for notification action
+            ),
+          ),
+           Container(
+            margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+            decoration: BoxDecoration(
+              color: const Color.fromRGBO(242, 242, 242, 1),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: IconButton(
+              icon: const Icon(
+                Icons.settings,
+                color: Colors.black, //setings icon color
+              ),
+              onPressed: () => _showPopupMenu(context),
+               // Placeholder for notisettingsfication action
+            ),
+          ),
           ],
         ),
         body: Column(
@@ -91,28 +142,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                       
-                      Positioned(
-                        top: 0,
-                        right: -90,
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.orange,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.monetization_on,
-                                  color: Colors.white),
-                              const SizedBox(width: 5),
-                              Text(
-                                '$coins',
-                                style: const TextStyle(color: Colors.white),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      // Positioned(
+                      //   top: 0,
+                      //   right: -90,
+                      //   child: Container(
+                      //     padding: const EdgeInsets.all(8),
+                      //     decoration: BoxDecoration(
+                      //       color: Color(0xffFFF3DA),
+                      //       borderRadius: BorderRadius.circular(20),
+                      //     ),
+                      //     child: Row(
+                      //       children: [
+                      //         const Icon(Icons.monetization_on,
+                      //             color: Colors.white),
+                      //         const SizedBox(width: 5),
+                      //         Text(
+                      //           '$coins',
+                      //           style: const TextStyle(color: Colors.white),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -151,12 +202,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       });
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange,
+                      backgroundColor: Color(0xffFFF3DA),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Earn +500 coins'),
+                    child: const Text('Earn +500 coins',style: TextStyle(color: Color(0xffFF9E3E)),),
                   ),
                 ],
               ),
@@ -188,6 +239,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
+void _showPopupMenu(BuildContext context) async {
+    final result = await showMenu(
+      context: context,
+      position: RelativeRect.fromLTRB(100, 80, 0, 0),
+      items: [
+        PopupMenuItem(
+          value: 'deactivate',
+          child: Text('De-activate account'),
+        ),
+        PopupMenuItem(
+          value: 'delete',
+          child: Text('Delete account'),
+        ),
+        PopupMenuItem(
+          value: 'feedback',
+          child: Text('Send feedback'),
+        ),
+        PopupMenuItem(
+          value: 'logout',
+          child: Text('Logout'),
+        ),
+      ],
+      elevation: 8.0,
+    );
+
+    // Navigate to the respective pages based on the selection
+    if (result == 'deactivate') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => DeactivateAccountPage()),
+      );
+    } else if (result == 'delete') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => DeleteAccountPage()),
+      );
+    } else if (result == 'feedback') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => FeedbackPage()),
+      );
+    } else if (result == 'logout') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => LogoutPage()),
+      );
+    }
+  }
+
+  
 
   
 }
@@ -229,6 +330,41 @@ class _ThoughtsScreen extends StatelessWidget {
         'Thoughts Screen',
         style: TextStyle(fontSize: 18, color: Colors.grey[700]),
       ),
+    );
+  }
+}
+
+
+
+// Dummy pages for each menu item (replace with actual pages)
+class DeactivateAccountPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Deactivate Account")),
+      body: Center(child: Text("Deactivate Account Page")),
+    );
+  }
+}
+
+class DeleteAccountPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Delete Account")),
+      body: Center(child: Text("Delete Account Page")),
+    );
+  }
+}
+
+
+
+class LogoutPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Logout")),
+      body: Center(child: Text("Logout Page")),
     );
   }
 }

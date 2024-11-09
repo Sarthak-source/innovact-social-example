@@ -7,6 +7,7 @@ import 'package:myapp/landingScreens/a_Home.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
+import 'package:myapp/profile/userView/user_view_profile.dart';
 import 'package:myapp/waste/trial10.dart';
 
 class BottomBar extends StatefulWidget {
@@ -32,8 +33,8 @@ class _BottomBarState extends State<BottomBar> {
     LoginScreen(),
     //Trial9()
     // // Login screen widget
-   
-    ConfirmationScreen(), // Confirmation screen widget
+   UserViewProfile()
+   // ConfirmationScreen(), // Confirmation screen widget
   ];
 
   // Method to update the selected index on item tap

@@ -43,118 +43,135 @@ class _EditAboutMeState extends State<EditAboutMe> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16.0),
-        children: [
-          const Text(
-            'Bio',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-          ),
-          const SizedBox(height: 4),
-          TextField(
-            maxLines: 3,
-            decoration: InputDecoration(
-              hintText: 'Describe about your background',
-              hintStyle: TextStyle(color: Colors.grey),
-              counterText: '0/500',
-              border: OutlineInputBorder(),
+      body: Container(
+        margin: EdgeInsets.all(12),
+        padding: EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            const Text(
+              'Bio',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Education',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-          ),
-          const SizedBox(height: 4),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.close, color: Colors.red),
-              TextField(
-                decoration: InputDecoration(
-                  hintText: 'B.Tech, CSE, 2025',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-            ],
-          ),
-          ListTile(
-            leading: Icon(Icons.error_outline, color: Colors.red),
-            title: Text('IIT Kharagpur, BTech, CSE, 2025'),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Location',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-          ),
-          const SizedBox(height: 4),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.close, color: Colors.red),
-              TextField(
-                decoration: InputDecoration(
-                  hintText: 'Delhi, India',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-            ],
-          ),
-          ListTile(
-            leading: Icon(Icons.error_outline, color: Colors.red),
-            title: Text('New Delhi, India'),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Socials',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-          ),
-          const SizedBox(height: 4),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.close, color: Colors.red),
-              TextField(
-                decoration: InputDecoration(
-                  hintText: 'https://www.link.com',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-            ],
-          ),
-          Row(
-            children: [
-              IconButton(
-                icon: Icon(Icons.facebook, color: Colors.grey),
-                onPressed: () {},
-              ),
-              IconButton(
-                icon: Icon(Icons.linked_camera, color: Colors.grey),
-                onPressed: () {},
-              ),
-              IconButton(
-                icon: Icon(Icons.link, color: Colors.grey),
-                onPressed: () {},
-              ),
-              IconButton(
-                icon: Icon(Icons.close, color: Colors.red),
-                onPressed: () {},
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () {},
-              child: const Text('Save'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
-                padding: EdgeInsets.symmetric(vertical: 16),
+            const SizedBox(height: 4),
+            TextField(
+              maxLines: 3,
+              decoration: InputDecoration(
+                hintText: 'Describe about your background',
+                hintStyle: TextStyle(color: Colors.grey),
+                counterText: '0/500',
+              
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 16),
+            const Text(
+              'Education',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 4),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                
+                TextField(
+                  decoration: InputDecoration(
+                    hintText: 'B.Tech, CSE, 2025',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ),
+            ListTile(
+              leading: Icon(Icons.cancel, color: Colors.red),
+              title: Text('IIT Kharagpur, BTech, CSE, 2025'),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Location',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 4),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                
+                TextField(
+                  decoration: InputDecoration(
+                    hintText: 'Delhi, India',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ),
+            ListTile(
+              leading: Icon(Icons.cancel, color: Colors.red),
+              title: Text('New Delhi, India'),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Socials',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 4),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                
+                TextField(
+                  decoration: InputDecoration(
+                    hintText: 'https://www.link.com',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                IconButton(
+                  icon: Icon(Icons.facebook, color: Colors.grey),
+                  onPressed: () {},
+                ),
+                IconButton(
+                  icon: Icon(Icons.linked_camera, color: Colors.grey),
+                  onPressed: () {},
+                ),
+                IconButton(
+                  icon: Icon(Icons.link, color: Colors.grey),
+                  onPressed: () {},
+                ),
+                IconButton(
+                  icon: Icon(Icons.cancel, color: Colors.red),
+                  onPressed: () {},
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                SizedBox(
+                  width: 100,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    child: const Text('Save',style: TextStyle(color: Colors.white),),
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)
+                      ),
+                      backgroundColor: Color(0xff1070FF),
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
