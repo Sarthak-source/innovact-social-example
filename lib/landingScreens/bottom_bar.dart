@@ -1,11 +1,13 @@
 // Import necessary packages and modules
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:myapp/homeScreens/profile/profile.dart';
+import 'package:myapp/onBoarding/signUp/profile_type.dart';
+import 'package:myapp/profile/profile.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
+import 'package:myapp/waste/trial10.dart';
 
 class BottomBar extends StatefulWidget {
   final int index;
@@ -27,7 +29,10 @@ class _BottomBarState extends State<BottomBar> {
     const HomePage(),
     WelcomeScreen(), // Home screen widget
     ProfileScreen(), // Profile screen widget
-    LoginScreen(), // Login screen widget
+    LoginScreen(),
+    //Trial9()
+    // // Login screen widget
+   
     ConfirmationScreen(), // Confirmation screen widget
   ];
 
@@ -142,3 +147,135 @@ class _BottomBarState extends State<BottomBar> {
     );
   }
 }
+// import 'dart:ui';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_svg/flutter_svg.dart'; // Import the flutter_svg package
+// import 'package:myapp/homeScreens/profile/profile.dart';
+// import 'package:myapp/landingScreens/a_Home.dart';
+// import 'package:myapp/onBoarding/login_screen.dart';
+// import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
+// import 'package:myapp/onBoarding/splash_screen.dart';
+
+// class BottomBar extends StatefulWidget {
+//   final int index;
+//   const BottomBar({
+//     super.key,
+//     this.index = 4,
+//   });
+
+//   @override
+//   _BottomBarState createState() => _BottomBarState();
+// }
+
+// class _BottomBarState extends State<BottomBar> {
+//   // Tracks the currently selected index of the bottom navigation bar
+//   int _selectedIndex = 4;
+
+//   // List of widgets to display based on the selected index
+//   static final List<Widget> _widgetOptions = <Widget>[
+//     const HomePage(),
+//     WelcomeScreen(),
+//     ProfileScreen(),
+//     LoginScreen(),
+//     ConfirmationScreen(),
+//   ];
+
+//   // Method to update the selected index on item tap
+//   void _onItemTapped(int index) {
+//     setState(() {
+//       _selectedIndex = index;
+//     });
+//   }
+
+//   @override
+//   void initState() {
+//     super.initState();
+//     _selectedIndex = widget.index;
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       backgroundColor: Colors.white,
+//       body: Stack(
+//         children: [
+//           Center(
+//             child: _widgetOptions[_selectedIndex],
+//           ),
+//           Positioned(
+//             bottom: 12,
+//             left: 12,
+//             right: 12,
+//             child: ClipRRect(
+//               borderRadius: BorderRadius.circular(31),
+//               child: BackdropFilter(
+//                 filter: ImageFilter.blur(sigmaX: 7.0, sigmaY: 7.0),
+//                 child: Container(
+//                   color: Color(0xff001C45),
+//                   child: BottomNavigationBar(
+//                     currentIndex: _selectedIndex,
+//                     onTap: _onItemTapped,
+//                     type: BottomNavigationBarType.fixed,
+//                     selectedItemColor: Colors.white,
+//                     unselectedItemColor: Colors.white,
+//                     showSelectedLabels: false,
+//                     showUnselectedLabels: false,
+//                     backgroundColor: Color(0xff001C45),
+//                     items: [
+//                       _buildNavItem("assets/bottom_icon_add.svg", "Feed", 0, 10, 0),
+//                       _buildNavItem("assets/bottom_icon_add.svg", "Explore", 1, 0, 0),
+//                       _buildNavItem("assets/bottom_icon_add.svg", "Add", 2, 0, 0),
+//                       _buildNavItem("assets/bottom_icon_add.svg", "Friends", 3, 0, 0),
+//                       _buildNavItem("assets/bottom_icon_add.svg", "", 4, 0, 10),
+//                     ],
+//                   ),
+//                 ),
+//               ),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+
+//   BottomNavigationBarItem _buildNavItem(String imagePath, String label,
+//       int index, double marginLeft, double marginRight) {
+//     return BottomNavigationBarItem(
+//       icon: _selectedIndex == index
+//           ? Center(
+//               child: Container(
+//                 margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
+//                 padding: EdgeInsets.all(6),
+//                 decoration: BoxDecoration(
+//                   color: Color(0xff1070FF),
+//                   borderRadius: BorderRadius.circular(20),
+//                 ),
+//                 child: Row(
+//                   mainAxisSize: MainAxisSize.max,
+//                   children: [
+//                     SvgPicture.asset(
+//                       imagePath,
+//                       color: Colors.white,
+//                       width: 22,
+//                       height: 22,
+//                     ),
+//                     SizedBox(width: 2),
+//                     Text(
+//                       label,
+//                       style: TextStyle(color: Colors.white, fontSize: 12),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             )
+//           : SvgPicture.asset(
+//               imagePath,
+//               color: Colors.white,
+//               width: 24,
+//               height: 24,
+//             ),
+//       label: label,
+//     );
+//   }
+// }
+

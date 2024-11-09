@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:myapp/landingScreens/bottom_bar.dart';
 
 class ConfirmationScreen extends StatelessWidget {
@@ -26,7 +27,7 @@ class ConfirmationScreen extends StatelessWidget {
             children: [
               Image.asset('assets/confirmation_image.png', height: 150),
               // SvgPicture.asset(
-              //   "assets/confirmation_screen_jelly.svg",
+              //   "confirmation_screen_jelly.svg",
                 
               // ),
 // Add an asset image for the pink character

@@ -1,6 +1,6 @@
 import 'dart:ui'; // For ImageFilter (blur effect)
 import 'package:flutter/material.dart';
-import 'package:myapp/homeScreens/profile/profile.dart';
+import 'package:myapp/profile/profile.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
 import 'package:myapp/landingScreens/b_Connection.dart';
 import 'package:myapp/landingScreens/c_post.dart';

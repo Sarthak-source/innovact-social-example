@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/homeScreens/idea.dart';
-import 'package:myapp/homeScreens/profile/profile.dart';
+import 'package:myapp/profile/profile.dart';
 import 'package:myapp/homeScreens/projects.dart';
 import 'package:myapp/homeScreens/thoughts.dart';
 
