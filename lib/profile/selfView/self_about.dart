@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/profile/selfView/edit_about.dart';
+import 'package:myapp/profile/selfView/edit_interest.dart';
+import 'package:myapp/profile/selfView/edit_skill.dart';
 
 class AboutScreen extends StatefulWidget {
   @override
@@ -22,7 +25,13 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
               IconButton(
                 icon: const Icon(Icons.edit, color: Colors.grey),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => EditAboutMe()),
+                  );
+                },
               ),
             ],
           ),
@@ -64,7 +73,15 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
               IconButton(
                 icon: const Icon(Icons.edit, color: Colors.grey),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => EditSkill()),
+                  );
+
+
+                },
               ),
             ],
           ),
@@ -84,7 +101,13 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
               IconButton(
                 icon: const Icon(Icons.edit, color: Colors.grey),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => EditInterest()),
+                  );
+                },
               ),
             ],
           ),

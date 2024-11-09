@@ -198,7 +198,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SvgPicture.asset(
-                    "assets/google_logo.svg",
+                    "google_logo.svg",
+                  ),
+                  SizedBox(
+                    width: 4,
                   ),
                   Text(
                     "Continue with Google",
