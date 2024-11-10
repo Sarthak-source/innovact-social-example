@@ -87,9 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Container(
-        margin: EdgeInsets.all(18),
-        child: Column(
+      body: SingleChildScrollView(
+        child: Container(
+          margin: EdgeInsets.all(18),
+          height: MediaQuery.of(context).size.height,
+          child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Column(
@@ -128,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
                 ),
-                
+
                     border: OutlineInputBorder(
                        borderRadius: BorderRadius.circular(8)
                     ),
@@ -233,7 +235,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   : Text("Log In", style: TextStyle(color: Colors.white)),
             ),
           ),
-
                 SizedBox(height: 20),
                 Align(
                   alignment: Alignment.centerRight,
@@ -288,7 +289,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         SvgPicture.asset(
-                          "google_logo.svg",
+                          "assets/google_logo.svg",
                         ),
                         SizedBox(
                           width: 8,
@@ -331,8 +332,8 @@ class _LoginScreenState extends State<LoginScreen> {
           SizedBox(height: 10,)
           ],
         ),
-      ),
-    );
+        ),
+      ));
   }
 
   Future<UserCredential?> loginWithEmail(String email, String password) async {

@@ -379,8 +379,9 @@ class LogoutPage extends StatelessWidget {
       await FirebaseAuth.instance.signOut();
       await Future.delayed(Duration(seconds: 1));
       if (context.mounted) {
-        Navigator.of(context).pushReplacement(
+        Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (context) => LoginScreen()),
+              (Route<dynamic> route) => false, // This condition removes all previous routes
         );
       }
     } catch (e) {
