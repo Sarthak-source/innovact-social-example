@@ -104,47 +104,46 @@ class _BottomBarState extends State<BottomBar> {
   }
 
   // Custom method to create a BottomNavigationBarItem with a custom design
-  BottomNavigationBarItem _buildNavItem(String imagePath, String label,
-      int index, double marginLeft, double marginRight) {
+  BottomNavigationBarItem _buildNavItem(
+      String imagePath, String label, int index, double marginLeft, double marginRight) {
     return BottomNavigationBarItem(
       icon: _selectedIndex == index
           ? Center(
-              child: Container(
-                // Apply margin based on parameters
-                margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
-                padding: EdgeInsets.all(6), // Padding around icon and label
-                decoration: BoxDecoration(
-                  color:
-                      Color(0xff1070FF), // Background color for selected item
-                  borderRadius: BorderRadius.circular(20), // Rounded corners
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    // Display the icon with custom color
-                    Image.asset(
-                      imagePath,
-                      color: Colors.white,
-                      width: 22,
-                      height: 22,
-                    ),
-                    SizedBox(width: 2), // Space between icon and label
-                    // Label text with custom styling
-                    Text(
-                      label,
-                      style: TextStyle(color: Colors.white, fontSize: 12),
-                    ),
-                  ],
+        child: Container(
+          margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
+          padding: EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: Color(0xff1070FF),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min, // Constrain the Row size
+            children: [
+              Image.asset(
+                imagePath,
+                color: Colors.white,
+                width: 22,
+                height: 22,
+              ),
+              SizedBox(width: 2),
+              Flexible( // Wrap text in a Flexible widget to prevent overflow
+                child: Text(
+                  label,
+                  style: TextStyle(color: Colors.white, fontSize: 12),
+                  overflow: TextOverflow.ellipsis, // Prevent text overflow
                 ),
               ),
-            )
+            ],
+          ),
+        ),
+      )
           : Image.asset(
-              imagePath,
-              color: Colors.white, // Color for unselected icon
-              width: 24,
-              height: 24,
-            ),
-      label: label, // Label for the item
+        imagePath,
+        color: Colors.white,
+        width: 24,
+        height: 24,
+      ),
+      label: label,
     );
   }
 }

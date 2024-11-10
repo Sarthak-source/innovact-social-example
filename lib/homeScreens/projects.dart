@@ -3,6 +3,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/homeScreens/projectInfo/project_Info.dart';
+import 'package:myapp/services/api_service.dart';
 
 class ProjectsView extends StatefulWidget {
   const ProjectsView({super.key});
@@ -17,6 +18,7 @@ class _ProjectsViewState extends State<ProjectsView> {
   void initState() {
     // TODO: implement initState
     super.initState();
+     sample();
   }
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,10 @@ class _ProjectsViewState extends State<ProjectsView> {
 
       ],
     );
+  }
+
+  Future<void> sample() async {
+    await ApiService().fetchAllProject(context: context);
   }
 }
 
