@@ -1,5 +1,6 @@
 // ignore_for_file: unused_import
 
+import 'package:flutter/gestures.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/homeScreens/projectInfo/project_Info.dart';
@@ -117,27 +118,31 @@ class ProjectCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  'Developing a pin-less UPI transaction app involves leveraging biometric authentication for secure',
-                  style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-                ),
-                Text(
-                  "...see more", // See more text
-                  style: TextStyle(
-                    color: const Color.fromARGB(255, 0, 0, 0).withOpacity(0.8),
+                
+                 RichText(
+              text: TextSpan(
+                text:
+                    'Developing a pin-less UPI transaction app involves leveraging biometric authentication for secure ',
+                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                children: [
+                  TextSpan(
+                    text: '...see more',
+                    style: TextStyle(color: Color.fromARGB(255, 0, 0, 0).withOpacity(0.8)),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        // Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(builder: (context) => SamplePage()),
+                        // );
+                      },
                   ),
-                ),
+                ],
+              ),),
                 const SizedBox(height: 8),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "Keywords", // Section title for keywords
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: const Color.fromARGB(255, 0, 0, 0).withOpacity(1.0),
-                      ),
-                    ),
+                    
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 6.0, // Space between keyword chips

@@ -80,210 +80,223 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Log in"),
+        title: Text("Log in", style: TextStyle(fontSize: 18,fontWeight: FontWeight.w600),),
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: ListView(
-        padding: EdgeInsets.all(12),
-        
-        children: [
-          SizedBox(height: 50),
-          Text("Email address", style: TextStyle(color: Colors.black)),
-          TextField(
-            controller: _emailController,
-            decoration: InputDecoration(
-              hintText: "Email address",
-              border: OutlineInputBorder(),
+      body: Container(
+        margin: EdgeInsets.all(18),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 50),
+                Text("Email address", style:  TextStyle(color: const Color(0xff5A5961))),
+                TextField(
+                  controller: _emailController,
+                  decoration: InputDecoration(
+                    hintText: "Enter email address",
+                    hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
+                    focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                    border: OutlineInputBorder(
+                       borderRadius: BorderRadius.circular(8)
+                    ),
+                  ),
+                ),
+                SizedBox(height: 20),
+                Text("Password", style:  TextStyle(color: const Color(0xff5A5961))),
+                TextField(
+                  controller: _passwordController,
+                  obscureText: !_isPasswordVisible,
+                  decoration: InputDecoration(
+                    hintText: "Enter your password",
+                    hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
+                    focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                
+                    border: OutlineInputBorder(
+                       borderRadius: BorderRadius.circular(8)
+                    ),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                      ),
+                      onPressed: _togglePasswordVisibility,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 30),
+                Container(
+                  //margin: EdgeInsets.all(10),
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      UserCredential? credential = await loginWithEmail(
+                          _emailController.text, _passwordController.text);
+                      User? user = credential?.user;
+                      if (user != null) {
+
+                        if (user.emailVerified) {
+                          DocumentSnapshot userSnapshot = await FirebaseFirestore
+                              .instance
+                              .collection("users")
+                              .doc(user.uid)
+                              .get();
+                          bool isProfileCompleted = userSnapshot.data() != null
+                              ? userSnapshot.get('isProfileCompleted') ?? false
+                              : false;
+                          Navigator.of(context).pushReplacement(MaterialPageRoute(
+                            builder: (context) => isProfileCompleted
+                                ? BottomBar(index: 0)
+                                : ProfileTypeScreen(uid: user.uid),
+                          ));
+                        } else {
+                          showEmailNotVerifiedDialog(context, user);
+                        }
+                      } else {
+                        showCustomDialog(context, "Invalid credentials",
+                            "Please check your email or password and try again");
+                        Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(builder: (context) => WelcomeScreen()));
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      backgroundColor: Color(0xff1070FF),
+                      minimumSize: Size(double.infinity, 48),
+                    ),
+                    child: Text("Log In", style: TextStyle(color: Colors.white)),
+                  ),
+                ),
+              
+                SizedBox(height: 20),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: GestureDetector(
+                    onTap: () {
+                      _sendPasswordResetEmail();
+                    },
+                    child: Center(
+                      child: Text("Forgot Password?",
+                          style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0),fontSize: 14)),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 20),
+                Container(
+                //  margin: EdgeInsets.all(10),
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      // Google sign-in functionality
+                      User? user = await loginWithGoogle();
+                      if (user != null) {
+                        Navigator.of(context).pushReplacement(MaterialPageRoute(
+                          builder: (context) => BottomBar(),
+                        ));
+                      } else {
+                        //need to handle failed cases
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      backgroundColor: Color.fromARGB(255, 255, 255, 255),
+                      minimumSize: Size(double.infinity, 48),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          "google_logo.svg",
+                        ),
+                        SizedBox(
+                          width: 8,
+                        ),
+                        Text(
+                          "Continue with Google",
+                          style: TextStyle(
+                            color: const Color.fromARGB(255, 0, 0, 0),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                
+               
+              ],
             ),
-          ),
-          SizedBox(height: 20),
-          Text("Password", style: TextStyle(color: Colors.black)),
-          TextField(
-            controller: _passwordController,
-            obscureText: !_isPasswordVisible,
-            decoration: InputDecoration(
-              hintText: "Password",
-              border: OutlineInputBorder(),
-              suffixIcon: IconButton(
-                icon: Icon(_isPasswordVisible ? Icons.visibility : Icons.visibility_off),
-                onPressed: _togglePasswordVisibility,
-              ),
-            ),
-          ),
-          SizedBox(height: 30),
-          Container(
-            margin: EdgeInsets.all(10),
-            child: ElevatedButton(
-              onPressed: _isLoading ? null : () async {
-                setState(() {
-                  _isLoading = true;
-                });
-
-                try {
-                  // Use Firebase's signInWithEmailAndPassword directly
-                  UserCredential credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
-                    email: _emailController.text,
-                    password: _passwordController.text,
-                  );
-
-                  User? user = credential.user;
-                  if (user != null && user.emailVerified) {
-                    DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
-                        .collection("users")
-                        .doc(user.uid)
-                        .get();
-
-                    bool isProfileCompleted = userSnapshot.exists && (userSnapshot.get('isProfileCompleted') ?? false);
-
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(
-                      builder: (context) => isProfileCompleted
-                          ? BottomBar(index: 0)
-                          : ProfileTypeScreen(uid: user.uid),
-                    ));
-                  } else if (user != null && !user.emailVerified) {
-                    showEmailNotVerifiedDialog(context, user);
-                  }
-                } on FirebaseAuthException catch (e) {
-                  setState(() {
-                    _isLoading = false;
-                  });
-
-                  // Handle specific FirebaseAuth exceptions
-                  print(e.message);
-                  if (e.code == 'wrong-password') {
-                    showSnackbar("Incorrect Password", context);
-                  } else if (e.code == 'user-not-found') {
-                    showSnackbar("The email you entered is not registered.", context);
-                  } else {
-                    showSnackbar("An unexpected error occurred. Please try again.", context);
-                  }
-                } finally {
-                  setState(() {
-                    _isLoading = false;
-                  });
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Color(0xff1070FF),
-                minimumSize: Size(double.infinity, 48),
-              ),
-              child: _isLoading
-                  ? CircularProgressIndicator(color: Colors.white)
-                  : Text("Log In", style: TextStyle(color: Colors.white)),
-            ),
-          ),
-          SizedBox(height: 20),
-          Align(
-            alignment: Alignment.centerRight,
-            child: GestureDetector(
-              onTap: () {
-                _sendPasswordResetEmail();
-              },
-              child: Center(
-                child: Text("Forgot Password?",
-                    style: TextStyle(color: Colors.blue)),
-              ),
-            ),
-          ),
-          SizedBox(height: 20),
-        ElevatedButton(
-          onPressed: _isGoogleLoading ? null : () async {
-            setState(() {
-              _isGoogleLoading = true;
-            });
-            User? user = await loginWithGoogle();
-
-            if (user != null) {
-              if (user.emailVerified) {
-                DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
-                bool isProfileCompleted = userSnapshot.data() != null ? userSnapshot.get('isProfileCompleted') ?? false : false;
-
-                if (!isProfileCompleted) {
-                  await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-                    'email': user.email,
-                    'uid': user.uid,
-                    'isProfileCompleted': false
-                  });
-                  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => ProfileTypeScreen(uid: user.uid)));
-                } else {
-                  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => BottomBar(index: 0)));
-                }
-              } else {
-                showSnackbar("Please verify your email", context);
-              }
-            } else {
-              showSnackbar("Google login failed", context);
-            }
-
-            setState(() {
-              _isGoogleLoading = false;
-            });
-          },
-          style: ElevatedButton.styleFrom(
-            foregroundColor: Colors.black,
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            side: BorderSide(color: Colors.grey),
-            minimumSize: Size(double.infinity, 48),
-          ),
-          child: Row(
+          Spacer(),
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (_isGoogleLoading)
-                CircularProgressIndicator(
-                  color: Colors.blue,
-                  strokeWidth: 2,
-                )
-              else
-                Icon(Icons.g_mobiledata, color: Colors.red),
-              const SizedBox(width: 8),
-              Text("Continue with Google"),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10.0),
+                child: Center(
+                  child: Text("By logging in you agree to our ",
+                      style: TextStyle(color: Colors.grey)),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10.0),
+                child: Center(
+                  child: Text("Terms of Use",
+                      style: TextStyle(color: Color(0xff2F2E2E))),
+                ),
+              ),
             ],
           ),
+          SizedBox(height: 10,)
+          ],
         ),
-        Padding(
-            padding: const EdgeInsets.only(bottom: 10.0),
-            child: Center(
-              child: Text("By logging in you agree to our Terms of Use",
-                  style: TextStyle(color: Colors.grey)),
-            ),
-          ),
-        ],
       ),
     );
   }
 
-  // Future<UserCredential?> loginWithEmail(String email, String password) async {
-  //   try {
-  //     UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
-  //     return userCredential;
-  //   } on FirebaseAuthException catch (e) {
-  //     String errorMessage;
-  //     switch (e.code) {
-  //       case 'invalid-email':
-  //         errorMessage = "Invalid email format. Please enter a valid email address.";
-  //         break;
-  //       case 'user-not-found':
-  //         errorMessage = "No user found with this email. Please sign up first.";
-  //         break;
-  //       case 'wrong-password':
-  //         errorMessage = "Incorrect password. Please try again.";
-  //         break;
-  //       default:
-  //         errorMessage = "Login failed. ${e.message}";
-  //     }
-  //     showSnackbar(errorMessage, context);
-  //     return null;
-  //   } catch (e) {
-  //     showSnackbar("An unexpected error occurred. Please try again.", context);
-  //     return null;
-  //   }
-  // }
+  Future<UserCredential?> loginWithEmail(String email, String password) async {
+    try {
+      UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      String errorMessage;
+      switch (e.code) {
+        case 'invalid-email':
+          errorMessage = "Invalid email format. Please enter a valid email address.";
+          break;
+        case 'user-not-found':
+          errorMessage = "No user found with this email. Please sign up first.";
+          break;
+        case 'wrong-password':
+          errorMessage = "Incorrect password. Please try again.";
+          break;
+        default:
+          errorMessage = "Login failed. ${e.message}";
+      }
+      showSnackbar(errorMessage, context);
+      return null;
+    } catch (e) {
+      showSnackbar("An unexpected error occurred. Please try again.", context);
+      return null;
+    }
+  }
 
   Future<User?> loginWithGoogle() async {
     try {

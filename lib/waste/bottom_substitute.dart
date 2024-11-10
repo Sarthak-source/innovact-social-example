@@ -11,9 +11,8 @@ import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
-import 'package:myapp/waste/trial.dart';
-import 'package:myapp/waste/trial2.dart';
-import 'package:myapp/waste/trial3.dart';
+
+
 import 'package:myapp/waste/trial9.dart';
 
 class BottomBar extends StatefulWidget {
