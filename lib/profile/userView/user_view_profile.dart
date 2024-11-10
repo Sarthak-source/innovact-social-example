@@ -1,8 +1,14 @@
+import 'dart:ffi';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/profile/feedback_page.dart';
 import 'package:myapp/profile/selfView/self_about.dart';
 import 'package:myapp/profile/userView/user_view_about.dart';
+
+import '../../utils/snackbar.dart';
 
 class UserViewProfile extends StatefulWidget {
   const UserViewProfile({super.key});
@@ -288,11 +294,14 @@ class _UserViewProfileState extends State<UserViewProfile> {
         MaterialPageRoute(builder: (context) => FeedbackPage()),
       );
     } else if (result == 'logout') {
+
+
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => LogoutPage()),
       );
     }
+
   }
 
   
@@ -360,13 +369,48 @@ class DeleteAccountPage extends StatelessWidget {
 }
 
 
+class LogoutPage extends StatefulWidget {
+  @override
+  _LogoutPageState createState() => _LogoutPageState();
+}
 
-class LogoutPage extends StatelessWidget {
+class _LogoutPageState extends State<LogoutPage> {
+  bool _isLoading = false;
+
+  Future<void> _logout() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      await FirebaseAuth.instance.signOut();
+      // Redirect to Login page after successful logout
+      showSnackbar("Logged out successfully", context);
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginScreen()), // Your LoginPage path
+      );
+    } catch (e) {
+      // Handle any errors here (optional)
+      setState(() {
+        _isLoading = false;
+      });
+      showSnackbar("Error while logged out", context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Logout")),
-      body: Center(child: Text("Logout Page")),
+      body: Center(
+        child: _isLoading
+            ? CircularProgressIndicator()
+            : ElevatedButton(
+          onPressed: _logout,
+          child: Text('Logout'),
+        ),
+      ),
     );
   }
 }

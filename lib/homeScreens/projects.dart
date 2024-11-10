@@ -1,5 +1,6 @@
 // ignore_for_file: unused_import
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/homeScreens/projectInfo/project_Info.dart';
 
@@ -11,6 +12,12 @@ class ProjectsView extends StatefulWidget {
 }
 
 class _ProjectsViewState extends State<ProjectsView> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -18,6 +25,7 @@ class _ProjectsViewState extends State<ProjectsView> {
         ProjectCard(), // Reusable project card widget
         ProjectCard(), // Another instance of ProjectCard
         // You can add more ProjectCard() widgets if needed
+
       ],
     );
   }

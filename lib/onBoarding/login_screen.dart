@@ -122,32 +122,49 @@ class _LoginScreenState extends State<LoginScreen> {
                 setState(() {
                   _isLoading = true;
                 });
-                User? user = await loginWithEmail(_emailController.text, _passwordController.text);
-                setState(() {
-                  _isLoading = false;
-                });
-                if (user != null) {
-                  if (user.emailVerified) {
-                    DocumentSnapshot userSnapshot = await FirebaseFirestore
-                        .instance
+
+                try {
+                  // Use Firebase's signInWithEmailAndPassword directly
+                  UserCredential credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+                    email: _emailController.text,
+                    password: _passwordController.text,
+                  );
+
+                  User? user = credential.user;
+                  if (user != null && user.emailVerified) {
+                    DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
                         .collection("users")
                         .doc(user.uid)
                         .get();
-                    bool isProfileCompleted = userSnapshot.data() != null
-                        ? userSnapshot.get('isProfileCompleted') ?? false
-                        : false;
+
+                    bool isProfileCompleted = userSnapshot.exists && (userSnapshot.get('isProfileCompleted') ?? false);
+
                     Navigator.of(context).pushReplacement(MaterialPageRoute(
                       builder: (context) => isProfileCompleted
                           ? BottomBar(index: 0)
                           : ProfileTypeScreen(uid: user.uid),
                     ));
-                  } else {
+                  } else if (user != null && !user.emailVerified) {
                     showEmailNotVerifiedDialog(context, user);
                   }
-                } else {
-                  showCustomDialog(context, "Invalid credentials", "Please check your email or password and try again");
-                  Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(builder: (context) => WelcomeScreen()));
+                } on FirebaseAuthException catch (e) {
+                  setState(() {
+                    _isLoading = false;
+                  });
+
+                  // Handle specific FirebaseAuth exceptions
+                  print(e.message);
+                  if (e.code == 'wrong-password') {
+                    showSnackbar("Incorrect Password", context);
+                  } else if (e.code == 'user-not-found') {
+                    showSnackbar("The email you entered is not registered.", context);
+                  } else {
+                    showSnackbar("An unexpected error occurred. Please try again.", context);
+                  }
+                } finally {
+                  setState(() {
+                    _isLoading = false;
+                  });
                 }
               },
               style: ElevatedButton.styleFrom(
@@ -174,49 +191,62 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
           SizedBox(height: 20),
-          ElevatedButton.icon(
-            onPressed: _isGoogleLoading ? null : () async {
-              setState(() {
-                _isGoogleLoading = true;
-              });
-              User? user = await loginWithGoogle();
-              if (user != null) {
-                setState(() {
-                  _isGoogleLoading = false;
-                });
-                if (user.emailVerified) {
-                  DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
-                  bool isProfileCompleted = userSnapshot.data() != null ? userSnapshot.get('isProfileCompleted') ?? false : false;
-                  if (!isProfileCompleted) {
-                    await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-                      'email': user.email,
-                      'uid': user.uid,
-                      'isProfileCompleted': false
-                    });
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => ProfileTypeScreen(uid: user.uid)));
-                  } else {
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => BottomBar(index: 0)));
-                  }
+        ElevatedButton(
+          onPressed: _isGoogleLoading ? null : () async {
+            setState(() {
+              _isGoogleLoading = true;
+            });
+            User? user = await loginWithGoogle();
+
+            if (user != null) {
+              if (user.emailVerified) {
+                DocumentSnapshot userSnapshot = await FirebaseFirestore.instance.collection("users").doc(user.uid).get();
+                bool isProfileCompleted = userSnapshot.data() != null ? userSnapshot.get('isProfileCompleted') ?? false : false;
+
+                if (!isProfileCompleted) {
+                  await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+                    'email': user.email,
+                    'uid': user.uid,
+                    'isProfileCompleted': false
+                  });
+                  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => ProfileTypeScreen(uid: user.uid)));
                 } else {
-                  showSnackbar("Please verify your email", context);
+                  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => BottomBar(index: 0)));
                 }
               } else {
-                // handle failed cases
+                showSnackbar("Please verify your email", context);
               }
-            },
-            icon: _isGoogleLoading
-                ? CircularProgressIndicator(color: Colors.red)
-                : Icon(Icons.g_mobiledata, color: Colors.red),
-            label: Text("Continue with Google"),
-            style: ElevatedButton.styleFrom(
-              foregroundColor: Colors.black,
-              backgroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              side: BorderSide(color: Colors.grey),
-              minimumSize: Size(double.infinity, 48),
-            ),
+            } else {
+              showSnackbar("Google login failed", context);
+            }
+
+            setState(() {
+              _isGoogleLoading = false;
+            });
+          },
+          style: ElevatedButton.styleFrom(
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            side: BorderSide(color: Colors.grey),
+            minimumSize: Size(double.infinity, 48),
           ),
-          Padding(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (_isGoogleLoading)
+                CircularProgressIndicator(
+                  color: Colors.blue,
+                  strokeWidth: 2,
+                )
+              else
+                Icon(Icons.g_mobiledata, color: Colors.red),
+              const SizedBox(width: 8),
+              Text("Continue with Google"),
+            ],
+          ),
+        ),
+        Padding(
             padding: const EdgeInsets.only(bottom: 10.0),
             child: Center(
               child: Text("By logging in you agree to our Terms of Use",
@@ -228,32 +258,32 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Future<User?> loginWithEmail(String email, String password) async {
-    try {
-      UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
-      return userCredential.user;
-    } on FirebaseAuthException catch (e) {
-      String errorMessage;
-      switch (e.code) {
-        case 'invalid-email':
-          errorMessage = "Invalid email format. Please enter a valid email address.";
-          break;
-        case 'user-not-found':
-          errorMessage = "No user found with this email. Please sign up first.";
-          break;
-        case 'wrong-password':
-          errorMessage = "Incorrect password. Please try again.";
-          break;
-        default:
-          errorMessage = "Login failed. ${e.message}";
-      }
-      showSnackbar(errorMessage, context);
-      return null;
-    } catch (e) {
-      showSnackbar("An unexpected error occurred. Please try again.", context);
-      return null;
-    }
-  }
+  // Future<UserCredential?> loginWithEmail(String email, String password) async {
+  //   try {
+  //     UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
+  //     return userCredential;
+  //   } on FirebaseAuthException catch (e) {
+  //     String errorMessage;
+  //     switch (e.code) {
+  //       case 'invalid-email':
+  //         errorMessage = "Invalid email format. Please enter a valid email address.";
+  //         break;
+  //       case 'user-not-found':
+  //         errorMessage = "No user found with this email. Please sign up first.";
+  //         break;
+  //       case 'wrong-password':
+  //         errorMessage = "Incorrect password. Please try again.";
+  //         break;
+  //       default:
+  //         errorMessage = "Login failed. ${e.message}";
+  //     }
+  //     showSnackbar(errorMessage, context);
+  //     return null;
+  //   } catch (e) {
+  //     showSnackbar("An unexpected error occurred. Please try again.", context);
+  //     return null;
+  //   }
+  // }
 
   Future<User?> loginWithGoogle() async {
     try {

@@ -19,7 +19,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    // Initialize the TabController with 4 tabs
+    // Initialize the TabController with 3 tabs
     _tabController = TabController(length: 4, vsync: this);
   }
 
@@ -119,6 +119,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           ProjectsView(), // Content for the Projects tab
           IdeasView(),    // Content for the Ideas tab
           ThoughtsView(), // Content for the Thoughts tab
+          SizedBox(),
         ],
       ),
     );
