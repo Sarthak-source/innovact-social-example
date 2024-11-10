@@ -1,11 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:myapp/models/userModel.dart';
 import 'package:myapp/onBoarding/signUp/more_about_you.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
 class BasicDetailsScreen extends StatefulWidget {
-  const BasicDetailsScreen({super.key, required this.uid});
-  final String uid;
+  const BasicDetailsScreen({super.key,required this.userModel});
+  final UserModel userModel;
 
   @override
   _BasicDetailsScreenState createState() => _BasicDetailsScreenState();
@@ -154,16 +155,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               margin: EdgeInsets.all(10),
               child: ElevatedButton(
                 onPressed: () async{
-                  await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                    'firstName': firstNameController.text,
-                    'lastName': lastNameController.text,
-                    'bio': bioController.text
-                  });
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => MoreAboutYouScreen(uid:widget.uid)),
-                  );
+                  nextScreen();
                 },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
@@ -181,6 +173,18 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  void nextScreen() {
+    widget.userModel.firstName = firstNameController.text;
+    widget.userModel.lastName = lastNameController.text;
+    widget.userModel.bio = bioController.text;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (context) =>
+              MoreAboutYouScreen(userModel: widget.userModel,)),
     );
   }
 }

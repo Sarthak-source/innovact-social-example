@@ -1,8 +1,15 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:myapp/models/userModel.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
+import 'package:myapp/onBoarding/signUp/enter_basic_details.dart';
+import 'package:myapp/services/httpErrorHandler.dart';
 import 'package:myapp/utils/snackbar.dart';
+
+import '../../services/apiServices/userServices.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -221,23 +228,24 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           showSnackbar("Passwords do not match", context);
                           return;
                         }
-                        User? user = await createAccountWithEmail(
-                            _emailController.text, _passwordController.text);
-                        if (user == null) {
-                          showSnackbar(
-                              "Something went wrong, Please try again!",
-                              context);
-                        } else {
-                          final uid = user.uid;
-                          await FirebaseFirestore.instance
-                              .collection('users')
-                              .doc(uid)
-                              .set({
-                            'email': user.email,
-                            'uid': uid,
-                            'isProfileCompleted': false
-                          });
-                          _showCustomDialog();
+                        User? user = await createAccountWithEmail(_emailController.text, _passwordController.text);
+                        if(user!=null){
+                          Map<String, dynamic> userData = {
+                            "profile_complete": false,
+                            "email": "newemail@example.com",
+                            // add other fields as needed
+                          };
+                          http.Response response = await UserServices().updateUser(userData);
+                          if(context.mounted){
+                            httpErrorHandle(res: response, context: context, onSuccess: () {
+                              showSnackbar("please complete your profile", context);
+                            },);
+                            UserModel userModel=UserModel();
+                            userModel.emailId=user.email;
+                            Navigator.push(context,MaterialPageRoute(builder: (context) {
+                              return BasicDetailsScreen(userModel: userModel);
+                            },));
+                          }
                         }
                       }
                     : null,
@@ -294,22 +302,39 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     try {
       UserCredential userCredential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: email, password: password);
+      String? userToken = await userCredential.user?.getIdToken();
+      if (kDebugMode) {
+        print("User Token: $userToken");
+      }
       FirebaseAuth.instance.currentUser?.sendEmailVerification();
+      if(context.mounted){
+        showSnackbar("Please check your email and verify it", context);
+      }
       await FirebaseAuth.instance.currentUser?.reload();
       return userCredential.user;
     } catch (e) {
       if (e is FirebaseAuthException) {
         if (e.code == 'weak-password') {
-          showSnackbar("Password must be at least 6 characters long", context);
+          if(context.mounted) {
+            showSnackbar("Password must be at least 6 characters long", context);
+          }
         } else if (e.code == 'invalid-email') {
-          showSnackbar("Please enter a valid email address", context);
+          if(context.mounted) {
+            showSnackbar("Please enter a valid email address", context);
+          }
         } else if (e.code == 'email-already-in-use') {
-          showSnackbar("Email is already registered. Please log in.", context);
+          if(context.mounted) {
+            showSnackbar("Email is already registered. Please log in.", context);
+          }
         } else {
-          showSnackbar("Signup Failed: " + e.message.toString(), context);
+          if(context.mounted) {
+            showSnackbar("Signup Failed: ${e.message}", context);
+          }
         }
       } else {
-        showSnackbar("Signup Failed: " + e.toString(), context);
+        if(context.mounted) {
+          showSnackbar("Signup Failed: $e", context);
+        }
       }
       return null;
     }

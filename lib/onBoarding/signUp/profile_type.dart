@@ -97,14 +97,11 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
             Container(
               child: ElevatedButton(
                 onPressed: () async {
-                  await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                    'profileType': profileOptions[selectedIndex]['text']  // Replace 'desiredProfileType' with the actual value
-                  });
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => BasicDetailsScreen( uid: widget.uid)),
-                  );
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //       builder: (context) => BasicDetailsScreen( )),
+                  // );
                 },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(

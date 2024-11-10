@@ -4,6 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 
 import '../utils/snackbar.dart';
+
+final String baseUrl="https://api.inovact.in/v1";
 void httpErrorHandle(
     { required http.Response res,
       required BuildContext context,
