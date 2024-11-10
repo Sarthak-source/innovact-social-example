@@ -142,48 +142,98 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 SizedBox(height: 30),
                 Container(
-                  //margin: EdgeInsets.all(10),
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      UserCredential? credential = await loginWithEmail(
-                          _emailController.text, _passwordController.text);
-                      User? user = credential?.user;
-                      if (user != null) {
+            child: ElevatedButton(
+              onPressed: () async {
+                setState(() {
+                  _isLoading = true;  // Start loading
+                });
 
-                        if (user.emailVerified) {
-                          DocumentSnapshot userSnapshot = await FirebaseFirestore
-                              .instance
-                              .collection("users")
-                              .doc(user.uid)
-                              .get();
-                          bool isProfileCompleted = userSnapshot.data() != null
-                              ? userSnapshot.get('isProfileCompleted') ?? false
-                              : false;
-                          Navigator.of(context).pushReplacement(MaterialPageRoute(
-                            builder: (context) => isProfileCompleted
-                                ? BottomBar(index: 0)
-                                : ProfileTypeScreen(uid: user.uid),
-                          ));
-                        } else {
-                          showEmailNotVerifiedDialog(context, user);
-                        }
-                      } else {
-                        showCustomDialog(context, "Invalid credentials",
-                            "Please check your email or password and try again");
-                        Navigator.of(context).pushReplacement(
-                            MaterialPageRoute(builder: (context) => WelcomeScreen()));
+                try {
+                  UserCredential? credential = await loginWithEmail(
+                    _emailController.text, _passwordController.text,
+                  );
+
+                  User? user = credential?.user;
+                  if (user == null) {
+                    if (context.mounted) {
+                      showSnackbar(
+                        "No user found with this email address. Please check the email.",
+                        context,
+                      );
+                    }
+                    setState(() {
+                      _isLoading = false;  // Stop loading
+                    });
+                    return;
+                  }
+
+                  if (!user.emailVerified) {
+                    if (context.mounted) {
+                      showSnackbar("Please verify your email before logging in.", context);
+                    }
+                    setState(() {
+                      _isLoading = false;  // Stop loading
+                    });
+                    return;
+                  }
+
+                  DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
+                      .collection("users")
+                      .doc(user.uid)
+                      .get();
+
+                  bool isProfileCompleted = userSnapshot.data() != null
+                      ? userSnapshot.get('isProfileCompleted') ?? false
+                      : false;
+
+                  if (context.mounted) {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (context) => isProfileCompleted
+                            ? BottomBar(index: 0)
+                            : ProfileTypeScreen(uid: user.uid),
+                      ),
+                    );
+                  }
+                } catch (e) {
+                  if (e is FirebaseAuthException) {
+                    if (e.code == 'user-not-found') {
+                      if (context.mounted) {
+                        showSnackbar("No user found with this email address.", context);
                       }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
-                      backgroundColor: Color(0xff1070FF),
-                      minimumSize: Size(double.infinity, 48),
-                    ),
-                    child: Text("Log In", style: TextStyle(color: Colors.white)),
-                  ),
+                    } else if (e.code == 'wrong-password') {
+                      if (context.mounted) {
+                        showSnackbar("Incorrect password. Please try again.", context);
+                      }
+                    } else {
+                      if (context.mounted) {
+                        showSnackbar("An unexpected error occurred. Please try again later.", context);
+                      }
+                    }
+                  } else {
+                    if (context.mounted) {
+                      showSnackbar("An error occurred during login. Please try again later.", context);
+                    }
+                  }
+                } finally {
+                  setState(() {
+                    _isLoading = false;  // Stop loading
+                  });
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
-              
+                backgroundColor: Color(0xff1070FF),
+                minimumSize: Size(double.infinity, 48),
+              ),
+              child: _isLoading
+                  ? CircularProgressIndicator(color: Colors.blue,)  // Show loading indicator
+                  : Text("Log In", style: TextStyle(color: Colors.white)),
+            ),
+          ),
+
                 SizedBox(height: 20),
                 Align(
                   alignment: Alignment.centerRight,
@@ -199,26 +249,41 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 SizedBox(height: 20),
                 Container(
-                //  margin: EdgeInsets.all(10),
                   child: ElevatedButton(
                     onPressed: () async {
+                      setState(() {
+                        _isGoogleLoading = true;  // Start loading
+                      });
+
                       // Google sign-in functionality
                       User? user = await loginWithGoogle();
+                      setState(() {
+                        _isGoogleLoading = false;  // Stop loading
+                      });
+
                       if (user != null) {
-                        Navigator.of(context).pushReplacement(MaterialPageRoute(
-                          builder: (context) => BottomBar(),
-                        ));
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (context) => BottomBar(),
+                          ),
+                        );
                       } else {
-                        //need to handle failed cases
+                        // Handle failed cases
+                        if (context.mounted) {
+                          showSnackbar("Google sign-in failed. Please try again.", context);
+                        }
                       }
                     },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       backgroundColor: Color.fromARGB(255, 255, 255, 255),
                       minimumSize: Size(double.infinity, 48),
                     ),
-                    child: Row(
+                    child: _isGoogleLoading
+                        ? CircularProgressIndicator(color: Colors.blue,strokeWidth: 2,)  // Show loading indicator
+                        : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -233,16 +298,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             color: const Color.fromARGB(255, 0, 0, 0),
                             fontSize: 18,
-                            fontWeight: FontWeight.w500
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
                     ),
                   ),
                 ),
-                
-               
-              ],
+
+        ],
             ),
           Spacer(),
           Row(

@@ -2,6 +2,7 @@
 
 import 'dart:io';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
@@ -9,6 +10,8 @@ import 'package:myapp/landingScreens/a_Home.dart';
 import 'package:myapp/profile/feedback_page.dart';
 import 'package:myapp/profile/selfView/self_about.dart';
 import 'package:myapp/profile/userView/user_view_profile.dart';
+
+import '../onBoarding/login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -360,11 +363,32 @@ class DeleteAccountPage extends StatelessWidget {
 
 
 class LogoutPage extends StatelessWidget {
+  const LogoutPage({super.key});
+
   @override
   Widget build(BuildContext context) {
+    _logoutAndRedirect(context);
     return Scaffold(
       appBar: AppBar(title: Text("Logout")),
-      body: Center(child: Text("Logout Page")),
+      body: Center(child: Text("Logging out... Please wait.")),
     );
+  }
+
+  Future<void> _logoutAndRedirect(BuildContext context) async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      await Future.delayed(Duration(seconds: 1));
+      if (context.mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => LoginScreen()),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Error logging out. Please try again.")),
+        );
+      }
+    }
   }
 }
