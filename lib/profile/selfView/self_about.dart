@@ -21,17 +21,28 @@ class _AboutScreenState extends State<AboutScreen> {
             children: [
               const Text(
                 'About me',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
-              IconButton(
-                icon: const Icon(Icons.edit, color: Colors.grey),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => EditAboutMe()),
-                  );
-                },
+              Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child: IconButton(
+                  icon: Icon(
+                    size: 18,
+                    Icons.edit_outlined,
+                    color: Colors.black,
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => EditAboutMe()),
+                    );
+                  },
+                ),
               ),
             ],
           ),
@@ -46,7 +57,7 @@ class _AboutScreenState extends State<AboutScreen> {
           const SizedBox(height: 10),
           Text(
             'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium...',
-            style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+            style: TextStyle(fontSize: 14, color: Color(0xff545454)),
           ),
           const SizedBox(height: 20),
           const Row(
@@ -69,19 +80,28 @@ class _AboutScreenState extends State<AboutScreen> {
             children: [
               const Text(
                 'Skills',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
-              IconButton(
-                icon: const Icon(Icons.edit, color: Colors.grey),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => EditSkill()),
-                  );
-
-
-                },
+               Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child: IconButton(
+                  icon: Icon(
+                    size: 18,
+                    Icons.edit_outlined,
+                    color: Colors.black,
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => EditSkill()),
+                    );
+                  },
+                ),
               ),
             ],
           ),
@@ -91,29 +111,38 @@ class _AboutScreenState extends State<AboutScreen> {
           _buildSkillLevel('Intermediate', ['Figma'], 0.5),
           const SizedBox(height: 10),
           _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.2),
-
-           Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
                 'Area of Interest',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
-              IconButton(
-                icon: const Icon(Icons.edit, color: Colors.grey),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => EditInterest()),
-                  );
-                },
+              Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child: IconButton(
+                  icon: Icon(
+                    size: 18,
+                    Icons.edit_outlined,
+                    color: Colors.black,
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => EditInterest()),
+                    );
+                  },
+                ),
               ),
             ],
           ),
-
           const SizedBox(height: 10),
-          _buildInterest( ['NodeJS', 'MongoDB']),
+          _buildInterest(['NodeJS', 'MongoDB']),
         ],
       ),
     );
@@ -143,8 +172,8 @@ class _AboutScreenState extends State<AboutScreen> {
                       borderRadius: BorderRadius.circular(
                           50), // Same border radius as Container
                     ),
-                    label: Text(skill),
-                    backgroundColor: const Color(0xffF2F2F2),
+                    label: Text(skill,style: TextStyle(fontSize: 14),),
+                    backgroundColor: const Color(0xffF8F8F8),
                   ))
               .toList(),
         ),
@@ -152,12 +181,10 @@ class _AboutScreenState extends State<AboutScreen> {
     );
   }
 
-   Widget _buildInterest( List<String> skills) {
+  Widget _buildInterest(List<String> skills) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-       
-      
         const SizedBox(height: 10),
         Wrap(
           spacing: 8.0,
@@ -169,7 +196,7 @@ class _AboutScreenState extends State<AboutScreen> {
                           50), // Same border radius as Container
                     ),
                     label: Text(skill),
-                    backgroundColor: const Color(0xffF2F2F2),
+                    backgroundColor: const Color(0xffF8F8F8),
                   ))
               .toList(),
         ),

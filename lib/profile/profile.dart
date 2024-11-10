@@ -52,15 +52,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           backgroundColor: Colors.white,
           elevation: 0,
-          title: const Text('Profile', style: TextStyle(color: Colors.black)),
+          //title: const Text('Profile', style: TextStyle(color: Colors.black)),
           actions: [
             Container(
-              height: 32,
-            margin: const EdgeInsets.fromLTRB(0, 0, 10, 5),
+             
+            margin: const EdgeInsets.fromLTRB(0,10, 15, 5),
             decoration: BoxDecoration(
            
               color: const Color(0xffFFE65B),
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(40),
             ),
             child: Row(
               children: [
@@ -77,28 +77,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
             Container(
-            margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+            margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
             decoration: BoxDecoration(
               color: const Color.fromRGBO(242, 242, 242, 1),
-              borderRadius: BorderRadius.circular(22),
+              
+              shape: BoxShape.circle,
+             
             ),
             child: IconButton(
               icon: const Icon(
                 Icons.share,
-                color: Colors.black, // Notification icon color
+                size: 20,
+                color: Colors.black, 
               ),
-              onPressed: () {}, // Placeholder for notification action
+              onPressed: () {}, 
             ),
           ),
            Container(
-            margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+            margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
             decoration: BoxDecoration(
               color: const Color.fromRGBO(242, 242, 242, 1),
-              borderRadius: BorderRadius.circular(22),
+            shape: BoxShape.circle
             ),
             child: IconButton(
               icon: const Icon(
-                Icons.settings,
+                size: 20,
+                Icons.settings_outlined,
                 color: Colors.black, //setings icon color
               ),
               onPressed: () => _showPopupMenu(context),
@@ -113,6 +117,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Container(
               child: Column(
                 children: [
+                  SizedBox(height: 25,),
                   Stack(
                     children: [
                       Center(
@@ -132,11 +137,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 onTap: _pickImage,
                                 child: CircleAvatar(
                                   radius: 15,
-                                  backgroundColor: Colors.blue,
+                                  backgroundColor: Color.fromRGBO(242, 242, 242, 1),
                                   child: Icon(
-                                    Icons.edit,
-                                    color: Colors.white,
-                                    size: 15,
+                                    Icons.edit_outlined,
+                                    
+                                    size: 18,
                                   ),
                                 ),
                               ),
@@ -191,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Text(
                         '152 connections | 04 teams',
                         style: TextStyle(
-                          color: Colors.blueAccent,
+                          color: Color(0xff3E8BFF),
                           fontSize: 14,
                         ),
                       ),
@@ -217,9 +222,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             TabBar(
               isScrollable: false,
-              labelColor: Colors.blue,
+              labelColor: Color(0xff0047AF),
               unselectedLabelColor: Colors.grey,
-              indicatorColor: Colors.blue,
+              indicatorColor: Color(0xff0F6FFF),
               tabs: [
                 Tab(text: 'About'),
                 Tab(text: 'Projects'),
