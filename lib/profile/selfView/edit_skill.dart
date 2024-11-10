@@ -11,6 +11,7 @@ class _EditSkillState extends State<EditSkill> {
   @override
   Widget build(BuildContext context) {
         return Scaffold(
+            backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text(
           'Profile',
@@ -49,6 +50,14 @@ class _EditSkillState extends State<EditSkill> {
         margin: EdgeInsets.all(12),
         padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
+            boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5), // Shadow color
+              spreadRadius: 1, // How much the shadow spreads
+              blurRadius: 5, // How blurry the shadow is
+              offset: Offset(0, 3), // Shadow position (x, y)
+            ),
+          ],
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
         ),
@@ -60,21 +69,22 @@ class _EditSkillState extends State<EditSkill> {
             const SizedBox(height: 16),
             const Text(
               'I am Expert in',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
             ),
             const SizedBox(height: 4),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                
-                TextField(
-                  decoration: InputDecoration(
-                    hintText: 'Mern stack, Figma, DaVinci, etc',
-                    hintStyle: TextStyle(color: Color(0xffBDBDBD)),
-                    border: OutlineInputBorder(),
+            Container(
+              height: 39,
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: 'Mern stack, Figma, DaVinci, etc',
+                  hintStyle: TextStyle(color: Color(0xffBDBDBD)),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color:Color(0xffBDBDBD) ),
+                  borderRadius: BorderRadius.circular(15)
+                            
                   ),
                 ),
-              ],
+              ),
             ),
             ListTile(
               leading: Icon(Icons.error_outline, color: Colors.red),
@@ -82,22 +92,23 @@ class _EditSkillState extends State<EditSkill> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Location',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              'Intermediate in',
+              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
             ),
             const SizedBox(height: 4),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                
-                TextField(
-                  decoration: InputDecoration(
-                    hintText: 'Mern stack, Figma, DaVinci, etc',
-                    hintStyle: TextStyle(color: Color(0xffBDBDBD)),
-                    border: OutlineInputBorder(),
+            Container(
+              height: 39,
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: 'Mern stack, Figma, DaVinci, etc',
+                  hintStyle: TextStyle(color: Color(0xffBDBDBD)),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color:Color(0xffBDBDBD) ),
+                  borderRadius: BorderRadius.circular(15)
+                            
                   ),
                 ),
-              ],
+              ),
             ),
             ListTile(
               leading: Icon(Icons.error_outline, color: Colors.red),
@@ -105,27 +116,24 @@ class _EditSkillState extends State<EditSkill> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Socials',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              'Just Started Learning',
+              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
             ),
             const SizedBox(height: 4),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                
-                TextField(
-                  decoration: InputDecoration(
-                    hintText: 'Mern stack, Figma, DaVinci, etc',
-                    hintStyle: TextStyle(color: Color(0xffBDBDBD)),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(color:Color(0xffBDBDBD) ),
-                      borderRadius: BorderRadius.circular(15)
-
-                    ),
-                    
+            Container(
+              height: 39,
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: 'Mern stack, Figma, DaVinci, etc',
+                  hintStyle: TextStyle(color: Color(0xffBDBDBD)),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color:Color(0xffBDBDBD) ),
+                    borderRadius: BorderRadius.circular(15)
+              
                   ),
+                  
                 ),
-              ],
+              ),
             ),
             Row(
               children: [
@@ -148,17 +156,22 @@ class _EditSkillState extends State<EditSkill> {
               ],
             ),
             const SizedBox(height: 24),
-            Row(
+              Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 SizedBox(
-                  width: 100,
+                  width: 115,
+                  height: 36,
                   child: ElevatedButton(
                     onPressed: () {},
-                    child: const Text('Save',style: TextStyle(color: Colors.white),),
+                    child: Text(
+                      'Save',
+                      style: TextStyle(color: Colors.white),
+                    ),
                     style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
                       backgroundColor: Color(0xff1070FF),
-                      padding: EdgeInsets.symmetric(vertical: 16),
                     ),
                   ),
                 ),
