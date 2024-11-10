@@ -287,8 +287,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                   
                         SvgPicture.asset(
-                          "google_logo.svg",
+                          "assets/google_logo.svg",
+                          height: 24,
+                          width: 24,
+                          
                         ),
                         SizedBox(
                           width: 8,

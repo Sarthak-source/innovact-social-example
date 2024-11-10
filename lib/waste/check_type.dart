@@ -13,9 +13,9 @@ class InterestCheckScreen extends StatefulWidget {
 class _InterestCheckScreenState extends State<InterestCheckScreen> {
   int selectedIndex = -1;
   final List<Map<String, dynamic>> profileOptions = [
-    {"svgPath": 'google_logo.svg',"smiley": "😂", "text": "I'm a student"},
-    {"svgPath": 'smiley1.svg', "smiley": "😂","text": "I'm an entrepreneur"},
-    {"svgPath": 'assets/svg/mentor_icon.svg', "smiley": "😂","text": "I can be a mentor"},
+    {"svgPath": "assets/smiley3.png", "text": "I'm a student"},
+    {"svgPath": 'assets/smiley1.png', "text": "I'm an entrepreneur"},
+    {"svgPath": 'assets/smiley2.png', "text": "I can be a mentor"},
   ];
 
   void selectProfileType(int index) {
@@ -41,7 +41,7 @@ class _InterestCheckScreenState extends State<InterestCheckScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            ProgressIndicatorWidget(currentStep: 2),
+            ProgressIndicatorWidget(currentStep: 0),
             SizedBox(height: 40),
             // Profile options
             Expanded(
@@ -70,21 +70,13 @@ class _InterestCheckScreenState extends State<InterestCheckScreen> {
                         ],
                       ),
                       child: ListTile(
-                        leading: SvgPicture.asset(
+                        leading: Image.asset(
                           profileOptions[index]["svgPath"],
-                          color: isSelected ? Colors.white : Colors.black,
                           height: 40.0,
                           width: 40.0,
                         ),
                         title: Row(
                           children: [
-                              Text(
-                              profileOptions[index]["smiley"],
-                              style: TextStyle(
-                                color: isSelected ? Colors.white : Colors.black,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
                             Text(
                               profileOptions[index]["text"],
                               style: TextStyle(
@@ -107,7 +99,6 @@ class _InterestCheckScreenState extends State<InterestCheckScreen> {
                 onPressed: () async {
                   // Add your desired action here for when the button is pressed.
                   // For example, you could navigate to a new screen.
-                 
                 },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
@@ -170,7 +161,6 @@ class ProfileOption extends StatelessWidget {
                 color: isSelected ? Colors.blue : Colors.grey,
               ),
               const SizedBox(width: 8),
-              Text(smiley),
               Text(
                 label,
                 style: TextStyle(
