@@ -264,7 +264,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (user != null) {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
-                            builder: (context) => BottomBar(),
+                            builder: (context) => BottomBar(index: 0,),
                           ),
                         );
                       } else {
