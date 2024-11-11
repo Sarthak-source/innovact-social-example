@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/utils/snackbar.dart';
 
@@ -16,10 +17,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
       TextEditingController();
-
+final FocusNode _focusNode = FocusNode();
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   bool _isButtonEnabled = false;
+  
+  
 
   @override
   void initState() {
@@ -27,6 +30,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     _emailController.addListener(_checkFieldsFilled);
     _passwordController.addListener(_checkFieldsFilled);
     _confirmPasswordController.addListener(_checkFieldsFilled);
+     super.initState();
+    _focusNode.addListener(() {
+      setState(() {});
+    });
+  
   }
 
   void _checkFieldsFilled() {
@@ -103,9 +111,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         title: Text("Create your account",style: TextStyle(fontSize: 18,fontWeight: FontWeight.w600),),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+  icon: SvgPicture.asset(
+    'assets/back_icon.svg',  // Replace with your SVG path
+    
+  ),
+  onPressed: () => Navigator.pop(context),
+),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),

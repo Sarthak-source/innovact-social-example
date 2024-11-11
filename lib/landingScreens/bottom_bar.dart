@@ -26,7 +26,7 @@ class BottomBar extends StatefulWidget {
 
 class _BottomBarState extends State<BottomBar> {
   // Tracks the currently selected index of the bottom navigation bar
-  int _selectedIndex = 4;
+  int _selectedIndex = 0;
 
   // List of widgets to display based on the selected index
   static final List<Widget> _widgetOptions = <Widget>[

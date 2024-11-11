@@ -2,6 +2,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/interest_selection.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
@@ -29,9 +30,12 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
         title: Container(child: Text("Tell us more about you",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),)),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+  icon: SvgPicture.asset(
+    'assets/back_icon.svg',  // Replace with your SVG path
+ 
+  ),
+  onPressed: () => Navigator.pop(context),
+),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),

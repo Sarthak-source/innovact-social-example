@@ -44,12 +44,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         appBar: AppBar(
           
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              // Navigate back to the previous page
-              Navigator.pop(context);
-            },
-          ),
+  icon: SvgPicture.asset(
+    'assets/back_icon.svg',  // Replace with your SVG path
+   
+  ),
+  onPressed: () => Navigator.pop(context),
+),
           backgroundColor: Colors.white,
           elevation: 0,
           //title: const Text('Profile', style: TextStyle(color: Colors.black)),

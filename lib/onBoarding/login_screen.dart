@@ -83,9 +83,13 @@ class _LoginScreenState extends State<LoginScreen> {
         title: Text("Log in", style: TextStyle(fontSize: 18,fontWeight: FontWeight.w600),),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+  icon: SvgPicture.asset(
+    'assets/back_icon.svg',  // Replace with your SVG path
+    width: 24,  // Set desired width
+    height: 24, // Set desired height
+  ),
+  onPressed: () => Navigator.pop(context),
+),
       ),
       body: Container(
         margin: EdgeInsets.all(18),
