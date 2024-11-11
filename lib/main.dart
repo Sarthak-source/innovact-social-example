@@ -70,7 +70,7 @@ class AuthenticationWrapper extends StatelessWidget {
                     userSnapshot.data?.get('isProfileCompleted') ?? false;
                 return isProfileCompleted
                     ? BottomBar(
-                        index: 2,
+                        index: 0,
                       )
                     : ProfileTypeScreen(uid: snapshot.data!.uid);
               } else {

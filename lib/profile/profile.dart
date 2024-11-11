@@ -66,7 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 IconButton(
                   icon: SvgPicture.asset(
-                        "profile_coin.svg",
+                        "assets/coin.svg",
                       ),
                   onPressed: () {}, // Placeholder for notification action
                 ),
@@ -127,7 +127,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               radius: 50,
                               backgroundImage: _image != null
                                   ? FileImage(File(_image!.path))
-                                  : AssetImage('smiley.png')
+                                  : AssetImage('assets/smiley1.png')
                                       as ImageProvider,
                             ),
                             Positioned(
