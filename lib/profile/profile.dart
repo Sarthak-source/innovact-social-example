@@ -175,12 +175,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  const Text(
-                    'Rahul Kumar',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const Text(
+                        'Rahul Kumar',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(width: 5,),
+                      CircleAvatar(
+                                  radius: 15,
+                                  backgroundColor: Color.fromRGBO(242, 242, 242, 1),
+                                  child: Icon(
+                                    Icons.edit_outlined,
+                                    
+                                    size: 18,
+                                  ),
+                                ),
+                    ],
                   ),
                   const Text(
                     'Entrepreneur',

@@ -26,7 +26,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Container(child: Text("Tell us more about you")),
+        title: Container(child: Text("Tell us more about you",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),)),
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -41,18 +41,31 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
           children: [
            ProgressIndicatorWidget(currentStep: 2),
             SizedBox(height: 20),
-             Text('Institute name'),
+             Text('Institute name',style: TextStyle(color: Color(0xff5A5961)),),
             TextField(
               controller: instituteController,
               decoration: InputDecoration(
                 hintText: "Institute name",
-                border: OutlineInputBorder(),
+                 hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
+                border: OutlineInputBorder(
+                  
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey, width: 1),
+                ),
               ),
             ),
             SizedBox(height: 20),
-             Text('Select your degree'),
+             Text('Select your degree',style: TextStyle(color: Color(0xff5A5961))),
 
             DropdownButtonFormField<String>(
+              dropdownColor: Colors.white,
               value: selectedDegree,
               items: [
                 DropdownMenuItem(
@@ -72,15 +85,35 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               },
               decoration: InputDecoration(
                 hintText: "Select your degree",
+                 hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
                 border: OutlineInputBorder(),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey, width: 1),
+                ),
               ),
             ),
             SizedBox(height: 20),
-             Text('Year of graduation'),
+             Text('Year of graduation',style: TextStyle(color: Color(0xff5A5961))),
             TextField(
               decoration: InputDecoration(
                 hintText: "Year of graduation",
+                 hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
                 border: OutlineInputBorder(),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey, width: 1),
+                ),
               ),
               keyboardType: TextInputType.number,
               onChanged: (value) {
@@ -90,12 +123,22 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               },
             ),
             SizedBox(height: 20),
-            Text('Where are you from'),
+            Text('Where are you from',style: TextStyle(color: Color(0xff5A5961))),
             TextField(
               controller: locationController,
               decoration: InputDecoration(
                 hintText: "Where are you from",
+                 hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
                 border: OutlineInputBorder(),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey, width: 1),
+                ),
               ),
             ),
            Spacer(),

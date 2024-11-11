@@ -34,12 +34,12 @@ class _BottomBarState extends State<BottomBar> {
     ProfileScreen(),
      // Profile screen widget
     //LoginScreen(),
-    InterestCheckScreen(),
+   
     //Trial9()
-    CreateAccountScreen()
+    CreateAccountScreen(),
     // // Login screen widget
    //UserViewProfile()
-   // ConfirmationScreen(), // Confirmation screen widget
+    ConfirmationScreen(), // Confirmation screen widget
   ];
 
   // Method to update the selected index on item tap

@@ -50,7 +50,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Enter basic details"),
+        title: Text("Enter basic details",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -64,12 +64,16 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
           children: [
             ProgressIndicatorWidget(currentStep: 1),
             SizedBox(height: 20),
-            Text('First Name'),
+            Text('First Name',style: TextStyle(color: Color(0xff5A5961)),),
             TextField(
               controller: firstNameController,
               focusNode: _focusNode,
               decoration: InputDecoration(
                  hintText: "First Name",
+                 hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
                 border: OutlineInputBorder(),
                 filled: true,
                 fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
@@ -84,12 +88,16 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             
             ),
             SizedBox(height: 20),
-             Text('Last Name'),
+             Text('Last Name',style: TextStyle(color: Color(0xff5A5961)),),
             TextField(
               controller: lastNameController,
               focusNode: _focusNode1,
               decoration: InputDecoration(
                  hintText: "Last Name",
+                 hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
                 border: OutlineInputBorder(),
                 filled: true,
                 fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
@@ -97,14 +105,14 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 2),
+                  borderSide: BorderSide(color: Colors.grey, width: 1),
                 ),
                 counterText: '', // Hide default counter
               ),
         
             ),
             SizedBox(height: 20),
-             Text('Bio'),
+             Text('Bio',style: TextStyle(color: Color(0xff5A5961)),),
 
             Stack(// TextField(
               //   controller: _controller,
@@ -122,14 +130,19 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               focusNode: _focusNode2,
               decoration: InputDecoration(
                  hintText: "Tell people about yourself",
+                 hintStyle: TextStyle(
+                          color: Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
                 border: OutlineInputBorder(),
+                
                 filled: true,
                 fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 2),
+                  borderSide: BorderSide(color: Colors.grey, width: 1),
                 ),
                 counterText: '', // Hide default counter
               ),

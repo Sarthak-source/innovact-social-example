@@ -32,7 +32,7 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Select your profile type"),
+        title: Text("Select your profile type",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),

@@ -107,158 +107,156 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: ListView(children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            children: [
-              SizedBox(height: 20),
-              Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Email address ",
-                      style:
-                          TextStyle(color: const Color(0xff5A5961)),
-                    ),
-                    TextField(
-                      controller: _emailController,
-                      decoration: InputDecoration(
-                        focusedBorder: OutlineInputBorder(
-                          borderSide:
-                              BorderSide(color: Color(0xff1070FF), width: 2),
-                        ),
-                        hintText: "Enter email address",
-                        hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8)),
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Text(
-                      "Password ",
-                      style:
-                          TextStyle(color: const Color(0xff5A5961)),
-                    ),
-                    TextField(
-                      controller: _passwordController,
-                      obscureText: !_isPasswordVisible,
-                      decoration: InputDecoration(
-                        focusedBorder: OutlineInputBorder(
-                          borderSide:
-                              BorderSide(color: Color(0xff1070FF), width: 2),
-                        ),
-                        hintText: "Enter your password",
-                        hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8)),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _isPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                          ),
-                          onPressed: _togglePasswordVisibility,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Text(
-                      "Confirm Password ",
-                      style:
-                          TextStyle(color: const Color(0xff5A5961)),
-                    ),
-                    TextField(
-                      controller: _confirmPasswordController,
-                      obscureText: !_isConfirmPasswordVisible,
-                      decoration: InputDecoration(
-                        focusedBorder: OutlineInputBorder(
-                          borderSide:
-                              BorderSide(color: Color(0xff1070FF), width: 2),
-                        ),
-                        hintText: "Confirm your password",
-                        hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8)),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _isConfirmPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                          ),
-                          onPressed: _toggleConfirmPasswordVisibility,
-                        ),
-                      ),
-                    ),
-                  ]),
-              SizedBox(height: 30),
-              ElevatedButton(
-                onPressed: _isButtonEnabled
-                    ? () async {
-                        if (!_isEmailValid(_emailController.text)) {
-                          showSnackbar(
-                              "Please enter a valid email address", context);
-                          return;
-                        }
-                        if (!_isPasswordValid(_passwordController.text)) {
-                          showSnackbar(
-                              "Password must be at least 6 characters long",
-                              context);
-                          return;
-                        }
-
-                        if (!_isPasswordMatching()) {
-                          showSnackbar("Passwords do not match", context);
-                          return;
-                        }
-                        User? user = await createAccountWithEmail(
-                            _emailController.text, _passwordController.text);
-                        if (user == null) {
-                          showSnackbar(
-                              "Something went wrong, Please try again!",
-                              context);
-                        } else {
-                          final uid = user.uid;
-                          await FirebaseFirestore.instance
-                              .collection('users')
-                              .doc(uid)
-                              .set({
-                            'email': user.email,
-                            'uid': uid,
-                            'isProfileCompleted': false
-                          });
-                          _showCustomDialog();
-                        }
-                      }
-                    : null,
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: Column(
+          children: [
+            SizedBox(height: 20),
+            Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Email address ",
+                    style:
+                        TextStyle(color: const Color(0xff5A5961)),
                   ),
-                  minimumSize: Size(double.infinity, 48),
-                  backgroundColor:
-                      _isButtonEnabled ? Color(0xff1070FF) : Color(0xff9C9C9C),
+                  TextField(
+                    controller: _emailController,
+                    decoration: InputDecoration(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide:
+                            BorderSide(color: Color(0xff1070FF), width: 2),
+                      ),
+                      hintText: "Enter email address",
+                      hintStyle: TextStyle(
+                        color: Color(0xff93919E), // Change hint text color here
+                        fontSize: 16, // Optionally change the font size
+                      ),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    "Password ",
+                    style:
+                        TextStyle(color: const Color(0xff5A5961)),
+                  ),
+                  TextField(
+                    controller: _passwordController,
+                    obscureText: !_isPasswordVisible,
+                    decoration: InputDecoration(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide:
+                            BorderSide(color: Color(0xff1070FF), width: 2),
+                      ),
+                      hintText: "Enter your password",
+                      hintStyle: TextStyle(
+                        color: Color(0xff93919E), // Change hint text color here
+                        fontSize: 16, // Optionally change the font size
+                      ),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isPasswordVisible
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: _togglePasswordVisibility,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    "Confirm Password ",
+                    style:
+                        TextStyle(color: const Color(0xff5A5961)),
+                  ),
+                  TextField(
+                    controller: _confirmPasswordController,
+                    obscureText: !_isConfirmPasswordVisible,
+                    decoration: InputDecoration(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide:
+                            BorderSide(color: Color(0xff1070FF), width: 2),
+                      ),
+                      hintText: "Confirm your password",
+                      hintStyle: TextStyle(
+                        color: Color(0xff93919E), // Change hint text color here
+                        fontSize: 16, // Optionally change the font size
+                      ),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isConfirmPasswordVisible
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: _toggleConfirmPasswordVisibility,
+                      ),
+                    ),
+                  ),
+                ]),
+            SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: _isButtonEnabled
+                  ? () async {
+                      if (!_isEmailValid(_emailController.text)) {
+                        showSnackbar(
+                            "Please enter a valid email address", context);
+                        return;
+                      }
+                      if (!_isPasswordValid(_passwordController.text)) {
+                        showSnackbar(
+                            "Password must be at least 6 characters long",
+                            context);
+                        return;
+                      }
+      
+                      if (!_isPasswordMatching()) {
+                        showSnackbar("Passwords do not match", context);
+                        return;
+                      }
+                      User? user = await createAccountWithEmail(
+                          _emailController.text, _passwordController.text);
+                      if (user == null) {
+                        showSnackbar(
+                            "Something went wrong, Please try again!",
+                            context);
+                      } else {
+                        final uid = user.uid;
+                        await FirebaseFirestore.instance
+                            .collection('users')
+                            .doc(uid)
+                            .set({
+                          'email': user.email,
+                          'uid': uid,
+                          'isProfileCompleted': false
+                        });
+                        _showCustomDialog();
+                      }
+                    }
+                  : null,
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text(
-                  "Continue",
-                  style: TextStyle(color: Colors.white),
-                ),
+                minimumSize: Size(double.infinity, 48),
+                backgroundColor:
+                    _isButtonEnabled ? Color(0xff1070FF) : Color(0xff9C9C9C),
               ),
-              SizedBox(height: 100),
-            ],
-          ),
+              child: Text(
+                "Continue",
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+            SizedBox(height: 100),
+          ],
         ),
-      ]),
+      ),
       bottomNavigationBar: BottomAppBar(
         color: Colors.white,
         child: Container(

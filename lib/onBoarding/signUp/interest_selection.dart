@@ -16,7 +16,7 @@ class InterestSelectionScreen extends StatefulWidget {
 class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
   List<String> interests = [
     "IOS developer", "Backend engineer", "Designer", "Legal head",
-    "Marketer", "MongoDB"," developer", "Backend engineer", 
+    "Marketer", "MongoDB"," developer", "Backend ", 
   ];
   List<String> selectedInterests = [];
 
@@ -36,7 +36,8 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
          backgroundColor: Colors.white,
-        title: Text("Choose your area of interest"),
+        title: Text("Choose your area of interest",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
+        centerTitle: true,
         leading: IconButton(
           
           icon: Icon(Icons.arrow_back),
@@ -47,10 +48,13 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
            mainAxisAlignment: MainAxisAlignment.start,
+           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 20),
+            
             Row(
-            //  mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ProgressIndicatorWidget(currentStep: 4),
               ],
@@ -75,18 +79,17 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                   showCheckmark: false,
                   label: Text(interest),
                   selected: isSelected,
-                 
+              
                   onSelected: (selected) => toggleInterest(interest),
                   selectedColor: Color(0xffE3EEFF),
-                  backgroundColor: Colors.grey.shade200,
+                  backgroundColor: Color(0xffF8F8F8),
                   labelStyle: TextStyle(
-                    color: isSelected ? Color(0xff1070FF) : Colors.black,
+                    color: isSelected ? Color(0xff1070FF) : Color(0xff474747),fontSize: 12
                   ),
                    side: BorderSide(
                     color: isSelected
                         ? Color(0xff1070FF)
-                        : Colors
-                            .transparent, // Blue border when selected, transparent when not
+                        : Color(0xff594242), // Blue border when selected, transparent when not
                     width: 1, // Border width
                   ),
                 );
