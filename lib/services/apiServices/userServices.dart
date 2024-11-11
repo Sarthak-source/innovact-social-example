@@ -10,7 +10,7 @@ import '../httpErrorHandler.dart';
 
 class UserServices{
 
-    Future<http.Response> updateUser(Map<String, dynamic> userData) async {
+    static Future<http.Response> updateUser(Map<String, dynamic> userData) async {
       final url = Uri.parse('$baseUrl/users'); // Replace endpoint as needed
       String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
       final response = await http.put(
@@ -22,5 +22,17 @@ class UserServices{
         body: jsonEncode(userData),
       );
        return response;
+    }
+    static Future<http.Response> fetchCurrentUser() async {
+      final url = Uri.parse('$baseUrl/users'); // Adjust endpoint as needed
+      String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
+      final response = await http.get(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "$firebaseToken", // Include the token in the Authorization header
+        },
+      );
+      return response;
     }
 }

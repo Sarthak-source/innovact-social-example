@@ -1,13 +1,18 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
 import '../../landingScreens/bottom_bar.dart';
+import '../../services/apiServices/userServices.dart';
+import '../../services/httpErrorHandler.dart';
+import '../../utils/nextScreen.dart';
+import '../../utils/snackbar.dart';
 
 class InterestSelectionScreen extends StatefulWidget {
-  const InterestSelectionScreen({super.key, required this.uid});
-  final String uid;
+  const InterestSelectionScreen({super.key});
+
 
   @override
   _InterestSelectionScreenState createState() => _InterestSelectionScreenState();
@@ -96,15 +101,14 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
             ElevatedButton(
               onPressed: selectedInterests.length >= 3
                   ? () async {
-                      await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                        'interests': selectedInterests,
-                        'isProfileCompleted':true
-                      });
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => BottomBar(index: 4,)),
-                      );
-                    }
+                      // await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                      //   'interests': selectedInterests,
+                      //   'isProfileCompleted':true
+                      // });
+                    nextScreen(
+                      context: context, userData: {}, nextScreen: BottomBar(index: 4,), message: 'profile completed successfully',
+                    );
+              }
                   : null,
               style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

@@ -64,32 +64,33 @@ class AuthenticationWrapper extends StatelessWidget {
           ));
         }
         if (snapshot.hasData) {
-          return FutureBuilder<DocumentSnapshot>(
-            future: FirebaseFirestore.instance
-                .collection("users")
-                .doc(snapshot.data!.uid)
-                .get(),
-            builder: (context, userSnapshot) {
-              if (userSnapshot.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator());
-              }
-              User? user = snapshot.data;
-              if (user == null) {
-                return WelcomeScreen();
-              }
-              if (user.emailVerified) {
-                bool isProfileCompleted =
-                    userSnapshot.data?.get('isProfileCompleted') ?? false;
-                return isProfileCompleted
-                    ? BottomBar(
-                        index: 0,
-                      )
-                    : ProfileTypeScreen(uid: snapshot.data!.uid);
-              } else {
-                return LoginScreen();
-              }
-            },
-          );
+          // return FutureBuilder<DocumentSnapshot>(
+          //   future: FirebaseFirestore.instance
+          //       .collection("users")
+          //       .doc(snapshot.data!.uid)
+          //       .get(),
+          //   builder: (context, userSnapshot) {
+          //     if (userSnapshot.connectionState == ConnectionState.waiting) {
+          //       return Center(child: CircularProgressIndicator());
+          //     }
+          //     User? user = snapshot.data;
+          //     if (user == null) {
+          //       return WelcomeScreen();
+          //     }
+          //     if (user.emailVerified) {
+          //       bool isProfileCompleted =
+          //           userSnapshot.data?.get('isProfileCompleted') ?? false;
+          //       return isProfileCompleted
+          //           ? BottomBar(
+          //               index: 0,
+          //             )
+          //           : ProfileTypeScreen(uid: snapshot.data!.uid);
+          //     } else {
+          //       return LoginScreen();
+          //     }
+          //   },
+          // );
+          return WelcomeScreen();
         } else {
           return WelcomeScreen();
         }

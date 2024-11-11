@@ -168,7 +168,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     });
                     return;
                   }
-
                   if (!user.emailVerified) {
                     if (context.mounted) {
                       showSnackbar("Please verify your email before logging in.", context);
@@ -178,20 +177,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     });
                     return;
                   }
-
-                  DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
-                      .collection("users")
-                      .doc(user.uid)
-                      .get();
-
-                  bool isProfileCompleted = userSnapshot.data() != null
-                      ? userSnapshot.get('isProfileCompleted') ?? false
-                      : false;
-
                   if (context.mounted) {
                     Navigator.of(context).pushReplacement(
                       MaterialPageRoute(
-                        builder: (context) => isProfileCompleted
+                        builder: (context) => false
                             ? BottomBar(index: 0)
                             : ProfileTypeScreen(uid: user.uid),
                       ),
