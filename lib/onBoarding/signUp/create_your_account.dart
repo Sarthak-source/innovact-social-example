@@ -18,6 +18,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final TextEditingController _confirmPasswordController =
       TextEditingController();
 final FocusNode _focusNode = FocusNode();
+final FocusNode _focusNode1 = FocusNode();
+final FocusNode _focusNode2 = FocusNode();
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   bool _isButtonEnabled = false;
@@ -32,6 +34,9 @@ final FocusNode _focusNode = FocusNode();
     _confirmPasswordController.addListener(_checkFieldsFilled);
      super.initState();
     _focusNode.addListener(() {
+      setState(() {});
+    });
+     _focusNode1.addListener(() {
       setState(() {});
     });
   
@@ -104,6 +109,9 @@ final FocusNode _focusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
+     bool isFocused = _focusNode.hasFocus;
+      bool isFocused1 = _focusNode1.hasFocus;
+        bool isFocused2 = _focusNode2.hasFocus;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -134,8 +142,11 @@ final FocusNode _focusNode = FocusNode();
                   ),
                   TextField(
                     controller: _emailController,
+                    focusNode: _focusNode,
+                 
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
+                         borderRadius: BorderRadius.circular(8),
                         borderSide:
                             BorderSide(color: Color(0xff1070FF), width: 2),
                       ),
@@ -144,6 +155,8 @@ final FocusNode _focusNode = FocusNode();
                         color: Color(0xff93919E), // Change hint text color here
                         fontSize: 16, // Optionally change the font size
                       ),
+                      filled: true,
+                      fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8)),
                     ),
@@ -157,8 +170,10 @@ final FocusNode _focusNode = FocusNode();
                   TextField(
                     controller: _passwordController,
                     obscureText: !_isPasswordVisible,
+                    focusNode: _focusNode1,
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
+                         borderRadius: BorderRadius.circular(8),
                         borderSide:
                             BorderSide(color: Color(0xff1070FF), width: 2),
                       ),
@@ -167,6 +182,8 @@ final FocusNode _focusNode = FocusNode();
                         color: Color(0xff93919E), // Change hint text color here
                         fontSize: 16, // Optionally change the font size
                       ),
+                        filled: true,
+                      fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8)),
                       suffixIcon: IconButton(
@@ -188,16 +205,20 @@ final FocusNode _focusNode = FocusNode();
                   TextField(
                     controller: _confirmPasswordController,
                     obscureText: !_isConfirmPasswordVisible,
+                    focusNode: _focusNode2,
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
                         borderSide:
-                            BorderSide(color: Color(0xff1070FF), width: 2),
+                            BorderSide(color: Color(0xff1070FF), width: 2,),
                       ),
                       hintText: "Confirm your password",
                       hintStyle: TextStyle(
                         color: Color(0xff93919E), // Change hint text color here
                         fontSize: 16, // Optionally change the font size
                       ),
+                            filled: true,
+                      fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8)),
                       suffixIcon: IconButton(

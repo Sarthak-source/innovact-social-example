@@ -102,7 +102,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
             ),
             
-           
+           Spacer(),
             Container(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
               child: ElevatedButton(
