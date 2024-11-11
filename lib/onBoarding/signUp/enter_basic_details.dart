@@ -86,6 +86,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
                 enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: Colors.grey, width: 1),
                 ),
                 counterText: '', // Hide default counter
@@ -103,13 +104,15 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                           color: Color(0xff93919E), // Change hint text color here
                           fontSize: 16, // Optionally change the font size
                         ),
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 filled: true,
                 fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 1,),
                 ),
                 enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: Colors.grey, width: 1),
                 ),
                 counterText: '', // Hide default counter
@@ -139,14 +142,16 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                           color: Color(0xff93919E), // Change hint text color here
                           fontSize: 16, // Optionally change the font size
                         ),
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 
                 filled: true,
                 fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
                 enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: Colors.grey, width: 1),
                 ),
                 counterText: '', // Hide default counter

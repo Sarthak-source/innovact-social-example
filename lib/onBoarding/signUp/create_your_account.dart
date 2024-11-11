@@ -34,7 +34,10 @@ final FocusNode _focusNode2 = FocusNode();
     _confirmPasswordController.addListener(_checkFieldsFilled);
      super.initState();
     _focusNode.addListener(() {
-      setState(() {});
+      setState(() {
+
+        
+      });
     });
      _focusNode1.addListener(() {
       setState(() {});
@@ -148,7 +151,7 @@ final FocusNode _focusNode2 = FocusNode();
                       focusedBorder: OutlineInputBorder(
                          borderRadius: BorderRadius.circular(8),
                         borderSide:
-                            BorderSide(color: Color(0xff1070FF), width: 2),
+                            BorderSide(color: Color(0xff1070FF), width: 1),
                       ),
                       hintText: "Enter email address",
                       hintStyle: TextStyle(
@@ -175,7 +178,7 @@ final FocusNode _focusNode2 = FocusNode();
                       focusedBorder: OutlineInputBorder(
                          borderRadius: BorderRadius.circular(8),
                         borderSide:
-                            BorderSide(color: Color(0xff1070FF), width: 2),
+                            BorderSide(color: Color(0xff1070FF), width: 1),
                       ),
                       hintText: "Enter your password",
                       hintStyle: TextStyle(
@@ -210,7 +213,7 @@ final FocusNode _focusNode2 = FocusNode();
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide:
-                            BorderSide(color: Color(0xff1070FF), width: 2,),
+                            BorderSide(color: Color(0xff1070FF), width: 1,),
                       ),
                       hintText: "Confirm your password",
                       hintStyle: TextStyle(
