@@ -100,11 +100,11 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
             Container(
               child: ElevatedButton(
                 onPressed: () async {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //       builder: (context) => BasicDetailsScreen( )),
-                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => BasicDetailsScreen( )),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(

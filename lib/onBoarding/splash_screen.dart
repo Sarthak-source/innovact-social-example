@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
@@ -24,8 +25,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-      
-            Text(
+                Text(
                   "Inovact",
                   style: TextStyle(
                     fontSize: 32,
@@ -43,17 +43,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
               ],
             ),
-           SizedBox(height: 40),
+            SizedBox(height: 40),
             Center(
-      
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(
-                    8.0), // Rounded corners for the image
+                borderRadius:
+                    BorderRadius.circular(8.0), // Rounded corners for the image
                 child:
-                    Image.asset('assets/splash_image.png'),
-                     // Project image
+                     Image.asset('assets/splash_image.png'),
+                //     SvgPicture.asset(
+                //   'assets/splash.svg', // Replace with your SVG path
+                // ),
+                // Project image
               ),
-              
             ),
             //     //   Positioned(
             //     //     top: 20,
@@ -89,7 +90,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 color: Colors.black,
               ),
             ),
-      
+
             Container(
               margin: EdgeInsets.all(12),
               child: Text(
@@ -101,9 +102,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
               ),
             ),
-          SizedBox(
-            height: 15,
-          ),
+            SizedBox(
+              height: 15,
+            ),
             Container(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
               child: ElevatedButton(
@@ -126,7 +127,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
               ),
             ),
-         
+
             SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -145,7 +146,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     Navigator.push(
                       context,
                       // MaterialPageRoute(builder: (context) => LoginScreen()),
-                       MaterialPageRoute(builder: (context) => LoginScreen()),
+                      MaterialPageRoute(builder: (context) => LoginScreen()),
                     );
                   },
                   child: Text(

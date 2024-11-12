@@ -282,14 +282,14 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 //   'degree': selectedDegree,
                 //   'graduationYear': graduationYear
                 // });
-                nextScreen(
-                  context: context, userData: {}, nextScreen: InterestSelectionScreen(), message: 'more info updated successfully',
-                );
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //       builder: (context) => InterestSelectionScreen(uid:"")),
+                // nextScreen(
+                //   context: context, userData: {}, nextScreen: InterestSelectionScreen(), message: 'more info updated successfully',
                 // );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => InterestSelectionScreen()),
+                );
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(

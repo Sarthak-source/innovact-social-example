@@ -98,7 +98,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                     color: isSelected
                         ? Color(0xff1070FF)
                         : Color(0xff594242), // Blue border when selected, transparent when not
-                    width: 1, // Border width
+                    width: 0.6, // Border width
                   ),
                 );
               }).toList(),
@@ -112,8 +112,13 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                       //   'isProfileCompleted':true
                       // });
                     nextScreen(
-                      context: context, userData: {}, nextScreen: BottomBar(index: 4,), message: 'profile completed successfully',
+                      context: context, userData: {}, nextScreen: BottomBar(index: 0,), message: 'profile completed successfully',
                     );
+                    Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => BottomBar(index: 0,)),
+                );
               }
                   : null,
               style: ElevatedButton.styleFrom(

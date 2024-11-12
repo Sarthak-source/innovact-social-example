@@ -36,6 +36,7 @@ bool hasText1 = false;
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   bool _isButtonEnabled = false;
+  // ignore: unused_field
   bool _isLoading = false;
 
 

@@ -32,8 +32,8 @@ class _BottomBarState extends State<BottomBar> {
   // List of widgets to display based on the selected index
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-   // WelcomeScreen(), 
-   ComingSoon(),
+    WelcomeScreen(), 
+  // ComingSoon(),
     ComingSoon(),
     ComingSoon(),
     ComingSoon()// Home screen widget
