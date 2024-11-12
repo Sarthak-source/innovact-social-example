@@ -280,12 +280,6 @@ class _LoginScreenState extends State<LoginScreen> {
                    
                         SvgPicture.asset(
                           "assets/google_logo.svg",
-<<<<<<< HEAD
-                          height: 24,
-                          width: 24,
-                          
-=======
->>>>>>> d187d7cecb554aee3ca6f2f292d622be161d9ed0
                         ),
                         SizedBox(
                           width: 8,
