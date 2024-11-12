@@ -42,82 +42,74 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          
           leading: IconButton(
-  icon: SvgPicture.asset(
-    'assets/back_icon.svg',  // Replace with your SVG path
-   
-  ),
-  onPressed: () => Navigator.pop(context),
-),
+            icon: SvgPicture.asset(
+              'assets/back_icon.svg', // Replace with your SVG path
+            ),
+            onPressed: () => Navigator.pop(context),
+          ),
           backgroundColor: Colors.white,
           elevation: 0,
           //title: const Text('Profile', style: TextStyle(color: Colors.black)),
           actions: [
             Container(
-             
-            margin: const EdgeInsets.fromLTRB(0,10, 15, 5),
-            decoration: BoxDecoration(
-           
-              color: const Color(0xffFFE65B),
-              borderRadius: BorderRadius.circular(40),
+              margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+              decoration: BoxDecoration(
+                color: const Color(0xffFFE65B),
+                borderRadius: BorderRadius.circular(40),
+              ),
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: SvgPicture.asset(
+                      "assets/coin.svg",
+                    ),
+                    onPressed: () {}, // Placeholder for notification action
+                  ),
+                  Container(padding: EdgeInsets.all(3), child: Text('$coins')),
+                ],
+              ),
             ),
-            child: Row(
-              children: [
-                IconButton(
-                  icon: SvgPicture.asset(
-                        "assets/coin.svg",
-                      ),
-                  onPressed: () {}, // Placeholder for notification action
-                ),
-                Container(
-                  padding: EdgeInsets.all(3),
-                  child: Text('$coins')),
-              ],
-            ),
-          ),
             Container(
-            margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-            decoration: BoxDecoration(
-              color: const Color.fromRGBO(242, 242, 242, 1),
-              
-              shape: BoxShape.circle,
-             
-            ),
-            child: IconButton(
-              icon: const Icon(
-                Icons.share,
-                size: 20,
-                color: Colors.black, 
+              margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+              decoration: BoxDecoration(
+                color: const Color.fromRGBO(242, 242, 242, 1),
+                shape: BoxShape.circle,
               ),
-              onPressed: () {}, 
-            ),
-          ),
-           Container(
-            margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
-            decoration: BoxDecoration(
-              color: const Color.fromRGBO(242, 242, 242, 1),
-            shape: BoxShape.circle
-            ),
-            child: IconButton(
-              icon: const Icon(
-                size: 20,
-                Icons.settings_outlined,
-                color: Colors.black, //setings icon color
+              child: IconButton(
+                icon: const Icon(
+                  Icons.share,
+                  size: 20,
+                  color: Colors.black,
+                ),
+                onPressed: () {},
               ),
-              onPressed: () => _showPopupMenu(context),
-               // Placeholder for notisettingsfication action
             ),
-          ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
+              decoration: BoxDecoration(
+                  color: const Color.fromRGBO(242, 242, 242, 1),
+                  shape: BoxShape.circle),
+              child: IconButton(
+                icon: const Icon(
+                  size: 20,
+                  Icons.settings_outlined,
+                  color: Colors.black, //setings icon color
+                ),
+                onPressed: () => _showPopupMenu(context),
+                // Placeholder for notisettingsfication action
+              ),
+            ),
           ],
         ),
         body: Column(
           children: [
-          
             Container(
               child: Column(
                 children: [
-                  SizedBox(height: 25,),
+                  SizedBox(
+                    height: 25,
+                  ),
                   Stack(
                     children: [
                       Center(
@@ -137,10 +129,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 onTap: _pickImage,
                                 child: CircleAvatar(
                                   radius: 15,
-                                  backgroundColor: Color.fromRGBO(242, 242, 242, 1),
+                                  backgroundColor:
+                                      Color.fromRGBO(242, 242, 242, 1),
                                   child: Icon(
                                     Icons.edit_outlined,
-                                    
                                     size: 18,
                                   ),
                                 ),
@@ -149,7 +141,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ],
                         ),
                       ),
-                      
+
                       // Positioned(
                       //   top: 0,
                       //   right: -90,
@@ -175,8 +167,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Row(mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const Text(
                         'Rahul Kumar',
@@ -185,16 +178,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(width: 5,),
+                      SizedBox(
+                        width: 5,
+                      ),
                       CircleAvatar(
-                                  radius: 15,
-                                  backgroundColor: Color.fromRGBO(242, 242, 242, 1),
-                                  child: Icon(
-                                    Icons.edit_outlined,
-                                    
-                                    size: 18,
-                                  ),
-                                ),
+                        radius: 15,
+                        backgroundColor: Color.fromRGBO(242, 242, 242, 1),
+                        child: Icon(
+                          Icons.edit_outlined,
+                          size: 18,
+                        ),
+                      ),
                     ],
                   ),
                   const Text(
@@ -230,7 +224,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Earn +500 coins',style: TextStyle(color: Color(0xffFF9E3E)),),
+                    child: const Text(
+                      'Earn +500 coins',
+                      style: TextStyle(color: Color(0xffFF9E3E)),
+                    ),
                   ),
                 ],
               ),
@@ -262,7 +259,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
-void _showPopupMenu(BuildContext context) async {
+
+  void _showPopupMenu(BuildContext context) async {
     final result = await showMenu(
       context: context,
       position: RelativeRect.fromLTRB(100, 80, 0, 0),
@@ -310,10 +308,6 @@ void _showPopupMenu(BuildContext context) async {
       );
     }
   }
-
-  
-
-  
 }
 
 // About Screen Widget
@@ -357,8 +351,6 @@ class _ThoughtsScreen extends StatelessWidget {
   }
 }
 
-
-
 // Dummy pages for each menu item (replace with actual pages)
 class DeactivateAccountPage extends StatelessWidget {
   @override
@@ -379,8 +371,6 @@ class DeleteAccountPage extends StatelessWidget {
     );
   }
 }
-
-
 
 class LogoutPage extends StatelessWidget {
   const LogoutPage({super.key});

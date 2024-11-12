@@ -29,6 +29,9 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
   bool _isGoogleLoading = false;
   final FocusNode _focusNode = FocusNode();
+  
+bool hasText = false;
+bool hasText1 = false;
   final FocusNode _focusNode1 = FocusNode();
   void _togglePasswordVisibility() {
     setState(() {
@@ -44,6 +47,17 @@ class _LoginScreenState extends State<LoginScreen> {
     });
     _focusNode1.addListener(() {
       setState(() {});
+    });
+     _emailController.addListener(() {
+      setState(() {
+        hasText = _emailController.text.isNotEmpty;
+      });
+    });
+     
+    _passwordController.addListener(() {
+      setState(() {
+        hasText1 = _passwordController.text.isNotEmpty;
+      });
     });
   }
 
@@ -132,7 +146,23 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontSize: 16, // Optionally change the font size
                     ),
                     filled: true,
-                    fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                    fillColor: (isFocused || hasText)
+                            ? Color(0xffEFF8FF)
+                            : Colors.white,
+                        enabledBorder: hasText
+                            ? OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colors.transparent,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                    8), // Only border radius when text is filled
+                              ) // No border when the text is filled
+                            : OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.withOpacity(0.4),
+                                ),
+                              ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide:
@@ -156,7 +186,23 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontSize: 16, // Optionally change the font size
                     ),
                     filled: true,
-                      fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
+                      fillColor: (isFocused1 || hasText1)
+                            ? Color(0xffEFF8FF)
+                            : Colors.white,
+                        enabledBorder: hasText
+                            ? OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colors.transparent,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                    8), // Only border radius when text is filled
+                              ) // No border when the text is filled
+                            : OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.withOpacity(0.4),
+                                ),
+                              ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide:

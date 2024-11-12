@@ -141,7 +141,7 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          
           _buildInterest(['NodeJS', 'MongoDB']),
         ],
       ),
@@ -185,7 +185,7 @@ class _AboutScreenState extends State<AboutScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 10),
+        
         Wrap(
           spacing: 8.0,
           children: skills

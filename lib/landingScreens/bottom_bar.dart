@@ -10,6 +10,7 @@ import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
 import 'package:myapp/profile/share_popup.dart';
 import 'package:myapp/profile/userView/user_view_profile.dart';
+import 'package:myapp/waste/Coming_soon.dart';
 import 'package:myapp/waste/check_type.dart';
 import 'package:myapp/waste/trial10.dart';
 
@@ -31,16 +32,20 @@ class _BottomBarState extends State<BottomBar> {
   // List of widgets to display based on the selected index
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-    WelcomeScreen(), // Home screen widget
-    ProfileScreen(),
+   // WelcomeScreen(), 
+   ComingSoon(),
+    ComingSoon(),
+    ComingSoon(),
+    ComingSoon()// Home screen widget
+    // ProfileScreen(),
      // Profile screen widget
     //LoginScreen(),
    
     //Trial9()
-    CreateAccountScreen(),
+    // CreateAccountScreen(),
     // // Login screen widget
    //UserViewProfile()
-   SharePopup()
+  //  SharePopup()
   //  ConfirmationScreen(), // Confirmation screen widget
   ];
 

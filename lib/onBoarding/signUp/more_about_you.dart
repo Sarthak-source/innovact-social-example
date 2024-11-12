@@ -18,12 +18,17 @@ class MoreAboutYouScreen extends StatefulWidget {
 class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
   TextEditingController instituteController = TextEditingController();
   TextEditingController locationController = TextEditingController();
+  TextEditingController yearController=TextEditingController();
   String? selectedDegree;
   int? graduationYear;
   final FocusNode _focusNode = FocusNode();
   final FocusNode _focusNode1 = FocusNode();
   final FocusNode _focusNode2 = FocusNode();
   final FocusNode _focusNode3 = FocusNode();
+  bool hasText = false;
+  bool hasText1 = false;
+  bool hasText2 = false;
+  bool hasText3 = false;
 
   @override
   void initState() {
@@ -40,6 +45,21 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
     _focusNode3.addListener(() {
       setState(() {});
     });
+    instituteController.addListener(() {
+      setState(() {
+        hasText = instituteController.text.isNotEmpty;
+      });
+    });
+   yearController.addListener(() {
+      setState(() {
+        hasText2 = yearController.text.isNotEmpty;
+      });
+    });
+    locationController.addListener(() {
+      setState(() {
+        hasText2 = locationController.text.isNotEmpty;
+      });
+    });
   }
 
   @override
@@ -47,7 +67,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
     bool isFocused = _focusNode.hasFocus;
     bool isFocused1 = _focusNode1.hasFocus;
     bool isFocused2 = _focusNode2.hasFocus;
-   
+   bool isFocused3 = _focusNode2.hasFocus;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -88,16 +108,28 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                   fontSize: 16, // Optionally change the font size
                 ),
                 filled: true,
-                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                fillColor:
+                    (isFocused || hasText) ? Color(0xffEFF8FF) : Colors.white,
+                enabledBorder: hasText
+                    ? OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                            8), // Only border radius when text is filled
+                      ) // No border when the text is filled
+                    : OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Colors.grey.withOpacity(0.4),
+                        ),
+                      ),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey, width: 1),
-                ),
+               
               ),
             ),
             SizedBox(height: 20),
@@ -106,7 +138,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
             DropdownButtonFormField<String>(
               dropdownColor: Colors.white,
               value: selectedDegree,
-              
+             isExpanded: true,
               items: [
                 
                 DropdownMenuItem(
@@ -136,10 +168,22 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey, width: 1),
-                ),
+                 fillColor:
+                    (isFocused3 || selectedDegree != null) ? Color(0xffEFF8FF) : Colors.white,
+                enabledBorder: hasText
+                    ? OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                            8), // Only border radius when text is filled
+                      ) // No border when the text is filled
+                    : OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Colors.grey.withOpacity(0.4),
+                        ),
+                      ),
               ),
             ),
             SizedBox(height: 20),
@@ -147,6 +191,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 style: TextStyle(color: Color(0xff5A5961))),
             TextField(
               focusNode: _focusNode1,
+             
               decoration: InputDecoration(
                 hintText: "Year of graduation",
                 hintStyle: TextStyle(
@@ -154,16 +199,28 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                   fontSize: 16, // Optionally change the font size
                 ),
                  filled: true,
-                fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
+                fillColor:
+                    (isFocused1 || graduationYear != null) ? Color(0xffEFF8FF) : Colors.white,
+                enabledBorder: hasText
+                    ? OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                            8), // Only border radius when text is filled
+                      ) // No border when the text is filled
+                    : OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Colors.grey.withOpacity(0.4),
+                        ),
+                      ),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey, width: 1),
-                ),
+               
               ),
               keyboardType: TextInputType.number,
               onChanged: (value) {
@@ -185,16 +242,28 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                   fontSize: 16, // Optionally change the font size
                 ),
                   filled: true,
-                fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
+               fillColor:
+                    (isFocused2 || hasText2) ? Color(0xffEFF8FF) : Colors.white,
+                enabledBorder: hasText
+                    ? OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                            8), // Only border radius when text is filled
+                      ) // No border when the text is filled
+                    : OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Colors.grey.withOpacity(0.4),
+                        ),
+                      ),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey, width: 1),
-                ),
+               
               ),
             ),
             Spacer(),

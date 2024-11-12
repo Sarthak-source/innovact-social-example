@@ -17,14 +17,17 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
       TextEditingController();
-final FocusNode _focusNode = FocusNode();
-final FocusNode _focusNode1 = FocusNode();
-final FocusNode _focusNode2 = FocusNode();
+  final FocusNode _focusNode = FocusNode();
+  bool hasText = false;
+  final FocusNode _focusNode1 = FocusNode();
+  
+bool hasText1 = false;
+  final FocusNode _focusNode2 = FocusNode();
+  
+  bool hasText2 = false;
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   bool _isButtonEnabled = false;
-  
-  
 
   @override
   void initState() {
@@ -32,17 +35,28 @@ final FocusNode _focusNode2 = FocusNode();
     _emailController.addListener(_checkFieldsFilled);
     _passwordController.addListener(_checkFieldsFilled);
     _confirmPasswordController.addListener(_checkFieldsFilled);
-     super.initState();
+    super.initState();
     _focusNode.addListener(() {
-      setState(() {
-
-        
-      });
-    });
-     _focusNode1.addListener(() {
       setState(() {});
     });
-  
+    _focusNode1.addListener(() {
+      setState(() {});
+    });
+    _emailController.addListener(() {
+      setState(() {
+        hasText = _emailController.text.isNotEmpty;
+      });
+    });
+    _passwordController.addListener(() {
+      setState(() {
+        hasText1 = _passwordController.text.isNotEmpty;
+      });
+    });
+    _confirmPasswordController.addListener(() {
+      setState(() {
+        hasText2 = _confirmPasswordController.text.isNotEmpty;
+      });
+    });
   }
 
   void _checkFieldsFilled() {
@@ -112,22 +126,24 @@ final FocusNode _focusNode2 = FocusNode();
 
   @override
   Widget build(BuildContext context) {
-     bool isFocused = _focusNode.hasFocus;
-      bool isFocused1 = _focusNode1.hasFocus;
-        bool isFocused2 = _focusNode2.hasFocus;
+    bool isFocused = _focusNode.hasFocus;
+    bool isFocused1 = _focusNode1.hasFocus;
+    bool isFocused2 = _focusNode2.hasFocus;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Create your account",style: TextStyle(fontSize: 18,fontWeight: FontWeight.w600),),
+        title: Text(
+          "Create your account",
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
         centerTitle: true,
         leading: IconButton(
-  icon: SvgPicture.asset(
-    'assets/back_icon.svg',  // Replace with your SVG path
-    
-  ),
-  onPressed: () => Navigator.pop(context),
-),
+          icon: SvgPicture.asset(
+            'assets/back_icon.svg', // Replace with your SVG path
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -140,35 +156,60 @@ final FocusNode _focusNode2 = FocusNode();
                 children: [
                   Text(
                     "Email address ",
-                    style:
-                        TextStyle(color: const Color(0xff5A5961)),
+                    style: TextStyle(color: const Color(0xff5A5961)),
                   ),
-                  TextField(
-                    controller: _emailController,
-                    focusNode: _focusNode,
-                 
-                    decoration: InputDecoration(
-                      focusedBorder: OutlineInputBorder(
-                         borderRadius: BorderRadius.circular(8),
-                        borderSide:
-                            BorderSide(color: Color(0xff1070FF), width: 1),
+                  Container(
+                    // decoration: BoxDecoration(
+                    //   boxShadow: [
+                    //     BoxShadow(
+                    //       color: Colors.grey.withOpacity(0.5), // Shadow color
+                    //       spreadRadius: 1, // Extent of the shadow
+                    //       blurRadius: 8, // Blur intensity of the shadow
+                    //       offset:
+                    //           Offset(0, 3), // Position of the shadow: (x, y)
+                    //     ),
+                    //   ],
+                    // ),
+                    child: TextField(
+                      controller: _emailController,
+                      focusNode: _focusNode,
+                      decoration: InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide:
+                              BorderSide(color: Color(0xff1070FF), width: 1),
+                        ),
+                        hintText: "Enter email address",
+                        hintStyle: TextStyle(
+                          color:
+                              Color(0xff93919E), // Change hint text color here
+                          fontSize: 16, // Optionally change the font size
+                        ),
+                        filled: true,
+                        fillColor: (isFocused || hasText)
+                            ? Color(0xffEFF8FF)
+                            : Colors.white,
+                        enabledBorder: hasText
+                            ? OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colors.transparent,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                    8), // Only border radius when text is filled
+                              ) // No border when the text is filled
+                            : OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.withOpacity(0.4),
+                                ),
+                              ),
                       ),
-                      hintText: "Enter email address",
-                      hintStyle: TextStyle(
-                        color: Color(0xff93919E), // Change hint text color here
-                        fontSize: 16, // Optionally change the font size
-                      ),
-                      filled: true,
-                      fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                   SizedBox(height: 20),
                   Text(
                     "Password ",
-                    style:
-                        TextStyle(color: const Color(0xff5A5961)),
+                    style: TextStyle(color: const Color(0xff5A5961)),
                   ),
                   TextField(
                     controller: _passwordController,
@@ -176,7 +217,7 @@ final FocusNode _focusNode2 = FocusNode();
                     focusNode: _focusNode1,
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
-                         borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(8),
                         borderSide:
                             BorderSide(color: Color(0xff1070FF), width: 1),
                       ),
@@ -185,8 +226,24 @@ final FocusNode _focusNode2 = FocusNode();
                         color: Color(0xff93919E), // Change hint text color here
                         fontSize: 16, // Optionally change the font size
                       ),
-                        filled: true,
-                      fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
+                      filled: true,
+                      fillColor: (isFocused1 || hasText1)
+                            ? Color(0xffEFF8FF)
+                            : Colors.white,
+                        enabledBorder: hasText1
+                            ? OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colors.transparent,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                    8), // Only border radius when text is filled
+                              ) // No border when the text is filled
+                            : OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.withOpacity(0.4),
+                                ),
+                              ),
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8)),
                       suffixIcon: IconButton(
@@ -202,8 +259,7 @@ final FocusNode _focusNode2 = FocusNode();
                   SizedBox(height: 20),
                   Text(
                     "Confirm Password ",
-                    style:
-                        TextStyle(color: const Color(0xff5A5961)),
+                    style: TextStyle(color: const Color(0xff5A5961)),
                   ),
                   TextField(
                     controller: _confirmPasswordController,
@@ -212,16 +268,34 @@ final FocusNode _focusNode2 = FocusNode();
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
-                        borderSide:
-                            BorderSide(color: Color(0xff1070FF), width: 1,),
+                        borderSide: BorderSide(
+                          color: Color(0xff1070FF),
+                          width: 1,
+                        ),
                       ),
                       hintText: "Confirm your password",
                       hintStyle: TextStyle(
                         color: Color(0xff93919E), // Change hint text color here
                         fontSize: 16, // Optionally change the font size
                       ),
-                            filled: true,
-                      fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
+                      filled: true,
+                      fillColor: (isFocused2 || hasText2)
+                            ? Color(0xffEFF8FF)
+                            : Colors.white,
+                        enabledBorder: hasText2
+                            ? OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colors.transparent,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                    8), // Only border radius when text is filled
+                              ) // No border when the text is filled
+                            : OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.withOpacity(0.4),
+                                ),
+                              ),
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8)),
                       suffixIcon: IconButton(
@@ -250,7 +324,7 @@ final FocusNode _focusNode2 = FocusNode();
                             context);
                         return;
                       }
-      
+
                       if (!_isPasswordMatching()) {
                         showSnackbar("Passwords do not match", context);
                         return;
@@ -259,8 +333,7 @@ final FocusNode _focusNode2 = FocusNode();
                           _emailController.text, _passwordController.text);
                       if (user == null) {
                         showSnackbar(
-                            "Something went wrong, Please try again!",
-                            context);
+                            "Something went wrong, Please try again!", context);
                       } else {
                         final uid = user.uid;
                         await FirebaseFirestore.instance
