@@ -87,9 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Container(
-        margin: EdgeInsets.all(18),
-        child: Column(
+      body: SingleChildScrollView(
+        child: Container(
+          margin: EdgeInsets.all(18),
+          height: MediaQuery.of(context).size.height,
+          child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Column(
@@ -128,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
                 ),
-                
+
                     border: OutlineInputBorder(
                        borderRadius: BorderRadius.circular(8)
                     ),
@@ -166,7 +168,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     });
                     return;
                   }
-
                   if (!user.emailVerified) {
                     if (context.mounted) {
                       showSnackbar("Please verify your email before logging in.", context);
@@ -176,20 +177,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     });
                     return;
                   }
-
-                  DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
-                      .collection("users")
-                      .doc(user.uid)
-                      .get();
-
-                  bool isProfileCompleted = userSnapshot.data() != null
-                      ? userSnapshot.get('isProfileCompleted') ?? false
-                      : false;
-
                   if (context.mounted) {
                     Navigator.of(context).pushReplacement(
                       MaterialPageRoute(
-                        builder: (context) => isProfileCompleted
+                        builder: (context) => false
                             ? BottomBar(index: 0)
                             : ProfileTypeScreen(uid: user.uid),
                       ),
@@ -233,7 +224,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   : Text("Log In", style: TextStyle(color: Colors.white)),
             ),
           ),
-
                 SizedBox(height: 20),
                 Align(
                   alignment: Alignment.centerRight,
@@ -264,7 +254,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (user != null) {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
-                            builder: (context) => BottomBar(),
+                            builder: (context) => BottomBar(index: 0,),
                           ),
                         );
                       } else {
@@ -290,9 +280,12 @@ class _LoginScreenState extends State<LoginScreen> {
                    
                         SvgPicture.asset(
                           "assets/google_logo.svg",
+<<<<<<< HEAD
                           height: 24,
                           width: 24,
                           
+=======
+>>>>>>> d187d7cecb554aee3ca6f2f292d622be161d9ed0
                         ),
                         SizedBox(
                           width: 8,
@@ -335,8 +328,8 @@ class _LoginScreenState extends State<LoginScreen> {
           SizedBox(height: 10,)
           ],
         ),
-      ),
-    );
+        ),
+      ));
   }
 
   Future<UserCredential?> loginWithEmail(String email, String password) async {

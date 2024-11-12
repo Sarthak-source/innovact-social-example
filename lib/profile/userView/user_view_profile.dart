@@ -1,4 +1,3 @@
-import 'dart:ffi';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +48,7 @@ class _UserViewProfileState extends State<UserViewProfile> {
               children: [
                 IconButton(
                   icon: SvgPicture.asset(
-                        "profile_coin.svg",
+                        "assets/profile_coin.svg",
                       ),
                   onPressed: () {}, // Placeholder for notification action
                 ),
@@ -104,7 +103,7 @@ class _UserViewProfileState extends State<UserViewProfile> {
                             CircleAvatar(
                               radius: 50,
                               backgroundImage: 
-                             AssetImage('smiley.png')
+                             AssetImage("assets/smiley.png")
                                    ,
                             ),
                             Positioned(

@@ -2,13 +2,20 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/interest_selection.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
+import '../../models/userModel.dart';
+import '../../services/apiServices/userServices.dart';
+import '../../services/httpErrorHandler.dart';
+import '../../utils/nextScreen.dart';
+import '../../utils/snackbar.dart';
+
 class MoreAboutYouScreen extends StatefulWidget {
-  const MoreAboutYouScreen({super.key, required this.uid});
-  final String uid;
+  const MoreAboutYouScreen({super.key});
+
 
   @override
   _MoreAboutYouScreenState createState() => _MoreAboutYouScreenState();
@@ -101,17 +108,20 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
            Spacer(),
             ElevatedButton(
               onPressed: () async {
-                await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                  'institute': instituteController.text,
-                  'location': locationController.text,
-                  'degree': selectedDegree,
-                  'graduationYear': graduationYear
-                });
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => InterestSelectionScreen(uid:widget.uid)),
+                // await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                //   'institute': instituteController.text,
+                //   'location': locationController.text,
+                //   'degree': selectedDegree,
+                //   'graduationYear': graduationYear
+                // });
+                nextScreen(
+                  context: context, userData: {}, nextScreen: InterestSelectionScreen(), message: 'more info updated successfully',
                 );
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //       builder: (context) => InterestSelectionScreen(uid:"")),
+                // );
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
@@ -131,4 +141,5 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
       ),
     );
   }
+
 }

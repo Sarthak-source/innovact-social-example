@@ -1,8 +1,18 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:myapp/models/userModel.dart';
 import 'package:myapp/onBoarding/login_screen.dart';
+import 'package:myapp/onBoarding/signUp/enter_basic_details.dart';
+import 'package:myapp/services/httpErrorHandler.dart';
 import 'package:myapp/utils/snackbar.dart';
+
+import '../../services/apiServices/userServices.dart';
+import '../../utils/nextScreen.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -20,6 +30,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   bool _isButtonEnabled = false;
+  bool _isLoading = false;
+
 
   @override
   void initState() {
@@ -201,60 +213,75 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       ),
                     ),
                   ]),
-              SizedBox(height: 30),
-              ElevatedButton(
-                onPressed: _isButtonEnabled
-                    ? () async {
-                        if (!_isEmailValid(_emailController.text)) {
-                          showSnackbar(
-                              "Please enter a valid email address", context);
-                          return;
-                        }
-                        if (!_isPasswordValid(_passwordController.text)) {
-                          showSnackbar(
-                              "Password must be at least 6 characters long",
-                              context);
-                          return;
-                        }
+                  SizedBox(height: 30),
+                  ElevatedButton(
+              onPressed: _isButtonEnabled && !_isLoading
+                  ? () async {
+                setState(() {
+                  _isLoading = true; // Start loading
+                });
 
-                        if (!_isPasswordMatching()) {
-                          showSnackbar("Passwords do not match", context);
-                          return;
-                        }
-                        User? user = await createAccountWithEmail(
-                            _emailController.text, _passwordController.text);
-                        if (user == null) {
-                          showSnackbar(
-                              "Something went wrong, Please try again!",
-                              context);
-                        } else {
-                          final uid = user.uid;
-                          await FirebaseFirestore.instance
-                              .collection('users')
-                              .doc(uid)
-                              .set({
-                            'email': user.email,
-                            'uid': uid,
-                            'isProfileCompleted': false
-                          });
-                          _showCustomDialog();
-                        }
-                      }
-                    : null,
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  minimumSize: Size(double.infinity, 48),
-                  backgroundColor:
-                      _isButtonEnabled ? Color(0xff1070FF) : Color(0xff9C9C9C),
+                if (!_isEmailValid(_emailController.text)) {
+                  showSnackbar("Please enter a valid email address", context);
+                  setState(() {
+                    _isLoading = false; // Stop loading
+                  });
+                  return;
+                }
+                if (!_isPasswordValid(_passwordController.text)) {
+                  showSnackbar("Password must be at least 6 characters long", context);
+                  setState(() {
+                    _isLoading = false; // Stop loading
+                  });
+                  return;
+                }
+
+                if (!_isPasswordMatching()) {
+                  showSnackbar("Passwords do not match", context);
+                  setState(() {
+                    _isLoading = false; // Stop loading
+                  });
+                  return;
+                }
+
+                User? user = await createAccountWithEmail(_emailController.text, _passwordController.text);
+                if (user != null && context.mounted) {
+                  Map<String, dynamic> userData = {
+                    "profile_complete": false,
+                    "email": user.email,
+                    // add other fields as needed
+                  };
+                  nextScreen(
+                    context: context,
+                    userData: userData,
+                    nextScreen: BasicDetailsScreen(),
+                    message: 'please complete your profile',
+                  );
+                }
+
+                setState(() {
+                  _isLoading = false; // Stop loading after response
+                });
+              }
+                  : null,
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text(
-                  "Continue",
-                  style: TextStyle(color: Colors.white),
-                ),
+                minimumSize: Size(double.infinity, 48),
+                backgroundColor:
+                _isButtonEnabled ? Color(0xff1070FF) : Color(0xff1070FF),
               ),
-              SizedBox(height: 100),
+              child: _isLoading
+                  ? CircularProgressIndicator(
+                color: Colors.blue,
+              )
+                  : Text(
+                "Continue",
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+                  SizedBox(height: 100),
             ],
           ),
         ),
@@ -294,22 +321,39 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     try {
       UserCredential userCredential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: email, password: password);
+      String? userToken = await userCredential.user?.getIdToken();
+      if (kDebugMode) {
+        print("User Token: $userToken");
+      }
       FirebaseAuth.instance.currentUser?.sendEmailVerification();
+      if(context.mounted){
+        showSnackbar("Please check your email and verify it", context);
+      }
       await FirebaseAuth.instance.currentUser?.reload();
       return userCredential.user;
     } catch (e) {
       if (e is FirebaseAuthException) {
         if (e.code == 'weak-password') {
-          showSnackbar("Password must be at least 6 characters long", context);
+          if(context.mounted) {
+            showSnackbar("Password must be at least 6 characters long", context);
+          }
         } else if (e.code == 'invalid-email') {
-          showSnackbar("Please enter a valid email address", context);
+          if(context.mounted) {
+            showSnackbar("Please enter a valid email address", context);
+          }
         } else if (e.code == 'email-already-in-use') {
-          showSnackbar("Email is already registered. Please log in.", context);
+          if(context.mounted) {
+            showSnackbar("Email is already registered. Please log in.", context);
+          }
         } else {
-          showSnackbar("Signup Failed: " + e.message.toString(), context);
+          if(context.mounted) {
+            showSnackbar("Signup Failed: ${e.message}", context);
+          }
         }
       } else {
-        showSnackbar("Signup Failed: " + e.toString(), context);
+        if(context.mounted) {
+          showSnackbar("Signup Failed: $e", context);
+        }
       }
       return null;
     }

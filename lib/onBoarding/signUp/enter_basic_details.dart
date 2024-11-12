@@ -1,11 +1,17 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:myapp/models/userModel.dart';
 import 'package:myapp/onBoarding/signUp/more_about_you.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
+import '../../services/apiServices/userServices.dart';
+import '../../services/httpErrorHandler.dart';
+import '../../utils/nextScreen.dart';
+import '../../utils/snackbar.dart';
+
 class BasicDetailsScreen extends StatefulWidget {
-  const BasicDetailsScreen({super.key, required this.uid});
-  final String uid;
+  const BasicDetailsScreen({super.key});
 
   @override
   _BasicDetailsScreenState createState() => _BasicDetailsScreenState();
@@ -154,15 +160,8 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               margin: EdgeInsets.all(10),
               child: ElevatedButton(
                 onPressed: () async{
-                  await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                    'firstName': firstNameController.text,
-                    'lastName': lastNameController.text,
-                    'bio': bioController.text
-                  });
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => MoreAboutYouScreen(uid:widget.uid)),
+                  nextScreen(
+                    context: context, userData: {}, nextScreen: MoreAboutYouScreen(), message: 'details updated successfully',
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -183,4 +182,25 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
       ),
     );
   }
+
+  // Future<void> nextScreen() async {
+  //   Map<String, dynamic> userData = {
+  //
+  //   };
+  //   http.Response response = await UserServices().updateUser(userData);
+  //   if(context.mounted){
+  //     httpErrorHandle(res: response, context: context, onSuccess: () {
+  //         showSnackbar("user info updated successfully", context);
+  //         Navigator.push(context,MaterialPageRoute(builder: (context) {
+  //           return MoreAboutYouScreen();
+  //         },));
+  //     },);
+  //   }
+  //   // Navigator.push(
+  //   //   context,
+  //   //   MaterialPageRoute(
+  //   //       builder: (context) =>
+  //   //           MoreAboutYouScreen()),
+  //   // );
+  // }
 }

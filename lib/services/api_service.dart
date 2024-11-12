@@ -10,19 +10,7 @@ import 'httpErrorHandler.dart';
 
 class ApiService {
   final FirebaseFunctions functions = FirebaseFunctions.instance;
-  final String baseUrl = "https://api.inovact.in/v1/";
-
-  Future<List<dynamic>> fetchAllProjects() async {
-    try {
-      final HttpsCallable callable = functions.httpsCallable('fetchAllProjects');
-      final result = await callable.call();
-      return result.data; // Assuming the API returns a list of projects
-    } catch (error) {
-      print("Error fetching projects: $error");
-      return [];
-    }
-  }
-
+  final String baseUrl = "http://api.inovact.in:3002/";
   Future<void> fetchAllProject({required BuildContext context}) async {
     try {
       final User? user = FirebaseAuth.instance.currentUser;
@@ -55,4 +43,16 @@ class ApiService {
       }
     }
   }
+  Future<List<dynamic>> fetchAllProjects() async {
+    try {
+      final HttpsCallable callable = functions.httpsCallable('fetchAllProjects');
+      final result = await callable.call();
+      return result.data; // Assuming the API returns a list of projects
+    } catch (error) {
+      print("Error fetching projects: $error");
+      return [];
+    }
+  }
+
+
 }

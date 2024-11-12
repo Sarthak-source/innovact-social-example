@@ -66,14 +66,20 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
             child: Container(
               margin: const EdgeInsets.fromLTRB(0, 10, 15, 4),
               child: const TextField(
+                textAlign: TextAlign.start, // Center-aligns the text
                 decoration: InputDecoration(
-                  hintText: 'Searchh', // Placeholder text
-                  prefixIcon: Icon(Icons.search, color: Colors.grey), // Search icon
-                  border: InputBorder.none, // No border for the TextField
+                  hintText: 'Search',
+                  hintStyle: TextStyle(color: Colors.grey),
+                  prefixIcon: Icon(Icons.search, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide.none, // Removes border line
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                  ),
+                  contentPadding: EdgeInsets.symmetric(vertical: 10), // Adjust padding
                 ),
               ),
             ),
-          ),
+          )
         ),
 
         // Action button for notifications

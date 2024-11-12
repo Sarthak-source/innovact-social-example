@@ -50,21 +50,23 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAFPFPJ0JDj0bskBIUR3A_xxkIIgSu_3dI',
-    appId: '1:696224122993:web:593a08e867a4f96becf3d0',
-    messagingSenderId: '696224122993',
-    projectId: 'bytedocker-meet',
-    authDomain: 'bytedocker-meet.firebaseapp.com',
-    storageBucket: 'bytedocker-meet.appspot.com',
+    apiKey: 'AIzaSyCp8sg__8K3Qz6mA-8h80L9IkVzIxbfEtQ',
+    appId: '1:235607756881:android:97cbf6c825205940f0e870',
+    messagingSenderId: '235607756881',
+    projectId: 'inovact-social',
+    authDomain: 'inovact-social.firebaseapp.com',
+    storageBucket: 'inovact-social.firebasestorage.app',
     measurementId: 'G-7JWTCXEYD0',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDd9wxsvHrPmacw-jCPLTzTl78Yhr6NdpQ',
-    appId: '1:696224122993:android:26d2552c0f387e32ecf3d0',
-    messagingSenderId: '696224122993',
-    projectId: 'bytedocker-meet',
-    storageBucket: 'bytedocker-meet.appspot.com',
+    apiKey: 'AIzaSyCp8sg__8K3Qz6mA-8h80L9IkVzIxbfEtQ',
+    appId: '1:235607756881:android:97cbf6c825205940f0e870',
+    messagingSenderId: '235607756881',
+    projectId: 'inovact-social',
+    authDomain: 'inovact-social.web.app',
+    storageBucket: 'inovact-social.firebasestorage.app',
+    measurementId: 'G-7JWTCXEYD0',
   );
 
 }
