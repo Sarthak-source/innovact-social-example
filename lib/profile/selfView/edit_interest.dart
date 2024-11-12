@@ -26,6 +26,7 @@ class _EditInterestState extends State<EditInterest> {
   @override
   Widget build(BuildContext context) {
          return Scaffold(
+            backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text(
           'Profile',
@@ -64,6 +65,14 @@ class _EditInterestState extends State<EditInterest> {
         margin: EdgeInsets.all(12),
         padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
+            boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5), // Shadow color
+              spreadRadius: 1, // How much the shadow spreads
+              blurRadius: 5, // How blurry the shadow is
+              offset: Offset(0, 3), // Shadow position (x, y)
+            ),
+          ],
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
         ),
@@ -134,17 +143,22 @@ class _EditInterestState extends State<EditInterest> {
             
          
            
-            Row(
+              Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 SizedBox(
-                  width: 100,
+                  width: 115,
+                  height: 36,
                   child: ElevatedButton(
                     onPressed: () {},
-                    child: const Text('Save',style: TextStyle(color: Colors.white),),
+                    child: Text(
+                      'Save',
+                      style: TextStyle(color: Colors.white),
+                    ),
                     style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
                       backgroundColor: Color(0xff1070FF),
-                      padding: EdgeInsets.symmetric(vertical: 16),
                     ),
                   ),
                 ),

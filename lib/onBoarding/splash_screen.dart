@@ -97,12 +97,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
-                  color: Colors.grey,
+                  color: Color(0xff545454),
                 ),
               ),
             ),
-            
-           
+          SizedBox(
+            height: 15,
+          ),
             Container(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
               child: ElevatedButton(
