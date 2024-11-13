@@ -38,11 +38,11 @@ class _BottomBarState extends State<BottomBar> {
    // WelcomeScreen(), 
    // MentorSignupDetails(),
    // EntreprenuerSignupDetails(),
-   SharePopup(),
-  // ComingSoon(),
+  // SharePopup(),
+   ComingSoon(),
      ComingSoon(),
      ComingSoon(),
-   // ComingSoon()// Home screen widget
+    ComingSoon()// Home screen widget
     // ProfileScreen(),
      // Profile screen widget
     //LoginScreen(),
@@ -51,7 +51,7 @@ class _BottomBarState extends State<BottomBar> {
     // CreateAccountScreen(),
     // // Login screen widget
    //UserViewProfile()
-    SharePopup()
+  //  SharePopup()
   //  ConfirmationScreen(), // Confirmation screen widget
   ];
 

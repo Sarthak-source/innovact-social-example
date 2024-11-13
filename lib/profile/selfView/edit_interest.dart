@@ -37,60 +37,61 @@ class _EditInterestState extends State<EditInterest> {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          Container(
-            margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Profile',
-                  style: TextStyle(color: Colors.black, fontSize: 32),
-                ),
-                Container(
-                  child: Row(
-                    children: [
-                      Container(
-                        child: Container(
-                          margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-                          child: Image.asset(
-                            "assets/profileIcons/tempcoin.png",
-                          ),
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-                        decoration: BoxDecoration(
-                          color: const Color.fromRGBO(242, 242, 242, 1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: IconButton(
-                            icon: SvgPicture.asset(
-                              "assets/profileIcons/share.svg",
-                            ),
-                            onPressed: () =>
-                                {} // Placeholder for notification action
-                            ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
-                        decoration: BoxDecoration(
-                            color: const Color.fromRGBO(242, 242, 242, 1),
-                            shape: BoxShape.circle),
-                        child: IconButton(
-                          icon: SvgPicture.asset(
-                            "assets/profileIcons/settings.svg",
-                          ),
-                          onPressed: () =>
-                              {}, // Placeholder for notification action
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            Container(
+        margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Profile',
+              style: TextStyle(color: Colors.black, fontSize: 32,fontWeight: FontWeight.w500),
             ),
-          ),
-          Container(
+            Container(
+              child: Row(
+                children: [
+                  Container(
+                    child: Container(
+                      margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                      child: Image.asset(
+                        "assets/profileIcons/tempcoin.png",
+                      ),
+                    ),
+                  ),
+                  Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/share.svg",
+                      ),
+                      onPressed: () => {} // Placeholder for notification action
+                    ),
+              ),
+                   Container(
+                    height: 35,
+                    width: 32,
+                    margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
+                    decoration: BoxDecoration(
+                        color: const Color.fromRGBO(242, 242, 242, 1),
+                        shape: BoxShape.circle),
+                    child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/settings.svg",
+                      ),
+                      onPressed: () => {}, // Placeholder for notification action
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+         Container(
             margin: EdgeInsets.all(12),
             padding: EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -145,25 +146,15 @@ class _EditInterestState extends State<EditInterest> {
                       children: [
                         Stack(
                           children: [
-                            ChoiceChip(
-                              selected: false,
-                              backgroundColor:
-                                  Colors.white, // Set background color to white
-                              padding: EdgeInsets.symmetric(horizontal: 0),
-                              shape: RoundedRectangleBorder(
-                                side: BorderSide(
-                                  color:
-                                      Color(0xff9C9C9C), // Set border color to red
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(50),
-                              ),
-                              showCheckmark: false,
-                              label: Text("Interest"),
-                              labelStyle: TextStyle(
-                                color: Colors.black, // Set text color to black
-                              ),
-                            ),
+                           Chip(
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                          50), // Same border radius as Container
+                    ),
+                    label: Text("Interest"),
+                    backgroundColor: const Color(0xffF8F8F8),
+                  ),
                             Positioned(
                               top: 0,
                               right: 0,
@@ -178,27 +169,20 @@ class _EditInterestState extends State<EditInterest> {
                             ),
                           ],
                         ),
+                        SizedBox(
+                          width: 7,
+                        ),
                        Stack(
                       children: [
-                        ChoiceChip(
-                          selected: false,
-                          backgroundColor:
-                              Colors.white, // Set background color to white
-                          padding: EdgeInsets.symmetric(horizontal: 0),
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                              color:
-                                  Color(0xff9C9C9C), // Set border color to red
-                              width: 1,
-                            ),
-                            borderRadius: BorderRadius.circular(50),
-                          ),
-                          showCheckmark: false,
-                          label: Text("Interest"),
-                          labelStyle: TextStyle(
-                            color: Colors.black, // Set text color to black
-                          ),
-                        ),
+                        Chip(
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                          50), // Same border radius as Container
+                    ),
+                    label: Text("Interest"),
+                    backgroundColor: const Color(0xffF8F8F8),
+                  ),
                         Positioned(
                           top: 0,
                           right: 0,

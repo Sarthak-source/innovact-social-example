@@ -13,61 +13,67 @@ class _EditSkillState extends State<EditSkill> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      
       body: Column(
         children: [
-           Container(
-        margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Profile',
-              style: TextStyle(color: Colors.black, fontSize: 32),
+          Container(
+            margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Profile',
+                  style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w500),
+                ),
+                Container(
+                  child: Row(
+                    children: [
+                      Container(
+                        child: Container(
+                          margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                          child: Image.asset(
+                            "assets/profileIcons/tempcoin.png",
+                          ),
+                        ),
+                      ),
+                      Container(
+                        height: 35,
+                        width: 32,
+                        margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                        decoration: BoxDecoration(
+                            color: const Color.fromRGBO(242, 242, 242, 1),
+                            shape: BoxShape.circle),
+                        child: IconButton(
+                            icon: SvgPicture.asset(
+                              "assets/profileIcons/share.svg",
+                            ),
+                            onPressed: () =>
+                                {} // Placeholder for notification action
+                            ),
+                      ),
+                      Container(
+                        height: 35,
+                        width: 32,
+                        margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
+                        decoration: BoxDecoration(
+                            color: const Color.fromRGBO(242, 242, 242, 1),
+                            shape: BoxShape.circle),
+                        child: IconButton(
+                          icon: SvgPicture.asset(
+                            "assets/profileIcons/settings.svg",
+                          ),
+                          onPressed: () =>
+                              {}, // Placeholder for notification action
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            Container(
-              child: Row(
-                children: [
-                  Container(
-                    child: Container(
-                      margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-                      child: Image.asset(
-                        "assets/profileIcons/tempcoin.png",
-                      ),
-                    ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-                    decoration: BoxDecoration(
-                      color: const Color.fromRGBO(242, 242, 242, 1),
-                      shape: BoxShape.circle,
-                    ),
-                    child: IconButton(
-                      icon: SvgPicture.asset(
-                        "assets/profileIcons/share.svg",
-                      ),
-                      onPressed: () => {} // Placeholder for notification action
-                    ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
-                    decoration: BoxDecoration(
-                        color: const Color.fromRGBO(242, 242, 242, 1),
-                        shape: BoxShape.circle),
-                    child: IconButton(
-                      icon: SvgPicture.asset(
-                        "assets/profileIcons/settings.svg",
-                      ),
-                      onPressed: () => {}, // Placeholder for notification action
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-               
+          ),
           Container(
             margin: EdgeInsets.all(12),
             padding: EdgeInsets.all(10),
@@ -87,8 +93,7 @@ class _EditSkillState extends State<EditSkill> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-
-                  Column(
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -117,33 +122,60 @@ class _EditSkillState extends State<EditSkill> {
                     ),
                   ),
                 ),
-                Stack(
+                Row(
                   children: [
-                    Container(
-                      height: 35,
-                      width: 32,
-                      margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
-                      decoration: BoxDecoration(
-                          color: const Color.fromRGBO(242, 242, 242, 1),
-                          shape: BoxShape.circle),
-                      child: IconButton(
-                        icon: SvgPicture.asset(
-                          "assets/profileIcons/linkedin_logo.svg",
+                    Stack(
+                      children: [
+                        Chip(
+                          padding: const EdgeInsets.symmetric(horizontal: 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                                50), // Same border radius as Container
+                          ),
+                          label: Text("Interest"),
+                          backgroundColor: const Color(0xffF8F8F8),
                         ),
-                        onPressed: () {}, // Placeholder for notification action
-                      ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: () => {},
+                            child: Icon(
+                              Icons.cancel,
+                              color: Colors.red,
+                              size: 21,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    Positioned(
-                      top: 10,
-                      right: 10,
-                      child: GestureDetector(
-                        onTap: () => {},
-                        child: Icon(
-                          Icons.cancel,
-                          color: Colors.red,
-                          size: 18,
+                    SizedBox(
+                      width: 7,
+                    ),
+                    Stack(
+                      children: [
+                        Chip(
+                          padding: const EdgeInsets.symmetric(horizontal: 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                                50), // Same border radius as Container
+                          ),
+                          label: Text("Interest"),
+                          backgroundColor: const Color(0xffF8F8F8),
                         ),
-                      ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: () => {},
+                            child: Icon(
+                              Icons.cancel,
+                              color: Colors.red,
+                              size: 21,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -161,67 +193,22 @@ class _EditSkillState extends State<EditSkill> {
                       hintStyle: TextStyle(color: Color(0xffBDBDBD)),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                          borderRadius: BorderRadius.circular(15)),
+                          borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
-               Row(
+                Row(
+                  children: [
+                    Stack(
                       children: [
-                        Stack(
-                          children: [
-                            ChoiceChip(
-                              selected: false,
-                              backgroundColor:
-                                  Colors.white, // Set background color to white
-                              padding: EdgeInsets.symmetric(horizontal: 0),
-                              shape: RoundedRectangleBorder(
-                                side: BorderSide(
-                                  color:
-                                      Color(0xff9C9C9C), // Set border color to red
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(50),
-                              ),
-                              showCheckmark: false,
-                              label: Text("Interest"),
-                              labelStyle: TextStyle(
-                                color: Colors.black, // Set text color to black
-                              ),
-                            ),
-                            Positioned(
-                              top: 0,
-                              right: 0,
-                              child: GestureDetector(
-                                onTap: () => {},
-                                child: Icon(
-                                  Icons.cancel,
-                                  color: Colors.red,
-                                  size: 21,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                       Stack(
-                      children: [
-                        ChoiceChip(
-                          selected: false,
-                          backgroundColor:
-                              Colors.white, // Set background color to white
-                          padding: EdgeInsets.symmetric(horizontal: 0),
+                        Chip(
+                          padding: const EdgeInsets.symmetric(horizontal: 0),
                           shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                              color:
-                                  Color(0xff9C9C9C), // Set border color to red
-                              width: 1,
-                            ),
-                            borderRadius: BorderRadius.circular(50),
+                            borderRadius: BorderRadius.circular(
+                                50), // Same border radius as Container
                           ),
-                          showCheckmark: false,
                           label: Text("Interest"),
-                          labelStyle: TextStyle(
-                            color: Colors.black, // Set text color to black
-                          ),
+                          backgroundColor: const Color(0xffF8F8F8),
                         ),
                         Positioned(
                           top: 0,
@@ -237,9 +224,36 @@ class _EditSkillState extends State<EditSkill> {
                         ),
                       ],
                     ),
-                 ],
+                    SizedBox(
+                      width: 7,
                     ),
-                   
+                    Stack(
+                      children: [
+                        Chip(
+                          padding: const EdgeInsets.symmetric(horizontal: 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                                50), // Same border radius as Container
+                          ),
+                          label: Text("Interest"),
+                          backgroundColor: const Color(0xffF8F8F8),
+                        ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: () => {},
+                            child: Icon(
+                              Icons.cancel,
+                              color: Colors.red,
+                              size: 21,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'Just Started Learning',
@@ -254,67 +268,22 @@ class _EditSkillState extends State<EditSkill> {
                       hintStyle: TextStyle(color: Color(0xffBDBDBD)),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                          borderRadius: BorderRadius.circular(15)),
+                          borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
                 Row(
+                  children: [
+                    Stack(
                       children: [
-                        Stack(
-                          children: [
-                            ChoiceChip(
-                              selected: false,
-                              backgroundColor:
-                                  Colors.white, // Set background color to white
-                              padding: EdgeInsets.symmetric(horizontal: 0),
-                              shape: RoundedRectangleBorder(
-                                side: BorderSide(
-                                  color:
-                                      Color(0xff9C9C9C), // Set border color to red
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(50),
-                              ),
-                              showCheckmark: false,
-                              label: Text("Interest"),
-                              labelStyle: TextStyle(
-                                color: Colors.black, // Set text color to black
-                              ),
-                            ),
-                            Positioned(
-                              top: 0,
-                              right: 0,
-                              child: GestureDetector(
-                                onTap: () => {},
-                                child: Icon(
-                                  Icons.cancel,
-                                  color: Colors.red,
-                                  size: 21,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                       Stack(
-                      children: [
-                        ChoiceChip(
-                          selected: false,
-                          backgroundColor:
-                              Colors.white, // Set background color to white
-                          padding: EdgeInsets.symmetric(horizontal: 0),
+                        Chip(
+                          padding: const EdgeInsets.symmetric(horizontal: 0),
                           shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                              color:
-                                  Color(0xff9C9C9C), // Set border color to red
-                              width: 1,
-                            ),
-                            borderRadius: BorderRadius.circular(50),
+                            borderRadius: BorderRadius.circular(
+                                50), // Same border radius as Container
                           ),
-                          showCheckmark: false,
                           label: Text("Interest"),
-                          labelStyle: TextStyle(
-                            color: Colors.black, // Set text color to black
-                          ),
+                          backgroundColor: const Color(0xffF8F8F8),
                         ),
                         Positioned(
                           top: 0,
@@ -330,9 +299,36 @@ class _EditSkillState extends State<EditSkill> {
                         ),
                       ],
                     ),
-                 ],
+                    SizedBox(
+                      width: 7,
                     ),
-                 
+                    Stack(
+                      children: [
+                        Chip(
+                          padding: const EdgeInsets.symmetric(horizontal: 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                                50), // Same border radius as Container
+                          ),
+                          label: Text("Interest"),
+                          backgroundColor: const Color(0xffF8F8F8),
+                        ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: () => {},
+                            child: Icon(
+                              Icons.cancel,
+                              color: Colors.red,
+                              size: 21,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,

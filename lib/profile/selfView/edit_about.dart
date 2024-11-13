@@ -14,58 +14,61 @@ class _EditAboutMeState extends State<EditAboutMe> {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          Container(
-            margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Profile',
-                  style: TextStyle(color: Colors.black, fontSize: 32),
-                ),
-                Container(
-                  child: Row(
-                    children: [
-                      Container(
-                        child: Container(
-                          margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-                          child: Image.asset(
-                            "assets/profileIcons/tempcoin.png",
-                          ),
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-                        decoration: BoxDecoration(
-                          color: const Color.fromRGBO(242, 242, 242, 1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: IconButton(
-                          icon: SvgPicture.asset(
-                            "assets/profileIcons/share.svg",
-                          ),
-                          onPressed: () => {} // Placeholder for notification action
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
-                        decoration: BoxDecoration(
-                            color: const Color.fromRGBO(242, 242, 242, 1),
-                            shape: BoxShape.circle),
-                        child: IconButton(
-                          icon: SvgPicture.asset(
-                            "assets/profileIcons/settings.svg",
-                          ),
-                          onPressed: () => {}, // Placeholder for notification action
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+             Container(
+        margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Profile',
+              style: TextStyle(color: Colors.black, fontSize: 32,fontWeight: FontWeight.w500),
             ),
-          ),
-          Container(
+            Container(
+              child: Row(
+                children: [
+                  Container(
+                    child: Container(
+                      margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                      child: Image.asset(
+                        "assets/profileIcons/tempcoin.png",
+                      ),
+                    ),
+                  ),
+                  Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/share.svg",
+                      ),
+                      onPressed: () => {} // Placeholder for notification action
+                    ),
+              ),
+                   Container(
+                    height: 35,
+                    width: 32,
+                    margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
+                    decoration: BoxDecoration(
+                        color: const Color.fromRGBO(242, 242, 242, 1),
+                        shape: BoxShape.circle),
+                    child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/settings.svg",
+                      ),
+                      onPressed: () => {}, // Placeholder for notification action
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+         Container(
             margin: EdgeInsets.fromLTRB(12, 0, 12, 12),
             padding: EdgeInsets.all(10),
             decoration: BoxDecoration(
