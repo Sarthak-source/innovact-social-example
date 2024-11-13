@@ -3,6 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/onBoarding/signUp/enter_basic_details.dart';
+import 'package:myapp/onBoarding/signUp/entrepren_basic_details.dart';
+import 'package:myapp/onBoarding/signUp/mentor_basic_details.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
 class ProfileTypeScreen extends StatefulWidget {
@@ -99,13 +101,34 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
             Spacer(),
             Container(
               child: ElevatedButton(
+                // onPressed: () async {
+                //   Navigator.push(
+                //     context,
+                //     MaterialPageRoute(
+                //         builder: (context) => BasicDetailsScreen( )),
+                //   );
+                // },
                 onPressed: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => BasicDetailsScreen( )),
-                  );
-                },
+    if (selectedIndex == 0) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => BasicDetailsScreen()),
+      );
+    } else if (selectedIndex == 1) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => EntreprenBasicDetails()),
+      );
+    } 
+    else if (selectedIndex == 2) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => MentorBasicDetails()),
+      );
+    } else {
+      // Handle other cases if needed
+    }
+  },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8)),
