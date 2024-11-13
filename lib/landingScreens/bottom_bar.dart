@@ -1,6 +1,7 @@
 // Import necessary packages and modules
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
 import 'package:myapp/onBoarding/signUp/mentor_signup_details.dart';
@@ -40,7 +41,7 @@ class _BottomBarState extends State<BottomBar> {
    ComingSoon(),
      ComingSoon(),
      ComingSoon(),
-    ComingSoon()// Home screen widget
+   // ComingSoon()// Home screen widget
     // ProfileScreen(),
      // Profile screen widget
     //LoginScreen(),
@@ -49,7 +50,7 @@ class _BottomBarState extends State<BottomBar> {
     // CreateAccountScreen(),
     // // Login screen widget
    //UserViewProfile()
-  //  SharePopup()
+    SharePopup()
   //  ConfirmationScreen(), // Confirmation screen widget
   ];
 
@@ -103,11 +104,11 @@ class _BottomBarState extends State<BottomBar> {
                         Color(0xff001C45), // Set nav bar background color
                     // String imagePath, String label, int index,  marginLeft, marginRight
                     items: [
-                      _buildNavItem("assets/icon2.png", "Feed", 0, 10, 0),
-                      _buildNavItem("assets/Icon3.png", "Explore", 1, 0, 0),
-                      _buildNavItem("assets/Icon1.png", "Add", 2, 0, 0),
-                      _buildNavItem("assets/icon4.png", "Friends", 3, 0, 0),
-                      _buildNavItem("assets/Dialog.png", "", 4, 0, 10),
+                      _buildNavItem("assets/bottom_icon_feed.svg", "Feed", 0, 10, 0),
+                      _buildNavItem("assets/bottom_icon_globe.svg", "Explore", 1, 0, 0),
+                      _buildNavItem("assets/bottom_icon_add.svg", "Add", 2, 0, 0),
+                      _buildNavItem("assets/bottom_icon_ppl.svg", "Friends", 3, 0, 0),
+                      _buildNavItem("assets/bottom_icon_chat.svg", "", 4, 0, 10),
                     ],
                   ),
                 ),
@@ -135,12 +136,18 @@ class _BottomBarState extends State<BottomBar> {
           child: Row(
             mainAxisSize: MainAxisSize.min, // Constrain the Row size
             children: [
-              Image.asset(
-                imagePath,
-                color: Colors.white,
-                width: 22,
-                height: 22,
-              ),
+              // Image.asset(
+              //   imagePath,
+              //   color: Colors.white,
+              //   width: 22,
+              //   height: 22,
+              // ),
+               SvgPicture.asset(
+                      imagePath,
+                      color: Colors.white,
+                      width: 20,
+                      height: 20,
+                    ),
               SizedBox(width: 2),
               Flexible( // Wrap text in a Flexible widget to prevent overflow
                 child: Text(
@@ -153,7 +160,7 @@ class _BottomBarState extends State<BottomBar> {
           ),
         ),
       )
-          : Image.asset(
+          : SvgPicture.asset(
         imagePath,
         color: Colors.white,
         width: 24,

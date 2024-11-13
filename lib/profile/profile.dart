@@ -77,12 +77,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 shape: BoxShape.circle,
               ),
               child: IconButton(
-                icon: const Icon(
-                  Icons.share,
-                  size: 20,
-                  color: Colors.black,
+                icon: SvgPicture.asset(
+                  "assets/profileIcons/share.svg",
                 ),
-                onPressed: () {},
+                onPressed: () {}, // Placeholder for notification action
               ),
             ),
             Container(
@@ -91,13 +89,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   color: const Color.fromRGBO(242, 242, 242, 1),
                   shape: BoxShape.circle),
               child: IconButton(
-                icon: const Icon(
-                  size: 20,
-                  Icons.settings_outlined,
-                  color: Colors.black, //setings icon color
+                icon: SvgPicture.asset(
+                  "assets/profileIcons/settings.svg",
                 ),
-                onPressed: () => _showPopupMenu(context),
-                // Placeholder for notisettingsfication action
+                onPressed: () => _showPopupMenu(context), // Placeholder for notification action
               ),
             ),
           ],
@@ -169,17 +164,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Text(
-                        'Rahul Kumar',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                      Center(
+                        child: Text(
+                          'Rahul Kumar',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                      SizedBox(
-                        width: 5,
+                      IconButton(
+                        icon: SvgPicture.asset(
+                          "assets/profileIcons/blue_tick.svg",
+                        ),
+                        onPressed: () {}, // Placeholder for notification action
                       ),
                       CircleAvatar(
                         radius: 15,
@@ -263,7 +262,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _showPopupMenu(BuildContext context) async {
     final result = await showMenu(
       context: context,
-      position: RelativeRect.fromLTRB(100, 80, 0, 0),
+      position: RelativeRect.fromLTRB(100, 90, 20, 0),
+      color: Colors.white,
+     
       items: [
         PopupMenuItem(
           value: 'deactivate',
@@ -391,7 +392,8 @@ class LogoutPage extends StatelessWidget {
       if (context.mounted) {
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (context) => LoginScreen()),
-              (Route<dynamic> route) => false, // This condition removes all previous routes
+          (Route<dynamic> route) =>
+              false, // This condition removes all previous routes
         );
       }
     } catch (e) {

@@ -93,9 +93,11 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SizedBox(height: 20),
             ProgressIndicatorWidget(currentStep: 1),
             SizedBox(height: 20),
-            Text('First Name'),
+            Text('First Name',
+              style: TextStyle(color: Color(0xff5A5961)),),
             TextField(
               controller: firstNameController,
               focusNode: _focusNode,
@@ -132,7 +134,8 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             
             ),
             SizedBox(height: 20),
-             Text('Last Name'),
+             Text('Last Name',
+              style: TextStyle(color: Color(0xff5A5961)),),
             TextField(
               controller: lastNameController,
               focusNode: _focusNode1,
@@ -173,7 +176,8 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
         
             ),
             SizedBox(height: 20),
-             Text('Bio'),
+             Text('Bio',
+              style: TextStyle(color: Color(0xff5A5961)),),
 
             Stack(// TextField(
               //   controller: _controller,

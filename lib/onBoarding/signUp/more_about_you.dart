@@ -99,6 +99,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SizedBox(height: 20),
             ProgressIndicatorWidget(currentStep: 2),
             SizedBox(height: 20),
             Text(
