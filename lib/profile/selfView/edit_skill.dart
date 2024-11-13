@@ -110,7 +110,7 @@ class _EditSkillState extends State<EditSkill> {
                   'I am Expert in',
                   style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 12),
                 Container(
                   height: 39,
                   child: TextField(
@@ -123,6 +123,7 @@ class _EditSkillState extends State<EditSkill> {
                     ),
                   ),
                 ),
+                SizedBox(height: 10),
                Row(
                       children: [
                         Stack(
@@ -186,7 +187,7 @@ class _EditSkillState extends State<EditSkill> {
                   'Intermediate in',
                   style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 12),
                 Container(
                   height: 39,
                   child: TextField(
@@ -199,6 +200,7 @@ class _EditSkillState extends State<EditSkill> {
                     ),
                   ),
                 ),
+                SizedBox(height: 10),
              Row(
                       children: [
                    
@@ -234,7 +236,7 @@ class _EditSkillState extends State<EditSkill> {
                   'Just Started Learning',
                   style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 12),
                 Container(
                   height: 39,
                   child: TextField(
@@ -246,7 +248,7 @@ class _EditSkillState extends State<EditSkill> {
                           borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
-                ),
+                ),SizedBox(height: 10),
                 Row(
                   children: [
                     Stack(
