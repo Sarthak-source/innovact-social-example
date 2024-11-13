@@ -13,6 +13,7 @@ class UserServices{
     static Future<http.Response> updateUser(Map<String, dynamic> userData) async {
       final url = Uri.parse('$baseUrl/users'); // Replace endpoint as needed
       String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
+      print(firebaseToken);
       final response = await http.put(
         url,
         headers: {
@@ -25,7 +26,7 @@ class UserServices{
     }
 
     static Future<http.Response> fetchCurrentUser() async {
-      final url = Uri.parse('$baseUrl/users'); // Adjust endpoint as needed
+      final url = Uri.parse('$baseUrl/user'); // Adjust endpoint as needed
       String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
       final response = await http.get(
         url,

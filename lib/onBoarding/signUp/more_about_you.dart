@@ -77,14 +77,14 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
    bool isFocused3 = _focusNode2.hasFocus;
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset : false,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Container(
-            child: Text(
-          "Tell us more about you",
-          style: TextStyle(
-              fontSize: 18, color: Colors.black, fontWeight: FontWeight.w500),
-        )),
+        title: Text(
+                  "Tell us more about you",
+                  style: TextStyle(
+          fontSize: 18, color: Colors.black, fontWeight: FontWeight.w500),
+                ),
         centerTitle: true,
         leading: IconButton(
           icon: SvgPicture.asset(
@@ -276,20 +276,13 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
             Spacer(),
             ElevatedButton(
               onPressed: () async {
-                // await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                //   'institute': instituteController.text,
-                //   'location': locationController.text,
-                //   'degree': selectedDegree,
-                //   'graduationYear': graduationYear
-                // });
-                // nextScreen(
-                //   context: context, userData: {}, nextScreen: InterestSelectionScreen(), message: 'more info updated successfully',
-                // );
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => InterestSelectionScreen()),
-                );
+                Map<String, dynamic> userData = {
+                  'institute_name':instituteController.text,
+                  'degree':selectedDegree??"degree",
+                  'graduation_year':graduationYear.toString()??"2024",
+                  'location':locationController.text,
+                };
+                nextScreen(context: context, newData:userData, nextScreen: InterestSelectionScreen(), message: "data updated successfully");
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(

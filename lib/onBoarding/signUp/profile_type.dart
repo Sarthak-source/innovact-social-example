@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/onBoarding/signUp/enter_basic_details.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
+import 'package:myapp/utils/nextScreen.dart';
 
 class ProfileTypeScreen extends StatefulWidget {
-  const ProfileTypeScreen({super.key, required this.uid});
-  final String uid;
+  const ProfileTypeScreen({super.key});
+
 
   @override
   _ProfileTypeScreenState createState() => _ProfileTypeScreenState();
@@ -30,6 +31,7 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset : false,
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Select your profile type",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
@@ -97,25 +99,27 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
             ),
             // Continue button
             Spacer(),
-            Container(
-              child: ElevatedButton(
-                onPressed: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => BasicDetailsScreen( )),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
-                  backgroundColor: Color(0xff1070FF),
-                  minimumSize: Size(double.infinity, 48),
-                ),
-                child: Text(
-                  "Continue",
-                  style: TextStyle(color: Colors.white),
-                ),
+            ElevatedButton(
+              onPressed: () async {
+                Map<String, dynamic> userData = {
+                  'profile_type': selectedIndex == 0
+                      ? "Student"
+                      : selectedIndex == 1
+                      ? "Entrepreneur"
+                      : "Mentor",
+                };
+                nextScreen(context: context, newData: userData,
+                    nextScreen: BasicDetailsScreen(), message: "Profile type added",allowSnackbar: false);
+              },
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                backgroundColor: Color(0xff1070FF),
+                minimumSize: Size(double.infinity, 48),
+              ),
+              child: Text(
+                "Continue",
+                style: TextStyle(color: Colors.white),
               ),
             ),
             SizedBox(height: 30),

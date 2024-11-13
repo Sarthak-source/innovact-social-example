@@ -15,10 +15,10 @@ void httpErrorHandle(
       onSuccess();
       break;
     case 400:
-      showSnackbar(jsonDecode(res.body)['errorMessage'], context);
+      showSnackbar(jsonDecode(res.body)['errorMessage']??"errorMessage", context);
       break;
     case 404:
-      showSnackbar(jsonDecode(res.body)['errorCode'], context);
+      showSnackbar(jsonDecode(res.body)['errorCode']??"ErrorCode", context);
       break;
     case 500:
       showSnackbar(jsonDecode(res.body)['errorMessage']??"error occurred", context);

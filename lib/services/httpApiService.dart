@@ -54,9 +54,10 @@ class ApiService {
     }
   }
 
-  static Future<http.Response> fetchRequest(String endPoint,Map<String, dynamic> newData) async {
-    final url = Uri.parse('$baseUrl+$endPoint'); // Replace endpoint as needed
+  static Future<http.Response> fetchRequest(String endPoint) async {
+    final url = Uri.parse('$baseUrl$endPoint'); // Replace endpoint as needed
     String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
+    print(firebaseToken);
     final response = await http.get(
       url,
       headers: {
@@ -68,8 +69,10 @@ class ApiService {
   }
 
   static Future<http.Response> updateRequest(String endPoint,Map<String, dynamic> newData) async {
-    final url = Uri.parse('$baseUrl+$endPoint'); // Replace endpoint as needed
+    final url = Uri.parse('$baseUrl$endPoint'); // Replace endpoint as needed
+    print(url);
     String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
+    print(firebaseToken);
     final response = await http.put(
       url,
       headers: {

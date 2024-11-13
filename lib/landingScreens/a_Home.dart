@@ -117,8 +117,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           ],
         ),
       ),
-
-      // TabBarView to display the corresponding content for each tab
       body: TabBarView(
         controller: _tabController, // Link the TabController here too
         children: const [

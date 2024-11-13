@@ -40,14 +40,14 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset : false,
       appBar: AppBar(
          backgroundColor: Colors.white,
         title: Text("Choose your area of interest",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
         centerTitle: true,
         leading: IconButton(
-  icon: SvgPicture.asset(
-    'assets/back_icon.svg',  // Replace with your SVG path
-  
+       icon: SvgPicture.asset(
+          'assets/back_icon.svg',  // Replace with your SVG path
   ),
   onPressed: () => Navigator.pop(context),
 ),
@@ -107,18 +107,19 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
             ElevatedButton(
               onPressed: selectedInterests.length >= 3
                   ? () async {
-                      // await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                      //   'interests': selectedInterests,
-                      //   'isProfileCompleted':true
-                      // });
-                    nextScreen(
-                      context: context, userData: {}, nextScreen: BottomBar(index: 0,), message: 'profile completed successfully',
-                    );
-                    Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => BottomBar(index: 0,)),
+                Map<String, dynamic> userData = {
+                  'profile_complete':true,
+                  'user_interests': selectedInterests.map((interest) {
+                    return {
+                      'id': selectedInterests.indexOf(interest) + 1,
+                      'interest': interest,
+                    };
+                  }).toList(),
+                };
+                nextScreen(
+                      context: context, newData: userData, nextScreen: BottomBar(index: 0,), message: 'profile completed successfully',
                 );
+
               }
                   : null,
               style: ElevatedButton.styleFrom(

@@ -77,6 +77,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
      bool isFocused2 = _focusNode2.hasFocus;
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset : false,
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text("Enter basic details",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
@@ -90,209 +91,180 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ProgressIndicatorWidget(currentStep: 1),
-            SizedBox(height: 20),
-            Text('First Name'),
-            TextField(
-              controller: firstNameController,
-              focusNode: _focusNode,
-              decoration: InputDecoration(
-                 hintText: "First Name",
-                 hintStyle: TextStyle(
-                  color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
-                ),
-                border: OutlineInputBorder(),
-                filled: true,
-                fillColor:
-                    (isFocused || hasText) ? Color(0xffEFF8FF) : Colors.white,
-                enabledBorder: hasText
-                    ? OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.white,
-                        ),
-                        borderRadius: BorderRadius.circular(
-                            8), // Only border radius when text is filled
-                      ) // No border when the text is filled
-                    : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: BorderSide(
-                          color: Colors.grey.withOpacity(0.4),
-                        ),
-                      ),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
-                ),
-               
-                counterText: '', // Hide default counter
-              ),
-            
-            ),
-            SizedBox(height: 20),
-             Text('Last Name'),
-            TextField(
-              controller: lastNameController,
-              focusNode: _focusNode1,
-              decoration: InputDecoration(
-                 hintText: "Last Name",
-                 hintStyle: TextStyle(
-                  color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
-                ),
-                border: OutlineInputBorder(),
-                filled: true,
-                fillColor:
-                    (isFocused1 || hasText1) ? Color(0xffEFF8FF) : Colors.white,
-                enabledBorder: hasText
-                    ? OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.transparent,
-                        ),
-                        borderRadius: BorderRadius.circular(
-                            8), // Only border radius when text is filled
-                      ) // No border when the text is filled
-                    : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: BorderSide(
-                          color: Colors.grey.withOpacity(0.4),
-                        ),
-                      ),
-                  focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(
-                    color: Color(0xff1070FF),
-                    width: 1,
+        child: SizedBox(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ProgressIndicatorWidget(currentStep: 1),
+              SizedBox(height: 20),
+              Text('First Name'),
+              TextField(
+                controller: firstNameController,
+                focusNode: _focusNode,
+                decoration: InputDecoration(
+                   hintText: "First Name",
+                   hintStyle: TextStyle(
+                    color: Color(0xff93919E), // Change hint text color here
+                    fontSize: 16, // Optionally change the font size
                   ),
-                ),
-                
-                counterText: '', // Hide default counter
-              ),
-        
-            ),
-            SizedBox(height: 20),
-             Text('Bio'),
-
-            Stack(// TextField(
-              //   controller: _controller,
-              //   maxLines: 5,
-              //   decoration: InputDecoration(
-              //     suffixText: '$_charCount/$_maxCharCount', // Display count in right corner
-              //     suffixStyle: TextStyle(color: Colors.grey), // Style the counter text
-              //     hintText: "Tell people about yourself",
-              //     border: OutlineInputBorder(),
-              //   ),
-              // ),
-          children: [
-            TextField(
-              controller: _controller,
-              focusNode: _focusNode2,
-              decoration: InputDecoration(
-                 hintText: "Tell people about yourself",
-                 hintStyle: TextStyle(
-                  color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
-                ),
-                border: OutlineInputBorder(),
-                filled: true,
-               fillColor: (isFocused2 || hasText2)
-                        ? Color(0xffEFF8FF)
-                        : Colors.white,
-                    enabledBorder: hasText
-                        ? OutlineInputBorder(
-                            borderSide: BorderSide(
-                              color: Colors.transparent,
-                            ),
-                            borderRadius: BorderRadius.circular(
-                                8), // Only border radius when text is filled
-                          ) // No border when the text is filled
-                        : OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color: Colors.grey.withOpacity(0.4),
-                            ),
+                  border: OutlineInputBorder(),
+                  filled: true,
+                  fillColor:
+                      (isFocused || hasText) ? Color(0xffEFF8FF) : Colors.white,
+                  enabledBorder: hasText
+                      ? OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.white,
                           ),
+                          borderRadius: BorderRadius.circular(
+                              8), // Only border radius when text is filled
+                        ) // No border when the text is filled
+                      : OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(
+                            color: Colors.grey.withOpacity(0.4),
+                          ),
+                        ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
+                  ),
+
+                  counterText: '', // Hide default counter
+                ),
+
+              ),
+              SizedBox(height: 20),
+              Text('Last Name'),
+              TextField(
+                controller: lastNameController,
+                focusNode: _focusNode1,
+                decoration: InputDecoration(
+                   hintText: "Last Name",
+                   hintStyle: TextStyle(
+                    color: Color(0xff93919E), // Change hint text color here
+                    fontSize: 16, // Optionally change the font size
+                  ),
+                  border: OutlineInputBorder(),
+                  filled: true,
+                  fillColor:
+                      (isFocused1 || hasText1) ? Color(0xffEFF8FF) : Colors.white,
+                  enabledBorder: hasText
+                      ? OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
+                          borderRadius: BorderRadius.circular(
+                              8), // Only border radius when text is filled
+                        ) // No border when the text is filled
+                      : OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(
+                            color: Colors.grey.withOpacity(0.4),
+                          ),
+                        ),
                     focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(
-                    color: Color(0xff1070FF),
-                    width: 1,
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: BorderSide(
+                      color: Color(0xff1070FF),
+                      width: 1,
+                    ),
+                  ),
+
+                  counterText: '', // Hide default counter
+                ),
+
+              ),
+              SizedBox(height: 20),
+              Text('Bio'),
+              Stack(
+               children: [
+                  TextField(
+                    controller: _controller,
+                    focusNode: _focusNode2,
+                    decoration: InputDecoration(
+                       hintText: "Tell people about yourself",
+                       hintStyle: TextStyle(
+                        color: Color(0xff93919E), // Change hint text color here
+                        fontSize: 16, // Optionally change the font size
+                      ),
+                      border: OutlineInputBorder(
+
+                      ),
+                      filled: true,
+                     fillColor: (isFocused2 || hasText2)
+                              ? Color(0xffEFF8FF)
+                              : Colors.white,
+                          enabledBorder: hasText
+                              ? OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.transparent,
+                                  ),
+                                  borderRadius: BorderRadius.circular(
+                                      8), // Only border radius when text is filled
+                                ) // No border when the text is filled
+                              : OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: Colors.grey.withOpacity(0.4),
+                                  ),
+                                ),
+                          focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Color(0xff1070FF),
+                          width: 1,
+                        ),
+                      ),
+
+                      counterText: '', // Hide default counter
+                    ),
+                    maxLength: _maxCharCount,
+                    maxLines: 5,
+                  ),
+                  Positioned(
+                    right: 10,
+                    bottom: 10,
+                    child: Text(
+                      '$_charCount/$_maxCharCount',
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+              ],
+              ),
+              Spacer(),
+              Container(
+                margin: EdgeInsets.all(10),
+                child: ElevatedButton(
+                  onPressed: () async{
+                    Map<String, dynamic> userData = {
+                        'first_name':firstNameController.text,
+                         'last_name':lastNameController.text,
+                          'bio':bioController.text
+                    };
+                    nextScreen(
+                      context: context,nextScreen: MoreAboutYouScreen(), message: 'details updated successfully', newData: userData,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
+                   backgroundColor: Color(0xff1070FF),
+                    minimumSize: Size(double.infinity, 48),
+                  ),
+                  child: Text(
+                    "Continue",
+                    style: TextStyle(color: Colors.white),
                   ),
                 ),
-                
-                counterText: '', // Hide default counter
               ),
-              maxLength: _maxCharCount,
-              maxLines: 5,
-            ),
-            Positioned(
-              right: 10,
-              bottom: 10,
-              child: Text(
-                '$_charCount/$_maxCharCount',
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontSize: 12,
-                ),
-              ),
-            ),
-          ],
-        ),
-            Spacer(),
-            Container(
-              margin: EdgeInsets.all(10),
-              child: ElevatedButton(
-                onPressed: () async{
-                  // nextScreen(
-                  //   context: context, userData: {}, nextScreen: MoreAboutYouScreen(), message: 'details updated successfully',
-                  // );
-
-                      Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>
-                            MoreAboutYouScreen()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
-                 backgroundColor: Color(0xff1070FF),
-                  minimumSize: Size(double.infinity, 48),
-                ),
-                child: Text(
-                  "Continue",
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
-            ),
-            SizedBox(height: 30),
-          ],
+              SizedBox(height: 30),
+            ],
+          ),
         ),
       ),
     );
   }
-
-  // Future<void> nextScreen() async {
-  //   Map<String, dynamic> userData = {
-  //
-  //   };
-  //   http.Response response = await UserServices().updateUser(userData);
-  //   if(context.mounted){
-  //     httpErrorHandle(res: response, context: context, onSuccess: () {
-  //         showSnackbar("user info updated successfully", context);
-  //         Navigator.push(context,MaterialPageRoute(builder: (context) {
-  //           return MoreAboutYouScreen();
-  //         },));
-  //     },);
-  //   }
-  //   // Navigator.push(
-  //   //   context,
-  //   //   MaterialPageRoute(
-  //   //       builder: (context) =>
-  //   //           MoreAboutYouScreen()),
-  //   // );
-  // }
 }

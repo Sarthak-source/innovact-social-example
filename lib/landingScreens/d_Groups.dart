@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/homeScreens/projects.dart';
+import 'package:myapp/models/projectModel.dart';
 
 
 class Group extends StatefulWidget {
@@ -40,7 +41,7 @@ class _GroupState extends State<Group> {
         ],
       ),
       body: ListView(
-        children: const [ProjectCard()],
+        children:  [Text("Post project card")],
       ),
     );
   }

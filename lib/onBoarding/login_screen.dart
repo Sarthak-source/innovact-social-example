@@ -1,12 +1,17 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:http/http.dart' as http;
 
 import 'package:myapp/landingScreens/bottom_bar.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
+import 'package:myapp/services/apiServices/userServices.dart';
+import 'package:myapp/services/httpErrorHandler.dart';
 import 'package:myapp/utils/custom_dialog.dart';
 import 'package:myapp/utils/snackbar.dart';
 
@@ -109,6 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
     bool isFocused1 = _focusNode1.hasFocus;
     return Scaffold(
         backgroundColor: Colors.white,
+        resizeToAvoidBottomInset : false,
         appBar: AppBar(
           backgroundColor: Colors.white,
           title: Text(
@@ -124,309 +130,328 @@ class _LoginScreenState extends State<LoginScreen> {
             onPressed: () => Navigator.pop(context),
           ),
         ),
-        body: SingleChildScrollView(
-          child: Container(
-            margin: EdgeInsets.all(18),
-            height: MediaQuery.of(context).size.height,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: 50),
-                    Text("Email address",
-                        style: TextStyle(color: const Color(0xff5A5961))),
-                    TextField(
-                      controller: _emailController,
-                      focusNode: _focusNode,
-                      decoration: InputDecoration(
-                        hintText: "Enter email address",
-                        hintStyle: TextStyle(
-                          color:
-                              Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
-                        filled: true,
-                        fillColor: (isFocused || hasText)
-                            ? Color(0xffEFF8FF)
-                            : Colors.white,
-                        enabledBorder: hasText
-                            ? OutlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: Colors.transparent,
-                                ),
-                                borderRadius: BorderRadius.circular(
-                                    8), // Only border radius when text is filled
-                              ) // No border when the text is filled
-                            : OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: BorderSide(
-                                  color: Colors.grey.withOpacity(0.4),
-                                ),
+        body: Container(
+          margin: EdgeInsets.all(18),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Email address",
+                      style: TextStyle(color: const Color(0xff5A5961))),
+                  TextField(
+                    controller: _emailController,
+                    focusNode: _focusNode,
+                    decoration: InputDecoration(
+                      hintText: "Enter email address",
+                      hintStyle: TextStyle(
+                        color:
+                            Color(0xff93919E), // Change hint text color here
+                        fontSize: 16, // Optionally change the font size
+                      ),
+                      filled: true,
+                      fillColor: (isFocused || hasText)
+                          ? Color(0xffEFF8FF)
+                          : Colors.white,
+                      enabledBorder: hasText
+                          ? OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: Colors.transparent,
                               ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide:
-                              BorderSide(color: Color(0xff1070FF), width: 1),
+                              borderRadius: BorderRadius.circular(
+                                  8), // Only border radius when text is filled
+                            ) // No border when the text is filled
+                          : OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: BorderSide(
+                                color: Colors.grey.withOpacity(0.4),
+                              ),
+                            ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide:
+                            BorderSide(color: Color(0xff1070FF), width: 1),
+                      ),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Text("Password",
+                      style: TextStyle(color: const Color(0xff5A5961))),
+                  TextField(
+                    controller: _passwordController,
+                    obscureText: !_isPasswordVisible,
+                    focusNode: _focusNode1,
+                    decoration: InputDecoration(
+                      hintText: "Enter your password",
+                      hintStyle: TextStyle(
+                        color:
+                            Color(0xff93919E), // Change hint text color here
+                        fontSize: 16, // Optionally change the font size
+                      ),
+                     filled: true,
+                    fillColor: (isFocused1 || hasText1)
+                          ? Color(0xffEFF8FF)
+                          : Colors.white,
+                      enabledBorder: hasText
+                          ? OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: Colors.transparent,
+                              ),
+                              borderRadius: BorderRadius.circular(
+                                  8), // Only border radius when text is filled
+                            ) // No border when the text is filled
+                          : OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: BorderSide(
+                                color: Colors.grey.withOpacity(0.4),
+                              ),
+                            ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide:
+                        BorderSide(color: Color(0xff1070FF), width: 1),
+                  ),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isPasswordVisible
+                              ? Icons.visibility
+                              : Icons.visibility_off,
                         ),
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8)),
+                        onPressed: _togglePasswordVisibility,
                       ),
                     ),
-                    SizedBox(height: 20),
-                    Text("Password",
-                        style: TextStyle(color: const Color(0xff5A5961))),
-                    TextField(
-                      controller: _passwordController,
-                      obscureText: !_isPasswordVisible,
-                      focusNode: _focusNode1,
-                      decoration: InputDecoration(
-                        hintText: "Enter your password",
-                        hintStyle: TextStyle(
-                          color:
-                              Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
-                       filled: true,
-                      fillColor: (isFocused1 || hasText1)
-                            ? Color(0xffEFF8FF)
-                            : Colors.white,
-                        enabledBorder: hasText
-                            ? OutlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: Colors.transparent,
-                                ),
-                                borderRadius: BorderRadius.circular(
-                                    8), // Only border radius when text is filled
-                              ) // No border when the text is filled
-                            : OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: BorderSide(
-                                  color: Colors.grey.withOpacity(0.4),
-                                ),
-                              ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide:
-                          BorderSide(color: Color(0xff1070FF), width: 1),
-                    ),
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8)),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _isPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                          ),
-                          onPressed: _togglePasswordVisibility,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 30),
-                    Container(
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          setState(() {
-                            _isLoading = true; // Start loading
-                          });
+                  ),
+                  SizedBox(height: 30),
+                  ElevatedButton(
+                    onPressed: () async {
+                      setState(() {
+                        _isLoading = true; // Start loading
+                      });
 
-                          try {
-                            UserCredential? credential = await loginWithEmail(
-                              _emailController.text,
-                              _passwordController.text,
+                      try {
+                        UserCredential? credential = await loginWithEmail(
+                          _emailController.text,
+                          _passwordController.text,
+                        );
+
+                        User? user = credential?.user;
+                        String? token=await user?.getIdToken(true);
+                        print(token);
+                        if (user == null) {
+                          if (context.mounted) {
+                            showSnackbar(
+                              "No user found with this email address. Please check the email.",
+                              context,
                             );
-
-                            User? user = credential?.user;
-                            if (user == null) {
-                              if (context.mounted) {
-                                showSnackbar(
-                                  "No user found with this email address. Please check the email.",
-                                  context,
-                                );
-                              }
-                              setState(() {
-                                _isLoading = false; // Stop loading
-                              });
-                              return;
-                            }
-                            if (!user.emailVerified) {
-                              if (context.mounted) {
-                                showSnackbar(
-                                    "Please verify your email before logging in.",
-                                    context);
-                              }
-                              setState(() {
-                                _isLoading = false; // Stop loading
-                              });
-                              return;
-                            }
-                            if (context.mounted) {
-                              Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(
-                                  builder: (context) => false
-                                      ? BottomBar(index: 0)
-                                      : ProfileTypeScreen(uid: user.uid),
-                                ),
-                              );
-                            }
-                          } catch (e) {
-                            if (e is FirebaseAuthException) {
-                              if (e.code == 'user-not-found') {
-                                if (context.mounted) {
-                                  showSnackbar(
-                                      "No user found with this email address.",
-                                      context);
-                                }
-                              } else if (e.code == 'wrong-password') {
-                                if (context.mounted) {
-                                  showSnackbar(
-                                      "Incorrect password. Please try again.",
-                                      context);
-                                }
-                              } else {
-                                if (context.mounted) {
-                                  showSnackbar(
-                                      "An unexpected error occurred. Please try again later.",
-                                      context);
-                                }
-                              }
-                            } else {
-                              if (context.mounted) {
-                                showSnackbar(
-                                    "An error occurred during login. Please try again later.",
-                                    context);
-                              }
-                            }
-                          } finally {
-                            setState(() {
-                              _isLoading = false; // Stop loading
-                            });
                           }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          backgroundColor: Color(0xff1070FF),
-                          minimumSize: Size(double.infinity, 48),
-                        ),
-                        child: _isLoading
-                            ? CircularProgressIndicator(
-                                color: Colors.blue,
-                              ) // Show loading indicator
-                            : Text("Log In",
-                                style: TextStyle(color: Colors.white)),
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: GestureDetector(
-                        onTap: () {
-                          _sendPasswordResetEmail();
-                        },
-                        child: Center(
-                          child: Text("Forgot Password?",
-                              style: TextStyle(
-                                  color: const Color.fromARGB(255, 0, 0, 0),
-                                  fontSize: 14)),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Container(
-                      child: ElevatedButton(
-                        onPressed: () async {
                           setState(() {
-                            _isGoogleLoading = true; // Start loading
+                            _isLoading = false; // Stop loading
                           });
-
-                          // Google sign-in functionality
-                          User? user = await loginWithGoogle();
+                          return;
+                        }
+                        if (!user.emailVerified) {
+                          if (context.mounted) {
+                            showSnackbar(
+                                "Please verify your email before logging in.",
+                                context);
+                          }
                           setState(() {
-                            _isGoogleLoading = false; // Stop loading
+                            _isLoading = false; // Stop loading
                           });
+                          return;
+                        }
+                        if (context.mounted) {
+                          http.Response res = await UserServices.fetchCurrentUser();
+                          if (context.mounted) {
+                            httpErrorHandle(
+                              res: res,
+                              context: context,
+                              onSuccess: () {
+                                final data = jsonDecode(res.body);
+                                bool isProfileCompleted = data['profile_complete'] ?? false;
+                                if (context.mounted) {
+                                  if(!isProfileCompleted){
+                                    Navigator.of(context).pushAndRemoveUntil(
+                                      MaterialPageRoute(
+                                          builder: (context) => BottomBar(index: 0)
+                                      ), (route) => false,
+                                    );
+                                  }else{
+                                    showSnackbar("Please complete your profile", context);
+                                    Future.delayed(Duration.zero,() {
+                                      if(context.mounted){
+                                        Navigator.of(context).pushReplacement(
+                                          MaterialPageRoute(
+                                              builder: (context) => ProfileTypeScreen()
+                                          )
+                                        );
+                                      }
+                                    },);
+                                  }
 
-                          if (user != null) {
-                            Navigator.of(context).pushReplacement(
-                              MaterialPageRoute(
-                                builder: (context) => BottomBar(
-                                  index: 0,
-                                ),
-                              ),
+                                }
+                              },
                             );
-                          } else {
-                            // Handle failed cases
+                          }
+                        }
+                      } catch (e) {
+                        if (e is FirebaseAuthException) {
+                          if (e.code == 'user-not-found') {
                             if (context.mounted) {
                               showSnackbar(
-                                  "Google sign-in failed. Please try again.",
+                                  "No user found with this email address.",
+                                  context);
+                            }
+                          } else if (e.code == 'wrong-password') {
+                            if (context.mounted) {
+                              showSnackbar(
+                                  "Incorrect password. Please try again.",
+                                  context);
+                            }
+                          } else {
+                            if (context.mounted) {
+                              showSnackbar(
+                                  "An unexpected error occurred. Please try again later.",
                                   context);
                             }
                           }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                        } else {
+                          if (context.mounted) {
+                            showSnackbar(
+                                "An error occurred during login. Please try again later.",
+                                context);
+                          }
+                        }
+                      } finally {
+                        setState(() {
+                          _isLoading = false; // Stop loading
+                        });
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      backgroundColor: Color(0xff1070FF),
+                      minimumSize: Size(double.infinity, 48),
+                    ),
+                    child: _isLoading
+                        ? CircularProgressIndicator(
+                            color: Colors.blue,
+                          ) // Show loading indicator
+                        : Text("Log In",
+                            style: TextStyle(color: Colors.white)),
+                  ),
+                  SizedBox(height: 20),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: GestureDetector(
+                      onTap: () {
+                        _sendPasswordResetEmail();
+                      },
+                      child: Center(
+                        child: Text("Forgot Password?",
+                            style: TextStyle(
+                                color: const Color.fromARGB(255, 0, 0, 0),
+                                fontSize: 14)),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () async {
+                      setState(() {
+                        _isGoogleLoading = true; // Start loading
+                      });
+
+                      // Google sign-in functionality
+                      User? user = await loginWithGoogle();
+                      setState(() {
+                        _isGoogleLoading = false; // Stop loading
+                      });
+
+                      if (user != null) {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (context) => BottomBar(
+                              index: 0,
+                            ),
                           ),
-                          backgroundColor: Color.fromARGB(255, 255, 255, 255),
-                          minimumSize: Size(double.infinity, 48),
-                        ),
-                        child: _isGoogleLoading
-                            ? CircularProgressIndicator(
-                                color: Colors.blue,
-                                strokeWidth: 2,
-                              ) // Show loading indicator
-                            : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  SvgPicture.asset(
-                                    "assets/google_logo.svg",
-                                  ),
-                                  SizedBox(
-                                    width: 8,
-                                  ),
-                                  Text(
-                                    "Continue with Google",
-                                    style: TextStyle(
-                                      color: const Color.fromARGB(255, 0, 0, 0),
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
+                        );
+                      } else {
+                        // Handle failed cases
+                        if (context.mounted) {
+                          showSnackbar(
+                              "Google sign-in failed. Please try again.",
+                              context);
+                        }
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      backgroundColor: Color.fromARGB(255, 255, 255, 255),
+                      minimumSize: Size(double.infinity, 48),
+                    ),
+                    child: _isGoogleLoading
+                        ? CircularProgressIndicator(
+                            color: Colors.blue,
+                            strokeWidth: 2,
+                          ) // Show loading indicator
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              SvgPicture.asset(
+                                "assets/google_logo.svg",
                               ),
-                      ),
+                              SizedBox(
+                                width: 8,
+                              ),
+                              Text(
+                                "Continue with Google",
+                                style: TextStyle(
+                                  color: const Color.fromARGB(255, 0, 0, 0),
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                  )
+                ],
+              ),
+              Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10.0),
+                    child: Center(
+                      child: Text("By logging in you agree to our ",
+                          style: TextStyle(color: Colors.grey)),
                     ),
-                  ],
-                ),
-                Spacer(),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10.0),
-                      child: Center(
-                        child: Text("By logging in you agree to our ",
-                            style: TextStyle(color: Colors.grey)),
-                      ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10.0),
+                    child: Center(
+                      child: Text("Terms of Use",
+                          style: TextStyle(color: Color(0xff2F2E2E))),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10.0),
-                      child: Center(
-                        child: Text("Terms of Use",
-                            style: TextStyle(color: Color(0xff2F2E2E))),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 10,
-                )
-              ],
-            ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 10,
+              )
+            ],
           ),
         ));
   }
@@ -492,6 +517,7 @@ class _LoginScreenState extends State<LoginScreen> {
       showSnackbar("Google sign-in failed", context);
       return null;
     }
+    return null;
   }
 
   Future<void> _sendPasswordResetEmail() async {

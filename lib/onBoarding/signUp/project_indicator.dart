@@ -11,7 +11,7 @@ class ProgressIndicatorWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(3, (index) {
         return Container(
-          width: 100,
+          width: MediaQuery.sizeOf(context).width/3-30,
           height: 5,
           margin: EdgeInsets.symmetric(horizontal: 4),
           color: index < currentStep ? Color(0xff1070FF) : Color(0xffBDD8FF),

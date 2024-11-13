@@ -1,10 +1,16 @@
 // ignore_for_file: unused_import
 
+import 'dart:convert';
+
 import 'package:flutter/gestures.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:myapp/homeScreens/projectInfo/project_Info.dart';
+import 'package:myapp/models/projectModel.dart';
 import 'package:myapp/services/httpApiService.dart';
+import 'package:myapp/services/httpErrorHandler.dart';
+import 'package:myapp/utils/timeDifferenceHandle.dart';
 
 class ProjectsView extends StatefulWidget {
   const ProjectsView({super.key});
@@ -14,32 +20,95 @@ class ProjectsView extends StatefulWidget {
 }
 
 class _ProjectsViewState extends State<ProjectsView> {
+  final List<Project> projectsList = [];
+  bool isLoading = true;
+
+  // Scroll controller to manage scrolling behavior
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-     sample();
+    fetchProjects();
   }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: const [
-        ProjectCard(), // Reusable project card widget
-        ProjectCard(), // Another instance of ProjectCard
-        // You can add more ProjectCard() widgets if needed
-
-      ],
+    return isLoading
+        ? const Center(
+      child: CircularProgressIndicator(color: Colors.blue),
+    )
+        : NotificationListener<ScrollNotification>(
+      // Optimize scroll performance by reducing rebuild notifications
+      onNotification: (ScrollNotification scrollInfo) {
+        return true; // Prevents notification bubbling
+      },
+        child: ListView.builder(
+        controller: _scrollController,
+        scrollDirection: Axis.vertical,
+        itemCount: projectsList.length,
+        // Use builder instead of primary for better control
+        primary: false,
+        // Increase viewport cache to reduce rebuilding
+        cacheExtent: 3000,
+        // Add physics for smoother scrolling
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        // Add padding for better visual appearance
+        padding: const EdgeInsets.symmetric(vertical: 1),
+        itemBuilder: (context, index) {
+          return RepaintBoundary(
+            child: ProjectCard(
+              key: Key(index.toString()), // Assuming Project has an id
+              project: projectsList[index],
+            ),
+          );
+        },
+      ),
     );
   }
 
-  Future<void> sample() async {
-    await ApiService().fetchAllProject(context: context);
+  Future<void> fetchProjects() async {
+    try {
+      final response = await ApiService.fetchRequest('/post');
+
+      if (!mounted) return;
+
+      httpErrorHandle(
+        res: response,
+        context: context,
+        onSuccess: () {
+          final List<dynamic> data = jsonDecode(response.body);
+          setState(() {
+            projectsList.clear();
+            projectsList.addAll(
+              data.map((json) => Project.fromJson(json)).toList(),
+            );
+            isLoading = false;
+          });
+          print('Total Projects: ${projectsList.length}');
+        },
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        isLoading = false;
+      });
+      // Handle error appropriately
+    }
   }
 }
 
 class ProjectCard extends StatelessWidget {
-  const ProjectCard({super.key});
+  const ProjectCard({super.key, required this.project});
+  final Project project;
 
   @override
   Widget build(BuildContext context) {
@@ -55,46 +124,53 @@ class ProjectCard extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(2),
-                  child: const CircleAvatar(
-                    backgroundImage: AssetImage('assets/Ellipse 307.png'), // User avatar
+                  child: CircleAvatar(
+                    backgroundImage: project.user?.avatar != null
+                        ? NetworkImage(project.user!.avatar!) // Network image for user's avatar
+                        : AssetImage('assets/Ellipse 307.png') as ImageProvider, // Default local image
                     radius: 23,
                   ),
                 ),
                 const SizedBox(width: 16),
-                const Column(
+                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sneha Das', // User's name
+                      '${project.user?.firstName ?? 'user name'} ${project.user?.lastName ?? ''}', // User's name
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
                     ),
                     Text(
-                      'Student • 13h', // User's status and time posted
+                      '${project.user?.role} • ${getTimeDifference(project.createdAt)}', // User's status and time posted
                       style: TextStyle(color: Colors.grey),
                     ),
                   ],
                 ),
                 const Spacer(), // Spacer to push buttons to the right
                 IconButton(
-                  icon: const Icon(Icons.person_add, color: Colors.blue), // Connect button
+                  icon: Row(
+                    mainAxisSize: MainAxisSize.min, // Ensures that the row occupies minimum space
+                    children:  [
+                      Icon(Icons.person_add_alt_outlined, color: Colors.blue, size: 19),
+                      SizedBox(width: 2), // 1 character space between the icon and text
+                      Text(
+                        "Connect", // Connect button text
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color:  Color.fromARGB(255, 0, 132, 255).withOpacity(1.0),
+                        ),
+                      ),
+                    ],
+                  ),
                   onPressed: () {
                     // Handle Connect action
                   },
                 ),
-                Text(
-                  "Connect", // Connect button text
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: const Color.fromARGB(255, 0, 132, 255).withOpacity(1.0),
-                  ),
-                ),
               ],
             ),
             const SizedBox(height: 16),
-
             // Project description
             Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -110,8 +186,8 @@ class ProjectCard extends StatelessWidget {
                       ),
                     );
                   },
-                  child: const Text(
-                    'Building pin-less UPI transaction app', // Project title
+                  child:  Text(
+                    project.title??"title", // Project title
                     style: TextStyle(
                       fontSize: 16.0,
                     ),
@@ -122,7 +198,7 @@ class ProjectCard extends StatelessWidget {
                  RichText(
               text: TextSpan(
                 text:
-                    'Developing a pin-less UPI transaction app involves leveraging biometric authentication for secure ',
+                project.description,
                 style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                 children: [
                   TextSpan(
@@ -144,20 +220,12 @@ class ProjectCard extends StatelessWidget {
                   children: [
                     
                     const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 6.0, // Space between keyword chips
-                      children: [
-                        _buildKeywordChip('IOS Developer'),
-                        _buildKeywordChip('Backend Engineer'),
-                        _buildKeywordChip('Designer'),
-                        _buildKeywordChip('Legal Head'),
-                        _buildKeywordChip('Marketer'),
-                      ],
-                    ),
-                  ],
+                Wrap(
+                spacing: 6.0, // Space between keyword chips
+                children: project.projectTags?.map((tag) => _buildKeywordChip(tag.name ?? "No tags")).toList() ?? [_buildKeywordChip("No tags available")],
+                )],
                 ),
                 const SizedBox(height: 16),
-
                 // Project image
                 Center(
                   child: ClipRRect(

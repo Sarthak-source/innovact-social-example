@@ -37,10 +37,10 @@ class _BottomBarState extends State<BottomBar> {
    // WelcomeScreen(), 
    // MentorSignupDetails(),
    // EntreprenuerSignupDetails(),
-   ComingSoon(),
      ComingSoon(),
      ComingSoon(),
-    ComingSoon()// Home screen widget
+     ComingSoon(),
+     ComingSoon()// Home screen widget
     // ProfileScreen(),
      // Profile screen widget
     //LoginScreen(),
