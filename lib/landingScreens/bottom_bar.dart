@@ -2,6 +2,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
+import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
+import 'package:myapp/onBoarding/signUp/mentor_signup_details.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 import 'package:myapp/profile/profile.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
@@ -32,10 +34,12 @@ class _BottomBarState extends State<BottomBar> {
   // List of widgets to display based on the selected index
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-    WelcomeScreen(), 
-  // ComingSoon(),
-    ComingSoon(),
-    ComingSoon(),
+   // WelcomeScreen(), 
+   // MentorSignupDetails(),
+   // EntreprenuerSignupDetails(),
+   ComingSoon(),
+     ComingSoon(),
+     ComingSoon(),
     ComingSoon()// Home screen widget
     // ProfileScreen(),
      // Profile screen widget
