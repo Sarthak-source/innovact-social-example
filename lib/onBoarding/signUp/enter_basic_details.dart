@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/models/userModel.dart';
 import 'package:myapp/onBoarding/signUp/more_about_you.dart';
@@ -27,7 +28,9 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
   final FocusNode _focusNode = FocusNode();
   final FocusNode _focusNode1 = FocusNode();
   final FocusNode _focusNode2 = FocusNode();
-  
+   bool hasText = false;
+  bool hasText1 = false;
+  bool hasText2 = false;
 
   @override
   void initState() {
@@ -46,6 +49,26 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
         _charCount = _controller.text.length;
       });
     });
+     firstNameController.addListener(() {
+      setState(() {
+        hasText = firstNameController.text.isNotEmpty;
+      });
+    });
+    lastNameController.addListener(() {
+      setState(() {
+        hasText1 = lastNameController.text.isNotEmpty;
+      });
+    });
+    bioController.addListener(() {
+      setState(() {
+        hasText2 = bioController.text.isNotEmpty;
+      });
+    });
+    _controller.addListener(() {
+      setState(() {
+        hasText2 = _controller.text.isNotEmpty;
+      });
+    });
   }
   @override
   Widget build(BuildContext context) {
@@ -56,10 +79,12 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Enter basic details"),
+        title: Text("Enter basic details",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: SvgPicture.asset(
+            'assets/back_icon.svg', // Replace with your SVG path
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -76,15 +101,32 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               focusNode: _focusNode,
               decoration: InputDecoration(
                  hintText: "First Name",
+                 hintStyle: TextStyle(
+                  color: Color(0xff93919E), // Change hint text color here
+                  fontSize: 16, // Optionally change the font size
+                ),
                 border: OutlineInputBorder(),
                 filled: true,
-                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
+                fillColor:
+                    (isFocused || hasText) ? Color(0xffEFF8FF) : Colors.white,
+                enabledBorder: hasText
+                    ? OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.white,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                            8), // Only border radius when text is filled
+                      ) // No border when the text is filled
+                    : OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Colors.grey.withOpacity(0.4),
+                        ),
+                      ),
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 1),
-                ),
+               
                 counterText: '', // Hide default counter
               ),
             
@@ -96,15 +138,36 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               focusNode: _focusNode1,
               decoration: InputDecoration(
                  hintText: "Last Name",
+                 hintStyle: TextStyle(
+                  color: Color(0xff93919E), // Change hint text color here
+                  fontSize: 16, // Optionally change the font size
+                ),
                 border: OutlineInputBorder(),
                 filled: true,
-                fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                fillColor:
+                    (isFocused1 || hasText1) ? Color(0xffEFF8FF) : Colors.white,
+                enabledBorder: hasText
+                    ? OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                            8), // Only border radius when text is filled
+                      ) // No border when the text is filled
+                    : OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Colors.grey.withOpacity(0.4),
+                        ),
+                      ),
+                  focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(
+                    color: Color(0xff1070FF),
+                    width: 1,
+                  ),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 2),
-                ),
+                
                 counterText: '', // Hide default counter
               ),
         
@@ -128,15 +191,37 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               focusNode: _focusNode2,
               decoration: InputDecoration(
                  hintText: "Tell people about yourself",
+                 hintStyle: TextStyle(
+                  color: Color(0xff93919E), // Change hint text color here
+                  fontSize: 16, // Optionally change the font size
+                ),
                 border: OutlineInputBorder(),
                 filled: true,
-                fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+               fillColor: (isFocused2 || hasText2)
+                        ? Color(0xffEFF8FF)
+                        : Colors.white,
+                    enabledBorder: hasText
+                        ? OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Colors.transparent,
+                            ),
+                            borderRadius: BorderRadius.circular(
+                                8), // Only border radius when text is filled
+                          ) // No border when the text is filled
+                        : OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(
+                              color: Colors.grey.withOpacity(0.4),
+                            ),
+                          ),
+                    focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(
+                    color: Color(0xff1070FF),
+                    width: 1,
+                  ),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 2),
-                ),
+                
                 counterText: '', // Hide default counter
               ),
               maxLength: _maxCharCount,
@@ -160,8 +245,15 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               margin: EdgeInsets.all(10),
               child: ElevatedButton(
                 onPressed: () async{
-                  nextScreen(
-                    context: context, userData: {}, nextScreen: MoreAboutYouScreen(), message: 'details updated successfully',
+                  // nextScreen(
+                  //   context: context, userData: {}, nextScreen: MoreAboutYouScreen(), message: 'details updated successfully',
+                  // );
+
+                      Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            MoreAboutYouScreen()),
                   );
                 },
                 style: ElevatedButton.styleFrom(

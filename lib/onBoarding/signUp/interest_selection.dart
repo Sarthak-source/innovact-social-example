@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
 import 'package:myapp/onBoarding/signUp/project_indicator.dart';
 
@@ -21,7 +22,7 @@ class InterestSelectionScreen extends StatefulWidget {
 class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
   List<String> interests = [
     "IOS developer", "Backend engineer", "Designer", "Legal head",
-    "Marketer", "MongoDB"," developer", "Backend engineer", 
+    "Marketer", "MongoDB"," developer", "Backend ", 
   ];
   List<String> selectedInterests = [];
 
@@ -41,21 +42,27 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
          backgroundColor: Colors.white,
-        title: Text("Choose your area of interest"),
+        title: Text("Choose your area of interest",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
+        centerTitle: true,
         leading: IconButton(
-          
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+  icon: SvgPicture.asset(
+    'assets/back_icon.svg',  // Replace with your SVG path
+  
+  ),
+  onPressed: () => Navigator.pop(context),
+),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
            mainAxisAlignment: MainAxisAlignment.start,
+           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 20),
+            
             Row(
-            //  mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ProgressIndicatorWidget(currentStep: 4),
               ],
@@ -80,19 +87,18 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                   showCheckmark: false,
                   label: Text(interest),
                   selected: isSelected,
-                 
+              
                   onSelected: (selected) => toggleInterest(interest),
                   selectedColor: Color(0xffE3EEFF),
-                  backgroundColor: Colors.grey.shade200,
+                  backgroundColor: Color(0xffF8F8F8),
                   labelStyle: TextStyle(
-                    color: isSelected ? Color(0xff1070FF) : Colors.black,
+                    color: isSelected ? Color(0xff1070FF) : Color(0xff474747),fontSize: 12
                   ),
                    side: BorderSide(
                     color: isSelected
                         ? Color(0xff1070FF)
-                        : Colors
-                            .transparent, // Blue border when selected, transparent when not
-                    width: 1, // Border width
+                        : Color(0xff594242), // Blue border when selected, transparent when not
+                    width: 0.6, // Border width
                   ),
                 );
               }).toList(),
@@ -106,8 +112,13 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                       //   'isProfileCompleted':true
                       // });
                     nextScreen(
-                      context: context, userData: {}, nextScreen: BottomBar(index: 4,), message: 'profile completed successfully',
+                      context: context, userData: {}, nextScreen: BottomBar(index: 0,), message: 'profile completed successfully',
                     );
+                    Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => BottomBar(index: 0,)),
+                );
               }
                   : null,
               style: ElevatedButton.styleFrom(

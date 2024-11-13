@@ -16,9 +16,9 @@ class ProfileTypeScreen extends StatefulWidget {
 class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
   int selectedIndex = -1;
   final List<Map<String, dynamic>> profileOptions = [
-    {"icon": Icons.school, "text": "I'm a student"},
-    {"icon": Icons.business_center, "text": "I'm an entrepreneur"},
-    {"icon": Icons.emoji_people, "text": "I can be a mentor"},
+    {"svgPath": "assets/smiley3.png", "text": "I'm a student"},
+    {"svgPath": 'assets/smiley1.png', "text": "I'm an entrepreneur"},
+    {"svgPath": 'assets/smiley2.png', "text": "I can be a mentor"},
   ];
   void selectProfileType(int index) {
     setState(() {
@@ -32,18 +32,21 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Select your profile type"),
+        title: Text("Select your profile type",style: TextStyle(fontSize: 18,color: Colors.black,fontWeight: FontWeight.w500),),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+  icon: SvgPicture.asset(
+    'assets/back_icon.svg',  // Replace with your SVG path
+
+  ),
+  onPressed: () => Navigator.pop(context),
+),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            ProgressIndicatorWidget(currentStep: 2),
+            ProgressIndicatorWidget(currentStep: 0),
             SizedBox(
               height: 40,
             ),
@@ -74,10 +77,10 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
                         ],
                       ),
                       child: ListTile(
-                        leading: Icon(
-                          profileOptions[index]["icon"],
-                          color: isSelected ? Colors.white : Colors.black,
-                          size: 40,
+                        leading: Image.asset(
+                          profileOptions[index]["svgPath"],
+                          height: 40.0,
+                          width: 40.0,
                         ),
                         title: Text(
                           profileOptions[index]["text"],
@@ -93,20 +96,20 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
               ),
             ),
             // Continue button
-          Spacer(),
+            Spacer(),
             Container(
               child: ElevatedButton(
                 onPressed: () async {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //       builder: (context) => BasicDetailsScreen( )),
-                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => BasicDetailsScreen( )),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8)),
-                 backgroundColor: Color(0xff1070FF),
+                  backgroundColor: Color(0xff1070FF),
                   minimumSize: Size(double.infinity, 48),
                 ),
                 child: Text(

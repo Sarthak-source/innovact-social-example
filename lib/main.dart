@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'package:myapp/landingScreens/bottom_bar.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:myapp/onBoarding/signUp/mentor_signup_details.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 import 'package:myapp/onBoarding/splash_screen.dart';
 import 'firebase_options.dart';
@@ -43,6 +44,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: AuthenticationWrapper(),
+     
     );
   }
 }
