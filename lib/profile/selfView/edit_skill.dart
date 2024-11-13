@@ -75,6 +75,7 @@ class _EditSkillState extends State<EditSkill> {
             ),
           ),
           Container(
+            
             margin: EdgeInsets.all(12),
             padding: EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -118,23 +119,51 @@ class _EditSkillState extends State<EditSkill> {
                       hintStyle: TextStyle(color: Color(0xffBDBDBD)),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                          borderRadius: BorderRadius.circular(15)),
+                          borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
-                Row(
-                  children: [
-                    Stack(
+               Row(
+                      children: [
+                        Stack(
+                          children: [
+                           Chip(
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                          50), // Same border radius as Container
+                    ),
+                    label: Text("Interest",style: TextStyle(color: Colors.black),),
+                    backgroundColor: const Color(0xffF8F8F8),
+                  ),
+                            Positioned(
+                              top: 0,
+                              right: 0,
+                              child: GestureDetector(
+                                onTap: () => {},
+                                child: Icon(
+                                  Icons.cancel,
+                                  color: Colors.red,
+                                  size: 21,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          width: 7,
+                        ),
+                       Stack(
                       children: [
                         Chip(
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                50), // Same border radius as Container
-                          ),
-                          label: Text("Interest"),
-                          backgroundColor: const Color(0xffF8F8F8),
-                        ),
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                          50), // Same border radius as Container
+                    ),
+                    label: Text("Interest",style: TextStyle(color: Colors.black),),
+                    backgroundColor: const Color(0xffF8F8F8),
+                  ),
                         Positioned(
                           top: 0,
                           right: 0,
@@ -149,36 +178,9 @@ class _EditSkillState extends State<EditSkill> {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      width: 7,
+                 ],
                     ),
-                    Stack(
-                      children: [
-                        Chip(
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                50), // Same border radius as Container
-                          ),
-                          label: Text("Interest"),
-                          backgroundColor: const Color(0xffF8F8F8),
-                        ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 21,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                
                 const SizedBox(height: 16),
                 const Text(
                   'Intermediate in',
@@ -197,19 +199,20 @@ class _EditSkillState extends State<EditSkill> {
                     ),
                   ),
                 ),
-                Row(
-                  children: [
-                    Stack(
+             Row(
+                      children: [
+                   
+                       Stack(
                       children: [
                         Chip(
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                50), // Same border radius as Container
-                          ),
-                          label: Text("Interest"),
-                          backgroundColor: const Color(0xffF8F8F8),
-                        ),
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                          50), // Same border radius as Container
+                    ),
+                    label: Text("Interest",style: TextStyle(color: Colors.black),),
+                    backgroundColor: const Color(0xffF8F8F8),
+                  ),
                         Positioned(
                           top: 0,
                           right: 0,
@@ -224,37 +227,9 @@ class _EditSkillState extends State<EditSkill> {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      width: 7,
+                 ],
                     ),
-                    Stack(
-                      children: [
-                        Chip(
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                50), // Same border radius as Container
-                          ),
-                          label: Text("Interest"),
-                          backgroundColor: const Color(0xffF8F8F8),
-                        ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 21,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
+                   const SizedBox(height: 16),
                 const Text(
                   'Just Started Learning',
                   style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
@@ -282,35 +257,7 @@ class _EditSkillState extends State<EditSkill> {
                             borderRadius: BorderRadius.circular(
                                 50), // Same border radius as Container
                           ),
-                          label: Text("Interest"),
-                          backgroundColor: const Color(0xffF8F8F8),
-                        ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 21,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      width: 7,
-                    ),
-                    Stack(
-                      children: [
-                        Chip(
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                50), // Same border radius as Container
-                          ),
-                          label: Text("Interest"),
+                           label: Text("Interest",style: TextStyle(color: Colors.black),),
                           backgroundColor: const Color(0xffF8F8F8),
                         ),
                         Positioned(

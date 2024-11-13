@@ -110,33 +110,31 @@ class _EditInterestState extends State<EditInterest> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    IconButton(
+                IconButton(
                       icon: SvgPicture.asset(
                         'assets/back_icon.svg', // Replace with your SVG path
                       ),
                       onPressed: () => Navigator.pop(context),
                     ),
-                  ],
-                ),
+              
                 const Text(
-                  'I am interested in  ',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  'I’m interested in  ',
+                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Marketing,machine learning,etc',
-                        hintStyle: TextStyle(color: Color(0xffBDBDBD)),
-                        border: OutlineInputBorder(
-                            borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                            borderRadius: BorderRadius.circular(8)),
+                    Container(
+                       height: 50,
+                      child: TextField(
+                        decoration: InputDecoration(
+                          hintText: 'Marketing,machine learning,etc',
+                          hintStyle: TextStyle(color: Color(0xffBDBDBD)),
+                          border: OutlineInputBorder(
+                              borderSide: BorderSide(color: Color(0xffBDBDBD)),
+                              borderRadius: BorderRadius.circular(8)),
+                        ),
                       ),
                     ),
                     SizedBox(
@@ -152,7 +150,7 @@ class _EditInterestState extends State<EditInterest> {
                       borderRadius: BorderRadius.circular(
                           50), // Same border radius as Container
                     ),
-                    label: Text("Interest"),
+                    label: Text("Interest",style: TextStyle(color: Colors.black),),
                     backgroundColor: const Color(0xffF8F8F8),
                   ),
                             Positioned(
@@ -180,7 +178,7 @@ class _EditInterestState extends State<EditInterest> {
                       borderRadius: BorderRadius.circular(
                           50), // Same border radius as Container
                     ),
-                    label: Text("Interest"),
+                    label: Text("Interest",style: TextStyle(color: Colors.black),),
                     backgroundColor: const Color(0xffF8F8F8),
                   ),
                         Positioned(
@@ -201,9 +199,10 @@ class _EditInterestState extends State<EditInterest> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                const SizedBox(height: 4),
+                const SizedBox(height: 24),
+                
                 Text("Let everyone know what you’re interested in"),
+                const SizedBox(height: 14),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
