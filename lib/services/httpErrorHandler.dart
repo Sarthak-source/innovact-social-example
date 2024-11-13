@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../utils/snackbar.dart';
 
-final String baseUrl="http://api.inovact.in:3000/v1";
+
 void httpErrorHandle(
     { required http.Response res,
       required BuildContext context,
@@ -15,13 +15,13 @@ void httpErrorHandle(
       onSuccess();
       break;
     case 400:
-      showSnackbar(jsonDecode(res.body)['error'], context);
+      showSnackbar(jsonDecode(res.body)['errorMessage'], context);
       break;
     case 404:
       showSnackbar(jsonDecode(res.body)['errorCode'], context);
       break;
     case 500:
-      showSnackbar(jsonDecode(res.body)['error']??"error occurred", context);
+      showSnackbar(jsonDecode(res.body)['errorMessage']??"error occurred", context);
       break;
     default:
       showSnackbar(jsonDecode(res.body.toString()), context);

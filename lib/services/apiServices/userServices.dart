@@ -7,7 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 
 import '../httpErrorHandler.dart';
-
+final String baseUrl="http://api.inovact.in:3000/v1";
 class UserServices{
 
     static Future<http.Response> updateUser(Map<String, dynamic> userData) async {
@@ -23,6 +23,7 @@ class UserServices{
       );
        return response;
     }
+
     static Future<http.Response> fetchCurrentUser() async {
       final url = Uri.parse('$baseUrl/users'); // Adjust endpoint as needed
       String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
@@ -35,4 +36,5 @@ class UserServices{
       );
       return response;
     }
+
 }

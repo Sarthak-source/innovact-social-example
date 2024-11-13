@@ -22,7 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final GoogleSignIn googleSignIn = GoogleSignIn(
     clientId:
-        "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+        "235607756881-qfjtvusa4vp070rrimdjfpnnkcct2cif.apps.googleusercontent.com",
   );
 
   bool _isPasswordVisible = false;
@@ -146,71 +146,72 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
             child: ElevatedButton(
               onPressed: () async {
-                setState(() {
-                  _isLoading = true;  // Start loading
-                });
-
-                try {
-                  UserCredential? credential = await loginWithEmail(
-                    _emailController.text, _passwordController.text,
-                  );
-
-                  User? user = credential?.user;
-                  if (user == null) {
-                    if (context.mounted) {
-                      showSnackbar(
-                        "No user found with this email address. Please check the email.",
-                        context,
-                      );
-                    }
-                    setState(() {
-                      _isLoading = false;  // Stop loading
-                    });
-                    return;
-                  }
-                  if (!user.emailVerified) {
-                    if (context.mounted) {
-                      showSnackbar("Please verify your email before logging in.", context);
-                    }
-                    setState(() {
-                      _isLoading = false;  // Stop loading
-                    });
-                    return;
-                  }
-                  if (context.mounted) {
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (context) => false
-                            ? BottomBar(index: 0)
-                            : ProfileTypeScreen(uid: user.uid),
-                      ),
-                    );
-                  }
-                } catch (e) {
-                  if (e is FirebaseAuthException) {
-                    if (e.code == 'user-not-found') {
-                      if (context.mounted) {
-                        showSnackbar("No user found with this email address.", context);
-                      }
-                    } else if (e.code == 'wrong-password') {
-                      if (context.mounted) {
-                        showSnackbar("Incorrect password. Please try again.", context);
-                      }
-                    } else {
-                      if (context.mounted) {
-                        showSnackbar("An unexpected error occurred. Please try again later.", context);
-                      }
-                    }
-                  } else {
-                    if (context.mounted) {
-                      showSnackbar("An error occurred during login. Please try again later.", context);
-                    }
-                  }
-                } finally {
-                  setState(() {
-                    _isLoading = false;  // Stop loading
-                  });
-                }
+                // setState(() {
+                //   _isLoading = true;  // Start loading
+                // });
+                showCustomDialog(context, "Clicking login", "Login has been clicked");
+                // try {
+                //   UserCredential? credential = await loginWithEmail(
+                //     _emailController.text, _passwordController.text,
+                //   );
+                //   String? userToken = await credential?.user?.getIdToken();
+                //   print(userToken);
+                //   User? user = credential?.user;
+                //   if (user == null) {
+                //     if (context.mounted) {
+                //       showSnackbar(
+                //         "No user found with this email address. Please check the email.",
+                //         context,
+                //       );
+                //     }
+                //     setState(() {
+                //       _isLoading = false;  // Stop loading
+                //     });
+                //     return;
+                //   }
+                //   if (!user.emailVerified) {
+                //     if (context.mounted) {
+                //       showSnackbar("Please verify your email before logging in.", context);
+                //     }
+                //     setState(() {
+                //       _isLoading = false;  // Stop loading
+                //     });
+                //     return;
+                //   }
+                //   if (context.mounted) {
+                //     Navigator.of(context).pushReplacement(
+                //       MaterialPageRoute(
+                //         builder: (context) => false
+                //             ? BottomBar(index: 0)
+                //             : ProfileTypeScreen(uid: user.uid),
+                //       ),
+                //     );
+                //   }
+                // } catch (e) {
+                //   if (e is FirebaseAuthException) {
+                //     if (e.code == 'user-not-found') {
+                //       if (context.mounted) {
+                //         showSnackbar("No user found with this email address.", context);
+                //       }
+                //     } else if (e.code == 'wrong-password') {
+                //       if (context.mounted) {
+                //         showSnackbar("Incorrect password. Please try again.", context);
+                //       }
+                //     } else {
+                //       if (context.mounted) {
+                //         showSnackbar("An unexpected error occurred. Please try again later.", context);
+                //       }
+                //     }
+                //   } else {
+                //     if (context.mounted) {
+                //       showSnackbar("An error occurred during login. Please try again later.", context);
+                //     }
+                //   }
+                // } finally {
+                //   setState(() {
+                //     _isLoading = false;  // Stop loading
+                //   });
+                // }
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
@@ -250,7 +251,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       setState(() {
                         _isGoogleLoading = false;  // Stop loading
                       });
-
                       if (user != null) {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
@@ -298,17 +298,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
         ],
             ),
-          Spacer(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10.0),
-                child: Center(
-                  child: Text("By logging in you agree to our ",
-                      style: TextStyle(color: Colors.grey)),
+            Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10.0),
+                  child: Center(
+                    child: Text("By logging in you agree to our ",
+                        style: TextStyle(color: Colors.grey)),
+                  ),
                 ),
-              ),
               Padding(
                 padding: const EdgeInsets.only(bottom: 10.0),
                 child: Center(
@@ -356,7 +356,6 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
       if (googleUser == null) return null;
-
       final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
@@ -365,38 +364,20 @@ class _LoginScreenState extends State<LoginScreen> {
       UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
       User? user = userCredential.user;
       if (user == null) {
-        Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (context) => WelcomeScreen()));
+          if(context.mounted){
+            showSnackbar("Login Failed Or User Not Found", context);
+          }
+          if(context.mounted) {
+            Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (context) => WelcomeScreen()));
+          }
+      }else{
+        String? userToken = await user.getIdToken();
+        print(userToken);
+        return user;
       }
-      if (user != null && user.emailVerified) {
-        DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
-            .collection("users")
-            .doc(user.uid)
-            .get();
-        bool isProfileCompleted = userSnapshot.data() != null
-            ? userSnapshot.get('isProfileCompleted') ?? false
-            : false;
-        if (!isProfileCompleted) {
-          await FirebaseFirestore.instance
-              .collection('users')
-              .doc(user.uid)
-              .set({
-            'email': user.email,
-            'uid': user.uid,
-            'isProfileCompleted': false
-          });
-        }
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-          builder: (context) => isProfileCompleted
-              ? BottomBar(index: 0)
-              : ProfileTypeScreen(uid: user.uid),
-        ));
-      } else {
-        print("Please verify your email");
-        showSnackbar("Please verify your email", context);
-      }
-      return user;
     } catch (e) {
+      print(e.toString());
       showSnackbar("Google sign-in failed",  context);
       return null;
     }
