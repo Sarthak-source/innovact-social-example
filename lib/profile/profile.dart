@@ -1,9 +1,11 @@
 // ignore_for_file: unused_import
 
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
@@ -21,6 +23,101 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  void _showInviteDialog(BuildContext context) {
+    showDialog(
+      barrierDismissible: true,
+      context: context,
+      builder: (BuildContext context) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
+          child: Dialog(
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: IconButton(
+                      icon: Icon(Icons.close),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+                  IconButton(
+                    // icon: SvgPicture.asset(
+                    //   "assets/profileIcons/coin_chest.svg",
+                    // ),
+                    icon: Image.asset('assets/profileIcons/coin_chest.png'),
+                    onPressed: () {}, // Placeholder for notification action
+                  ),
+                  SizedBox(height: 16),
+                  Text(
+                    'Invite friends,\nEarn +500 coins',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Refer your friends using a unique invite link and earn points on every successful invitation!',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14),
+                  ),
+                  SizedBox(height: 16),
+                  Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Color(0xff1070FF)),
+                      color: Color(0xffEBF3FF),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6.0),
+                          child: Text(
+                            'https://api.inovact.in/referral?e=...',
+                            style: TextStyle(
+                                fontSize: 14, color: Color(0xff1070FF)),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            Clipboard.setData(ClipboardData(
+                                text: 'https://api.inovact.in/referral?e=...'));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content: Text("Link copied to clipboard")),
+                            );
+                          },
+                          child: Text(
+                            'Copy',
+                            style: TextStyle(
+                              color: Color(0xff006FFF),
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 16),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   final ImagePicker _picker = ImagePicker();
   XFile? _image;
 
@@ -52,52 +149,87 @@ class _ProfileScreenState extends State<ProfileScreen> {
           elevation: 0,
           //title: const Text('Profile', style: TextStyle(color: Colors.black)),
           actions: [
+            // Container(
+            //   height: 20,
+            //   margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+            //   decoration: BoxDecoration(
+            //     color: const Color(0xffFFE65B),
+            //     borderRadius: BorderRadius.circular(40),
+            //   ),
+            //   child: Row(
+            //     children: [
+            //       IconButton(
+            //         icon: Image.asset(
+            //           "assets/profileIcons/coin.png",
+            //         ),
+            //         onPressed: () {}, // Placeholder for notification action
+            //       ),
+            //       Container(padding: EdgeInsets.all(3), child: Text('$coins')),
+            //     ],
+            //   ),
+            // ),
+            // Stack(
+            //   children: [
+            //     Row(
+            //       mainAxisAlignment: MainAxisAlignment.center,
+            //       crossAxisAlignment: CrossAxisAlignment.center,
+            //       children: [
+            //         Container(
+            //           margin: EdgeInsets.fromLTRB(0, 5, 5, 0),
+            //           height: 40,
+            //           width: 80,
+            //           decoration: BoxDecoration(
+            //             color: const Color(0xffFFE65B),
+            //             borderRadius: BorderRadius.circular(40),
+            //           ),
+            //           padding: EdgeInsets.all(3),
+            //           child: Text("hi"),
+            //         ),
+            //       ],
+            //     ),
+            //     Positioned(
+            //       child: Container(
+            //         child: Image.asset(
+            //           "assets/profileIcons/tempcoin.png",
+            //         ),
+            //       ),
+            //     ),
+            //   ],
+            // ),
             Container(
-              margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
-              decoration: BoxDecoration(
-                color: const Color(0xffFFE65B),
-                borderRadius: BorderRadius.circular(40),
-              ),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: SvgPicture.asset(
-                      "assets/coin.svg",
-                    ),
-                    onPressed: () {}, // Placeholder for notification action
-                  ),
-                  Container(padding: EdgeInsets.all(3), child: Text('$coins')),
-                ],
+              child: Container(
+               
+                margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                child: Image.asset(
+                  "assets/profileIcons/tempcoin.png",
+                ),
               ),
             ),
             Container(
-              margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+              margin: const EdgeInsets.fromLTRB(0,15 , 0, 5),
               decoration: BoxDecoration(
                 color: const Color.fromRGBO(242, 242, 242, 1),
                 shape: BoxShape.circle,
               ),
               child: IconButton(
-                icon: const Icon(
-                  Icons.share,
-                  size: 20,
-                  color: Colors.black,
+                icon: SvgPicture.asset(
+                  "assets/profileIcons/share.svg",
                 ),
-                onPressed: () {},
+                onPressed: () => _showInviteDialog(
+                    context), // Placeholder for notification action
               ),
             ),
             Container(
-              margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
+              margin: const EdgeInsets.fromLTRB(0, 15, 10, 5),
               decoration: BoxDecoration(
                   color: const Color.fromRGBO(242, 242, 242, 1),
                   shape: BoxShape.circle),
               child: IconButton(
-                icon: const Icon(
-                  size: 20,
-                  Icons.settings_outlined,
-                  color: Colors.black, //setings icon color
+                icon: SvgPicture.asset(
+                  "assets/profileIcons/settings.svg",
                 ),
-                onPressed: () => _showPopupMenu(context),
-                // Placeholder for notisettingsfication action
+                onPressed: () => _showPopupMenu(
+                    context), // Placeholder for notification action
               ),
             ),
           ],
@@ -169,17 +301,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Text(
-                        'Rahul Kumar',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                      Center(
+                        child: Text(
+                          'Rahul Kumar',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                      SizedBox(
-                        width: 5,
+                      IconButton(
+                        icon: SvgPicture.asset(
+                          "assets/profileIcons/blue_tick.svg",
+                        ),
+                        onPressed: () {}, // Placeholder for notification action
                       ),
                       CircleAvatar(
                         radius: 15,
@@ -263,7 +399,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _showPopupMenu(BuildContext context) async {
     final result = await showMenu(
       context: context,
-      position: RelativeRect.fromLTRB(100, 80, 0, 0),
+      position: RelativeRect.fromLTRB(100, 90, 20, 0),
+      color: Colors.white,
       items: [
         PopupMenuItem(
           value: 'deactivate',
@@ -391,7 +528,8 @@ class LogoutPage extends StatelessWidget {
       if (context.mounted) {
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (context) => LoginScreen()),
-              (Route<dynamic> route) => false, // This condition removes all previous routes
+          (Route<dynamic> route) =>
+              false, // This condition removes all previous routes
         );
       }
     } catch (e) {

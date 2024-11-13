@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class EditAboutMe extends StatefulWidget {
   @override
@@ -13,44 +14,61 @@ class _EditAboutMeState extends State<EditAboutMe> {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          Container(
-            margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Profile',
-                  style: TextStyle(color: Colors.black, fontSize: 32),
-                ),
-                Container(
-                 
-                  child: Row(
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.yellow,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        child: Row(
-                          children: const [
-                            Icon(Icons.monetization_on,
-                                color: Colors.black, size: 18),
-                            SizedBox(width: 4),
-                            Text('110', style: TextStyle(color: Colors.black)),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: 16),
-                      Icon(Icons.settings, color: Colors.black),
-                    ],
-                  ),
-                ),
-              ],
+             Container(
+        margin: EdgeInsets.fromLTRB(12, 30, 12, 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Profile',
+              style: TextStyle(color: Colors.black, fontSize: 32,fontWeight: FontWeight.w500),
             ),
-          ),
-          Container(
+            Container(
+              child: Row(
+                children: [
+                  Container(
+                    child: Container(
+                      margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                      child: Image.asset(
+                        "assets/profileIcons/tempcoin.png",
+                      ),
+                    ),
+                  ),
+                  Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/share.svg",
+                      ),
+                      onPressed: () => {} // Placeholder for notification action
+                    ),
+              ),
+                   Container(
+                    height: 35,
+                    width: 32,
+                    margin: const EdgeInsets.fromLTRB(0, 10, 10, 5),
+                    decoration: BoxDecoration(
+                        color: const Color.fromRGBO(242, 242, 242, 1),
+                        shape: BoxShape.circle),
+                    child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/settings.svg",
+                      ),
+                      onPressed: () => {}, // Placeholder for notification action
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+         Container(
             margin: EdgeInsets.fromLTRB(12, 0, 12, 12),
             padding: EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -74,9 +92,8 @@ class _EditAboutMeState extends State<EditAboutMe> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     IconButton(
-                      icon: Icon(
-                        Icons.arrow_back,
-                        color: Colors.black,
+                      icon: SvgPicture.asset(
+                        'assets/back_icon.svg', // Replace with your SVG path
                       ),
                       onPressed: () => Navigator.pop(context),
                     ),
@@ -84,16 +101,16 @@ class _EditAboutMeState extends State<EditAboutMe> {
                 ),
                 const Text(
                   'Bio',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
                 ),
-                const SizedBox(height: 4),
                 Container(
-                  height: 39,
+                  height: 50,
                   child: TextField(
                     maxLength: 500,
                     decoration: InputDecoration(
                       hintText: 'Describe about your background',
-                      hintStyle: TextStyle(color: Colors.grey),
+                      hintStyle:
+                          TextStyle(color: Color(0xffBDBDBD), fontSize: 22),
 
                       border: InputBorder.none,
                       //  counter: Column(
@@ -103,10 +120,10 @@ class _EditAboutMeState extends State<EditAboutMe> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 13),
+                const SizedBox(height: 5),
                 const Text(
                   'Education',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
                 ),
                 const SizedBox(height: 4),
                 Container(
@@ -118,7 +135,7 @@ class _EditAboutMeState extends State<EditAboutMe> {
                       hintStyle: TextStyle(color: Colors.grey),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                          borderRadius: BorderRadius.circular(15)),
+                          borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
@@ -129,7 +146,7 @@ class _EditAboutMeState extends State<EditAboutMe> {
                 const SizedBox(height: 10),
                 const Text(
                   'Location',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
                 ),
                 const SizedBox(height: 4),
                 Container(
@@ -141,7 +158,7 @@ class _EditAboutMeState extends State<EditAboutMe> {
                       hintStyle: TextStyle(color: Colors.grey),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                          borderRadius: BorderRadius.circular(15)),
+                          borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
@@ -149,10 +166,10 @@ class _EditAboutMeState extends State<EditAboutMe> {
                   leading: Icon(Icons.cancel, color: Colors.red),
                   title: Text('New Delhi, India'),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 const Text(
                   'Socials',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
                 ),
                 const SizedBox(height: 4),
                 Container(
@@ -164,31 +181,107 @@ class _EditAboutMeState extends State<EditAboutMe> {
                       hintStyle: TextStyle(color: Colors.grey),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                          borderRadius: BorderRadius.circular(15)),
+                          borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
                 Row(
                   children: [
-                    IconButton(
-                      icon: Icon(Icons.facebook, color: Colors.grey),
-                      onPressed: () {},
+                    Stack(
+                      children: [
+                        Container(
+                          height: 35,
+                          width: 32,
+                          margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                          decoration: BoxDecoration(
+                              color: const Color.fromRGBO(242, 242, 242, 1),
+                              shape: BoxShape.circle),
+                          child: IconButton(
+                            icon: SvgPicture.asset(
+                              "assets/profileIcons/linkedin_logo.svg",
+                            ),
+                            onPressed:
+                                () {}, // Placeholder for notification action
+                          ),
+                        ),
+                        Positioned(
+                          top: 10,
+                          right: 10,
+                          child: GestureDetector(
+                            onTap: () => {},
+                            child: Icon(
+                              Icons.cancel,
+                              color: Colors.red,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      icon: Icon(Icons.linked_camera, color: Colors.grey),
-                      onPressed: () {},
+                    Stack(
+                      children: [
+                        Container(
+                          height: 35,
+                          width: 32,
+                          margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                          decoration: BoxDecoration(
+                              color: const Color.fromRGBO(242, 242, 242, 1),
+                              shape: BoxShape.circle),
+                          child: IconButton(
+                            icon: SvgPicture.asset(
+                              "assets/profileIcons/linkedin_logo.svg",
+                            ),
+                            onPressed:
+                                () {}, // Placeholder for notification action
+                          ),
+                        ),
+                        Positioned(
+                          top: 10,
+                          right: 10,
+                          child: GestureDetector(
+                            onTap: () => {},
+                            child: Icon(
+                              Icons.cancel,
+                              color: Colors.red,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      icon: Icon(Icons.link, color: Colors.grey),
-                      onPressed: () {},
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.cancel, color: Colors.red),
-                      onPressed: () {},
+                    Stack(
+                      children: [
+                        Container(
+                          height: 35,
+                          width: 32,
+                          margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                          decoration: BoxDecoration(
+                              color: const Color.fromRGBO(242, 242, 242, 1),
+                              shape: BoxShape.circle),
+                          child: IconButton(
+                            icon: SvgPicture.asset(
+                              "assets/profileIcons/linkedin_logo.svg",
+                            ),
+                            onPressed:
+                                () {}, // Placeholder for notification action
+                          ),
+                        ),
+                        Positioned(
+                          top: 10,
+                          right: 10,
+                          child: GestureDetector(
+                            onTap: () => {},
+                            child: Icon(
+                              Icons.cancel,
+                              color: Colors.red,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                const SizedBox(height: 24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [

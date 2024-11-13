@@ -1,6 +1,7 @@
 // Import necessary packages and modules
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
 import 'package:myapp/onBoarding/signUp/mentor_signup_details.dart';
@@ -34,23 +35,24 @@ class _BottomBarState extends State<BottomBar> {
   // List of widgets to display based on the selected index
   static final List<Widget> _widgetOptions = <Widget>[
     const HomePage(),
-   // WelcomeScreen(), 
-   // MentorSignupDetails(),
-   // EntreprenuerSignupDetails(),
-     ComingSoon(),
-     ComingSoon(),
-     ComingSoon(),
-     ComingSoon()// Home screen widget
+    // WelcomeScreen(),
+    // MentorSignupDetails(),
+    // EntreprenuerSignupDetails(),
+    // SharePopup(),
+    ComingSoon(),
+    ComingSoon(),
+    ComingSoon(),
+    ComingSoon() // Home screen widget
     // ProfileScreen(),
-     // Profile screen widget
+    // Profile screen widget
     //LoginScreen(),
-   
+
     //Trial9()
     // CreateAccountScreen(),
     // // Login screen widget
-   //UserViewProfile()
-  //  SharePopup()
-  //  ConfirmationScreen(), // Confirmation screen widget
+    //UserViewProfile()
+    //  SharePopup()
+    //  ConfirmationScreen(), // Confirmation screen widget
   ];
 
   // Method to update the selected index on item tap
@@ -103,11 +105,16 @@ class _BottomBarState extends State<BottomBar> {
                         Color(0xff001C45), // Set nav bar background color
                     // String imagePath, String label, int index,  marginLeft, marginRight
                     items: [
-                      _buildNavItem("assets/icon2.png", "Feed", 0, 10, 0),
-                      _buildNavItem("assets/Icon3.png", "Explore", 1, 0, 0),
-                      _buildNavItem("assets/Icon1.png", "Add", 2, 0, 0),
-                      _buildNavItem("assets/icon4.png", "Friends", 3, 0, 0),
-                      _buildNavItem("assets/Dialog.png", "", 4, 0, 10),
+                      _buildNavItem(
+                          "assets/bottom_icon_feed.svg", "Feed", 0, 10, 0),
+                      _buildNavItem(
+                          "assets/bottom_icon_globe.svg", "Explore", 1, 0, 0),
+                      _buildNavItem(
+                          "assets/bottom_icon_add.svg", "Add", 2, 0, 0),
+                      _buildNavItem(
+                          "assets/bottom_icon_ppl.svg", "Friends", 3, 0, 0),
+                      _buildNavItem(
+                          "assets/bottom_icon_chat.svg", "", 4, 0, 10),
                     ],
                   ),
                 ),
@@ -120,45 +127,53 @@ class _BottomBarState extends State<BottomBar> {
   }
 
   // Custom method to create a BottomNavigationBarItem with a custom design
-  BottomNavigationBarItem _buildNavItem(
-      String imagePath, String label, int index, double marginLeft, double marginRight) {
+  BottomNavigationBarItem _buildNavItem(String imagePath, String label,
+      int index, double marginLeft, double marginRight) {
     return BottomNavigationBarItem(
       icon: _selectedIndex == index
           ? Center(
-        child: Container(
-          margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
-          padding: EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            color: Color(0xff1070FF),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min, // Constrain the Row size
-            children: [
-              Image.asset(
-                imagePath,
-                color: Colors.white,
-                width: 22,
-                height: 22,
-              ),
-              SizedBox(width: 2),
-              Flexible( // Wrap text in a Flexible widget to prevent overflow
-                child: Text(
-                  label,
-                  style: TextStyle(color: Colors.white, fontSize: 12),
-                  overflow: TextOverflow.ellipsis, // Prevent text overflow
+              child: Container(
+                margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
+                padding: EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: Color(0xff1070FF),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min, // Constrain the Row size
+                  children: [
+                    // Image.asset(
+                    //   imagePath,
+                    //   color: Colors.white,
+                    //   width: 22,
+                    //   height: 22,
+                    // ),
+                    SvgPicture.asset(
+                      imagePath,
+                      color: Colors.white,
+                      width: 20,
+                      height: 20,
+                    ),
+                    SizedBox(width: 2),
+                    Flexible(
+                      // Wrap text in a Flexible widget to prevent overflow
+                      child: Text(
+                        label,
+                        style: TextStyle(color: Colors.white, fontSize: 12),
+                        overflow:
+                            TextOverflow.ellipsis, // Prevent text overflow
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-      )
-          : Image.asset(
-        imagePath,
-        color: Colors.white,
-        width: 24,
-        height: 24,
-      ),
+            )
+          : SvgPicture.asset(
+              imagePath,
+              color: Colors.white,
+              width: 24,
+              height: 24,
+            ),
       label: label,
     );
   }
@@ -294,4 +309,3 @@ class _BottomBarState extends State<BottomBar> {
 //     );
 //   }
 // }
-

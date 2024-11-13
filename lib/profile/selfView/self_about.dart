@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/profile/selfView/edit_about.dart';
 import 'package:myapp/profile/selfView/edit_interest.dart';
 import 'package:myapp/profile/selfView/edit_skill.dart';
@@ -47,11 +48,38 @@ class _AboutScreenState extends State<AboutScreen> {
             ],
           ),
           const SizedBox(height: 10),
-          const Row(
+        Row(
             children: [
-              Icon(Icons.coffee, color: Colors.grey),
-              SizedBox(width: 10),
-              Icon(Icons.linked_camera, color: Colors.grey),
+              Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child:  IconButton(
+                    icon: SvgPicture.asset(
+                      "assets/profileIcons/git_logo.svg",
+                    ),
+                    onPressed: () {}, // Placeholder for notification action
+                  ),
+              ),
+             
+            
+              Container(
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child:  IconButton(
+                    icon: SvgPicture.asset(
+                      "assets/profileIcons/linkedin_logo.svg",
+                    ),
+                    onPressed: () {}, // Placeholder for notification action
+                  ),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -59,22 +87,37 @@ class _AboutScreenState extends State<AboutScreen> {
             'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium...',
             style: TextStyle(fontSize: 14, color: Color(0xff545454)),
           ),
-          const SizedBox(height: 20),
-          const Row(
+          const SizedBox(height: 10),
+          Text(
+            'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium...',
+            style: TextStyle(fontSize: 14, color: Color(0xff545454)),
+          ),
+          const SizedBox(height:7),
+         Row(
             children: [
-              Icon(Icons.school, color: Colors.grey),
-              SizedBox(width: 8),
+              IconButton(
+                    icon: SvgPicture.asset(
+                      "assets/profileIcons/edu_logo.svg",
+                    ),
+                    onPressed: () {}, // Placeholder for notification action
+                  ),
+             
               Text('Btech, CSE, 2025'),
             ],
           ),
-          const Row(
+         Row(
             children: [
-              Icon(Icons.location_on, color: Colors.grey),
-              SizedBox(width: 8),
+            IconButton(
+                    icon: SvgPicture.asset(
+                      "assets/profileIcons/loc_logo.svg",
+                    ),
+                    onPressed: () {}, // Placeholder for notification action
+                  ),
+             
               Text('Kolkata, India'),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -159,7 +202,7 @@ class _AboutScreenState extends State<AboutScreen> {
         const SizedBox(height: 6),
         LinearProgressIndicator(
           value: progress,
-          color: Colors.blue,
+          color: Color(0xff3E8BFF),
           backgroundColor: Colors.blue[100],
         ),
         const SizedBox(height: 10),

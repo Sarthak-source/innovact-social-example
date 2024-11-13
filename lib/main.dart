@@ -29,7 +29,7 @@ import 'onBoarding/login_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
-   //options: DefaultFirebaseOptions.currentPlatform,//to run app in the chrome
+    options: DefaultFirebaseOptions.currentPlatform,
   );
   // runApp(
   //   DevicePreview(
@@ -43,7 +43,6 @@ void main() async {
   runApp(MyApp());
 }
 
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -52,7 +51,6 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: AuthenticationWrapper(),
-     
     );
   }
 }
@@ -67,10 +65,14 @@ class AuthenticationWrapper extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator(color: Colors.cyanAccent, strokeWidth: 2));
+          return Center(
+              child: CircularProgressIndicator(
+                  color: Colors.cyanAccent, strokeWidth: 2));
         } else if (snapshot.hasData) {
           _handleUserProfile(context);
-          return BottomBar(index: 0,);
+          return BottomBar(
+            index: 0,
+          );
         } else {
           return WelcomeScreen();
         }
@@ -80,7 +82,7 @@ class AuthenticationWrapper extends StatelessWidget {
 
   Future<void> _handleUserProfile(BuildContext context) async {
     http.Response res = await UserServices.fetchCurrentUser();
-    if(context.mounted){
+    if (context.mounted) {
       httpErrorHandle(
         res: res,
         context: context,
@@ -89,10 +91,13 @@ class AuthenticationWrapper extends StatelessWidget {
           bool isProfileCompleted = data['profile_complete'] ?? false;
           if (context.mounted) {
             if (isProfileCompleted) {
-              Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => BottomBar(index: 0)), (route) => false);
+              Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (context) => BottomBar(index: 0)),
+                  (route) => false);
             } else {
               showSnackbar("Please complete your profile", context);
-              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => ProfileTypeScreen()));
+              Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (context) => ProfileTypeScreen()));
             }
           }
         },
@@ -100,4 +105,3 @@ class AuthenticationWrapper extends StatelessWidget {
     }
   }
 }
-

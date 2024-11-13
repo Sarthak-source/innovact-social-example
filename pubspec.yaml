@@ -72,6 +72,7 @@ flutter:
   assets:
      - assets/
      - assets/images/
+     - assets/profileIcons/
      - assets/smiley1.svg
     
 
