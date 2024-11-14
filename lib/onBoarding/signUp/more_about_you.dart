@@ -1,5 +1,7 @@
 // ignore_for_file: unused_import
 
+import 'dart:ui';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -21,7 +23,12 @@ class MoreAboutYouScreen extends StatefulWidget {
   @override
   _MoreAboutYouScreenState createState() => _MoreAboutYouScreenState();
 }
-
+String dropdownvalue = 'B.Sc in Computer Science';  
+ var items = [    
+    'B.A in Business Management',
+    'B.Sc in Computer Science',
+    
+  ];
 class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
   TextEditingController instituteController = TextEditingController();
   TextEditingController locationController = TextEditingController();
@@ -93,8 +100,8 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+      body: Container(
+        margin: EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,58 +149,84 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               ),
             ),
             SizedBox(height: 20),
-            Text('Select your degree',
+             Text('Select your degree',
                 style: TextStyle(color: Color(0xff5A5961))),
-            DropdownButtonFormField<String>(
-              dropdownColor: Colors.white,
-              value: selectedDegree,
-             isExpanded: true,
-              items: [
+            Container(
+              width: double.infinity,
+              child: DropdownButtonFormField(
+                dropdownColor: Colors.white,
+                value: selectedDegree,
                 
-                DropdownMenuItem(
+                         borderRadius: BorderRadius.all(Radius.circular(15)),
+                         isExpanded: false,
+                         isDense: true,
+              
+                        //  menuMaxHeight: 45,
+                // items: [
                   
-                  value: "B.Sc in Computer Science",
-                  child: Text("B.Sc in Computer Science"),
-                ),
-                DropdownMenuItem(
-                  value: "B.A in Business Management",
-                  child: Text("B.A in Business Management"),
-                ),
-                // Add more degrees here
-              ],
-              onChanged: (value) {
-                setState(() {
-                  selectedDegree = value;
-                });
-              },
-              decoration: InputDecoration(
-                hintText: "Select your degree",
-               hintStyle: TextStyle(
-                  color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16,
-                  fontWeight: FontWeight.normal // Optionally change the font size
-                ),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
-                ),
-                 fillColor:
-                    (isFocused3 || selectedDegree != null) ? Color(0xffEFF8FF) : Colors.white,
-                enabledBorder: hasText
-                    ? OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.transparent,
+                  
+                //   DropdownMenuItem(
+                    
+                //     value: "B.Sc in Computer Science",
+                //     child: Container(
+                //       margin: EdgeInsets.all(9),
+                //       child: Text("B.Sc in Computer Science")),
+                //   ),
+                //   DropdownMenuItem(
+                //     value: "B.A in Business Management",
+                //     child: Text("B.A in Business Management"),
+                //   ),
+                //   // Add more degrees here
+                // ],
+                 items: items.map((String items) {
+                  
+                  return DropdownMenuItem(
+                    value: items,
+                    child: Container(
+                      width:250,
+                      child:  Text(items)),
+                  );
+                }).toList(),
+                // onChanged: (value) {
+                //   setState(() {
+                //     selectedDegree = value;
+                //   });
+                // },
+                 onChanged: (String? newValue) { 
+                  setState(() {
+                    dropdownvalue = newValue!;
+                  });
+                },
+                decoration: InputDecoration(
+                  
+                  hintText: "Select your degree",
+                 hintStyle: TextStyle(
+                    color: Color(0xff93919E), // Change hint text color here
+                    fontSize: 16,
+                    fontWeight: FontWeight.normal // Optionally change the font size
+                  ),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
+                  ),
+                   fillColor:
+                      (isFocused3 || selectedDegree != null) ? Color(0xffEFF8FF) : Colors.white,
+                  enabledBorder: hasText3
+                      ? OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
+                          borderRadius: BorderRadius.circular(
+                              8), // Only border radius when text is filled
+                        ) // No border when the text is filled
+                      : OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(
+                            color: Colors.grey.withOpacity(0.4),
+                          ),
                         ),
-                        borderRadius: BorderRadius.circular(
-                            8), // Only border radius when text is filled
-                      ) // No border when the text is filled
-                    : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: BorderSide(
-                          color: Colors.grey.withOpacity(0.4),
-                        ),
-                      ),
+                ),
               ),
             ),
             SizedBox(height: 20),

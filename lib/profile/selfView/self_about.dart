@@ -217,9 +217,11 @@ class _AboutScreenState extends State<AboutScreen> {
         ),
         const SizedBox(height: 6),
         LinearProgressIndicator(
+
           value: progress,
+          borderRadius: BorderRadius.circular(8),
           color: Color(0xff3E8BFF),
-          backgroundColor: Colors.blue[100],
+          backgroundColor: Color(0xffD4E5FF),
         ),
         const SizedBox(height: 10),
         Wrap(

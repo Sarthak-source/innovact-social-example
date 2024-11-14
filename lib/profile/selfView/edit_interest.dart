@@ -112,180 +112,194 @@ class _EditInterestState extends State<EditInterest> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                IconButton(
-                  icon: SvgPicture.asset(
-                    'assets/back_icon.svg', // Replace with your SVG path
+                Container(
+                      width: 32,
+                      child: IconButton(
+                        icon: SvgPicture.asset(
+                          "assets/profileIcons/back.svg",
+                        ),
+                        onPressed: () =>
+                            Navigator.pop(context), // Placeholder for back action
+                      ),
+                    ),
+                Container(
+                  padding: EdgeInsets.all(8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                    
+                      const Text(
+                        'I’m interested in  ',
+                        style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
+                      ),
+                      const SizedBox(height: 10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            height: 39,
+                            child: TextField(
+                              textAlignVertical: TextAlignVertical(y: 0.35),
+                              decoration: InputDecoration(
+                                hintText: 'Marketing,machine learning,etc',
+                                hintStyle: TextStyle(
+                        color: Color(0xffBDBDBD), // Change hint text color here
+                        fontSize: 14,
+                        fontWeight: FontWeight.normal // Optionally change the font size
+                      ),
+                                border: OutlineInputBorder(
+                                    borderSide: BorderSide(color: Color(0xffBDBDBD)),
+                                    borderRadius: BorderRadius.circular(8)),
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            children: [
+                              Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.fromLTRB(
+                                        12, 3, 12, 4), // Padding for the chip
+                                    margin: const EdgeInsets.all(
+                                        2.5), // Margin around the chip
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                            width: 0.2,
+                                          color: const Color(0xff594242)), // Border color
+                                      color: const Color.fromRGBO(248, 248, 248,
+                                          1), // Background color for chip
+                                      borderRadius: BorderRadius.circular(
+                                          20), // Rounded corners
+                                    ),
+                                    child: Text(
+                                      "keyword keyword",style: TextStyle(color: Color(0xff474747),fontWeight: FontWeight.normal,fontSize: 12), // Keyword text
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: -4,
+                                    right: -1,
+                                    child: GestureDetector(
+                                      onTap: () => {},
+                                      child: SvgPicture.asset(
+                                        "assets/profileIcons/cross.svg",
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),SizedBox(width: 7,),
+                              Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.fromLTRB(
+                                        12, 3, 12, 4), // Padding for the chip
+                                    margin: const EdgeInsets.all(
+                                        2.5), // Margin around the chip
+                                    decoration: BoxDecoration(
+                                   
+                                      border: Border.all(
+                                        width: 0.2,
+                                          color: const Color(0xff594242)), // Border color
+                                      color: const Color.fromRGBO(248, 248, 248,
+                                          1), // Background color for chip
+                                      borderRadius: BorderRadius.circular(
+                                          20), // Rounded corners
+                                    ),
+                                    child: Text(
+                                      "keyword",style: TextStyle(color: Color(0xff474747),fontWeight: FontWeight.normal,fontSize: 12),// Keyword text
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: -4,
+                                    right: -1,
+                                    child: GestureDetector(
+                                      onTap: () => {},
+                                      child: SvgPicture.asset(
+                                        "assets/profileIcons/cross.svg",
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),SizedBox(width: 7,),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      Text("Let everyone know what you’re interested in"),
+                      const SizedBox(height: 14),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 9,
+                        children: interests.map((interest) {
+                          bool isSelected = selectedInterests.contains(interest);
+                          return  SizedBox(
+                          height: 25,
+                       
+                            child: ChoiceChip(
+                               padding: EdgeInsets.fromLTRB( 5,3,5,17),
+                                shape: RoundedRectangleBorder(
+                                
+                                      borderRadius: BorderRadius.circular(50), // Same border radius as Container
+                                    ),
+                              showCheckmark: false,
+                              label: Text(interest,style: TextStyle( fontSize: 12,fontWeight: FontWeight.normal )
+                              // Change hint text color here
+                              
+                              // Optionally change the font size
+                                                ),
+                              selected: isSelected,
+                                          
+                              onSelected: (selected) => toggleInterest(interest),
+                              selectedColor: Color(0xffE3EEFF),
+                              backgroundColor: Color(0xffF8F8F8),
+                              labelStyle: TextStyle(
+                                color: isSelected ? Color(0xff1070FF) : Color(0xff474747),fontSize: 12
+                              ),
+                               side: BorderSide(
+                                color: isSelected
+                                    ? Color(0xff1070FF)
+                                    : Color(0xff594242), // Blue border when selected, transparent when not
+                                width: 0.2, // Border width
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                      SizedBox(
+                        height: 200,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          SizedBox(
+                            width: 115,
+                            height: 36,
+                            child: ElevatedButton(
+                              onPressed: () {},
+                              child: Text(
+                                'Save',
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8)),
+                                backgroundColor: Color(0xff1070FF),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                  onPressed: () => Navigator.pop(context),
-                ),
-                const Text(
-                  'I’m interested in  ',
-                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
-                ),
-                const SizedBox(height: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      height: 39,
-                      child: TextField(
-                        textAlignVertical: TextAlignVertical(y: 0.35),
-                        decoration: InputDecoration(
-                          hintText: 'Marketing,machine learning,etc',
-                          hintStyle: TextStyle(
-                  color: Color(0xffBDBDBD), // Change hint text color here
-                  fontSize: 14,
-                  fontWeight: FontWeight.normal // Optionally change the font size
-                ),
-                          border: OutlineInputBorder(
-                              borderSide: BorderSide(color: Color(0xffBDBDBD)),
-                              borderRadius: BorderRadius.circular(8)),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.fromLTRB(
-                                  12, 3, 12, 4), // Padding for the chip
-                              margin: const EdgeInsets.all(
-                                  2.5), // Margin around the chip
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                      width: 0.2,
-                                    color: const Color(0xff594242)), // Border color
-                                color: const Color.fromRGBO(248, 248, 248,
-                                    1), // Background color for chip
-                                borderRadius: BorderRadius.circular(
-                                    20), // Rounded corners
-                              ),
-                              child: Text(
-                                "keyword keyword",style: TextStyle(color: Color(0xff474747),fontWeight: FontWeight.normal,fontSize: 12), // Keyword text
-                              ),
-                            ),
-                            Positioned(
-                              top: -4,
-                              right: -1,
-                              child: GestureDetector(
-                                onTap: () => {},
-                                child: SvgPicture.asset(
-                                  "assets/profileIcons/cross.svg",
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),SizedBox(width: 7,),
-                        Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.fromLTRB(
-                                  12, 3, 12, 4), // Padding for the chip
-                              margin: const EdgeInsets.all(
-                                  2.5), // Margin around the chip
-                              decoration: BoxDecoration(
-                             
-                                border: Border.all(
-                                  width: 0.2,
-                                    color: const Color(0xff594242)), // Border color
-                                color: const Color.fromRGBO(248, 248, 248,
-                                    1), // Background color for chip
-                                borderRadius: BorderRadius.circular(
-                                    20), // Rounded corners
-                              ),
-                              child: Text(
-                                "keyword",style: TextStyle(color: Color(0xff474747),fontWeight: FontWeight.normal,fontSize: 12),// Keyword text
-                              ),
-                            ),
-                            Positioned(
-                              top: -4,
-                              right: -1,
-                              child: GestureDetector(
-                                onTap: () => {},
-                                child: SvgPicture.asset(
-                                  "assets/profileIcons/cross.svg",
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),SizedBox(width: 7,),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Text("Let everyone know what you’re interested in"),
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 9,
-                  children: interests.map((interest) {
-                    bool isSelected = selectedInterests.contains(interest);
-                    return  SizedBox(
-                    height: 25,
-                 
-                      child: ChoiceChip(
-                         padding: EdgeInsets.fromLTRB( 5,3,5,17),
-                          shape: RoundedRectangleBorder(
-                          
-                                borderRadius: BorderRadius.circular(50), // Same border radius as Container
-                              ),
-                        showCheckmark: false,
-                        label: Text(interest,style: TextStyle( fontSize: 12,fontWeight: FontWeight.normal )
-                        // Change hint text color here
-                        
-                        // Optionally change the font size
-                                          ),
-                        selected: isSelected,
-                                    
-                        onSelected: (selected) => toggleInterest(interest),
-                        selectedColor: Color(0xffE3EEFF),
-                        backgroundColor: Color(0xffF8F8F8),
-                        labelStyle: TextStyle(
-                          color: isSelected ? Color(0xff1070FF) : Color(0xff474747),fontSize: 12
-                        ),
-                         side: BorderSide(
-                          color: isSelected
-                              ? Color(0xff1070FF)
-                              : Color(0xff594242), // Blue border when selected, transparent when not
-                          width: 0.2, // Border width
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-                SizedBox(
-                  height: 210,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    SizedBox(
-                      width: 115,
-                      height: 36,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        child: Text(
-                          'Save',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
-                          backgroundColor: Color(0xff1070FF),
-                        ),
-                      ),
-                    ),
-                  ],
                 ),
               ],
             ),

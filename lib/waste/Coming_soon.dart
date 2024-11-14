@@ -11,7 +11,7 @@ class _ComingSoonState extends State<ComingSoon> {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      
+      backgroundColor: Colors.blue,
       body: Center(child: Text("Coming Soon")),
    
     );

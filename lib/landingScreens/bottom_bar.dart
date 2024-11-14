@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:myapp/onBoarding/signUp/create_your_account.dart';
 import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
 import 'package:myapp/onBoarding/signUp/mentor_signup_details.dart';
+import 'package:myapp/onBoarding/signUp/more_about_you.dart';
 import 'package:myapp/onBoarding/signUp/profile_type.dart';
 import 'package:myapp/profile/profile.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
@@ -15,6 +16,7 @@ import 'package:myapp/profile/share_popup.dart';
 import 'package:myapp/profile/userView/user_view_profile.dart';
 import 'package:myapp/waste/Coming_soon.dart';
 import 'package:myapp/waste/check_type.dart';
+import 'package:myapp/waste/drop_down.dart';
 import 'package:myapp/waste/trial10.dart';
 
 class BottomBar extends StatefulWidget {
@@ -42,6 +44,8 @@ class _BottomBarState extends State<BottomBar> {
     ComingSoon(),
     ComingSoon(),
     ComingSoon(),
+  //   MoreAboutYouScreen(),
+  //  CustomDropDownWidget()
     ComingSoon() // Home screen widget
     // ProfileScreen(),
     // Profile screen widget
@@ -81,9 +85,10 @@ class _BottomBarState extends State<BottomBar> {
           ),
           // Positioned widget for the custom BottomNavigationBar
           Positioned(
-            bottom: 12,
-            left: 12,
-            right: 12,
+        
+            bottom: 11,
+            left: 11,
+            right: 11,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(31), // Rounded corners
               child: BackdropFilter(
@@ -143,7 +148,7 @@ class _BottomBarState extends State<BottomBar> {
           ? Center(
               child: Container(
                 margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
-                padding: EdgeInsets.all(8),
+                padding: EdgeInsets.all(6),
                 decoration: BoxDecoration(
                   color: Color(0xff1070FF),
                   borderRadius: BorderRadius.circular(20),
@@ -160,8 +165,8 @@ class _BottomBarState extends State<BottomBar> {
                     SvgPicture.asset(
                       imagePath,
                       color: Colors.white,
-                      width: 24,
-                      height: 24,
+                      width: 22,
+                      height: 22,
                     ),
              
                     // Flexible(
@@ -180,8 +185,8 @@ class _BottomBarState extends State<BottomBar> {
           : SvgPicture.asset(
               imagePath,
               color: Colors.black,
-              width: 24,
-              height: 24,
+              width: 22,
+              height: 22,
             ),
       label: label,
     );

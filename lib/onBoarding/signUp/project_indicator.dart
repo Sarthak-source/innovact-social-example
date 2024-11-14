@@ -13,8 +13,12 @@ class ProgressIndicatorWidget extends StatelessWidget {
         return Container(
           width: MediaQuery.sizeOf(context).width/3-30,
           height: 5,
+          decoration: BoxDecoration(
+            color: index < currentStep ? Color(0xff1070FF) : Color(0xffBDD8FF),
+            borderRadius: BorderRadius.circular(5)
+          ),
           margin: EdgeInsets.symmetric(horizontal: 4),
-          color: index < currentStep ? Color(0xff1070FF) : Color(0xffBDD8FF),
+          
         );
       }),
     );
