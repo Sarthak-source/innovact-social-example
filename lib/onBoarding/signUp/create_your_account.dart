@@ -192,10 +192,10 @@ bool hasText1 = false;
                         ),
                         hintText: "Enter email address",
                         hintStyle: TextStyle(
-                          color:
-                              Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
+                  color: Color(0xff93919E), // Change hint text color here
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                         filled: true,
                         fillColor: (isFocused || hasText)
                             ? Color(0xffEFF8FF)
@@ -234,9 +234,10 @@ bool hasText1 = false;
                       ),
                       hintText: "Enter your password",
                       hintStyle: TextStyle(
-                        color: Color(0xff93919E), // Change hint text color here
-                        fontSize: 16, // Optionally change the font size
-                      ),
+                  color: Color(0xff93919E), // Change hint text color here
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       filled: true,
                       fillColor: (isFocused1 || hasText1)
                             ? Color(0xffEFF8FF)
@@ -286,9 +287,10 @@ bool hasText1 = false;
                       ),
                       hintText: "Confirm your password",
                       hintStyle: TextStyle(
-                        color: Color(0xff93919E), // Change hint text color here
-                        fontSize: 16, // Optionally change the font size
-                      ),
+                  color: Color(0xff93919E), // Change hint text color here
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       filled: true,
                       fillColor: (isFocused2 || hasText2)
                             ? Color(0xffEFF8FF)

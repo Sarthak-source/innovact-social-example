@@ -151,9 +151,10 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
               controller: _instituteController,
               decoration: InputDecoration(
                 hintText: "Institute name",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor:
@@ -200,7 +201,8 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 hintText: "Select your degree",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -237,7 +239,8 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 hintText: "Year of graduation",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor: (isFocused2 || graduationYear != null)
@@ -278,7 +281,8 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 hintText: "Company/Startup name",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor:
@@ -322,9 +326,10 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
               },
               decoration: InputDecoration(
                 hintText: "Select your role",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -361,7 +366,8 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 hintText: "Where are you from",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor:

@@ -113,7 +113,8 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 hintText: "Institute name",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor:
@@ -167,9 +168,10 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               },
               decoration: InputDecoration(
                 hintText: "Select your degree",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 focusedBorder: OutlineInputBorder(
@@ -202,9 +204,10 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
              
               decoration: InputDecoration(
                 hintText: "Year of graduation",
-                hintStyle: TextStyle(
+              hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                  filled: true,
                 fillColor:
@@ -245,9 +248,10 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               focusNode: _focusNode2,
               decoration: InputDecoration(
                 hintText: "Where are you from",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                   filled: true,
                fillColor:

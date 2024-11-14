@@ -87,6 +87,7 @@ class _EditAboutMeState extends State<EditAboutMe> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
+                
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -103,15 +104,22 @@ class _EditAboutMeState extends State<EditAboutMe> {
                   'Bio',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
                 ),
+                SizedBox(
+                  height: 16,
+                ),
                 Container(
                   height: 50,
                   child: TextField(
                     maxLength: 500,
                     decoration: InputDecoration(
                       hintText: 'Describe about your background',
-                      hintStyle:
-                          TextStyle(color: Color(0xffBDBDBD), fontSize: 22),
-
+                      // hintStyle:
+                      //     TextStyle(color: Color(0xffBDBDBD), fontSize: 22),
+   hintStyle: TextStyle(
+                   color: Color(0xffBDBDBD),  // Change hint text color here
+                  fontSize: 22,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       border: InputBorder.none,
                       //  counter: Column(
                       //   mainAxisAlignment: MainAxisAlignment.start,
@@ -129,21 +137,42 @@ class _EditAboutMeState extends State<EditAboutMe> {
                 Container(
                   height: 39,
                   child: TextField(
-                    textAlignVertical: TextAlignVertical(y: 1),
+                    textAlignVertical: TextAlignVertical(y: 0.35),
                     decoration: InputDecoration(
                       hintText: 'B.Tech, CSE, 2025',
-                      hintStyle: TextStyle(color: Colors.grey),
+                       hintStyle: TextStyle(
+                  color: Color(0xffBDBDBD),  // Change hint text color here
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
                           borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
-                ListTile(
-                  leading: Icon(Icons.cancel, color: Colors.red),
-                  title: Text('IIT Kharagpur, BTech, CSE, 2025'),
+                // ListTile(
+                //   leading: Icon(Icons.cancel, color: Colors.red),
+                //   title: Text('IIT Kharagpur, BTech, CSE, 2025'),
+                // ),
+                      Row(
+                  children: [
+                   Container(
+                    height: 35,
+                    width: 32,
+                   
+                    
+                    child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/cross.svg",
+                      ),
+                      onPressed: () => {}, // Placeholder for notification action
+                    ),
+                  ),
+                  Text('IIT Kharagpur, BTech, CSE, 2025'),
+                  ],
                 ),
-                const SizedBox(height: 10),
+               
                 const Text(
                   'Location',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
@@ -152,21 +181,42 @@ class _EditAboutMeState extends State<EditAboutMe> {
                 Container(
                   height: 39,
                   child: TextField(
-                    textAlignVertical: TextAlignVertical(y: 1),
+                    textAlignVertical: TextAlignVertical(y: 0.35),
                     decoration: InputDecoration(
                       hintText: 'Delhi, India',
-                      hintStyle: TextStyle(color: Colors.grey),
+                         hintStyle: TextStyle(
+            color: Color(0xffBDBDBD),  // Change hint text color here
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
                           borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
-                ListTile(
-                  leading: Icon(Icons.cancel, color: Colors.red),
-                  title: Text('New Delhi, India'),
+                // ListTile(
+                //   leading: Icon(Icons.cancel, color: Colors.red),
+                //   title: Text('New Delhi, India'),
+                // ),
+                Row(
+                  children: [
+                   Container(
+                    height: 35,
+                    width: 32,
+                   
+                    
+                    child: IconButton(
+                      icon: SvgPicture.asset(
+                        "assets/profileIcons/cross.svg",
+                      ),
+                      onPressed: () => {}, // Placeholder for notification action
+                    ),
+                  ),
+                  Text('New Delhi, India'),
+                  ],
                 ),
-                const SizedBox(height: 6),
+                
                 const Text(
                   'Socials',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
@@ -175,12 +225,16 @@ class _EditAboutMeState extends State<EditAboutMe> {
                 Container(
                   height: 39,
                   child: TextField(
-                    textAlignVertical: TextAlignVertical(y: 1),
+                    textAlignVertical: TextAlignVertical(y: 0.35),
                     decoration: InputDecoration(
                       hintText: 'https://www.link.com',
-                      hintStyle: TextStyle(color: Colors.grey),
+                       hintStyle: TextStyle(
+                  color: Color(0xffBDBDBD), // Change hint text color here
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       border: OutlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xffBDBDBD)),
+                          borderSide: BorderSide(color: Color(0xffABABAB)),
                           borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
@@ -205,15 +259,13 @@ class _EditAboutMeState extends State<EditAboutMe> {
                           ),
                         ),
                         Positioned(
-                          top: 10,
-                          right: 10,
+                         top: 8,
+                          right: 8,
                           child: GestureDetector(
                             onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 18,
-                            ),
+                            child: SvgPicture.asset(
+                        "assets/profileIcons/cross.svg",
+                      ),
                           ),
                         ),
                       ],
@@ -229,22 +281,20 @@ class _EditAboutMeState extends State<EditAboutMe> {
                               shape: BoxShape.circle),
                           child: IconButton(
                             icon: SvgPicture.asset(
-                              "assets/profileIcons/linkedin_logo.svg",
+                              "assets/profileIcons/git_logo.svg",
                             ),
                             onPressed:
                                 () {}, // Placeholder for notification action
                           ),
                         ),
                         Positioned(
-                          top: 10,
-                          right: 10,
+                         top: 8,
+                          right: 8,
                           child: GestureDetector(
                             onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 18,
-                            ),
+                            child: SvgPicture.asset(
+                        "assets/profileIcons/cross.svg",
+                      ),
                           ),
                         ),
                       ],
@@ -260,28 +310,27 @@ class _EditAboutMeState extends State<EditAboutMe> {
                               shape: BoxShape.circle),
                           child: IconButton(
                             icon: SvgPicture.asset(
-                              "assets/profileIcons/linkedin_logo.svg",
+                              "assets/profileIcons/link.svg",
                             ),
                             onPressed:
                                 () {}, // Placeholder for notification action
                           ),
                         ),
                         Positioned(
-                          top: 10,
-                          right: 10,
+                          top: 8,
+                          right: 8,
                           child: GestureDetector(
                             onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 18,
-                            ),
+                            child: SvgPicture.asset(
+                        "assets/profileIcons/cross.svg",
+                      ),
                           ),
                         ),
                       ],
                     ),
                   ],
                 ),
+                SizedBox(height: 45,),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [

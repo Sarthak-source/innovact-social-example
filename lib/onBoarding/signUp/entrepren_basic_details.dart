@@ -104,9 +104,10 @@ class _EntreprenBasicDetailsState extends State<EntreprenBasicDetails> {
               focusNode: _focusNode,
               decoration: InputDecoration(
                  hintText: "First Name",
-                 hintStyle: TextStyle(
+                hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border: OutlineInputBorder(),
                 filled: true,
@@ -142,9 +143,10 @@ class _EntreprenBasicDetailsState extends State<EntreprenBasicDetails> {
               focusNode: _focusNode1,
               decoration: InputDecoration(
                  hintText: "Last Name",
-                 hintStyle: TextStyle(
+                hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border: OutlineInputBorder(),
                 filled: true,
@@ -198,7 +200,8 @@ class _EntreprenBasicDetailsState extends State<EntreprenBasicDetails> {
                  hintText: "Tell people about yourself",
                  hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border: OutlineInputBorder(),
                 filled: true,

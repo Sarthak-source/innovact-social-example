@@ -196,40 +196,54 @@ class _ProfileScreenState extends State<ProfileScreen> {
             //     ),
             //   ],
             // ),
-            Container(
+            Row(
+             crossAxisAlignment: CrossAxisAlignment.center,
+             mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  child: Container(
+                   
+                    margin: const EdgeInsets.fromLTRB(0, 0, 5, 0),
+                    child: Image.asset(
+                      "assets/profileIcons/tempcoin.png",
+                    ),
+                  ),
+                ),
+                Container(
+                  height: 35,
+                  width: 32,
+                  margin: const EdgeInsets.fromLTRB(0,0 , 5, 0),
+                  decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: IconButton(
+                    icon: SvgPicture.asset(
+                      "assets/profileIcons/share.svg",
+                      
+                    ),
+                    iconSize: 18,
+                    onPressed: () => _showInviteDialog(
+                        context), // Placeholder for notification action
+                  ),
+                ),
+              ],
+            ),
+            ClipRRect(
               child: Container(
-               
-                margin: const EdgeInsets.fromLTRB(0, 10, 5, 5),
-                child: Image.asset(
-                  "assets/profileIcons/tempcoin.png",
+                height: 35,
+                width: 32,
+                margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    shape: BoxShape.circle),
+                child: IconButton(
+                  icon: SvgPicture.asset(
+                    "assets/profileIcons/settings.svg",
+                  ),
+                  onPressed: () => _showPopupMenu(
+                      context), // Placeholder for notification action
                 ),
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0,15 , 0, 5),
-              decoration: BoxDecoration(
-                color: const Color.fromRGBO(242, 242, 242, 1),
-                shape: BoxShape.circle,
-              ),
-              child: IconButton(
-                icon: SvgPicture.asset(
-                  "assets/profileIcons/share.svg",
-                ),
-                onPressed: () => _showInviteDialog(
-                    context), // Placeholder for notification action
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 15, 10, 5),
-              decoration: BoxDecoration(
-                  color: const Color.fromRGBO(242, 242, 242, 1),
-                  shape: BoxShape.circle),
-              child: IconButton(
-                icon: SvgPicture.asset(
-                  "assets/profileIcons/settings.svg",
-                ),
-                onPressed: () => _showPopupMenu(
-                    context), // Placeholder for notification action
               ),
             ),
           ],
@@ -240,7 +254,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Column(
                 children: [
                   SizedBox(
-                    height: 25,
+                    height: 20,
                   ),
                   Stack(
                     children: [
@@ -248,7 +262,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: Stack(
                           children: [
                             CircleAvatar(
-                              radius: 50,
+                              radius: 53,
                               backgroundImage: _image != null
                                   ? FileImage(File(_image!.path))
                                   : AssetImage('assets/smiley1.png')
@@ -298,10 +312,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       // ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      SizedBox(width: 10,),
                       Center(
                         child: Text(
                           'Rahul Kumar',
@@ -311,20 +326,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                         ),
                       ),
-                      IconButton(
-                        icon: SvgPicture.asset(
-                          "assets/profileIcons/blue_tick.svg",
-                        ),
-                        onPressed: () {}, // Placeholder for notification action
-                      ),
-                      CircleAvatar(
-                        radius: 15,
-                        backgroundColor: Color.fromRGBO(242, 242, 242, 1),
-                        child: Icon(
-                          Icons.edit_outlined,
-                          size: 18,
-                        ),
-                      ),
+                      SizedBox(width: 6,),
+                      Container(
+                         
+                          child: SvgPicture.asset(
+                            "assets/profileIcons/blue_tick.svg",
+                          ),
+                          
+                       ),
+              
+                      
+                      
+
                     ],
                   ),
                   const Text(
@@ -334,7 +347,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       fontSize: 16,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 6),
                   const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -343,11 +356,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         style: TextStyle(
                           color: Color(0xff3E8BFF),
                           fontSize: 14,
+                          fontWeight: FontWeight.w500
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 7),
                   ElevatedButton(
                     onPressed: () {
                       setState(() {
@@ -355,6 +369,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       });
                     },
                     style: ElevatedButton.styleFrom(
+                    
+                      minimumSize: Size(161, 28),
                       backgroundColor: Color(0xffFFF3DA),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -398,25 +414,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _showPopupMenu(BuildContext context) async {
     final result = await showMenu(
+      constraints: BoxConstraints(
+        maxWidth: double.infinity,
+        minWidth: 209,
+        maxHeight: double.infinity
+      ),
       context: context,
       position: RelativeRect.fromLTRB(100, 90, 20, 0),
       color: Colors.white,
-      items: [
+      shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(9), // Circular border
+      side: BorderSide(color: Color(0xffEAEAEA), style: BorderStyle.solid),
+    ), items: [
         PopupMenuItem(
+          
           value: 'deactivate',
-          child: Text('De-activate account'),
+          child: Text('De-activate account',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
         ),
         PopupMenuItem(
           value: 'delete',
-          child: Text('Delete account'),
+          child: Text('Delete account',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
         ),
         PopupMenuItem(
           value: 'feedback',
-          child: Text('Send feedback'),
+          child: Text('Send feedback',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
         ),
         PopupMenuItem(
           value: 'logout',
-          child: Text('Logout'),
+          child: Text('Logout',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
         ),
       ],
       elevation: 8.0,

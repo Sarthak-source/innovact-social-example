@@ -87,36 +87,45 @@ class _BottomBarState extends State<BottomBar> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(31), // Rounded corners
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 7.0, sigmaY: 7.0),
-                child: Container(
-                  color: Color(0xff001C45), // Bottom nav bar background color
-                  child: BottomNavigationBar(
-                    currentIndex:
-                        _selectedIndex, // Highlight the selected index
-                    onTap: _onItemTapped, // Handle taps on items
-                    type: BottomNavigationBarType
-                        .fixed, // Fixed type to show all items
-                    selectedItemColor: Colors.white, // Color for selected item
-                    unselectedItemColor:
-                        Colors.white, // Color for unselected items
-                    showSelectedLabels: false, // Hide selected labels
-                    showUnselectedLabels: false, // Hide unselected labels
-                    backgroundColor:
-                        Color(0xff001C45), // Set nav bar background color
-                    // String imagePath, String label, int index,  marginLeft, marginRight
-                    items: [
-                      _buildNavItem(
-                          "assets/bottom_icon_feed.svg", "Feed", 0, 10, 0),
-                      _buildNavItem(
-                          "assets/bottom_icon_globe.svg", "Explore", 1, 0, 0),
-                      _buildNavItem(
-                          "assets/bottom_icon_add.svg", "Add", 2, 0, 0),
-                      _buildNavItem(
-                          "assets/bottom_icon_ppl.svg", "Friends", 3, 0, 0),
-                      _buildNavItem(
-                          "assets/bottom_icon_chat.svg", "", 4, 0, 10),
-                    ],
-                  ),
+                filter: ImageFilter.blur(sigmaX: 4.0, sigmaY:4.0),
+                child: BottomNavigationBar(
+                  currentIndex:
+                      _selectedIndex, // Highlight the selected index
+                  onTap: _onItemTapped, // Handle taps on items
+                  type: BottomNavigationBarType
+                      .fixed, // Fixed type to show all items
+                  selectedItemColor: Colors.white, // Color for selected item
+                  unselectedItemColor:
+                      Colors.white, // Color for unselected items
+                  showSelectedLabels: false, // Hide selected labels
+                  showUnselectedLabels: false, // Hide unselected labels
+                  backgroundColor:
+                      Colors.white.withOpacity(0.65), // Set nav bar background color
+                  // String imagePath, String label, int index,  marginLeft, marginRight
+                  items: [
+                    _buildNavItem(
+                        "assets/bottom_icon_feed.svg", "Feed", 0, 0, 0),
+                    _buildNavItem(
+                        "assets/bottom_icon_globe.svg", "Explore", 1, 0, 0),
+                    _buildNavItem(
+                        "assets/bottom_icon_add.svg", "Add", 2, 0, 0),
+                    _buildNavItem(
+                        "assets/bottom_icon_ppl.svg", "Friends", 3, 0, 0),
+                    _buildNavItem(
+                        "assets/bottom_icon_chat.svg", "", 4, 0, 0),
+                  ],
+                  //  items: [
+                  //   _buildNavItem(
+                  //       "assets/bottom_icon_feed.svg", 0, 10, 0),
+                  //   _buildNavItem(
+                  //       "assets/bottom_icon_globe.svg", 1, 0, 0),
+                  //   _buildNavItem(
+                  //       "assets/bottom_icon_add.svg", 2, 0, 0),
+                  //   _buildNavItem(
+                  //       "assets/bottom_icon_ppl.svg", 3, 0, 0),
+                  //   _buildNavItem(
+                  //       "assets/bottom_icon_chat.svg", 4, 0, 10),
+                  // ],
                 ),
               ),
             ),
@@ -134,7 +143,7 @@ class _BottomBarState extends State<BottomBar> {
           ? Center(
               child: Container(
                 margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
-                padding: EdgeInsets.all(6),
+                padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: Color(0xff1070FF),
                   borderRadius: BorderRadius.circular(20),
@@ -151,26 +160,26 @@ class _BottomBarState extends State<BottomBar> {
                     SvgPicture.asset(
                       imagePath,
                       color: Colors.white,
-                      width: 20,
-                      height: 20,
+                      width: 24,
+                      height: 24,
                     ),
-                    SizedBox(width: 2),
-                    Flexible(
-                      // Wrap text in a Flexible widget to prevent overflow
-                      child: Text(
-                        label,
-                        style: TextStyle(color: Colors.white, fontSize: 12),
-                        overflow:
-                            TextOverflow.ellipsis, // Prevent text overflow
-                      ),
-                    ),
+             
+                    // Flexible(
+                    //   // Wrap text in a Flexible widget to prevent overflow
+                    //   child: Text(
+                    //     label,
+                    //     style: TextStyle(color: Colors.white, fontSize: 12),
+                    //     overflow:
+                    //         TextOverflow.ellipsis, // Prevent text overflow
+                    //   ),
+                    // ),
                   ],
                 ),
               ),
             )
           : SvgPicture.asset(
               imagePath,
-              color: Colors.white,
+              color: Colors.black,
               width: 24,
               height: 24,
             ),
@@ -258,6 +267,18 @@ class _BottomBarState extends State<BottomBar> {
 //                       _buildNavItem("assets/bottom_icon_add.svg", "Add", 2, 0, 0),
 //                       _buildNavItem("assets/bottom_icon_add.svg", "Friends", 3, 0, 0),
 //                       _buildNavItem("assets/bottom_icon_add.svg", "", 4, 0, 10),
+//                     ],
+// items: [
+//                       _buildNavItem(
+//                           "assets/bottom_icon_feed.svg", "Feed", 0, 0, 0),
+//                       _buildNavItem(
+//                           "assets/bottom_icon_globe.svg", "Explore", 1, 0, 0),
+//                       _buildNavItem(
+//                           "assets/bottom_icon_add.svg", "Add", 2, 0, 0),
+//                       _buildNavItem(
+//                           "assets/bottom_icon_ppl.svg", "Friends", 3, 0, 0),
+//                       _buildNavItem(
+//                           "assets/bottom_icon_chat.svg", "", 4, 0, 0),
 //                     ],
 //                   ),
 //                 ),

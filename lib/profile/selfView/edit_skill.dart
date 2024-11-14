@@ -75,7 +75,6 @@ class _EditSkillState extends State<EditSkill> {
             ),
           ),
           Container(
-            
             margin: EdgeInsets.all(12),
             padding: EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -114,74 +113,94 @@ class _EditSkillState extends State<EditSkill> {
                 Container(
                   height: 39,
                   child: TextField(
+                    textAlignVertical: TextAlignVertical(y: 0.35),
                     decoration: InputDecoration(
                       hintText: 'Mern stack, Figma, DaVinci, etc',
-                      hintStyle: TextStyle(color: Color(0xffBDBDBD)),
+                       hintStyle: TextStyle(
+                  color: Color(0xffBDBDBD), // Change hint text color here
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
                           borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
-                SizedBox(height: 10),
-               Row(
-                      children: [
-                        Stack(
+                SizedBox(height: 13),
+                Row(
+                  children: [
+                  Stack(
+                          clipBehavior: Clip.none,
                           children: [
-                           Chip(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          50), // Same border radius as Container
-                    ),
-                    label: Text("Interest",style: TextStyle(color: Colors.black),),
-                    backgroundColor: const Color(0xffF8F8F8),
-                  ),
+                            Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                  11, 2, 11, 2), // Padding for the chip
+                              margin: const EdgeInsets.all(
+                                  2.5), // Margin around the chip
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: const Color.fromRGBO(
+                                        156, 156, 156, 1)), // Border color
+                                color: const Color.fromRGBO(248, 248, 248,
+                                    1), // Background color for chip
+                                borderRadius: BorderRadius.circular(
+                                    20), // Rounded corners
+                              ),
+                              child: Text(
+                                "keyword", // Keyword text
+                              ),
+                            ),
                             Positioned(
-                              top: 0,
-                              right: 0,
+                              top: -4,
+                              right: -1,
                               child: GestureDetector(
                                 onTap: () => {},
-                                child: Icon(
-                                  Icons.cancel,
-                                  color: Colors.red,
-                                  size: 21,
+                                child: SvgPicture.asset(
+                                  "assets/profileIcons/cross.svg",
                                 ),
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(
-                          width: 7,
-                        ),
-                       Stack(
-                      children: [
-                        Chip(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          50), // Same border radius as Container
+                          SizedBox(
+                      width: 11,
                     ),
-                    label: Text("Interest",style: TextStyle(color: Colors.black),),
-                    backgroundColor: const Color(0xffF8F8F8),
-                  ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 21,
+                    Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                  11, 2, 11, 2), // Padding for the chip
+                              margin: const EdgeInsets.all(
+                                  2.5), // Margin around the chip
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: const Color.fromRGBO(
+                                        156, 156, 156, 1)), // Border color
+                                color: const Color.fromRGBO(248, 248, 248,
+                                    1), // Background color for chip
+                                borderRadius: BorderRadius.circular(
+                                    20), // Rounded corners
+                              ),
+                              child: Text(
+                                "keyword", // Keyword text
+                              ),
                             ),
-                          ),
-                        ),
+                            Positioned(
+                              top: -4,
+                              right: -1,
+                              child: GestureDetector(
+                                onTap: () => {},
+                                child: SvgPicture.asset(
+                                  "assets/profileIcons/cross.svg",
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),SizedBox(width: 7,),
                       ],
-                    ),
-                 ],
-                    ),
-                
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'Intermediate in',
@@ -191,47 +210,59 @@ class _EditSkillState extends State<EditSkill> {
                 Container(
                   height: 39,
                   child: TextField(
+                    textAlignVertical: TextAlignVertical(y: 0.35),
                     decoration: InputDecoration(
                       hintText: 'Mern stack, Figma, DaVinci, etc',
-                      hintStyle: TextStyle(color: Color(0xffBDBDBD)),
+                        hintStyle: TextStyle(
+                  color: Color(0xffBDBDBD), // Change hint text color here
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
                           borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
-                SizedBox(height: 10),
-             Row(
-                      children: [
-                   
-                       Stack(
-                      children: [
-                        Chip(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          50), // Same border radius as Container
-                    ),
-                    label: Text("Interest",style: TextStyle(color: Colors.black),),
-                    backgroundColor: const Color(0xffF8F8F8),
-                  ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 21,
+                SizedBox(height: 12),
+                Row(
+                  children: [
+                        Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                  11, 2, 11, 2), // Padding for the chip
+                              margin: const EdgeInsets.all(
+                                  2.5), // Margin around the chip
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: const Color.fromRGBO(
+                                        156, 156, 156, 1)), // Border color
+                                color: const Color.fromRGBO(248, 248, 248,
+                                    1), // Background color for chip
+                                borderRadius: BorderRadius.circular(
+                                    20), // Rounded corners
+                              ),
+                              child: Text(
+                                "keyword", // Keyword text
+                              ),
                             ),
-                          ),
-                        ),
-                      ],
-                    ),
-                 ],
-                    ),
-                   const SizedBox(height: 16),
+                            Positioned(
+                              top: -4,
+                              right: -1,
+                              child: GestureDetector(
+                                onTap: () => {},
+                                child: SvgPicture.asset(
+                                  "assets/profileIcons/cross.svg",
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),SizedBox(width: 7,),
+                   ],
+                ),
+                const SizedBox(height: 16),
                 const Text(
                   'Just Started Learning',
                   style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
@@ -240,45 +271,59 @@ class _EditSkillState extends State<EditSkill> {
                 Container(
                   height: 39,
                   child: TextField(
+                    textAlignVertical: TextAlignVertical(y: 0.35),
                     decoration: InputDecoration(
                       hintText: 'Mern stack, Figma, DaVinci, etc',
-                      hintStyle: TextStyle(color: Color(0xffBDBDBD)),
+                       hintStyle: TextStyle(
+                  color: Color(0xffBDBDBD), // Change hint text color here
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                       border: OutlineInputBorder(
                           borderSide: BorderSide(color: Color(0xffBDBDBD)),
                           borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
-                ),SizedBox(height: 10),
+                ),
+                SizedBox(height: 12),
                 Row(
                   children: [
-                    Stack(
-                      children: [
-                        Chip(
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                50), // Same border radius as Container
-                          ),
-                           label: Text("Interest",style: TextStyle(color: Colors.black),),
-                          backgroundColor: const Color(0xffF8F8F8),
-                        ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: () => {},
-                            child: Icon(
-                              Icons.cancel,
-                              color: Colors.red,
-                              size: 21,
+      Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                  11, 2, 11, 2), // Padding for the chip
+                              margin: const EdgeInsets.all(
+                                  2.5), // Margin around the chip
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: const Color.fromRGBO(
+                                        156, 156, 156, 1)), // Border color
+                                color: const Color.fromRGBO(248, 248, 248,
+                                    1), // Background color for chip
+                                borderRadius: BorderRadius.circular(
+                                    20), // Rounded corners
+                              ),
+                              child: Text(
+                                "keyword", // Keyword text
+                              ),
                             ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                            Positioned(
+                              top: -4,
+                              right: -1,
+                              child: GestureDetector(
+                                onTap: () => {},
+                                child: SvgPicture.asset(
+                                  "assets/profileIcons/cross.svg",
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),SizedBox(width: 7,),
+                     ],
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 74),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [

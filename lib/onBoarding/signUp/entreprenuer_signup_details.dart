@@ -151,9 +151,10 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               controller: _instituteController,
               decoration: InputDecoration(
                 hintText: "Institute name",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor:
@@ -198,9 +199,10 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               },
               decoration: InputDecoration(
                 hintText: "Select your degree",
-                hintStyle: TextStyle(
+              hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -235,9 +237,10 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               controller: _yearController,
               decoration: InputDecoration(
                 hintText: "Year of graduation",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor: (isFocused2 || graduationYear != null)
@@ -276,9 +279,10 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               focusNode: _focusNode3,
               decoration: InputDecoration(
                 hintText: "Company/Startup name",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor:
@@ -324,7 +328,8 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
                 hintText: "Select your role",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -359,9 +364,10 @@ class _EntreprenuerSignupDetailsState extends State<EntreprenuerSignupDetails> {
               focusNode: _focusNode5,
               decoration: InputDecoration(
                 hintText: "Where are you from",
-                hintStyle: TextStyle(
+               hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 filled: true,
                 fillColor:

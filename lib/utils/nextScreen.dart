@@ -13,7 +13,7 @@ Future<void> nextScreen({
   required Map<String, dynamic> newData,
   required Widget nextScreen, // Widget to navigate to
   required String message, // Success message to display
-  allowSnackbar=true
+  allowSnackbar=false
 }) async {
   http.Response response = await ApiService.updateRequest("/user",newData,);
   if (context.mounted) {

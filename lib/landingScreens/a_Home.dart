@@ -64,13 +64,16 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           ),
           child: Center(
             child: Container(
-              margin: const EdgeInsets.fromLTRB(0, 10, 15, 4),
-              child: const TextField(
-                textAlign: TextAlign.start, // Center-aligns the text
+              margin: const EdgeInsets.fromLTRB(0, 5, 15, 4),
+              child: TextField(
+                textAlignVertical: TextAlignVertical(y: 1),
+                
+             // Center-aligns the text
                 decoration: InputDecoration(
+                  prefixIcon: Icon(Icons.search, color: Colors.grey,),
                   hintText: 'Search',
-                  hintStyle: TextStyle(color: Colors.grey),
-                  prefixIcon: Icon(Icons.search, color: Colors.grey),
+                  hintStyle: TextStyle(color: Colors.grey,),
+                
                   border: OutlineInputBorder(
                     borderSide: BorderSide.none, // Removes border line
                     borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -103,9 +106,9 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         // TabBar at the bottom of the AppBar
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color.fromRGBO(15, 111, 255, 1), // Selected tab color
+          labelColor: const Color(0xff0047AF), // Selected tab color
           unselectedLabelColor: Colors.grey, // Unselected tab color
-          indicatorColor: const Color.fromRGBO(15, 111, 255, 1), // Indicator color
+          indicatorColor: const Color(0xff0F6FFF), // Indicator color
           indicatorWeight: 4.0, // Thickness of the indicator line
 
           // Define the tabs

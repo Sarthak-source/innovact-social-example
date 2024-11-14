@@ -42,37 +42,37 @@ class _ProjectsViewState extends State<ProjectsView> {
   Widget build(BuildContext context) {
     return isLoading
         ? const Center(
-      child: CircularProgressIndicator(color: Colors.blue),
-    )
+            child: CircularProgressIndicator(color: Colors.blue),
+          )
         : NotificationListener<ScrollNotification>(
-      // Optimize scroll performance by reducing rebuild notifications
-      onNotification: (ScrollNotification scrollInfo) {
-        return true; // Prevents notification bubbling
-      },
-        child: ListView.builder(
-        controller: _scrollController,
-        scrollDirection: Axis.vertical,
-        itemCount: projectsList.length,
-        // Use builder instead of primary for better control
-        primary: false,
-        // Increase viewport cache to reduce rebuilding
-        cacheExtent: 3000,
-        // Add physics for smoother scrolling
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
-        // Add padding for better visual appearance
-        padding: const EdgeInsets.symmetric(vertical: 1),
-        itemBuilder: (context, index) {
-          return RepaintBoundary(
-            child: ProjectCard(
-              key: Key(index.toString()), // Assuming Project has an id
-              project: projectsList[index],
+            // Optimize scroll performance by reducing rebuild notifications
+            onNotification: (ScrollNotification scrollInfo) {
+              return true; // Prevents notification bubbling
+            },
+            child: ListView.builder(
+              controller: _scrollController,
+              scrollDirection: Axis.vertical,
+              itemCount: projectsList.length,
+              // Use builder instead of primary for better control
+              primary: false,
+              // Increase viewport cache to reduce rebuilding
+              cacheExtent: 3000,
+              // Add physics for smoother scrolling
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+              // Add padding for better visual appearance
+              padding: const EdgeInsets.symmetric(vertical: 1),
+              itemBuilder: (context, index) {
+                return RepaintBoundary(
+                  child: ProjectCard(
+                    key: Key(index.toString()), // Assuming Project has an id
+                    project: projectsList[index],
+                  ),
+                );
+              },
             ),
           );
-        },
-      ),
-    );
   }
 
   Future<void> fetchProjects() async {
@@ -126,13 +126,15 @@ class ProjectCard extends StatelessWidget {
                   padding: const EdgeInsets.all(2),
                   child: CircleAvatar(
                     backgroundImage: project.user?.avatar != null
-                        ? NetworkImage(project.user!.avatar!) // Network image for user's avatar
-                        : AssetImage('assets/Ellipse 307.png') as ImageProvider, // Default local image
+                        ? NetworkImage(project
+                            .user!.avatar!) // Network image for user's avatar
+                        : AssetImage('assets/Ellipse 307.png')
+                            as ImageProvider, // Default local image
                     radius: 23,
                   ),
                 ),
                 const SizedBox(width: 16),
-                 Column(
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
@@ -151,15 +153,20 @@ class ProjectCard extends StatelessWidget {
                 const Spacer(), // Spacer to push buttons to the right
                 IconButton(
                   icon: Row(
-                    mainAxisSize: MainAxisSize.min, // Ensures that the row occupies minimum space
-                    children:  [
-                      Icon(Icons.person_add_alt_outlined, color: Colors.blue, size: 19),
-                      SizedBox(width: 2), // 1 character space between the icon and text
+                    mainAxisSize: MainAxisSize
+                        .min, // Ensures that the row occupies minimum space
+                    children: [
+                      Icon(Icons.person_add_alt_outlined,
+                          color: Colors.blue, size: 19),
+                      SizedBox(
+                          width:
+                              2), // 1 character space between the icon and text
                       Text(
                         "Connect", // Connect button text
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color:  Color.fromARGB(255, 0, 132, 255).withOpacity(1.0),
+                          color:
+                              Color.fromARGB(255, 0, 132, 255).withOpacity(1.0),
                         ),
                       ),
                     ],
@@ -186,51 +193,64 @@ class ProjectCard extends StatelessWidget {
                       ),
                     );
                   },
-                  child:  Text(
-                    project.title??"title", // Project title
+                  child: Text(
+                    project.title ?? "title", // Project title
                     style: TextStyle(
+                      fontWeight: FontWeight.bold,
                       fontSize: 16.0,
                     ),
                   ),
                 ),
                 const SizedBox(height: 8),
-                
-                 RichText(
-              text: TextSpan(
-                text:
-                project.description,
-                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-                children: [
-                  TextSpan(
-                    text: '...see more',
-                    style: TextStyle(color: Color.fromARGB(255, 0, 0, 0).withOpacity(0.8)),
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = () {
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(builder: (context) => SamplePage()),
-                        // );
-                      },
+
+                RichText(
+                  text: TextSpan(
+                    text: project.description,
+                    style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                    children: [
+                      TextSpan(
+                        text: '...see more',
+                        style: TextStyle(
+                            color:
+                                Color.fromARGB(255, 0, 0, 0).withOpacity(0.8)),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            // Navigator.push(
+                            //   context,
+                            //   MaterialPageRoute(builder: (context) => SamplePage()),
+                            // );
+                          },
+                      ),
+                    ],
                   ),
-                ],
-              ),),
+                ),
                 const SizedBox(height: 8),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    
                     const SizedBox(height: 10),
-                Wrap(
-                spacing: 6.0, // Space between keyword chips
-                children: project.projectTags?.map((tag) => _buildKeywordChip(tag.name ?? "No tags")).toList() ?? [_buildKeywordChip("No tags available")],
-                )],
+                    Wrap(
+                      spacing: 6.0, // Space between keyword chips
+                      children: project.projectTags
+                              ?.map((tag) =>
+                                  _buildKeywordChip(tag.name ?? "No tags"))
+                              .toList() ??
+                          [_buildKeywordChip("No tags available")],
+                    )
+                  ],
                 ),
                 const SizedBox(height: 16),
                 // Project image
                 Center(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8.0), // Rounded corners for the image
-                    child: Image.asset('assets/Rectangle 40427.png'), // Project image
+                    borderRadius: BorderRadius.circular(
+                        8.0), // Rounded corners for the image
+                    child: SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.9,
+                        child: Image.asset(
+                          'assets/Rectangle 40427.png',
+                          fit: BoxFit.cover,
+                        )), // Project image
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -256,7 +276,8 @@ class ProjectCard extends StatelessWidget {
                           },
                           style: TextButton.styleFrom(
                             foregroundColor: Colors.white,
-                            backgroundColor: const Color.fromRGBO(16, 112, 255, 1), // Button background color
+                            backgroundColor: const Color.fromRGBO(
+                                16, 112, 255, 1), // Button background color
                           ),
                           child: Center(
                             child: Container(
@@ -265,9 +286,11 @@ class ProjectCard extends StatelessWidget {
                               child: Center(
                                 child: Row(
                                   children: [
-                                    Image.asset('assets/toProject.png'), // Join team icon
+                                    Image.asset(
+                                        'assets/toProject.png'), // Join team icon
                                     const SizedBox(width: 8),
-                                    const Text('Join team'), // Join team button text
+                                    const Text(
+                                        'Join team'), // Join team button text
                                   ],
                                 ),
                               ),
@@ -292,8 +315,10 @@ class ProjectCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(8, 4, 8, 4), // Padding for the chip
       margin: const EdgeInsets.all(2.5), // Margin around the chip
       decoration: BoxDecoration(
-        border: Border.all(color: const Color.fromRGBO(156, 156, 156, 1)), // Border color
-        color: const Color.fromRGBO(248, 248, 248, 1), // Background color for chip
+        border: Border.all(
+            color: const Color.fromRGBO(156, 156, 156, 1)), // Border color
+        color:
+            const Color.fromRGBO(248, 248, 248, 1), // Background color for chip
         borderRadius: BorderRadius.circular(20), // Rounded corners
       ),
       child: Text(

@@ -27,7 +27,7 @@ class _AboutScreenState extends State<AboutScreen> {
               Container(
                 height: 35,
                 width: 32,
-                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                // margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
                 decoration: BoxDecoration(
                     color: const Color.fromRGBO(242, 242, 242, 1),
                     shape: BoxShape.circle),
@@ -47,8 +47,7 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
-        Row(
+          Row(
             children: [
               Container(
                 height: 35,
@@ -57,15 +56,13 @@ class _AboutScreenState extends State<AboutScreen> {
                 decoration: BoxDecoration(
                     color: const Color.fromRGBO(242, 242, 242, 1),
                     shape: BoxShape.circle),
-                child:  IconButton(
-                    icon: SvgPicture.asset(
-                      "assets/profileIcons/git_logo.svg",
-                    ),
-                    onPressed: () {}, // Placeholder for notification action
+                child: IconButton(
+                  icon: SvgPicture.asset(
+                    "assets/profileIcons/git_logo.svg",
                   ),
+                  onPressed: () {}, // Placeholder for notification action
+                ),
               ),
-             
-            
               Container(
                 height: 35,
                 width: 32,
@@ -73,51 +70,70 @@ class _AboutScreenState extends State<AboutScreen> {
                 decoration: BoxDecoration(
                     color: const Color.fromRGBO(242, 242, 242, 1),
                     shape: BoxShape.circle),
-                child:  IconButton(
-                    icon: SvgPicture.asset(
-                      "assets/profileIcons/linkedin_logo.svg",
-                    ),
-                    onPressed: () {}, // Placeholder for notification action
+                child: IconButton(
+                  icon: SvgPicture.asset(
+                    "assets/profileIcons/linkedin_logo.svg",
                   ),
+                  onPressed: () {}, // Placeholder for notification action
+                ),
               ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-            'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium...',
-            style: TextStyle(fontSize: 14, color: Color(0xff545454)),
+            'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremquaccusantium mque laudantium...',
+            style: TextStyle(
+                fontSize: 14,
+                color: Color(0xff545454),
+                fontWeight: FontWeight.w300),
           ),
           const SizedBox(height: 10),
           Text(
-            'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium...',
-            style: TextStyle(fontSize: 14, color: Color(0xff545454)),
+            'Sed ut perspiciatis unde omnis iste natus error sit vatem accusantium doloremque laudantium...',
+            style: TextStyle(
+                fontSize: 14,
+                color: Color(0xff545454),
+                fontWeight: FontWeight.w300),
           ),
-          const SizedBox(height:7),
-         Row(
+          const SizedBox(height: 7),
+          Row(
             children: [
-              IconButton(
-                    icon: SvgPicture.asset(
-                      "assets/profileIcons/edu_logo.svg",
-                    ),
-                    onPressed: () {}, // Placeholder for notification action
-                  ),
-             
-              Text('Btech, CSE, 2025'),
+              SvgPicture.asset(
+                "assets/profileIcons/edu_logo.svg",
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              Text(
+                'Btech, CSE, 2025',
+                style: TextStyle(
+                    fontSize: 14,
+                    color: Color(0xff545454),
+                    fontWeight: FontWeight.w300),
+              ),
             ],
           ),
-         Row(
+          SizedBox(
+            height: 5,
+          ),
+          Row(
             children: [
-            IconButton(
-                    icon: SvgPicture.asset(
-                      "assets/profileIcons/loc_logo.svg",
-                    ),
-                    onPressed: () {}, // Placeholder for notification action
-                  ),
-             
-              Text('Kolkata, India'),
+              SvgPicture.asset(
+                "assets/profileIcons/loc_logo.svg",
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              Text(
+                'Kolkata, India',
+                style: TextStyle(
+                    fontSize: 14,
+                    color: Color(0xff545454),
+                    fontWeight: FontWeight.w300),
+              ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 15),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -125,10 +141,10 @@ class _AboutScreenState extends State<AboutScreen> {
                 'Skills',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
-               Container(
+              Container(
                 height: 35,
                 width: 32,
-                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                // margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
                 decoration: BoxDecoration(
                     color: const Color.fromRGBO(242, 242, 242, 1),
                     shape: BoxShape.circle),
@@ -153,7 +169,8 @@ class _AboutScreenState extends State<AboutScreen> {
           const SizedBox(height: 10),
           _buildSkillLevel('Intermediate', ['Figma'], 0.5),
           const SizedBox(height: 10),
-          _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.2),
+          _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.7),
+          SizedBox(height: 15),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -164,7 +181,7 @@ class _AboutScreenState extends State<AboutScreen> {
               Container(
                 height: 35,
                 width: 32,
-                margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                // margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
                 decoration: BoxDecoration(
                     color: const Color.fromRGBO(242, 242, 242, 1),
                     shape: BoxShape.circle),
@@ -184,7 +201,6 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ],
           ),
-          
           _buildInterest(['NodeJS', 'MongoDB']),
         ],
       ),
@@ -209,15 +225,24 @@ class _AboutScreenState extends State<AboutScreen> {
         Wrap(
           spacing: 8.0,
           children: skills
-              .map((skill) => Chip(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          50), // Same border radius as Container
-                    ),
-                    label: Text(skill,style: TextStyle(fontSize: 14),),
-                    backgroundColor: const Color(0xffF8F8F8),
-                  ))
+              .map((skill) => Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                  11, 2, 11, 2), // Padding for the chip
+                              margin: const EdgeInsets.all(
+                                  2.5), // Margin around the chip
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: const Color.fromRGBO(
+                                        156, 156, 156, 1)), // Border color
+                                color: const Color.fromRGBO(248, 248, 248,
+                                    1), // Background color for chip
+                                borderRadius: BorderRadius.circular(
+                                    20), // Rounded corners
+                              ),
+                              child: Text(
+                                skill, // Keyword text
+                              ),
+                            ),)
               .toList(),
         ),
       ],
@@ -228,19 +253,27 @@ class _AboutScreenState extends State<AboutScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        
         Wrap(
           spacing: 8.0,
           children: skills
-              .map((skill) => Chip(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          50), // Same border radius as Container
-                    ),
-                    label: Text(skill),
-                    backgroundColor: const Color(0xffF8F8F8),
-                  ))
+              .map((skill) => Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                  11, 2, 11, 2), // Padding for the chip
+                              margin: const EdgeInsets.all(
+                                  2.5), // Margin around the chip
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: const Color.fromRGBO(
+                                        156, 156, 156, 1)), // Border color
+                                color: const Color.fromRGBO(248, 248, 248,
+                                    1), // Background color for chip
+                                borderRadius: BorderRadius.circular(
+                                    20), // Rounded corners
+                              ),
+                              child: Text(
+                                skill, // Keyword text
+                              ),
+                            ),)
               .toList(),
         ),
       ],

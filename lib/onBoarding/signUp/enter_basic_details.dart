@@ -113,7 +113,8 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 hintText: "First Name",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border: OutlineInputBorder(),
                 filled: true,
@@ -143,7 +144,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
             SizedBox(height: 20),
             Text(
               'Last Name',
-              style: TextStyle(color: Color(0xff5A5961)),
+              style: TextStyle(color: Color(0xff5A5961), fontWeight: FontWeight.normal),
             ),
             TextField(
               controller: lastNameController,
@@ -152,7 +153,8 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 hintText: "Last Name",
                 hintStyle: TextStyle(
                   color: Color(0xff93919E), // Change hint text color here
-                  fontSize: 16, // Optionally change the font size
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
                 ),
                 border: OutlineInputBorder(),
                 filled: true,
@@ -205,10 +207,11 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                   focusNode: _focusNode2,
                   decoration: InputDecoration(
                     hintText: "Tell people about yourself",
-                    hintStyle: TextStyle(
-                      color: Color(0xff93919E), // Change hint text color here
-                      fontSize: 16, // Optionally change the font size
-                    ),
+                   hintStyle: TextStyle(
+                  color: Color(0xff93919E), // Change hint text color here
+                  fontSize: 16,
+                  fontWeight: FontWeight.normal // Optionally change the font size
+                ),
                     border: OutlineInputBorder(),
                     filled: true,
                     fillColor: (isFocused2 || hasText2)
