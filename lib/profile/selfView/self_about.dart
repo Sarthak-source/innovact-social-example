@@ -216,12 +216,16 @@ class _AboutScreenState extends State<AboutScreen> {
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
-        LinearProgressIndicator(
-
-          value: progress,
-          borderRadius: BorderRadius.circular(8),
-          color: Color(0xff3E8BFF),
-          backgroundColor: Color(0xffD4E5FF),
+        Container(
+          height: 5,
+       margin: EdgeInsets.fromLTRB(0, 0, 35, 0),
+          child: LinearProgressIndicator(
+          
+            value: progress,
+            borderRadius: BorderRadius.circular(8),
+            color: Color(0xff3E8BFF),
+            backgroundColor: Color(0xffD4E5FF),
+          ),
         ),
         const SizedBox(height: 10),
         Wrap(

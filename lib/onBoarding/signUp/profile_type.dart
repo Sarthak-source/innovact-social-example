@@ -68,41 +68,46 @@ class _ProfileTypeScreenState extends State<ProfileTypeScreen> {
                         selectedIndex = index;
                       });
                     },
-                    child: Container(
-                      margin: const EdgeInsets.only(bottom: 16.0),
-                      decoration: BoxDecoration(
-                        color: isSelected ? Color(0xff1070FF) : Colors.white,
-                        borderRadius: BorderRadius.circular(12.0),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.2),
-                            spreadRadius: 2,
-                            blurRadius: 5,
-                            offset: Offset(0, 3),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(5),
+                          margin: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+                          decoration: BoxDecoration(
+                            color: isSelected ? Color(0xff1070FF) : Colors.white,
+                            borderRadius: BorderRadius.circular(12.0),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(0.2),
+                                spreadRadius: 2,
+                                blurRadius: 5,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: ListTile(
-                        leading: Image.asset(
-                          profileOptions[index]["svgPath"],
-                          height: 40.0,
-                          width: 40.0,
-                        ),
-                        title: Text(
-                          profileOptions[index]["text"],
-                          style: TextStyle(
-                            color: isSelected ? Colors.white : Colors.black,
-                            fontWeight: FontWeight.bold,
+                          child: ListTile(
+                            leading: Image.asset(
+                              profileOptions[index]["svgPath"],
+                              height: 40.0,
+                              width: 40.0,
+                            ),
+                            title: Text(
+                              profileOptions[index]["text"],
+                              style: TextStyle(
+                                color: isSelected ? Colors.white : Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
                   );
                 },
               ),
             ),
             // Continue button
-            Spacer(),
+            
             Container(
               child: ElevatedButton(
                 // onPressed: () async {
