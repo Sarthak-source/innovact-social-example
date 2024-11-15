@@ -90,30 +90,29 @@ class _EditSkillState extends State<EditSkill> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
-               crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Container(
-                      width: 32,
-                      child: IconButton(
-                        icon: SvgPicture.asset(
-                          "assets/profileIcons/back.svg",
-                        ),
-                        onPressed: () =>
-                            Navigator.pop(context), // Placeholder for back action
-                      ),
+                  width: 32,
+                  child: IconButton(
+                    icon: SvgPicture.asset(
+                      "assets/profileIcons/back.svg",
                     ),
+                    onPressed: () =>
+                        Navigator.pop(context), // Placeholder for back action
+                  ),
+                ),
                 Container(
                   padding: EdgeInsets.all(8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      
-                             
                       const Text(
                         'I am Expert in',
-                        style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
+                        style: TextStyle(
+                            fontWeight: FontWeight.w500, fontSize: 22),
                       ),
                       const SizedBox(height: 12),
                       Container(
@@ -122,13 +121,16 @@ class _EditSkillState extends State<EditSkill> {
                           textAlignVertical: TextAlignVertical(y: 0.35),
                           decoration: InputDecoration(
                             hintText: 'Mern stack, Figma, DaVinci, etc',
-                             hintStyle: TextStyle(
-                        color: Color(0xffBDBDBD), // Change hint text color here
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal // Optionally change the font size
-                      ),
+                            hintStyle: TextStyle(
+                                color: Color(
+                                    0xffBDBDBD), // Change hint text color here
+                                fontSize: 14,
+                                fontWeight: FontWeight
+                                    .normal // Optionally change the font size
+                                ),
                             border: OutlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xffBDBDBD)),
+                                borderSide:
+                                    BorderSide(color: Color(0xffBDBDBD)),
                                 borderRadius: BorderRadius.circular(8)),
                           ),
                         ),
@@ -136,81 +138,85 @@ class _EditSkillState extends State<EditSkill> {
                       SizedBox(height: 13),
                       Row(
                         children: [
-                        Stack(
-                                clipBehavior: Clip.none,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        11, 2, 11, 2), // Padding for the chip
-                                    margin: const EdgeInsets.all(
-                                        2.5), // Margin around the chip
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: const Color.fromRGBO(
-                                              156, 156, 156, 1)), // Border color
-                                      color: const Color.fromRGBO(248, 248, 248,
-                                          1), // Background color for chip
-                                      borderRadius: BorderRadius.circular(
-                                          20), // Rounded corners
-                                    ),
-                                    child: Text(
-                                      "keyword", // Keyword text
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: -4,
-                                    right: -1,
-                                    child: GestureDetector(
-                                      onTap: () => {},
-                                      child: SvgPicture.asset(
-                                        "assets/profileIcons/cross.svg",
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                          Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.fromLTRB(
+                                    11, 2, 11, 2), // Padding for the chip
+                                margin: const EdgeInsets.all(
+                                    2.5), // Margin around the chip
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                      color: const Color.fromRGBO(
+                                          156, 156, 156, 1)), // Border color
+                                  color: const Color.fromRGBO(248, 248, 248,
+                                      1), // Background color for chip
+                                  borderRadius: BorderRadius.circular(
+                                      20), // Rounded corners
+                                ),
+                                child: Text(
+                                  "keyword", // Keyword text
+                                ),
                               ),
-                                SizedBox(
+                              Positioned(
+                                top: -4,
+                                right: -1,
+                                child: GestureDetector(
+                                  onTap: () => {},
+                                  child: SvgPicture.asset(
+                                    "assets/profileIcons/cross.svg",
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
                             width: 11,
                           ),
                           Stack(
-                                clipBehavior: Clip.none,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        11, 2, 11, 2), // Padding for the chip
-                                    margin: const EdgeInsets.all(
-                                        2.5), // Margin around the chip
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: const Color.fromRGBO(
-                                              156, 156, 156, 1)), // Border color
-                                      color: const Color.fromRGBO(248, 248, 248,
-                                          1), // Background color for chip
-                                      borderRadius: BorderRadius.circular(
-                                          20), // Rounded corners
-                                    ),
-                                    child: Text(
-                                      "keyword", // Keyword text
-                                    ),
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.fromLTRB(
+                                    11, 2, 11, 2), // Padding for the chip
+                                margin: const EdgeInsets.all(
+                                    2.5), // Margin around the chip
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                      color: const Color.fromRGBO(
+                                          156, 156, 156, 1)), // Border color
+                                  color: const Color.fromRGBO(248, 248, 248,
+                                      1), // Background color for chip
+                                  borderRadius: BorderRadius.circular(
+                                      20), // Rounded corners
+                                ),
+                                child: Text(
+                                  "keyword", // Keyword text
+                                ),
+                              ),
+                              Positioned(
+                                top: -4,
+                                right: -1,
+                                child: GestureDetector(
+                                  onTap: () => {},
+                                  child: SvgPicture.asset(
+                                    "assets/profileIcons/cross.svg",
                                   ),
-                                  Positioned(
-                                    top: -4,
-                                    right: -1,
-                                    child: GestureDetector(
-                                      onTap: () => {},
-                                      child: SvgPicture.asset(
-                                        "assets/profileIcons/cross.svg",
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),SizedBox(width: 7,),
+                                ),
+                              ),
                             ],
+                          ),
+                          SizedBox(
+                            width: 7,
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 14),
                       const Text(
                         'Intermediate in',
-                        style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
+                        style: TextStyle(
+                            fontWeight: FontWeight.w500, fontSize: 22),
                       ),
                       const SizedBox(height: 12),
                       Container(
@@ -219,13 +225,16 @@ class _EditSkillState extends State<EditSkill> {
                           textAlignVertical: TextAlignVertical(y: 0.35),
                           decoration: InputDecoration(
                             hintText: 'Mern stack, Figma, DaVinci, etc',
-                              hintStyle: TextStyle(
-                        color: Color(0xffBDBDBD), // Change hint text color here
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal // Optionally change the font size
-                      ),
+                            hintStyle: TextStyle(
+                                color: Color(
+                                    0xffBDBDBD), // Change hint text color here
+                                fontSize: 14,
+                                fontWeight: FontWeight
+                                    .normal // Optionally change the font size
+                                ),
                             border: OutlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xffBDBDBD)),
+                                borderSide:
+                                    BorderSide(color: Color(0xffBDBDBD)),
                                 borderRadius: BorderRadius.circular(8)),
                           ),
                         ),
@@ -233,45 +242,49 @@ class _EditSkillState extends State<EditSkill> {
                       SizedBox(height: 12),
                       Row(
                         children: [
-                              Stack(
-                                clipBehavior: Clip.none,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        11, 2, 11, 2), // Padding for the chip
-                                    margin: const EdgeInsets.all(
-                                        2.5), // Margin around the chip
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: const Color.fromRGBO(
-                                              156, 156, 156, 1)), // Border color
-                                      color: const Color.fromRGBO(248, 248, 248,
-                                          1), // Background color for chip
-                                      borderRadius: BorderRadius.circular(
-                                          20), // Rounded corners
-                                    ),
-                                    child: Text(
-                                      "keyword", // Keyword text
-                                    ),
+                          Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.fromLTRB(
+                                    11, 2, 11, 2), // Padding for the chip
+                                margin: const EdgeInsets.all(
+                                    2.5), // Margin around the chip
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                      color: const Color.fromRGBO(
+                                          156, 156, 156, 1)), // Border color
+                                  color: const Color.fromRGBO(248, 248, 248,
+                                      1), // Background color for chip
+                                  borderRadius: BorderRadius.circular(
+                                      20), // Rounded corners
+                                ),
+                                child: Text(
+                                  "keyword", // Keyword text
+                                ),
+                              ),
+                              Positioned(
+                                top: -4,
+                                right: -1,
+                                child: GestureDetector(
+                                  onTap: () => {},
+                                  child: SvgPicture.asset(
+                                    "assets/profileIcons/cross.svg",
                                   ),
-                                  Positioned(
-                                    top: -4,
-                                    right: -1,
-                                    child: GestureDetector(
-                                      onTap: () => {},
-                                      child: SvgPicture.asset(
-                                        "assets/profileIcons/cross.svg",
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),SizedBox(width: 7,),
-                         ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            width: 7,
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 16),
                       const Text(
                         'Just Started Learning',
-                        style: TextStyle(fontWeight: FontWeight.w500, fontSize: 22),
+                        style: TextStyle(
+                            fontWeight: FontWeight.w500, fontSize: 22),
                       ),
                       const SizedBox(height: 12),
                       Container(
@@ -280,13 +293,16 @@ class _EditSkillState extends State<EditSkill> {
                           textAlignVertical: TextAlignVertical(y: 0.35),
                           decoration: InputDecoration(
                             hintText: 'Mern stack, Figma, DaVinci, etc',
-                             hintStyle: TextStyle(
-                        color: Color(0xffBDBDBD), // Change hint text color here
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal // Optionally change the font size
-                      ),
+                            hintStyle: TextStyle(
+                                color: Color(
+                                    0xffBDBDBD), // Change hint text color here
+                                fontSize: 14,
+                                fontWeight: FontWeight
+                                    .normal // Optionally change the font size
+                                ),
                             border: OutlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xffBDBDBD)),
+                                borderSide:
+                                    BorderSide(color: Color(0xffBDBDBD)),
                                 borderRadius: BorderRadius.circular(8)),
                           ),
                         ),
@@ -294,40 +310,43 @@ class _EditSkillState extends State<EditSkill> {
                       SizedBox(height: 12),
                       Row(
                         children: [
-                        Stack(
-                                clipBehavior: Clip.none,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        11, 2, 11, 2), // Padding for the chip
-                                    margin: const EdgeInsets.all(
-                                        2.5), // Margin around the chip
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: const Color.fromRGBO(
-                                              156, 156, 156, 1)), // Border color
-                                      color: const Color.fromRGBO(248, 248, 248,
-                                          1), // Background color for chip
-                                      borderRadius: BorderRadius.circular(
-                                          20), // Rounded corners
-                                    ),
-                                    child: Text(
-                                      "keyword", // Keyword text
-                                    ),
+                          Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.fromLTRB(
+                                    11, 2, 11, 2), // Padding for the chip
+                                margin: const EdgeInsets.all(
+                                    2.5), // Margin around the chip
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                      color: const Color.fromRGBO(
+                                          156, 156, 156, 1)), // Border color
+                                  color: const Color.fromRGBO(248, 248, 248,
+                                      1), // Background color for chip
+                                  borderRadius: BorderRadius.circular(
+                                      20), // Rounded corners
+                                ),
+                                child: Text(
+                                  "keyword", // Keyword text
+                                ),
+                              ),
+                              Positioned(
+                                top: -4,
+                                right: -1,
+                                child: GestureDetector(
+                                  onTap: () => {},
+                                  child: SvgPicture.asset(
+                                    "assets/profileIcons/cross.svg",
                                   ),
-                                  Positioned(
-                                    top: -4,
-                                    right: -1,
-                                    child: GestureDetector(
-                                      onTap: () => {},
-                                      child: SvgPicture.asset(
-                                        "assets/profileIcons/cross.svg",
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),SizedBox(width: 7,),
-                           ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            width: 7,
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 65),
                       Row(

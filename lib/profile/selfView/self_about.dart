@@ -1,17 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:myapp/models/userModel.dart';
 import 'package:myapp/profile/selfView/edit_about.dart';
 import 'package:myapp/profile/selfView/edit_interest.dart';
 import 'package:myapp/profile/selfView/edit_skill.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AboutScreen extends StatefulWidget {
+  final UserModel user;
+  AboutScreen({required this.user});
   @override
   State<AboutScreen> createState() => _AboutScreenState();
 }
 
 class _AboutScreenState extends State<AboutScreen> {
+  Future<void> _launchURL(String url) async {
+    final Uri uri = Uri.parse(url); // Convert string to Uri
+
+    if (await canLaunchUrl(uri)) {
+      // Check if the URL can be launched
+      await launchUrl(uri); // Launch the URL
+    } else {
+      throw 'Could not launch $url'; // If the URL cannot be launched
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final user = widget.user;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -60,7 +76,9 @@ class _AboutScreenState extends State<AboutScreen> {
                   icon: SvgPicture.asset(
                     "assets/profileIcons/git_logo.svg",
                   ),
-                  onPressed: () {}, // Placeholder for notification action
+                  onPressed: () {
+                    _launchURL('https://github.com/');
+                  }, // Placeholder for notification action
                 ),
               ),
               Container(
@@ -74,27 +92,22 @@ class _AboutScreenState extends State<AboutScreen> {
                   icon: SvgPicture.asset(
                     "assets/profileIcons/linkedin_logo.svg",
                   ),
-                  onPressed: () {}, // Placeholder for notification action
+                  onPressed: () {
+                    _launchURL('https://www.linkedin.com/');
+                  }, // Placeholder for notification action
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-            'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremquaccusantium mque laudantium...',
+            user.bio,
             style: TextStyle(
                 fontSize: 14,
                 color: Color(0xff545454),
                 fontWeight: FontWeight.w300),
           ),
           const SizedBox(height: 10),
-          Text(
-            'Sed ut perspiciatis unde omnis iste natus error sit vatem accusantium doloremque laudantium...',
-            style: TextStyle(
-                fontSize: 14,
-                color: Color(0xff545454),
-                fontWeight: FontWeight.w300),
-          ),
           const SizedBox(height: 7),
           Row(
             children: [
@@ -105,7 +118,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 width: 5,
               ),
               Text(
-                'Btech, CSE, 2025',
+                user.university,
                 style: TextStyle(
                     fontSize: 14,
                     color: Color(0xff545454),
@@ -164,13 +177,7 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          _buildSkillLevel('Advanced', ['NodeJS', 'MongoDB'], 0.8),
-          const SizedBox(height: 10),
-          _buildSkillLevel('Intermediate', ['Figma'], 0.5),
-          const SizedBox(height: 10),
-          _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.7),
-          SizedBox(height: 15),
+          _buildSkillSections(user.userSkills),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -201,7 +208,9 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ],
           ),
-          _buildInterest(['NodeJS', 'MongoDB']),
+          _buildInterest(widget.user.userInterests
+              .map((interest) => interest.interest)
+              .toList()),
         ],
       ),
     );
@@ -218,69 +227,114 @@ class _AboutScreenState extends State<AboutScreen> {
         const SizedBox(height: 6),
         Container(
           height: 5,
-       margin: EdgeInsets.fromLTRB(0, 0, 35, 0),
+          margin: EdgeInsets.fromLTRB(0, 0, 35, 0),
           child: LinearProgressIndicator(
-          
             value: progress,
             borderRadius: BorderRadius.circular(8),
             color: Color(0xff3E8BFF),
             backgroundColor: Color(0xffD4E5FF),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 18),
         Wrap(
           spacing: 8.0,
+          runSpacing: 5,
           children: skills
-              .map((skill) => Container(
-                              padding: const EdgeInsets.fromLTRB(
-                                  11, 2, 11, 2), // Padding for the chip
-                              margin: const EdgeInsets.all(
-                                  2.5), // Margin around the chip
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                    color: const Color.fromRGBO(
-                                        156, 156, 156, 1)), // Border color
-                                color: const Color.fromRGBO(248, 248, 248,
-                                    1), // Background color for chip
-                                borderRadius: BorderRadius.circular(
-                                    20), // Rounded corners
-                              ),
-                              child: Text(
-                                skill, // Keyword text
-                              ),
-                            ),)
+              .map(
+                (skill) => Container(
+                  padding: const EdgeInsets.fromLTRB(
+                      11, 2, 11, 2), // Padding for the chip
+                  margin: const EdgeInsets.all(2.5), // Margin around the chip
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        color: const Color.fromRGBO(
+                            156, 156, 156, 1)), // Border color
+                    color: const Color.fromRGBO(
+                        248, 248, 248, 1), // Background color for chip
+                    borderRadius: BorderRadius.circular(20), // Rounded corners
+                  ),
+                  child: Text(
+                    skill
+                        .split(' ')
+                        .map((word) =>
+                            word[0].toUpperCase() +
+                            word.substring(1).toLowerCase())
+                        .join(' '),
+                  ),
+                ),
+              )
               .toList(),
         ),
       ],
     );
   }
 
-  Widget _buildInterest(List<String> skills) {
+  Widget _buildSkillSections(List<Skill> skills) {
+    // Group skills by level
+    Map<String, List<String>> skillsByLevel = {};
+    for (var skill in skills) {
+      skillsByLevel.putIfAbsent(skill.level, () => []).add(skill.skill);
+    }
+
+    // Map skill levels to progress values
+    Map<String, double> levelProgressMap = {
+      "Advanced": 0.8,
+      "Intermediate": 0.5,
+      "Just started": 0.3,
+    };
+
+    return Column(
+      children: skillsByLevel.entries.map((entry) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 20.0), // Add space here
+          child: _buildSkillLevel(
+            entry.key,
+            entry.value,
+            levelProgressMap[entry.key] ?? 0.0,
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildInterest(List<String> interests) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
           spacing: 8.0,
-          children: skills
-              .map((skill) => Container(
-                              padding: const EdgeInsets.fromLTRB(
-                                  11, 2, 11, 2), // Padding for the chip
-                              margin: const EdgeInsets.all(
-                                  2.5), // Margin around the chip
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                    color: const Color.fromRGBO(
-                                        156, 156, 156, 1)), // Border color
-                                color: const Color.fromRGBO(248, 248, 248,
-                                    1), // Background color for chip
-                                borderRadius: BorderRadius.circular(
-                                    20), // Rounded corners
-                              ),
-                              child: Text(
-                                skill, // Keyword text
-                              ),
-                            ),)
-              .toList(),
+          children: interests.map(
+            (interest) {
+              // Ensure the interest is not empty or only whitespace
+              if (interest.trim().isEmpty) {
+                return Container(); // Return an empty container if the string is empty
+              }
+
+              // Capitalize each word in the interest
+              return Container(
+                padding: const EdgeInsets.fromLTRB(11, 2, 11, 2),
+                margin: const EdgeInsets.all(2.5),
+                decoration: BoxDecoration(
+                  border:
+                      Border.all(color: const Color.fromRGBO(156, 156, 156, 1)),
+                  color: const Color.fromRGBO(248, 248, 248, 1),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  interest
+                      .split(' ') // Split the interest into words
+                      .map((word) => word.isNotEmpty
+                          ? word[0].toUpperCase() +
+                              word
+                                  .substring(1)
+                                  .toLowerCase() // Capitalize each word
+                          : '') // Handle empty words
+                      .join(' '), // Join words back into a string
+                  style: TextStyle(color: Colors.black),
+                ),
+              );
+            },
+          ).toList(),
         ),
       ],
     );

@@ -1,5 +1,6 @@
 // ignore_for_file: unused_import
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
@@ -9,9 +10,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:myapp/landingScreens/a_Home.dart';
+import 'package:myapp/models/userModel.dart';
 import 'package:myapp/profile/feedback_page.dart';
 import 'package:myapp/profile/selfView/self_about.dart';
 import 'package:myapp/profile/userView/user_view_profile.dart';
+import 'package:myapp/services/apiServices/userServices.dart';
 
 import '../onBoarding/login_screen.dart';
 
@@ -23,6 +26,48 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  String userName = '';
+  String userBio = '';
+  String avatarUrl = '';
+  String organization = '';
+  int points = 0;
+
+  late UserModel user;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchUserData();
+  }
+
+  Future<void> _fetchUserData() async {
+    try {
+      final response = await UserServices.fetchCurrentUser();
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> userData = jsonDecode(response.body);
+
+        // Create an instance of User from the JSON data
+        user = UserModel.fromJson(userData);
+
+        setState(() {
+          userName = '${user.firstName} ${user.lastName}';
+          userBio = user.bio;
+          avatarUrl = user.avatar;
+          organization = user.organization;
+          points = user.points;
+        });
+      } else {
+        throw Exception('Failed to load user data');
+      }
+    } catch (e) {
+      print('Error fetching user data: $e');
+      // Optionally show a SnackBar or alert to inform the user of the error
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Failed to load profile data")),
+      );
+    }
+  }
+
   void _showInviteDialog(BuildContext context) {
     showDialog(
       barrierDismissible: true,
@@ -130,7 +175,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  int coins = 110; // Initial coins count
+  int coins = 110;
 
   @override
   Widget build(BuildContext context) {
@@ -197,12 +242,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             //   ],
             // ),
             Row(
-             crossAxisAlignment: CrossAxisAlignment.center,
-             mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
                   child: Container(
-                   
                     margin: const EdgeInsets.fromLTRB(0, 0, 5, 0),
                     child: Image.asset(
                       "assets/profileIcons/tempcoin.png",
@@ -212,7 +256,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Container(
                   height: 35,
                   width: 32,
-                  margin: const EdgeInsets.fromLTRB(0,0 , 5, 0),
+                  margin: const EdgeInsets.fromLTRB(0, 0, 5, 0),
                   decoration: BoxDecoration(
                     color: const Color.fromRGBO(242, 242, 242, 1),
                     shape: BoxShape.circle,
@@ -220,7 +264,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: IconButton(
                     icon: SvgPicture.asset(
                       "assets/profileIcons/share.svg",
-                      
                     ),
                     iconSize: 18,
                     onPressed: () => _showInviteDialog(
@@ -263,9 +306,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           children: [
                             CircleAvatar(
                               radius: 53,
-                              backgroundImage: _image != null
-                                  ? FileImage(File(_image!.path))
-                                  : AssetImage('assets/smiley1.png')
+                              backgroundImage: avatarUrl.isNotEmpty
+                                  ? NetworkImage(avatarUrl)
+                                  : AssetImage('assets/default_avatar.png')
                                       as ImageProvider,
                             ),
                             Positioned(
@@ -316,28 +359,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SizedBox(width: 10,),
+                      SizedBox(
+                        width: 10,
+                      ),
                       Center(
                         child: Text(
-                          'Rahul Kumar',
+                          userName.isNotEmpty ? userName : 'Loading...',
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
-                      SizedBox(width: 6,),
+                      SizedBox(
+                        width: 6,
+                      ),
                       Container(
-                         
-                          child: SvgPicture.asset(
-                            "assets/profileIcons/blue_tick.svg",
-                          ),
-                          
-                       ),
-              
-                      
-                      
-
+                        child: SvgPicture.asset(
+                          "assets/profileIcons/blue_tick.svg",
+                        ),
+                      ),
                     ],
                   ),
                   const Text(
@@ -354,10 +395,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Text(
                         '152 connections | 04 teams',
                         style: TextStyle(
-                          color: Color(0xff3E8BFF),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500
-                        ),
+                            color: Color(0xff3E8BFF),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500),
                       ),
                     ],
                   ),
@@ -369,7 +409,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       });
                     },
                     style: ElevatedButton.styleFrom(
-                    
                       minimumSize: Size(161, 28),
                       backgroundColor: Color(0xffFFF3DA),
                       shape: RoundedRectangleBorder(
@@ -399,7 +438,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Expanded(
               child: TabBarView(
                 children: [
-                  AboutScreen(),
+                  AboutScreen(
+                    user: user,
+                  ),
                   _ProjectsScreen(),
                   _IdeasScreen(),
                   _ThoughtsScreen(),
@@ -415,33 +456,54 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _showPopupMenu(BuildContext context) async {
     final result = await showMenu(
       constraints: BoxConstraints(
-        maxWidth: double.infinity,
-        minWidth: 209,
-        maxHeight: double.infinity
-      ),
+          maxWidth: double.infinity, minWidth: 209, maxHeight: double.infinity),
       context: context,
       position: RelativeRect.fromLTRB(100, 90, 20, 0),
       color: Colors.white,
       shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(9), // Circular border
-      side: BorderSide(color: Color(0xffEAEAEA), style: BorderStyle.solid),
-    ), items: [
+        borderRadius: BorderRadius.circular(9), // Circular border
+        side: BorderSide(color: Color(0xffEAEAEA), style: BorderStyle.solid),
+      ),
+      items: [
         PopupMenuItem(
-          
           value: 'deactivate',
-          child: Text('De-activate account',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
+          child: Text(
+            'De-activate account',
+            style: TextStyle(
+                fontSize: 14,
+                color: Color(0xff474747),
+                fontWeight: FontWeight.normal),
+          ),
         ),
         PopupMenuItem(
           value: 'delete',
-          child: Text('Delete account',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
+          child: Text(
+            'Delete account',
+            style: TextStyle(
+                fontSize: 14,
+                color: Color(0xff474747),
+                fontWeight: FontWeight.normal),
+          ),
         ),
         PopupMenuItem(
           value: 'feedback',
-          child: Text('Send feedback',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
+          child: Text(
+            'Send feedback',
+            style: TextStyle(
+                fontSize: 14,
+                color: Color(0xff474747),
+                fontWeight: FontWeight.normal),
+          ),
         ),
         PopupMenuItem(
           value: 'logout',
-          child: Text('Logout',style: TextStyle(fontSize: 14,color: Color(0xff474747),fontWeight: FontWeight.normal),),
+          child: Text(
+            'Logout',
+            style: TextStyle(
+                fontSize: 14,
+                color: Color(0xff474747),
+                fontWeight: FontWeight.normal),
+          ),
         ),
       ],
       elevation: 8.0,
