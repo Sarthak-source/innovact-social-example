@@ -142,6 +142,26 @@ class UserModel {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': _id,
+      'user_name': _userName,
+      'bio': _bio,
+      'avatar': _avatar,
+      'email_id': _email,
+      'organization': _organization,
+      'role': _role,
+      'university': _university,
+      'graduation_year': _graduationYear.toString(),
+      'first_name': _firstName,
+      'last_name': _lastName,
+      'user_point': {'points': _points},
+      'user_skills': _userSkills.map((skill) => skill.toJson()).toList(),
+      'user_interests':
+          _userInterests.map((interest) => interest.toJson()).toList(),
+    };
+  }
+
   // Getters and setters
   int get id => _id;
   set id(int value) => _id = value;
@@ -204,6 +224,15 @@ class Skill {
     );
   }
 
+  // toJson method to convert Skill to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'id': _id,
+      'skill': _skill,
+      'level': _level,
+    };
+  }
+
   // Getters and setters
   int get id => _id;
   set id(int value) => _id = value;
@@ -228,6 +257,14 @@ class Interest {
       id: json['id'],
       interest: json['interest'],
     );
+  }
+
+  // toJson method to convert Interest to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'id': _id,
+      'interest': _interest,
+    };
   }
 
   // Getters and setters

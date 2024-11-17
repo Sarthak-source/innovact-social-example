@@ -27,7 +27,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = widget.user;
+    UserModel user = widget.user;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -56,8 +56,18 @@ class _AboutScreenState extends State<AboutScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => EditAboutMe()),
-                    );
+                      MaterialPageRoute(
+                          builder: (context) => EditAboutMe(
+                                user: user,
+                              )),
+                    ).then((updatedUser) {
+                      if (updatedUser != null) {
+                        setState(() {
+                          user =
+                              updatedUser; // Update parent screen's user data
+                        });
+                      }
+                    });
                   },
                 ),
               ),
@@ -170,8 +180,18 @@ class _AboutScreenState extends State<AboutScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => EditSkill()),
-                    );
+                      MaterialPageRoute(
+                          builder: (context) => EditSkill(
+                                user: user,
+                              )),
+                    ).then((updatedUser) {
+                      if (updatedUser != null) {
+                        setState(() {
+                          user =
+                              updatedUser; // Update parent screen's user data
+                        });
+                      }
+                    });
                   },
                 ),
               ),
@@ -201,8 +221,18 @@ class _AboutScreenState extends State<AboutScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => EditInterest()),
-                    );
+                      MaterialPageRoute(
+                          builder: (context) => EditInterest(
+                                user: user,
+                              )),
+                    ).then((updatedUser) {
+                      if (updatedUser != null) {
+                        setState(() {
+                          user =
+                              updatedUser; // Update parent screen's user data
+                        });
+                      }
+                    });
                   },
                 ),
               ),
@@ -278,9 +308,9 @@ class _AboutScreenState extends State<AboutScreen> {
 
     // Map skill levels to progress values
     Map<String, double> levelProgressMap = {
-      "Advanced": 0.8,
+      "Proficient": 0.8,
       "Intermediate": 0.5,
-      "Just started": 0.3,
+      "Beginner": 0.3,
     };
 
     return Column(
