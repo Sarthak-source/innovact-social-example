@@ -1,7 +1,5 @@
 name: myapp
 description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 version: 1.0.0+1
@@ -9,12 +7,6 @@ version: 1.0.0+1
 environment:
   sdk: ^3.5.3
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
 dependencies:
   cloud_functions: ^5.1.3
   image_picker: ^1.1.2
@@ -22,9 +14,6 @@ dependencies:
     sdk: flutter
   http: ^1.2.2
   flutter_svg: ^1.1.0
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   firebase_core: ^3.7.0
   firebase_auth: ^5.3.2
@@ -33,78 +22,52 @@ dependencies:
   url_launcher: ^6.3.1
   flutter_hooks: ^0.20.5
   flutter_bloc: ^8.1.6
-#  device_preview: ^1.2.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
   flutter_lints: ^5.0.0
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
 flutter:
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
+  # Adding assets (fonts, images, etc.) to your app
   assets:
     - assets/
     - assets/images/
-    - assets/profileIcons/
+    - assets/profile_icons/
+    - assets/smiley1.svg
     - assets/smiley1.svg
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
-
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/to/asset-from-package
-
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
+  # Custom fonts section
   fonts:
     - family: Roboto
       fonts:
-        - asset: fonts/roboto-regular.ttf
-        - asset: fonts/roboto-bold.ttf
+        - asset: assets/fonts/roboto-regular.ttf
+        - asset: assets/fonts/roboto-bold.ttf
           weight: 700
-        - asset: fonts/roboto-italic.ttf
+        - asset: assets/fonts/roboto-italic.ttf
           style: italic
-        - asset: fonts/roboto-bold_italic.ttf
+        - asset: assets/fonts/roboto-bold_italic.ttf
           weight: 700
           style: italic
-        - asset: fonts/roboto-black.ttf
+        - asset: assets/fonts/roboto-black.ttf
           weight: 900
-        - asset: fonts/roboto-black_italic.ttf
+        - asset: assets/fonts/roboto-black_italic.ttf
           weight: 900
           style: italic
-        - asset: fonts/roboto-light.ttf
+        - asset: assets/fonts/roboto-light.ttf
           weight: 300
-        - asset: fonts/roboto-light_italic.ttf
+        - asset: assets/fonts/roboto-light_italic.ttf
           weight: 300
           style: italic
-        - asset: fonts/roboto-thin.ttf
+        - asset: assets/fonts/roboto-thin.ttf
           weight: 100
-        - asset: fonts/roboto-thin_italic.ttf
+        - asset: assets/fonts/roboto-thin_italic.ttf
           weight: 100
           style: italic
-        - asset: fonts/roboto-medium.ttf
+        - asset: assets/fonts/roboto-medium.ttf
           weight: 500
-        - asset: fonts/roboto-medium_italic.ttf
+        - asset: assets/fonts/roboto-medium_italic.ttf
           weight: 500
           style: italic
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package

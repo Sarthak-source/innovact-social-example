@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:myapp/core/common_widgets/search_field.dart';
 import 'package:myapp/features/home/presentation/controllers/home_cubit.dart';
 import 'package:myapp/features/home/presentation/widgets/idea.dart';
 import 'package:myapp/features/home/presentation/widgets/projects.dart';
@@ -43,23 +44,9 @@ class HomePage extends HookWidget {
             ),
           ),
         ),
-        title: Container(
-          height: 35,
-          margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
-          decoration: BoxDecoration(
-            color: const Color.fromRGBO(242, 242, 242, 1),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: const Center(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Searchh',
-                prefixIcon: Icon(Icons.search, color: Colors.grey),
-                border: InputBorder.none,
-              ),
-            ),
-          ),
-        ),
+        title: SearchField(onTap: () {
+          
+        },),
         actions: [
           Container(
             margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
@@ -109,3 +96,5 @@ class HomePage extends HookWidget {
     }
   }
 }
+
+
