@@ -1,23 +1,16 @@
 import 'dart:convert';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 //import 'package:device_preview/device_preview.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
-import 'package:myapp/landingScreens/bottom_bar.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:myapp/onBoarding/signUp/enter_basic_details.dart';
-import 'package:myapp/onBoarding/signUp/mentor_signup_details.dart';
-import 'package:myapp/onBoarding/signUp/more_about_you.dart';
-import 'package:myapp/onBoarding/signUp/profile_type.dart';
-import 'package:myapp/onBoarding/splash_screen.dart';
-import 'package:myapp/services/apiServices/userServices.dart';
-import 'package:myapp/services/httpErrorHandler.dart';
-import 'package:myapp/utils/snackbar.dart';
-import 'firebase_options.dart';
-import 'onBoarding/login_screen.dart';
+import 'package:myapp/core/services/api_services/user_services.dart';
+import 'package:myapp/core/services/http_error_handler.dart';
+import 'package:myapp/core/utils/snackbar.dart';
+import 'package:myapp/features/landing/presentation/bottom_bar.dart';
+import 'package:myapp/features/on_boarding/presentation/sign_up/profile_type.dart';
+import 'package:myapp/features/on_boarding/presentation/splash_screen.dart';
 //import 'package:myapp/Landing_screens/home.dart';
 
 // WidgetsFlutterBinding.ensureInitialized();
