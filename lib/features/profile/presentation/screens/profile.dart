@@ -1,0 +1,381 @@
+// ignore_for_file: unused_import
+
+import 'dart:io';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
+import 'package:myapp/features/profile/presentation/screens/feedback_page.dart';
+import 'package:myapp/features/profile/presentation/screens/self_about.dart';
+
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  _ProfileScreenState createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  final ImagePicker _picker = ImagePicker();
+  XFile? _image;
+
+  Future<void> _pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      setState(() {
+        _image = pickedFile;
+      });
+    }
+  }
+
+  int coins = 110; // Initial coins count
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 4,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () {
+              // Navigate back to the previous page
+              Navigator.pop(context);
+            },
+          ),
+          backgroundColor: Colors.white,
+          elevation: 0,
+          title: const Text('Profile', style: TextStyle(color: Colors.black)),
+          actions: [
+            Container(
+              height: 32,
+              margin: const EdgeInsets.fromLTRB(0, 0, 10, 5),
+              decoration: BoxDecoration(
+                color: const Color(0xffFFE65B),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: SvgPicture.asset(
+                      "profile_coin.svg",
+                    ),
+                    onPressed: () {}, // Placeholder for notification action
+                  ),
+                  Container(padding: EdgeInsets.all(3), child: Text('$coins')),
+                ],
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+              decoration: BoxDecoration(
+                color: const Color.fromRGBO(242, 242, 242, 1),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: IconButton(
+                icon: const Icon(
+                  Icons.share,
+                  color: Colors.black, // Notification icon color
+                ),
+                onPressed: () {}, // Placeholder for notification action
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+              decoration: BoxDecoration(
+                color: const Color.fromRGBO(242, 242, 242, 1),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: IconButton(
+                icon: const Icon(
+                  Icons.settings,
+                  color: Colors.black, //setings icon color
+                ),
+                onPressed: () => _showPopupMenu(context),
+                // Placeholder for notisettingsfication action
+              ),
+            ),
+          ],
+        ),
+        body: Column(
+          children: [
+            Container(
+              child: Column(
+                children: [
+                  Stack(
+                    children: [
+                      Center(
+                        child: Stack(
+                          children: [
+                            CircleAvatar(
+                              radius: 50,
+                              backgroundImage: _image != null
+                                  ? FileImage(File(_image!.path))
+                                  : AssetImage('smiley.png') as ImageProvider,
+                            ),
+                            Positioned(
+                              bottom: 0,
+                              right: 0,
+                              child: GestureDetector(
+                                onTap: _pickImage,
+                                child: CircleAvatar(
+                                  radius: 15,
+                                  backgroundColor: Colors.blue,
+                                  child: Icon(
+                                    Icons.edit,
+                                    color: Colors.white,
+                                    size: 15,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      // Positioned(
+                      //   top: 0,
+                      //   right: -90,
+                      //   child: Container(
+                      //     padding: const EdgeInsets.all(8),
+                      //     decoration: BoxDecoration(
+                      //       color: Color(0xffFFF3DA),
+                      //       borderRadius: BorderRadius.circular(20),
+                      //     ),
+                      //     child: Row(
+                      //       children: [
+                      //         const Icon(Icons.monetization_on,
+                      //             color: Colors.white),
+                      //         const SizedBox(width: 5),
+                      //         Text(
+                      //           '$coins',
+                      //           style: const TextStyle(color: Colors.white),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Rahul Kumar',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const Text(
+                    'Entrepreneur',
+                    style: TextStyle(
+                      color: Colors.grey,
+                      fontSize: 16,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '152 connections | 04 teams',
+                        style: TextStyle(
+                          color: Colors.blueAccent,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        coins += 500; // Increase coins by 500 when clicked
+                      });
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xffFFF3DA),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: const Text(
+                      'Earn +500 coins',
+                      style: TextStyle(color: Color(0xffFF9E3E)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            TabBar(
+              isScrollable: false,
+              labelColor: Colors.blue,
+              unselectedLabelColor: Colors.grey,
+              indicatorColor: Colors.blue,
+              tabs: [
+                Tab(text: 'About'),
+                Tab(text: 'Projects'),
+                Tab(text: 'Ideas'),
+                Tab(text: 'Thoughts'),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  AboutScreen(),
+                  _ProjectsScreen(),
+                  _IdeasScreen(),
+                  _ThoughtsScreen(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showPopupMenu(BuildContext context) async {
+    final result = await showMenu(
+      context: context,
+      position: RelativeRect.fromLTRB(100, 80, 0, 0),
+      items: [
+        PopupMenuItem(
+          value: 'deactivate',
+          child: Text('De-activate account'),
+        ),
+        PopupMenuItem(
+          value: 'delete',
+          child: Text('Delete account'),
+        ),
+        PopupMenuItem(
+          value: 'feedback',
+          child: Text('Send feedback'),
+        ),
+        PopupMenuItem(
+          value: 'logout',
+          child: Text('Logout'),
+        ),
+      ],
+      elevation: 8.0,
+    );
+
+    // Navigate to the respective pages based on the selection
+    if (result == 'deactivate') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => DeactivateAccountPage()),
+      );
+    } else if (result == 'delete') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => DeleteAccountPage()),
+      );
+    } else if (result == 'feedback') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => FeedbackPage()),
+      );
+    } else if (result == 'logout') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => LogoutPage()),
+      );
+    }
+  }
+}
+
+// About Screen Widget
+
+// Placeholder for Projects Screen
+class _ProjectsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        'Projects Screen',
+        style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+      ),
+    );
+  }
+}
+
+// Placeholder for Ideas Screen
+class _IdeasScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        'Ideas Screen',
+        style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+      ),
+    );
+  }
+}
+
+// Placeholder for Thoughts Screen
+class _ThoughtsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        'Thoughts Screen',
+        style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+      ),
+    );
+  }
+}
+
+// Dummy pages for each menu item (replace with actual pages)
+class DeactivateAccountPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Deactivate Account")),
+      body: Center(child: Text("Deactivate Account Page")),
+    );
+  }
+}
+
+class DeleteAccountPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Delete Account")),
+      body: Center(child: Text("Delete Account Page")),
+    );
+  }
+}
+
+class LogoutPage extends StatelessWidget {
+  const LogoutPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    _logoutAndRedirect(context);
+    return Scaffold(
+      appBar: AppBar(title: Text("Logout")),
+      body: Center(child: Text("Logging out... Please wait.")),
+    );
+  }
+
+  Future<void> _logoutAndRedirect(BuildContext context) async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      await Future.delayed(Duration(seconds: 1));
+      if (context.mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => LoginScreen()),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Error logging out. Please try again.")),
+        );
+      }
+    }
+  }
+}

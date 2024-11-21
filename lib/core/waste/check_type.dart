@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:myapp/features/on_boarding/presentation/sign_up/project_indicator.dart';
+import 'package:myapp/features/auth/presentation/screens/project_indicator.dart';
 
 
 class InterestCheckScreen extends StatefulWidget {

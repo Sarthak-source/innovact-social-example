@@ -4,12 +4,15 @@ import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/core/services/api_services/user_services.dart';
+import 'package:myapp/core/shared_cubits/bloc_provider_list.dart';
 import 'package:myapp/core/utils/snackbar.dart';
-import 'package:myapp/features/landing/presentation/bottom_bar.dart';
-import 'package:myapp/features/on_boarding/presentation/sign_up/profile_type.dart';
-import 'package:myapp/features/on_boarding/presentation/splash_screen.dart';
+import 'package:myapp/core/waste/bottom_substitute.dart';
+import 'package:myapp/features/auth/presentation/screens/profile_type.dart';
+import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
+
 //import 'package:myapp/Landing_screens/home.dart';
 
 // WidgetsFlutterBinding.ensureInitialized();
@@ -53,22 +56,25 @@ class AuthenticationWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(
-              child: CircularProgressIndicator(
-                  color: Colors.cyanAccent, strokeWidth: 2));
-        } else if (snapshot.hasData) {
-          _handleUserProfile(context);
-          return BottomBar(
-            index: 0,
-          );
-        } else {
-          return WelcomeScreen();
-        }
-      },
+    return MultiBlocProvider(
+      providers: BlocProviderList.getProviders(context),
+      child: StreamBuilder<User?>(
+        stream: FirebaseAuth.instance.authStateChanges(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+                child: CircularProgressIndicator(
+                    color: Colors.cyanAccent, strokeWidth: 2));
+          } else if (snapshot.hasData) {
+            _handleUserProfile(context);
+            return BottomBar(
+             
+            );
+          } else {
+            return WelcomeScreen();
+          }
+        },
+      ),
     );
   }
 
@@ -83,12 +89,12 @@ class AuthenticationWrapper extends StatelessWidget {
           if (context.mounted) {
             if (isProfileCompleted) {
               Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (context) => BottomBar(index: 0)),
+                  MaterialPageRoute(builder: (context) => BottomBar()),
                   (route) => false);
             } else {
               showSnackbar("Please complete your profile", context);
               Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (context) => ProfileTypeScreen()));
+                  MaterialPageRoute(builder: (context) => ProfileTypeScreen(uid: '',)));
             }
           }
         } catch (e) {

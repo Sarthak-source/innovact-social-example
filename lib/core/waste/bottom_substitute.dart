@@ -1,11 +1,11 @@
 import 'dart:ui'; // For ImageFilter (blur effect)
 
 import 'package:flutter/material.dart';
-import 'package:myapp/features/landing/presentation/a_home.dart';
-import 'package:myapp/features/on_boarding/presentation/login_screen.dart';
-import 'package:myapp/features/on_boarding/presentation/sign_up/confirmation_screen.dart';
-import 'package:myapp/features/on_boarding/presentation/splash_screen.dart';
-import 'package:myapp/features/profile/presentation/profile.dart';
+import 'package:myapp/features/auth/presentation/screens/confirmation_screen.dart';
+import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
+import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
+import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
+import 'package:myapp/features/profile/presentation/screens/profile.dart';
 
 class BottomBar extends StatefulWidget {
   const BottomBar({super.key});
@@ -17,7 +17,7 @@ class BottomBar extends StatefulWidget {
 class _BottomBarState extends State<BottomBar> {
   int _selectedIndex = 4; // Initially selected index for the bottom navigation
   static final List<Widget> _widgetOptions = <Widget>[
-    const HomePage(),
+     HomePage(),
     ProfileScreen(),
     WelcomeScreen(),
     LoginScreen(),

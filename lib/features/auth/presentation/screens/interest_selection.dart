@@ -1,0 +1,121 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import 'package:myapp/features/auth/presentation/screens/project_indicator.dart';
+import 'package:myapp/features/landing/presentation/screens/bottom_bar.dart';
+
+
+class InterestSelectionScreen extends StatefulWidget {
+  const InterestSelectionScreen({super.key, required this.uid});
+  final String uid;
+
+  @override
+  _InterestSelectionScreenState createState() => _InterestSelectionScreenState();
+}
+
+class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
+  List<String> interests = [
+    "IOS developer", "Backend engineer", "Designer", "Legal head",
+    "Marketer", "MongoDB"," developer", "Backend engineer", 
+  ];
+  List<String> selectedInterests = [];
+
+  void toggleInterest(String interest) {
+    setState(() {
+      if (selectedInterests.contains(interest)) {
+        selectedInterests.remove(interest);
+      } else {
+        selectedInterests.add(interest);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+         backgroundColor: Colors.white,
+        title: Text("Choose your area of interest"),
+        leading: IconButton(
+          
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: Column(
+           mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            SizedBox(height: 20),
+            Row(
+            //  mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                ProgressIndicatorWidget(currentStep: 4),
+              ],
+            ),
+            SizedBox(height: 20),
+            Text(
+              "Select 3 or more to continue",
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 20),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: interests.map((interest) {
+                bool isSelected = selectedInterests.contains(interest);
+                return ChoiceChip(
+                  padding: EdgeInsets.symmetric(horizontal: 0),
+                    shape: RoundedRectangleBorder(
+                    
+                          borderRadius: BorderRadius.circular(50), // Same border radius as Container
+                        ),
+                  showCheckmark: false,
+                  label: Text(interest),
+                  selected: isSelected,
+                 
+                  onSelected: (selected) => toggleInterest(interest),
+                  selectedColor: Color(0xffE3EEFF),
+                  backgroundColor: Colors.grey.shade200,
+                  labelStyle: TextStyle(
+                    color: isSelected ? Color(0xff1070FF) : Colors.black,
+                  ),
+                   side: BorderSide(
+                    color: isSelected
+                        ? Color(0xff1070FF)
+                        : Colors
+                            .transparent, // Blue border when selected, transparent when not
+                    width: 1, // Border width
+                  ),
+                );
+              }).toList(),
+            ),
+            Spacer(),
+            ElevatedButton(
+              onPressed: selectedInterests.length >= 3
+                  ? () async {
+                      await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                        'interests': selectedInterests,
+                        'isProfileCompleted':true
+                      });
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => BottomBar()),
+                      );
+                    }
+                  : null,
+              style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                backgroundColor: Color(0xff1070FF),
+                minimumSize: Size(double.infinity, 48),
+              ),
+              child: Text("Continue",style: TextStyle(color: Colors.white),),
+            ),
+            SizedBox(height: 30),
+          ],
+        ),
+      ),
+    );
+  }
+}
