@@ -9,9 +9,10 @@ import 'package:http/http.dart' as http;
 import 'package:myapp/core/services/api_services/user_services.dart';
 import 'package:myapp/core/shared_cubits/bloc_provider_list.dart';
 import 'package:myapp/core/utils/snackbar.dart';
-import 'package:myapp/core/waste/bottom_substitute.dart';
 import 'package:myapp/features/auth/presentation/screens/profile_type.dart';
 import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
+
+import 'core/common_widgets/custom_bottom_nav_bar.dart';
 
 //import 'package:myapp/Landing_screens/home.dart';
 
@@ -67,9 +68,7 @@ class AuthenticationWrapper extends StatelessWidget {
                     color: Colors.cyanAccent, strokeWidth: 2));
           } else if (snapshot.hasData) {
             _handleUserProfile(context);
-            return BottomBar(
-             
-            );
+            return BottomBar();
           } else {
             return WelcomeScreen();
           }
@@ -79,36 +78,37 @@ class AuthenticationWrapper extends StatelessWidget {
   }
 
   Future<void> _handleUserProfile(BuildContext context) async {
-  try {
-    http.Response res = await UserServices.fetchCurrentUser();
-    if (context.mounted) {
-      if (res.statusCode == 200) {
-        try {
-          final data = jsonDecode(res.body);
-          bool isProfileCompleted = data['profile_complete'] ?? false;
-          if (context.mounted) {
-            if (isProfileCompleted) {
-              Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (context) => BottomBar()),
-                  (route) => false);
-            } else {
-              showSnackbar("Please complete your profile", context);
-              Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (context) => ProfileTypeScreen(uid: '',)));
+    try {
+      http.Response res = await UserServices.fetchCurrentUser();
+      if (context.mounted) {
+        if (res.statusCode == 200) {
+          try {
+            final data = jsonDecode(res.body);
+            bool isProfileCompleted = data['profile_complete'] ?? false;
+            if (context.mounted) {
+              if (isProfileCompleted) {
+                Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (context) => BottomBar()),
+                    (route) => false);
+              } else {
+                showSnackbar("Please complete your profile", context);
+                Navigator.of(context).pushReplacement(MaterialPageRoute(
+                    builder: (context) => ProfileTypeScreen(
+                          uid: '',
+                        )));
+              }
             }
+          } catch (e) {
+            // Handle JSON parsing error
+            showSnackbar("Error parsing data", context);
           }
-        } catch (e) {
-          // Handle JSON parsing error
-          showSnackbar("Error parsing data", context);
+        } else {
+          showSnackbar("Server error: ${res.statusCode}", context);
         }
-      } else {
-        showSnackbar("Server error: ${res.statusCode}", context);
       }
+    } catch (e) {
+      // Handle network errors
+      showSnackbar("Network error: $e", context);
     }
-  } catch (e) {
-    // Handle network errors
-    showSnackbar("Network error: $e", context);
   }
-}
-
 }

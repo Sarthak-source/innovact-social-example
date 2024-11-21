@@ -5,8 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:myapp/features/auth/presentation/screens/interest_selection.dart';
 import 'package:myapp/features/auth/presentation/screens/project_indicator.dart';
 
-
-
 class MoreAboutYouScreen extends StatefulWidget {
   const MoreAboutYouScreen({super.key, required this.uid});
   final String uid;
@@ -37,12 +35,12 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-         mainAxisAlignment: MainAxisAlignment.start,
-         crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-           ProgressIndicatorWidget(currentStep: 2),
+            ProgressIndicatorWidget(currentStep: 2),
             SizedBox(height: 20),
-             Text('Institute name'),
+            Text('Institute name'),
             TextField(
               controller: instituteController,
               decoration: InputDecoration(
@@ -51,8 +49,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               ),
             ),
             SizedBox(height: 20),
-             Text('Select your degree'),
-
+            Text('Select your degree'),
             DropdownButtonFormField<String>(
               value: selectedDegree,
               items: [
@@ -77,7 +74,7 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               ),
             ),
             SizedBox(height: 20),
-             Text('Year of graduation'),
+            Text('Year of graduation'),
             TextField(
               decoration: InputDecoration(
                 hintText: "Year of graduation",
@@ -99,10 +96,13 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 border: OutlineInputBorder(),
               ),
             ),
-           Spacer(),
+            Spacer(),
             ElevatedButton(
               onPressed: () async {
-                await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                await FirebaseFirestore.instance
+                    .collection('users')
+                    .doc(widget.uid)
+                    .update({
                   'institute': instituteController.text,
                   'location': locationController.text,
                   'degree': selectedDegree,
@@ -111,13 +111,14 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => InterestSelectionScreen(uid:widget.uid)),
+                      builder: (context) =>
+                          InterestSelectionScreen(uid: widget.uid)),
                 );
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
-                  backgroundColor: Color(0xff1070FF),
+                backgroundColor: Color(0xff1070FF),
                 minimumSize: Size(double.infinity, 48),
               ),
               child: Text(
@@ -126,7 +127,6 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
               ),
             ),
             SizedBox(height: 30),
-
           ],
         ),
       ),

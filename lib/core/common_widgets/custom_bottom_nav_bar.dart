@@ -1,103 +1,106 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/features/auth/presentation/screens/confirmation_screen.dart';
 import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
 import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
 import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
 import 'package:myapp/features/profile/presentation/screens/profile.dart';
 
-class BottomBar extends StatefulWidget {
+class BottomBar extends HookWidget {
   const BottomBar({super.key});
 
   @override
-  BottomBarState createState() => BottomBarState();
-}
-
-class BottomBarState extends State<BottomBar> {
-  int _selectedIndex = 0;
-
-  static final List<Widget> _widgetOptions = <Widget>[
-    const HomePage(),
-    ProfileScreen(),
-    WelcomeScreen(),
-    LoginScreen(),
-    ConfirmationScreen(),
-  ];
-
-  @override
   Widget build(BuildContext context) {
+    // Using `useState` to manage the selected index state
+    final selectedIndex = useState(0);
+
+    // List of widget options for different screens
+    final List<Widget> widgetOptions = <Widget>[
+      const HomePage(),
+      ProfileScreen(),
+      WelcomeScreen(),
+      LoginScreen(),
+      ConfirmationScreen(),
+    ];
+
     return Scaffold(
       backgroundColor: Colors.white,
-      bottomNavigationBar: ClipRRect(
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: ClipRRect(
         borderRadius: BorderRadius.circular(31),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 7.0, sigmaY: 7.0), // Blur effect
-          child: Container(
-            color: const Color(0xff001C45),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
             child: BottomNavyBar(
               showInactiveTitle: true,
-              selectedIndex: _selectedIndex,
+              selectedIndex: selectedIndex.value,
               showElevation: true,
               itemCornerRadius: 24,
               iconSize: 20,
               curve: Curves.easeIn,
-              onItemSelected: (index) => setState(() => _selectedIndex = index),
+              onItemSelected: (index) =>
+                  selectedIndex.value = index, // Update state
               items: <BottomNavyBarItem>[
                 BottomNavyBarItem(
-                  icon: Image.asset(
-                    "assets/icon2.png",
-                    color: _selectedIndex == 0 ? Colors.white : Colors.black,
-                    width: 22,
-                    height: 22,
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_feed.svg",
+                    isSelected: selectedIndex.value == 0,
                   ),
-                  title: const Text('Feed'),
+                  title: const Text(
+                    'Feed',
+                    style: TextStyle(fontSize: 12),
+                  ),
                   activeTextColor: Colors.white,
                   activeColor: const Color(0xff001C45),
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
-                  icon: Image.asset(
-                    "assets/Icon3.png",
-                    color: _selectedIndex == 1 ? Colors.white : Colors.black,
-                    width: 22,
-                    height: 22,
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_globe.svg",
+                    isSelected: selectedIndex.value == 1,
                   ),
-                  title: const Text('Connection'),
+                  title: const Text(
+                    'Connection',
+                    style: TextStyle(fontSize: 12),
+                  ),
                   activeColor: const Color(0xff001C45),
                   activeTextColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
-                  icon: Image.asset(
-                    "assets/Icon1.png",
-                    color: _selectedIndex == 2 ? Colors.white : Colors.black,
-                    width: 22,
-                    height: 22,
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_add.svg",
+                    isSelected: selectedIndex.value == 2,
                   ),
-                  title: const Text('Add'),
+                  title: const Text(
+                    'Add',
+                    style: TextStyle(fontSize: 12),
+                  ),
                   activeColor: const Color(0xff001C45),
                   activeTextColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
-                  icon: Image.asset(
-                    "assets/icon4.png",
-                    color: _selectedIndex == 3 ? Colors.white : Colors.black,
-                    width: 22,
-                    height: 22,
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_ppl.svg",
+                    isSelected: selectedIndex.value == 3,
                   ),
-                  title: const Text('Groups'),
+                  title: const Text(
+                    'Groups',
+                    style: TextStyle(fontSize: 12),
+                  ),
                   activeColor: const Color(0xff001C45),
                   activeTextColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
-                  icon: Image.asset(
-                    "assets/Dialog.png",
-                    color: _selectedIndex == 4 ? Colors.white : Colors.black,
-                    width: 22,
-                    height: 22,
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_chat.svg",
+                    isSelected: selectedIndex.value == 4,
                   ),
                   title: const Text('Messages'),
                   activeColor: const Color(0xff001C45),
@@ -111,7 +114,8 @@ class BottomBarState extends State<BottomBar> {
         ),
       ),
       body: Center(
-        child: _widgetOptions[_selectedIndex], // Show the corresponding screen
+        child:
+            widgetOptions[selectedIndex.value], // Show the corresponding screen
       ),
     );
   }
@@ -209,45 +213,30 @@ class BottomNavyBar extends StatelessWidget {
     final bgColor = backgroundColor ??
         (Theme.of(context).bottomAppBarTheme.color ?? Colors.white);
 
-    return Container(
-      decoration: BoxDecoration(
-        color: bgColor,
-        boxShadow: [
-          if (showElevation)
-            BoxShadow(
-              color: shadowColor,
-              blurRadius: blurRadius,
-              spreadRadius: spreadRadius,
-              offset: shadowOffset,
-            ),
-        ],
-        borderRadius: borderRadius,
-      ),
-      child: SafeArea(
-        child: Container(
-          width: double.infinity,
-          height: containerHeight,
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-          child: Row(
-            mainAxisAlignment: mainAxisAlignment,
-            children: items.map((item) {
-              var index = items.indexOf(item);
-              return GestureDetector(
-                onTap: () => onItemSelected(index),
-                child: _ItemWidget(
-                  item: item,
-                  iconSize: iconSize,
-                  isSelected: index == selectedIndex,
-                  backgroundColor: bgColor,
-                  itemCornerRadius: itemCornerRadius,
-                  animationDuration: animationDuration,
-                  itemPadding: itemPadding,
-                  curve: curve,
-                  showInactiveTitle: showInactiveTitle,
-                ),
-              );
-            }).toList(),
-          ),
+    return SafeArea(
+      child: Container(
+        width: double.infinity,
+        height: containerHeight,
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+        child: Row(
+          mainAxisAlignment: mainAxisAlignment,
+          children: items.map((item) {
+            var index = items.indexOf(item);
+            return GestureDetector(
+              onTap: () => onItemSelected(index),
+              child: _ItemWidget(
+                item: item,
+                iconSize: iconSize,
+                isSelected: index == selectedIndex,
+                backgroundColor: bgColor,
+                itemCornerRadius: itemCornerRadius,
+                animationDuration: animationDuration,
+                itemPadding: itemPadding,
+                curve: curve,
+                showInactiveTitle: showInactiveTitle,
+              ),
+            );
+          }).toList(),
         ),
       ),
     );
@@ -286,10 +275,10 @@ class _ItemWidget extends StatelessWidget {
       child: AnimatedContainer(
         width: (showInactiveTitle)
             ? ((isSelected)
-                ? MediaQuery.of(context).size.width * 0.25
+                ? MediaQuery.of(context).size.width * 0.28
                 : MediaQuery.of(context).size.width * 0.15)
             : ((isSelected)
-                ? MediaQuery.of(context).size.width * 0.25
+                ? MediaQuery.of(context).size.width * 0.28
                 : MediaQuery.of(context).size.width * 0.5),
         height: double.maxFinite,
         duration: animationDuration,
@@ -297,7 +286,7 @@ class _ItemWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected
               ? (item.activeBackgroundColor ?? item.activeColor)
-              : backgroundColor,
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(itemCornerRadius),
         ),
         child: SingleChildScrollView(
@@ -306,10 +295,10 @@ class _ItemWidget extends StatelessWidget {
           child: Container(
             width: (showInactiveTitle)
                 ? ((isSelected)
-                    ? MediaQuery.of(context).size.width * 0.25
+                    ? MediaQuery.of(context).size.width * 0.28
                     : MediaQuery.of(context).size.width * 0.15)
                 : ((isSelected)
-                    ? MediaQuery.of(context).size.width * 0.25
+                    ? MediaQuery.of(context).size.width * 0.28
                     : MediaQuery.of(context).size.width * 0.5),
             padding: EdgeInsets.symmetric(horizontal: 4),
             child: Row(
@@ -317,16 +306,8 @@ class _ItemWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                IconTheme(
-                  data: IconThemeData(
-                    size: iconSize,
-                    color: isSelected
-                        ? item.activeColor.withOpacity(1)
-                        : item.inactiveColor ?? item.activeColor,
-                  ),
-                  child: item.icon,
-                ),
-                if (showInactiveTitle)
+                item.icon,
+                if (isSelected)
                   Flexible(
                     child: Container(
                       padding: itemPadding,
@@ -343,21 +324,7 @@ class _ItemWidget extends StatelessWidget {
                     ),
                   )
                 else if (isSelected)
-                  Flexible(
-                    child: Container(
-                      padding: itemPadding,
-                      child: DefaultTextStyle.merge(
-                        style: TextStyle(
-                          color: item.activeColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        maxLines: 1,
-                        textAlign: item.textAlign,
-                        overflow: TextOverflow.ellipsis,
-                        child: item.title,
-                      ),
-                    ),
-                  ),
+                  SizedBox.shrink()
               ],
             ),
           ),
@@ -416,4 +383,30 @@ class BottomNavyBarItem {
 
   /// Will show a tooltip for the item if provided.
   final String? tooltipText;
+}
+
+class ReusableIcon extends StatelessWidget {
+  final String assetPath;
+  final bool isSelected;
+
+  const ReusableIcon({
+    super.key,
+    required this.assetPath,
+    required this.isSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(
+        isSelected ? Colors.white : Colors.black,
+        BlendMode.srcIn,
+      ),
+      child: SvgPicture.asset(
+        assetPath,
+        width: 22,
+        height: 22,
+      ),
+    );
+  }
 }
