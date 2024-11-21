@@ -6,7 +6,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/core/services/api_services/user_services.dart';
-import 'package:myapp/core/services/http_error_handler.dart';
 import 'package:myapp/core/utils/snackbar.dart';
 import 'package:myapp/features/landing/presentation/bottom_bar.dart';
 import 'package:myapp/features/on_boarding/presentation/sign_up/profile_type.dart';
@@ -74,12 +73,11 @@ class AuthenticationWrapper extends StatelessWidget {
   }
 
   Future<void> _handleUserProfile(BuildContext context) async {
+  try {
     http.Response res = await UserServices.fetchCurrentUser();
     if (context.mounted) {
-      httpErrorHandle(
-        res: res,
-        context: context,
-        onSuccess: () {
+      if (res.statusCode == 200) {
+        try {
           final data = jsonDecode(res.body);
           bool isProfileCompleted = data['profile_complete'] ?? false;
           if (context.mounted) {
@@ -93,8 +91,18 @@ class AuthenticationWrapper extends StatelessWidget {
                   MaterialPageRoute(builder: (context) => ProfileTypeScreen()));
             }
           }
-        },
-      );
+        } catch (e) {
+          // Handle JSON parsing error
+          showSnackbar("Error parsing data", context);
+        }
+      } else {
+        showSnackbar("Server error: ${res.statusCode}", context);
+      }
     }
+  } catch (e) {
+    // Handle network errors
+    showSnackbar("Network error: $e", context);
   }
+}
+
 }
