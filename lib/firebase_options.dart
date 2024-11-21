@@ -23,20 +23,11 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -50,23 +41,51 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCp8sg__8K3Qz6mA-8h80L9IkVzIxbfEtQ',
-    appId: '1:235607756881:android:97cbf6c825205940f0e870',
-    messagingSenderId: '235607756881',
-    projectId: 'inovact-social',
-    authDomain: 'inovact-social.firebaseapp.com',
-    storageBucket: 'inovact-social.firebasestorage.app',
-    measurementId: 'G-7JWTCXEYD0',
+    apiKey: 'AIzaSyAFPFPJ0JDj0bskBIUR3A_xxkIIgSu_3dI',
+    appId: '1:696224122993:web:75fb8488c963bd0aecf3d0',
+    messagingSenderId: '696224122993',
+    projectId: 'bytedocker-meet',
+    authDomain: 'bytedocker-meet.firebaseapp.com',
+    storageBucket: 'bytedocker-meet.firebasestorage.app',
+    measurementId: 'G-ET9E75QYCN',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCp8sg__8K3Qz6mA-8h80L9IkVzIxbfEtQ',
-    appId: '1:235607756881:android:97cbf6c825205940f0e870',
-    messagingSenderId: '235607756881',
-    projectId: 'inovact-social',
-    authDomain: 'inovact-social.web.app',
-    storageBucket: 'inovact-social.firebasestorage.app',
-    measurementId: 'G-7JWTCXEYD0',
+    apiKey: 'AIzaSyDd9wxsvHrPmacw-jCPLTzTl78Yhr6NdpQ',
+    appId: '1:696224122993:android:4becb92514d03810ecf3d0',
+    messagingSenderId: '696224122993',
+    projectId: 'bytedocker-meet',
+    storageBucket: 'bytedocker-meet.firebasestorage.app',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyC9ScKIZq_303nrUnq9v7rjZX-qbl8nuFo',
+    appId: '1:696224122993:ios:982f190a3885e9e6ecf3d0',
+    messagingSenderId: '696224122993',
+    projectId: 'bytedocker-meet',
+    storageBucket: 'bytedocker-meet.firebasestorage.app',
+    iosClientId: '696224122993-vr89c602lltel8f6a0l645mnsbjq16v7.apps.googleusercontent.com',
+    iosBundleId: 'com.example.inovactFlutter',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyC9ScKIZq_303nrUnq9v7rjZX-qbl8nuFo',
+    appId: '1:696224122993:ios:982f190a3885e9e6ecf3d0',
+    messagingSenderId: '696224122993',
+    projectId: 'bytedocker-meet',
+    storageBucket: 'bytedocker-meet.firebasestorage.app',
+    iosClientId: '696224122993-vr89c602lltel8f6a0l645mnsbjq16v7.apps.googleusercontent.com',
+    iosBundleId: 'com.example.inovactFlutter',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyAFPFPJ0JDj0bskBIUR3A_xxkIIgSu_3dI',
+    appId: '1:696224122993:web:f819f211d25835cbecf3d0',
+    messagingSenderId: '696224122993',
+    projectId: 'bytedocker-meet',
+    authDomain: 'bytedocker-meet.firebaseapp.com',
+    storageBucket: 'bytedocker-meet.firebasestorage.app',
+    measurementId: 'G-S8N4PPVM52',
   );
 
 }
