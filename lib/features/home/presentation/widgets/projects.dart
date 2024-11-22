@@ -3,7 +3,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:myapp/features/home/presentation/widgets/key_word_chip.dart';
+import 'package:myapp/core/common_widgets/key_word_chip.dart';
 import 'package:myapp/features/home/presentation/widgets/post_card.dart';
 import 'package:myapp/features/home/presentation/widgets/project_info.dart';
 import 'package:myapp/features/profile/data/api_service.dart';

@@ -6,9 +6,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/screens/confirmation_screen.dart';
 import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
+import 'package:myapp/features/connections/presentation/screens/connections_screen.dart';
 import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
 import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
-import 'package:myapp/features/profile/presentation/screens/profile.dart';
 
 class BottomBar extends HookWidget {
   const BottomBar({super.key});
@@ -21,7 +21,8 @@ class BottomBar extends HookWidget {
     // List of widget options for different screens
     final List<Widget> widgetOptions = <Widget>[
       const HomePage(),
-      ProfileScreen(),
+      ConnectionRequestsScreen(),
+      //ProfileScreen(),
       WelcomeScreen(),
       LoginScreen(),
       ConfirmationScreen(),

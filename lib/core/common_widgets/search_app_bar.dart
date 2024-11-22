@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:myapp/core/common_widgets/search_field.dart';
-import 'package:myapp/features/home/presentation/controllers/home_cubit.dart';
+import 'package:myapp/core/common_widgets/svg_icon.dart';
 
 class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   const SearchAppBar(
       {super.key,
       required this.context,
       required this.tabController,
-      required this.cubit,
+      this.cubit,
       required this.bottom,
-      this.onTap,this.onSearchTap});
+      this.onTap,
+      this.onSearchTap});
 
   final BuildContext context;
   final TabController tabController;
-  final HomeCubit? cubit;
+  final Cubit? cubit;
   final PreferredSizeWidget? bottom;
   final void Function()? onTap;
   final void Function()? onSearchTap;
@@ -27,23 +29,28 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: Container(
           margin: const EdgeInsets.fromLTRB(15, 10, 0, 5),
           child: const CircleAvatar(
-            backgroundImage: AssetImage('assets/Group 198.png'),
-            radius: 20,
+            backgroundImage: AssetImage('assets/splash_image.png'),
+            radius: 12,
           ),
         ),
       ),
       title: SearchField(
-        onTap:onSearchTap,
+        onTap: onSearchTap,
       ),
       actions: [
         Container(
-          margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+          margin: EdgeInsets.only(right: 10),
+          width: 38, // Ensures the container is a perfect circle
+          height: 38, // Same as width
           decoration: BoxDecoration(
-            color: const Color.fromRGBO(242, 242, 242, 1),
-            borderRadius: BorderRadius.circular(22),
+            color: const Color.fromRGBO(242, 242, 242, 1), // Grey color
+            shape: BoxShape.circle, // Makes it circular
           ),
           child: IconButton(
-            icon: const Icon(Icons.notifications_outlined, color: Colors.black),
+            icon: const SvgIconWidget(
+              assetName: 'assets/notification.svg',
+              size: 18, // Size of the icon
+            ),
             onPressed: () {},
           ),
         ),

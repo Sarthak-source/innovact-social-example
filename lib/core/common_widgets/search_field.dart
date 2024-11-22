@@ -20,13 +20,14 @@ class _SearchFieldState extends State<SearchField> {
       margin: const EdgeInsets.fromLTRB(0, 10, 0, 5),
       decoration: BoxDecoration(
         color: const Color.fromRGBO(242, 242, 242, 1),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(4),
       ),
       child:   Center(
           child: TextField(
             onTap: widget.onTap,
             decoration: InputDecoration(
               hintText: 'Search',
+              hintStyle: TextStyle(color: Colors.grey),
               prefixIcon: Icon(Icons.search, color: Colors.grey),
               border: InputBorder.none,
             ),

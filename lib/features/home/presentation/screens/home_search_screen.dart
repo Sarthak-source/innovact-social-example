@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/common_widgets/key_word_chip.dart';
 import 'package:myapp/core/common_widgets/search_field.dart';
 import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/features/home/presentation/widgets/key_word_chip.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
@@ -13,8 +14,13 @@ class SearchScreen extends StatelessWidget {
         title: SearchField(),
         backgroundColor: Colors.white,
         elevation: 0,
+        leadingWidth: 50,
         leading: IconButton(
-          icon: SvgIconWidget(assetName: 'assets/back_icon.svg'),
+          padding: EdgeInsets.zero,
+          icon: SvgIconWidget(
+            assetName: 'assets/back_icon.svg',
+            size: 30,
+          ),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -26,7 +32,7 @@ class SearchScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Search bar
-            
+
             SizedBox(height: 10),
 
             // Search keyword section
@@ -57,23 +63,33 @@ class SearchScreen extends StatelessWidget {
               children: [
                 Text('Recent',
                     style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                TextButton(onPressed: () {}, child: Text('See all')),
+                        TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+                TextButton(
+                    onPressed: () {},
+                    child: Text(
+                      'See all',
+                      style: TextStyle(color: AppColors.appButtonColors),
+                    )),
               ],
             ),
             Expanded(
-              child: ListView(
-                children: List.generate(3, (index) {
+              child: ListView.separated(
+                itemCount: 3,
+                separatorBuilder: (context, index) => Divider(
+                  color: Colors.grey.shade300,
+                  thickness: 1,
+                ),
+                itemBuilder: (context, index) {
                   return ListTile(
                     leading: CircleAvatar(
                       backgroundImage: AssetImage(
-                          'assets/smiley1.jpg'), // Replace with your image
+                          'assets/splash_image.png'), // Replace with your image
                     ),
                     title: Text('Shivam K'),
                     subtitle:
                         Text(['Student', 'Entrepreneur', 'Mentor'][index]),
                   );
-                }),
+                },
               ),
             ),
           ],

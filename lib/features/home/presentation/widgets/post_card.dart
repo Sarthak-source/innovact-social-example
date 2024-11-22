@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/core/common_widgets/join_team_button.dart';
+import 'package:myapp/core/common_widgets/key_word_chip.dart';
 import 'package:myapp/core/common_widgets/svg_icon.dart';
 import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/core/extensions/responsive_ext.dart';
-import 'package:myapp/features/home/presentation/widgets/key_word_chip.dart';
 import 'package:myapp/features/home/presentation/widgets/project_info.dart';
 
 class PostCard extends StatelessWidget {
