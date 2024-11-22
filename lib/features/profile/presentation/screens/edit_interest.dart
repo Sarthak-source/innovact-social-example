@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 
 class EditInterest extends StatefulWidget {
   const EditInterest({super.key});
@@ -117,11 +118,11 @@ class _EditInterestState extends State<EditInterest> {
                   selectedColor: Color(0xffE3EEFF),
                   backgroundColor: Colors.grey.shade200,
                   labelStyle: TextStyle(
-                    color: isSelected ? Color(0xff1070FF) : Colors.black,
+                    color: isSelected ? AppColors.appButtonColors : Colors.black,
                   ),
                    side: BorderSide(
                     color: isSelected
-                        ? Color(0xff1070FF)
+                        ? AppColors.appButtonColors
                         : Colors
                             .transparent, // Blue border when selected, transparent when not
                     width: 1, // Border width
@@ -143,7 +144,7 @@ class _EditInterestState extends State<EditInterest> {
                     onPressed: () {},
                     child: const Text('Save',style: TextStyle(color: Colors.white),),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xff1070FF),
+                      backgroundColor: AppColors.appButtonColors,
                       padding: EdgeInsets.symmetric(vertical: 16),
                     ),
                   ),

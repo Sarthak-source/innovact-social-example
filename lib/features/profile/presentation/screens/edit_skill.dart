@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 
 class EditSkill extends StatefulWidget {
   const EditSkill({super.key});
@@ -155,11 +156,11 @@ class _EditSkillState extends State<EditSkill> {
                   width: 100,
                   child: ElevatedButton(
                     onPressed: () {},
-                    child: const Text('Save',style: TextStyle(color: Colors.white),),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xff1070FF),
+                      backgroundColor: AppColors.appButtonColors,
                       padding: EdgeInsets.symmetric(vertical: 16),
                     ),
+                    child:  Text('Save',style: TextStyle(color: Colors.white),),
                   ),
                 ),
               ],

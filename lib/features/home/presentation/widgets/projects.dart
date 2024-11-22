@@ -27,7 +27,7 @@ class _ProjectsViewState extends State<ProjectsView> {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        PostCard(), // Reusable project card widget
+        PostCard(showImage: true,), // Reusable project card widget
         PostCard() // Another instance of ProjectCard
         // You can add more ProjectCard() widgets if needed
       ],

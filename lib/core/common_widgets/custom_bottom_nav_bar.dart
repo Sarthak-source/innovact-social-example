@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/screens/confirmation_screen.dart';
 import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
 import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
@@ -55,7 +56,7 @@ class BottomBar extends HookWidget {
                     style: TextStyle(fontSize: 12),
                   ),
                   activeTextColor: Colors.white,
-                  activeColor: const Color(0xff001C45),
+                  activeColor: AppColors.appButtonColors,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
@@ -67,7 +68,7 @@ class BottomBar extends HookWidget {
                     'Connection',
                     style: TextStyle(fontSize: 12),
                   ),
-                  activeColor: const Color(0xff001C45),
+                  activeColor: AppColors.appButtonColors,
                   activeTextColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
@@ -80,7 +81,7 @@ class BottomBar extends HookWidget {
                     'Add',
                     style: TextStyle(fontSize: 12),
                   ),
-                  activeColor: const Color(0xff001C45),
+                  activeColor: AppColors.appButtonColors,
                   activeTextColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
@@ -93,7 +94,7 @@ class BottomBar extends HookWidget {
                     'Groups',
                     style: TextStyle(fontSize: 12),
                   ),
-                  activeColor: const Color(0xff001C45),
+                  activeColor: AppColors.appButtonColors,
                   activeTextColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
@@ -103,7 +104,7 @@ class BottomBar extends HookWidget {
                     isSelected: selectedIndex.value == 4,
                   ),
                   title: const Text('Messages'),
-                  activeColor: const Color(0xff001C45),
+                  activeColor: AppColors.appButtonColors,
                   activeTextColor: Colors.white,
                   inactiveColor: Colors.black,
                   textAlign: TextAlign.center,

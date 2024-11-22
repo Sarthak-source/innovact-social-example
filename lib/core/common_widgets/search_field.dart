@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 
-class SearchField extends StatelessWidget {
-  final VoidCallback? onTap;
+class SearchField extends StatefulWidget {
+  final VoidCallback? onTap; // Use VoidCallback for consistency and make it final
 
   const SearchField({
     super.key,
     this.onTap,
   });
 
+  @override
+  State<SearchField> createState() => _SearchFieldState();
+}
+
+class _SearchFieldState extends State<SearchField> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -17,17 +22,16 @@ class SearchField extends StatelessWidget {
         color: const Color.fromRGBO(242, 242, 242, 1),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: GestureDetector(
-        onTap: onTap,
-        child: const Center(
+      child:   Center(
           child: TextField(
+            onTap: widget.onTap,
             decoration: InputDecoration(
               hintText: 'Search',
               prefixIcon: Icon(Icons.search, color: Colors.grey),
               border: InputBorder.none,
             ),
           ),
-        ),
+      
       ),
     );
   }

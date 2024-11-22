@@ -1,425 +1,174 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:myapp/core/common_widgets/custom_text_field.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/core/utils/snackbar.dart';
-import 'package:myapp/features/auth/presentation/screens/profile_type.dart';
 import 'package:myapp/features/landing/presentation/screens/bottom_bar.dart';
-import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends HookWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  final GoogleSignIn googleSignIn = GoogleSignIn(
-    clientId:
-        "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
-  );
-
-  bool _isPasswordVisible = false;
-  bool _isLoading = false;
-  bool _isGoogleLoading = false;
-
-  void _togglePasswordVisibility() {
-    setState(() {
-      _isPasswordVisible = !_isPasswordVisible;
-    });
-  }
-
-  void showEmailNotVerifiedDialog(BuildContext context, User user) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text("Email Not Verified"),
-          content: Text("Please verify your email. You can resend the verification email or continue without verification."),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text("OK"),
-            ),
-            TextButton(
-              onPressed: () async {
-                try {
-                  await user.sendEmailVerification();
-                  showSnackbar("Verification email sent!", context);
-                  Navigator.of(context).pop();
-                } catch (e) {
-                  showSnackbar("Failed to resend email verification. Please try again.", context);
-                }
-              },
-              child: Text("Resend Verification"),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final emailController = useTextEditingController();
+    final passwordController = useTextEditingController();
+    final isPasswordVisible = useState(false);
+    final isLoading = useState(false);
+    final isGoogleLoading = useState(false);
+    final googleSignIn = GoogleSignIn(
+      clientId:
+          "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+    );
+
+    void togglePasswordVisibility() {
+      isPasswordVisible.value = !isPasswordVisible.value;
+    }
+
+    Future<void> sendPasswordResetEmail() async {
+      try {
+        await FirebaseAuth.instance
+            .sendPasswordResetEmail(email: emailController.text);
+        showSnackbar("Password reset email sent!", context);
+      } catch (e) {
+        showSnackbar("An error occurred. Please try again.", context);
+      }
+    }
+
+    Future<UserCredential?> loginWithEmail(
+        String email, String password) async {
+      try {
+        return await FirebaseAuth.instance
+            .signInWithEmailAndPassword(email: email, password: password);
+      } catch (e) {
+        showSnackbar("Login failed. ${e.toString()}", context);
+        return null;
+      }
+    }
+
+    Future<User?> loginWithGoogle() async {
+      try {
+        final googleUser = await googleSignIn.signIn();
+        if (googleUser == null) return null;
+
+        final googleAuth = await googleUser.authentication;
+        final credential = GoogleAuthProvider.credential(
+          accessToken: googleAuth.accessToken,
+          idToken: googleAuth.idToken,
+        );
+
+        final userCredential =
+            await FirebaseAuth.instance.signInWithCredential(credential);
+        return userCredential.user;
+      } catch (e) {
+        showSnackbar("Google sign-in failed. ${e.toString()}", context);
+        return null;
+      }
+    }
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Log in", style: TextStyle(fontSize: 18,fontWeight: FontWeight.w600),),
+        title: const Text(
+          "Log in",
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Container(
-        margin: EdgeInsets.all(18),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(18),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: 50),
-                Text("Email address", style:  TextStyle(color: const Color(0xff5A5961))),
-                TextField(
-                  controller: _emailController,
-                  decoration: InputDecoration(
-                    hintText: "Enter email address",
-                    hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
-                    focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
-                ),
-                    border: OutlineInputBorder(
-                       borderRadius: BorderRadius.circular(8)
-                    ),
-                  ),
-                ),
-                SizedBox(height: 20),
-                Text("Password", style:  TextStyle(color: const Color(0xff5A5961))),
-                TextField(
-                  controller: _passwordController,
-                  obscureText: !_isPasswordVisible,
-                  decoration: InputDecoration(
-                    hintText: "Enter your password",
-                    hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
-                          fontSize: 16, // Optionally change the font size
-                        ),
-                    focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
-                ),
-                
-                    border: OutlineInputBorder(
-                       borderRadius: BorderRadius.circular(8)
-                    ),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
-                      ),
-                      onPressed: _togglePasswordVisibility,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 30),
-                Container(
-            child: ElevatedButton(
+            const SizedBox(height: 50),
+            CustomTextField(
+              label: "Email address",
+              controller: emailController,
+              hintText: "Enter email address",
+            ),
+            const SizedBox(height: 20),
+            CustomTextField(
+              label: "Password",
+              controller: passwordController,
+              hintText: "Enter your password",
+              obscureText: true,
+              showToggleIcon: true,
+              visibilityNotifier: isPasswordVisible,
+              toggleVisibility: togglePasswordVisibility,
+            ),
+            const SizedBox(height: 30),
+            ElevatedButton(
               onPressed: () async {
-                setState(() {
-                  _isLoading = true;  // Start loading
-                });
-
+                isLoading.value = true;
                 try {
-                  UserCredential? credential = await loginWithEmail(
-                    _emailController.text, _passwordController.text,
-                  );
+                  final userCredential = await loginWithEmail(
+                      emailController.text, passwordController.text);
 
-                  User? user = credential?.user;
-                  if (user == null) {
-                    if (context.mounted) {
-                      showSnackbar(
-                        "No user found with this email address. Please check the email.",
-                        context,
-                      );
-                    }
-                    setState(() {
-                      _isLoading = false;  // Stop loading
-                    });
-                    return;
-                  }
-
-                  if (!user.emailVerified) {
-                    if (context.mounted) {
-                      showSnackbar("Please verify your email before logging in.", context);
-                    }
-                    setState(() {
-                      _isLoading = false;  // Stop loading
-                    });
-                    return;
-                  }
-
-                  DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
-                      .collection("users")
-                      .doc(user.uid)
-                      .get();
-
-                  bool isProfileCompleted = userSnapshot.data() != null
-                      ? userSnapshot.get('isProfileCompleted') ?? false
-                      : false;
-
-                  if (context.mounted) {
+                  if (userCredential?.user != null) {
+                    // Navigate based on user state
                     Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (context) => isProfileCompleted
-                            ? BottomBar()
-                            : ProfileTypeScreen(uid: user.uid),
-                      ),
+                      MaterialPageRoute(builder: (_) => const BottomBar()),
                     );
                   }
-                } catch (e) {
-                  if (e is FirebaseAuthException) {
-                    if (e.code == 'user-not-found') {
-                      if (context.mounted) {
-                        showSnackbar("No user found with this email address.", context);
-                      }
-                    } else if (e.code == 'wrong-password') {
-                      if (context.mounted) {
-                        showSnackbar("Incorrect password. Please try again.", context);
-                      }
-                    } else {
-                      if (context.mounted) {
-                        showSnackbar("An unexpected error occurred. Please try again later.", context);
-                      }
-                    }
-                  } else {
-                    if (context.mounted) {
-                      showSnackbar("An error occurred during login. Please try again later.", context);
-                    }
-                  }
                 } finally {
-                  setState(() {
-                    _isLoading = false;  // Stop loading
-                  });
+                  isLoading.value = false;
                 }
               },
               style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                backgroundColor: Color(0xff1070FF),
-                minimumSize: Size(double.infinity, 48),
+                backgroundColor: AppColors.appButtonColors,
+                minimumSize: const Size(double.infinity, 48),
               ),
-              child: _isLoading
-                  ? CircularProgressIndicator(color: Colors.blue,)  // Show loading indicator
-                  : Text("Log In", style: TextStyle(color: Colors.white)),
+              child: isLoading.value
+                  ? const CircularProgressIndicator(color: Colors.white)
+                  : const Text("Log In", style: TextStyle(color: Colors.white)),
             ),
-          ),
-
-                SizedBox(height: 20),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: GestureDetector(
-                    onTap: () {
-                      _sendPasswordResetEmail();
-                    },
-                    child: Center(
-                      child: Text("Forgot Password?",
-                          style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0),fontSize: 14)),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 20),
-                Container(
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      setState(() {
-                        _isGoogleLoading = true;  // Start loading
-                      });
-
-                      // Google sign-in functionality
-                      User? user = await loginWithGoogle();
-                      setState(() {
-                        _isGoogleLoading = false;  // Stop loading
-                      });
-
-                      if (user != null) {
-                        Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(
-                            builder: (context) => BottomBar(),
-                          ),
-                        );
-                      } else {
-                        // Handle failed cases
-                        if (context.mounted) {
-                          showSnackbar("Google sign-in failed. Please try again.", context);
-                        }
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      backgroundColor: Color.fromARGB(255, 255, 255, 255),
-                      minimumSize: Size(double.infinity, 48),
-                    ),
-                    child: _isGoogleLoading
-                        ? CircularProgressIndicator(color: Colors.blue,strokeWidth: 2,)  // Show loading indicator
-                        : Row(
+            const SizedBox(height: 20),
+            TextButton(
+              onPressed: sendPasswordResetEmail,
+              child: const Text("Forgot Password?"),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () async {
+                isGoogleLoading.value = true;
+                try {
+                  final user = await loginWithGoogle();
+                  if (user != null) {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const BottomBar()),
+                    );
+                  }
+                } finally {
+                  isGoogleLoading.value = false;
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                minimumSize: const Size(double.infinity, 48),
+              ),
+              child: isGoogleLoading.value
+                  ? const CircularProgressIndicator(color: Colors.blue)
+                  : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                   
-                        SvgPicture.asset(
-                          "assets/google_logo.svg",
-                          height: 24,
-                          width: 24,
-                          
-                        ),
-                        SizedBox(
-                          width: 8,
-                        ),
-                        Text(
-                          "Continue with Google",
-                          style: TextStyle(
-                            color: const Color.fromARGB(255, 0, 0, 0),
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+                        SvgPicture.asset("assets/google_logo.svg", height: 24),
+                        const SizedBox(width: 8),
+                        const Text("Continue with Google",
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.w500)),
                       ],
                     ),
-                  ),
-                ),
-
-        ],
             ),
-          Spacer(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10.0),
-                child: Center(
-                  child: Text("By logging in you agree to our ",
-                      style: TextStyle(color: Colors.grey)),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10.0),
-                child: Center(
-                  child: Text("Terms of Use",
-                      style: TextStyle(color: Color(0xff2F2E2E))),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10,)
           ],
         ),
       ),
     );
-  }
-
-  Future<UserCredential?> loginWithEmail(String email, String password) async {
-    try {
-      UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
-      return userCredential;
-    } on FirebaseAuthException catch (e) {
-      String errorMessage;
-      switch (e.code) {
-        case 'invalid-email':
-          errorMessage = "Invalid email format. Please enter a valid email address.";
-          break;
-        case 'user-not-found':
-          errorMessage = "No user found with this email. Please sign up first.";
-          break;
-        case 'wrong-password':
-          errorMessage = "Incorrect password. Please try again.";
-          break;
-        default:
-          errorMessage = "Login failed. ${e.message}";
-      }
-      showSnackbar(errorMessage, context);
-      return null;
-    } catch (e) {
-      showSnackbar("An unexpected error occurred. Please try again.", context);
-      return null;
-    }
-  }
-
-  Future<User?> loginWithGoogle() async {
-    try {
-      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
-      if (googleUser == null) return null;
-
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-      UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
-      User? user = userCredential.user;
-      if (user == null) {
-        Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (context) => WelcomeScreen()));
-      }
-      if (user != null && user.emailVerified) {
-        DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
-            .collection("users")
-            .doc(user.uid)
-            .get();
-        bool isProfileCompleted = userSnapshot.data() != null
-            ? userSnapshot.get('isProfileCompleted') ?? false
-            : false;
-        if (!isProfileCompleted) {
-          await FirebaseFirestore.instance
-              .collection('users')
-              .doc(user.uid)
-              .set({
-            'email': user.email,
-            'uid': user.uid,
-            'isProfileCompleted': false
-          });
-        }
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-          builder: (context) => isProfileCompleted
-              ? BottomBar()
-              : ProfileTypeScreen(uid: user.uid),
-        ));
-      } else {
-        print("Please verify your email");
-        showSnackbar("Please verify your email", context);
-      }
-      return user;
-    } catch (e) {
-      showSnackbar("Google sign-in failed",  context);
-      return null;
-    }
-  }
-
-  Future<void> _sendPasswordResetEmail() async {
-    try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: _emailController.text);
-      showSnackbar("Password reset email sent!", context);
-    } catch (e) {
-      showSnackbar("An error occurred. Please try again.", context);
-    }
   }
 }

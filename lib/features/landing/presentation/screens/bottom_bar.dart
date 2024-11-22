@@ -2,6 +2,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/core/waste/check_type.dart';
 import 'package:myapp/features/auth/presentation/screens/create_your_account.dart';
 import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
@@ -114,7 +115,7 @@ class _BottomBarState extends State<BottomBar> {
           margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
           padding: EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: Color(0xff1070FF),
+            color: AppColors.appButtonColors,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(
@@ -248,7 +249,7 @@ class _BottomBarState extends State<BottomBar> {
 //                 margin: EdgeInsets.fromLTRB(marginLeft, 0, marginRight, 0),
 //                 padding: EdgeInsets.all(6),
 //                 decoration: BoxDecoration(
-//                   color: Color(0xff1070FF),
+//                   color: AppColors.appButtonColors,
 //                   borderRadius: BorderRadius.circular(20),
 //                 ),
 //                 child: Row(

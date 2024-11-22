@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/common_widgets/svg_icon.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/profile/presentation/screens/edit_about.dart';
 import 'package:myapp/features/profile/presentation/screens/edit_interest.dart';
 import 'package:myapp/features/profile/presentation/screens/edit_skill.dart';
 
-
-
 class AboutScreen extends StatefulWidget {
+  const AboutScreen({super.key});
+
   @override
   State<AboutScreen> createState() => _AboutScreenState();
 }
@@ -26,12 +28,15 @@ class _AboutScreenState extends State<AboutScreen> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               IconButton(
-                icon: const Icon(Icons.edit, color: Colors.grey),
+                icon: SvgIconWidget(
+                  assetName: 'assets/edit.svg',
+                  //color: Colors.black,
+                  size: 20,
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                        builder: (context) => EditAboutMe()),
+                    MaterialPageRoute(builder: (context) => EditAboutMe()),
                   );
                 },
               ),
@@ -74,15 +79,16 @@ class _AboutScreenState extends State<AboutScreen> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               IconButton(
-                icon: const Icon(Icons.edit, color: Colors.grey),
+                icon: SvgIconWidget(
+                  assetName: 'assets/edit.svg',
+                  //color: Colors.black,
+                  size: 20,
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                        builder: (context) => EditSkill()),
+                    MaterialPageRoute(builder: (context) => EditSkill()),
                   );
-
-
                 },
               ),
             ],
@@ -93,8 +99,7 @@ class _AboutScreenState extends State<AboutScreen> {
           _buildSkillLevel('Intermediate', ['Figma'], 0.5),
           const SizedBox(height: 10),
           _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.2),
-
-           Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
@@ -102,20 +107,22 @@ class _AboutScreenState extends State<AboutScreen> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               IconButton(
-                icon: const Icon(Icons.edit, color: Colors.grey),
+                icon: SvgIconWidget(
+                  assetName: 'assets/edit.svg',
+                  //color: Colors.black,
+                  size: 20,
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                        builder: (context) => EditInterest()),
+                    MaterialPageRoute(builder: (context) => EditInterest()),
                   );
                 },
               ),
             ],
           ),
-
           const SizedBox(height: 10),
-          _buildInterest( ['NodeJS', 'MongoDB']),
+          _buildInterest(['NodeJS', 'MongoDB']),
         ],
       ),
     );
@@ -132,8 +139,8 @@ class _AboutScreenState extends State<AboutScreen> {
         const SizedBox(height: 6),
         LinearProgressIndicator(
           value: progress,
-          color: Colors.blue,
-          backgroundColor: Colors.blue[100],
+          color: AppColors.appButtonColors,
+          backgroundColor: AppColors.appButtonColors,
         ),
         const SizedBox(height: 10),
         Wrap(
@@ -154,12 +161,10 @@ class _AboutScreenState extends State<AboutScreen> {
     );
   }
 
-   Widget _buildInterest( List<String> skills) {
+  Widget _buildInterest(List<String> skills) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-       
-      
         const SizedBox(height: 10),
         Wrap(
           spacing: 8.0,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 
 class EditAboutMe extends StatefulWidget {
   const EditAboutMe({super.key});
@@ -164,7 +165,7 @@ class _EditAboutMeState extends State<EditAboutMe> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8)
                       ),
-                      backgroundColor: Color(0xff1070FF),
+                      backgroundColor: AppColors.appButtonColors,
                       padding: EdgeInsets.symmetric(vertical: 16),
                     ),
                     child:  Text('Save',style: TextStyle(color: Colors.white),),

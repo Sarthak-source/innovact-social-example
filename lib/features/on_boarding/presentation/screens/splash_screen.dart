@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/screens/create_your_account.dart';
 import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
 
@@ -110,7 +111,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8)),
-                  backgroundColor: Color(0xff1070FF),
+                  backgroundColor: AppColors.appButtonColors,
                   minimumSize: Size(double.infinity, 48),
                 ),
                 child: Text(

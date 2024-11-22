@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/core/utils/snackbar.dart';
 import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
 
@@ -100,7 +101,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Create your account",style: TextStyle(fontSize: 18,fontWeight: FontWeight.w600),),
+        title: Text(
+          "Create your account",
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -119,19 +123,19 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   children: [
                     Text(
                       "Email address ",
-                      style:
-                          TextStyle(color: const Color(0xff5A5961)),
+                      style: TextStyle(color: const Color(0xff5A5961)),
                     ),
                     TextField(
                       controller: _emailController,
                       decoration: InputDecoration(
                         focusedBorder: OutlineInputBorder(
                           borderSide:
-                              BorderSide(color: Color(0xff1070FF), width: 2),
+                              BorderSide(color: AppColors.appButtonColors, width: 2),
                         ),
                         hintText: "Enter email address",
                         hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
+                          color:
+                              Color(0xff93919E), // Change hint text color here
                           fontSize: 16, // Optionally change the font size
                         ),
                         border: OutlineInputBorder(
@@ -141,8 +145,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     SizedBox(height: 20),
                     Text(
                       "Password ",
-                      style:
-                          TextStyle(color: const Color(0xff5A5961)),
+                      style: TextStyle(color: const Color(0xff5A5961)),
                     ),
                     TextField(
                       controller: _passwordController,
@@ -150,11 +153,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       decoration: InputDecoration(
                         focusedBorder: OutlineInputBorder(
                           borderSide:
-                              BorderSide(color: Color(0xff1070FF), width: 2),
+                              BorderSide(color: AppColors.appButtonColors, width: 2),
                         ),
                         hintText: "Enter your password",
                         hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
+                          color:
+                              Color(0xff93919E), // Change hint text color here
                           fontSize: 16, // Optionally change the font size
                         ),
                         border: OutlineInputBorder(
@@ -172,8 +176,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     SizedBox(height: 20),
                     Text(
                       "Confirm Password ",
-                      style:
-                          TextStyle(color: const Color(0xff5A5961)),
+                      style: TextStyle(color: const Color(0xff5A5961)),
                     ),
                     TextField(
                       controller: _confirmPasswordController,
@@ -181,11 +184,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       decoration: InputDecoration(
                         focusedBorder: OutlineInputBorder(
                           borderSide:
-                              BorderSide(color: Color(0xff1070FF), width: 2),
+                              BorderSide(color: AppColors.appButtonColors, width: 2),
                         ),
                         hintText: "Confirm your password",
                         hintStyle: TextStyle(
-                          color: Color(0xff93919E), // Change hint text color here
+                          color:
+                              Color(0xff93919E), // Change hint text color here
                           fontSize: 16, // Optionally change the font size
                         ),
                         border: OutlineInputBorder(
@@ -247,7 +251,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   ),
                   minimumSize: Size(double.infinity, 48),
                   backgroundColor:
-                      _isButtonEnabled ? Color(0xff1070FF) : Color(0xff9C9C9C),
+                      _isButtonEnabled ? AppColors.appButtonColors : Color(0xff9C9C9C),
                 ),
                 child: Text(
                   "Continue",

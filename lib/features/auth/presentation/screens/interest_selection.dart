@@ -1,103 +1,105 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:myapp/features/auth/presentation/screens/project_indicator.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:myapp/core/constants/app_colors.dart';
+import 'package:myapp/features/auth/presentation/widgets/project_indicator.dart';
 import 'package:myapp/features/landing/presentation/screens/bottom_bar.dart';
 
-
-class InterestSelectionScreen extends StatefulWidget {
+class InterestSelectionScreen extends HookWidget {
   const InterestSelectionScreen({super.key, required this.uid});
   final String uid;
 
   @override
-  _InterestSelectionScreenState createState() => _InterestSelectionScreenState();
-}
-
-class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
-  List<String> interests = [
-    "IOS developer", "Backend engineer", "Designer", "Legal head",
-    "Marketer", "MongoDB"," developer", "Backend engineer", 
-  ];
-  List<String> selectedInterests = [];
-
-  void toggleInterest(String interest) {
-    setState(() {
-      if (selectedInterests.contains(interest)) {
-        selectedInterests.remove(interest);
-      } else {
-        selectedInterests.add(interest);
-      }
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final interests = [
+      "IOS developer",
+      "Backend engineer",
+      "Designer",
+      "Legal head",
+      "Marketer",
+      "MongoDB",
+      "Developer",
+      "Backend engineer",
+    ];
+
+    // Hook to manage selected interests
+    final selectedInterests = useState<List<String>>([]);
+
+    void toggleInterest(String interest) {
+      if (selectedInterests.value.contains(interest)) {
+        selectedInterests.value = List.from(selectedInterests.value)
+          ..remove(interest);
+      } else {
+        selectedInterests.value = List.from(selectedInterests.value)
+          ..add(interest);
+      }
+    }
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-         backgroundColor: Colors.white,
-        title: Text("Choose your area of interest"),
+        backgroundColor: Colors.white,
+        title: const Text("Choose your area of interest"),
         leading: IconButton(
-          
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-           mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Row(
-            //  mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 ProgressIndicatorWidget(currentStep: 4),
               ],
             ),
-            SizedBox(height: 20),
-            Text(
+            const SizedBox(height: 20),
+            const Text(
               "Select 3 or more to continue",
               style: TextStyle(fontSize: 16),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: interests.map((interest) {
-                bool isSelected = selectedInterests.contains(interest);
+                final isSelected = selectedInterests.value.contains(interest);
                 return ChoiceChip(
-                  padding: EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                    
-                          borderRadius: BorderRadius.circular(50), // Same border radius as Container
-                        ),
+                  padding: const EdgeInsets.symmetric(horizontal: 0),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(50),
+                  ),
                   showCheckmark: false,
                   label: Text(interest),
                   selected: isSelected,
-                 
-                  onSelected: (selected) => toggleInterest(interest),
-                  selectedColor: Color(0xffE3EEFF),
+                  onSelected: (_) => toggleInterest(interest),
+                  selectedColor: const Color(0xffE3EEFF),
                   backgroundColor: Colors.grey.shade200,
                   labelStyle: TextStyle(
-                    color: isSelected ? Color(0xff1070FF) : Colors.black,
+                    color: isSelected ?  AppColors.appButtonColors : Colors.black,
                   ),
-                   side: BorderSide(
+                  side: BorderSide(
                     color: isSelected
-                        ? Color(0xff1070FF)
-                        : Colors
-                            .transparent, // Blue border when selected, transparent when not
-                    width: 1, // Border width
+                        ?  AppColors.appButtonColors
+                        : Colors.transparent,
+                    width: 1,
                   ),
                 );
               }).toList(),
             ),
-            Spacer(),
+            const Spacer(),
             ElevatedButton(
-              onPressed: selectedInterests.length >= 3
+              onPressed: selectedInterests.value.length >= 3
                   ? () async {
-                      await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                        'interests': selectedInterests,
-                        'isProfileCompleted':true
+                      await FirebaseFirestore.instance
+                          .collection('users')
+                          .doc(uid)
+                          .update({
+                        'interests': selectedInterests.value,
+                        'isProfileCompleted': true,
                       });
                       Navigator.push(
                         context,
@@ -106,13 +108,17 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen> {
                     }
                   : null,
               style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Color(0xff1070FF),
-                minimumSize: Size(double.infinity, 48),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                backgroundColor:  AppColors.appButtonColors,
+                minimumSize: const Size(double.infinity, 48),
               ),
-              child: Text("Continue",style: TextStyle(color: Colors.white),),
+              child: const Text(
+                "Continue",
+                style: TextStyle(color: Colors.white),
+              ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
           ],
         ),
       ),

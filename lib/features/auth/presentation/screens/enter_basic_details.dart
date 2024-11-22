@@ -1,7 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/screens/more_about_you.dart';
-import 'package:myapp/features/auth/presentation/screens/project_indicator.dart';
+import 'package:myapp/features/auth/presentation/widgets/project_indicator.dart';
 
 
 class BasicDetailsScreen extends StatefulWidget {
@@ -75,7 +76,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 filled: true,
                 fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 1),
+                  borderSide: BorderSide(color: AppColors.appButtonColors, width: 1),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.grey, width: 1),
@@ -95,7 +96,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 filled: true,
                 fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                  borderSide: BorderSide(color: AppColors.appButtonColors, width: 2),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.grey, width: 2),
@@ -127,7 +128,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 filled: true,
                 fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xff1070FF), width: 2),
+                  borderSide: BorderSide(color: AppColors.appButtonColors, width: 2),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.grey, width: 2),
@@ -169,7 +170,7 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8)),
-                 backgroundColor: Color(0xff1070FF),
+                 backgroundColor: AppColors.appButtonColors,
                   minimumSize: Size(double.infinity, 48),
                 ),
                 child: Text(

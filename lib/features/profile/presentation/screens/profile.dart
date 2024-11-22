@@ -4,216 +4,166 @@ import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:myapp/core/common_widgets/svg_icon.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
 import 'package:myapp/features/profile/presentation/screens/feedback_page.dart';
 import 'package:myapp/features/profile/presentation/screens/self_about.dart';
+import 'package:myapp/features/profile/presentation/widgets/coin_widget.dart';
 
-class ProfileScreen extends StatefulWidget {
+class ProfileScreen extends HookWidget {
   const ProfileScreen({super.key});
 
   @override
-  _ProfileScreenState createState() => _ProfileScreenState();
-}
-
-class _ProfileScreenState extends State<ProfileScreen> {
-  final ImagePicker _picker = ImagePicker();
-  XFile? _image;
-
-  Future<void> _pickImage() async {
-    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      setState(() {
-        _image = pickedFile;
-      });
-    }
-  }
-
-  int coins = 110; // Initial coins count
-
-  @override
   Widget build(BuildContext context) {
+    final ImagePicker _picker = ImagePicker();
+    final image = useState<XFile?>(null);
+    final coins = useState<int>(110); // Initial coins count
+
+    Future<void> _pickImage() async {
+      final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+      if (pickedFile != null) {
+        image.value = pickedFile;
+      }
+    }
+
     return DefaultTabController(
       length: 4,
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              // Navigate back to the previous page
-              Navigator.pop(context);
-            },
-          ),
           backgroundColor: Colors.white,
           elevation: 0,
-          title: const Text('Profile', style: TextStyle(color: Colors.black)),
           actions: [
-            Container(
-              height: 32,
-              margin: const EdgeInsets.fromLTRB(0, 0, 10, 5),
-              decoration: BoxDecoration(
-                color: const Color(0xffFFE65B),
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: SvgPicture.asset(
-                      "profile_coin.svg",
-                    ),
-                    onPressed: () {}, // Placeholder for notification action
-                  ),
-                  Container(padding: EdgeInsets.all(3), child: Text('$coins')),
-                ],
-              ),
+            CoinWidget(
+              iconPath: "assets/profile_coin.svg", // Your icon path
+              label: '${coins.value}', // The label text
+              onPressed: () {
+                // Define the action when the icon is pressed
+                print("Icon pressed!");
+              },
             ),
             Container(
               margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
               decoration: BoxDecoration(
                 color: const Color.fromRGBO(242, 242, 242, 1),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(30),
               ),
               child: IconButton(
-                icon: const Icon(
-                  Icons.share,
-                  color: Colors.black, // Notification icon color
-                ),
-                onPressed: () {}, // Placeholder for notification action
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
-              decoration: BoxDecoration(
-                color: const Color.fromRGBO(242, 242, 242, 1),
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: IconButton(
-                icon: const Icon(
-                  Icons.settings,
-                  color: Colors.black, //setings icon color
-                ),
+                icon: SvgIconWidget(assetName: 'assets/share_profile.svg'),
                 onPressed: () => _showPopupMenu(context),
-                // Placeholder for notisettingsfication action
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+              decoration: BoxDecoration(
+                color: const Color.fromRGBO(242, 242, 242, 1),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: IconButton(
+                icon: SvgIconWidget(assetName: 'assets/settings_profile.svg'),
+                onPressed: () => _showPopupMenu(context),
               ),
             ),
           ],
         ),
         body: Column(
           children: [
-            Container(
-              child: Column(
-                children: [
-                  Stack(
-                    children: [
-                      Center(
-                        child: Stack(
-                          children: [
-                            CircleAvatar(
-                              radius: 50,
-                              backgroundImage: _image != null
-                                  ? FileImage(File(_image!.path))
-                                  : AssetImage('smiley.png') as ImageProvider,
-                            ),
-                            Positioned(
-                              bottom: 0,
-                              right: 0,
-                              child: GestureDetector(
-                                onTap: _pickImage,
-                                child: CircleAvatar(
+            Column(
+              children: [
+                const SizedBox(height: 30),
+                Stack(
+                  children: [
+                    Center(
+                      child: Stack(
+                        children: [
+                          CircleAvatar(
+                            radius: 45,
+                            backgroundImage: image.value != null
+                                ? FileImage(File(image.value!.path))
+                                : AssetImage('assets/splash_image.png')
+                                    as ImageProvider,
+                          ),
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: GestureDetector(
+                              onTap: _pickImage,
+                              child: CircleAvatar(
                                   radius: 15,
-                                  backgroundColor: Colors.blue,
-                                  child: Icon(
-                                    Icons.edit,
-                                    color: Colors.white,
-                                    size: 15,
-                                  ),
-                                ),
-                              ),
+                                  backgroundColor:
+                                      Color.fromRGBO(242, 242, 242, 1),
+                                  child: SvgIconWidget(
+                                    assetName: 'assets/edit.svg',
+                                    color: Colors.black,
+                                    size: 20,
+                                  )),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-
-                      // Positioned(
-                      //   top: 0,
-                      //   right: -90,
-                      //   child: Container(
-                      //     padding: const EdgeInsets.all(8),
-                      //     decoration: BoxDecoration(
-                      //       color: Color(0xffFFF3DA),
-                      //       borderRadius: BorderRadius.circular(20),
-                      //     ),
-                      //     child: Row(
-                      //       children: [
-                      //         const Icon(Icons.monetization_on,
-                      //             color: Colors.white),
-                      //         const SizedBox(width: 5),
-                      //         Text(
-                      //           '$coins',
-                      //           style: const TextStyle(color: Colors.white),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // ),
-                    ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Rahul Kumar',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w500,
                   ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Rahul Kumar',
+                ),
+                const Text(
+                  'Entrepreneur',
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      '152 connections | 04 teams',
+                      style: TextStyle(
+                        color: AppColors.appButtonColors,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 28), // Optional padding inside the container
+                  decoration: BoxDecoration(
+                    color:
+                        Color(0xFFFFF3DA), // Background color for the container
+                    borderRadius: BorderRadius.circular(
+                        12), // Rounded corners for the container
+                  ),
+                  child: const Text(
+                    'Earn +500 coins 🤩', // Text displayed inside the container
                     style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
+                        color: Color(0xffFF9E3E),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600),
                   ),
-                  const Text(
-                    'Entrepreneur',
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 16,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        '152 connections | 04 teams',
-                        style: TextStyle(
-                          color: Colors.blueAccent,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        coins += 500; // Increase coins by 500 when clicked
-                      });
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xffFFF3DA),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: const Text(
-                      'Earn +500 coins',
-                      style: TextStyle(color: Color(0xffFF9E3E)),
-                    ),
-                  ),
-                ],
-              ),
+                )
+              ],
             ),
             TabBar(
               isScrollable: false,
-              labelColor: Colors.blue,
+              tabAlignment: TabAlignment.center,
+              labelColor: AppColors.appButtonColors,
               unselectedLabelColor: Colors.grey,
-              indicatorColor: Colors.blue,
+              indicatorColor: AppColors.appButtonColors,
               tabs: [
                 Tab(text: 'About'),
                 Tab(text: 'Projects'),
@@ -330,6 +280,8 @@ class _ThoughtsScreen extends StatelessWidget {
 
 // Dummy pages for each menu item (replace with actual pages)
 class DeactivateAccountPage extends StatelessWidget {
+  const DeactivateAccountPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -340,6 +292,8 @@ class DeactivateAccountPage extends StatelessWidget {
 }
 
 class DeleteAccountPage extends StatelessWidget {
+  const DeleteAccountPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

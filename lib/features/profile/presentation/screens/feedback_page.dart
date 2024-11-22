@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:myapp/core/constants/app_colors.dart';
 
 class FeedbackPage extends StatefulWidget {
   const FeedbackPage({super.key});
@@ -11,7 +11,7 @@ class FeedbackPage extends StatefulWidget {
 class _FeedbackPageState extends State<FeedbackPage> {
   @override
   Widget build(BuildContext context) {
-        return Scaffold(
+    return Scaffold(
       appBar: AppBar(
         title: const Text(
           'Profile',
@@ -33,7 +33,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   child: Row(
                     children: const [
-                      Icon(Icons.monetization_on, color: Colors.black, size: 18),
+                      Icon(Icons.monetization_on,
+                          color: Colors.black, size: 18),
                       SizedBox(width: 4),
                       Text('110', style: TextStyle(color: Colors.black)),
                     ],
@@ -57,7 +58,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-           
             const SizedBox(height: 16),
             const Text(
               'Title',
@@ -67,22 +67,16 @@ class _FeedbackPageState extends State<FeedbackPage> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                
                 TextField(
                   decoration: InputDecoration(
                     hintText: 'Mern stack, Figma, DaVinci, etc',
                     hintStyle: TextStyle(color: Color(0xffBDBDBD)),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15)
-                    ),
+                        borderRadius: BorderRadius.circular(15)),
                   ),
                 ),
               ],
             ),
-          
-           
-           
-            
             const SizedBox(height: 16),
             const Text(
               'Feedback',
@@ -92,25 +86,19 @@ class _FeedbackPageState extends State<FeedbackPage> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                
                 TextField(
                   maxLines: 6,
                   decoration: InputDecoration(
                     hintMaxLines: 5,
-                    
                     hintText: 'this could be added...',
                     hintStyle: TextStyle(color: Color(0xffBDBDBD)),
                     border: OutlineInputBorder(
-                      borderSide: BorderSide(color:Color(0xffBDBDBD) ),
-                      borderRadius: BorderRadius.circular(15)
-
-                    ),
-                    
+                        borderSide: BorderSide(color: Color(0xffBDBDBD)),
+                        borderRadius: BorderRadius.circular(15)),
                   ),
                 ),
               ],
             ),
-            
             const SizedBox(height: 24),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -119,11 +107,13 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   width: 100,
                   child: ElevatedButton(
                     onPressed: () {},
-                    child: const Text('Save',style: TextStyle(color: Colors.white),),
                     style: ElevatedButton.styleFrom(
-                      
-                      backgroundColor: Color(0xff1070FF),
+                      backgroundColor: AppColors.appButtonColors,
                       padding: EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: Text(
+                      'Save',
+                      style: TextStyle(color: Colors.white),
                     ),
                   ),
                 ),
@@ -133,6 +123,5 @@ class _FeedbackPageState extends State<FeedbackPage> {
         ),
       ),
     );
-  
   }
 }

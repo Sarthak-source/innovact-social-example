@@ -1,58 +1,50 @@
-// ignore_for_file: unused_import
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:myapp/core/common_widgets/custom_text_field.dart';
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/screens/interest_selection.dart';
-import 'package:myapp/features/auth/presentation/screens/project_indicator.dart';
+import 'package:myapp/features/auth/presentation/widgets/project_indicator.dart';
 
-class MoreAboutYouScreen extends StatefulWidget {
+class MoreAboutYouScreen extends HookWidget {
   const MoreAboutYouScreen({super.key, required this.uid});
   final String uid;
 
   @override
-  _MoreAboutYouScreenState createState() => _MoreAboutYouScreenState();
-}
-
-class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
-  TextEditingController instituteController = TextEditingController();
-  TextEditingController locationController = TextEditingController();
-  String? selectedDegree;
-  int? graduationYear;
-
-  @override
   Widget build(BuildContext context) {
+    final instituteController = useTextEditingController();
+    final locationController = useTextEditingController();
+    final selectedDegree = useState<String?>(null);
+    final graduationYear = useState<int?>(null);
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Container(child: Text("Tell us more about you")),
+        title: const Text("Tell us more about you"),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ProgressIndicatorWidget(currentStep: 2),
-            SizedBox(height: 20),
-            Text('Institute name'),
-            TextField(
+            const SizedBox(height: 20),
+            CustomTextField(
+              label: "Institute name",
               controller: instituteController,
-              decoration: InputDecoration(
-                hintText: "Institute name",
-                border: OutlineInputBorder(),
-              ),
+              hintText: "Enter your institute name",
             ),
-            SizedBox(height: 20),
-            Text('Select your degree'),
+            const SizedBox(height: 20),
+            const Text('Select your degree'),
             DropdownButtonFormField<String>(
-              value: selectedDegree,
-              items: [
+              value: selectedDegree.value,
+              items: const [
                 DropdownMenuItem(
                   value: "B.Sc in Computer Science",
                   child: Text("B.Sc in Computer Science"),
@@ -64,69 +56,61 @@ class _MoreAboutYouScreenState extends State<MoreAboutYouScreen> {
                 // Add more degrees here
               ],
               onChanged: (value) {
-                setState(() {
-                  selectedDegree = value;
-                });
+                selectedDegree.value = value;
               },
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 hintText: "Select your degree",
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 20),
-            Text('Year of graduation'),
-            TextField(
-              decoration: InputDecoration(
-                hintText: "Year of graduation",
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.number,
-              onChanged: (value) {
-                setState(() {
-                  graduationYear = int.tryParse(value);
-                });
-              },
+            const SizedBox(height: 20),
+            CustomTextField(
+              label: "Year of graduation",
+              controller: TextEditingController(),
+              hintText: "Enter your graduation year",
+              obscureText: false,
+              showToggleIcon: false,
+              toggleVisibility: null,
+              visibilityNotifier: null,
             ),
-            SizedBox(height: 20),
-            Text('Where are you from'),
-            TextField(
+            const SizedBox(height: 20),
+            CustomTextField(
+              label: "Where are you from",
               controller: locationController,
-              decoration: InputDecoration(
-                hintText: "Where are you from",
-                border: OutlineInputBorder(),
-              ),
+              hintText: "Enter your location",
             ),
-            Spacer(),
+            const Spacer(),
             ElevatedButton(
               onPressed: () async {
                 await FirebaseFirestore.instance
                     .collection('users')
-                    .doc(widget.uid)
+                    .doc(uid)
                     .update({
                   'institute': instituteController.text,
                   'location': locationController.text,
-                  'degree': selectedDegree,
-                  'graduationYear': graduationYear
+                  'degree': selectedDegree.value,
+                  'graduationYear': graduationYear.value,
                 });
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) =>
-                          InterestSelectionScreen(uid: widget.uid)),
+                    builder: (context) => InterestSelectionScreen(uid: uid),
+                  ),
                 );
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Color(0xff1070FF),
-                minimumSize: Size(double.infinity, 48),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                backgroundColor:  AppColors.appButtonColors,
+                minimumSize: const Size(double.infinity, 48),
               ),
-              child: Text(
+              child: const Text(
                 "Save and Continue",
                 style: TextStyle(color: Colors.white),
               ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
           ],
         ),
       ),

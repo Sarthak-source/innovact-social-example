@@ -131,7 +131,7 @@
 //       padding: EdgeInsets.all(6),
 //       constraints: BoxConstraints(maxWidth: width), // Apply custom width for each item
 //       decoration: BoxDecoration(
-//         color: Color(0xff1070FF),
+//         color: AppColors.appButtonColors,
 //         borderRadius: BorderRadius.circular(20),
 //       ),
 //       child: Row(
@@ -308,7 +308,7 @@
 // //       margin: EdgeInsets.symmetric(horizontal: 6),
 // //       padding: EdgeInsets.all(9),
 // //       decoration: BoxDecoration(
-// //         color: Color(0xff1070FF),
+// //         color: AppColors.appButtonColors,
 // //         borderRadius: BorderRadius.circular(20),
 // //       ),
 // //       child: Row(

@@ -6,36 +6,17 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/core/services/api_services/user_services.dart';
 import 'package:myapp/core/shared_cubits/bloc_provider_list.dart';
 import 'package:myapp/core/utils/snackbar.dart';
 import 'package:myapp/features/auth/presentation/screens/profile_type.dart';
-import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
 
 import 'core/common_widgets/custom_bottom_nav_bar.dart';
 
-//import 'package:myapp/Landing_screens/home.dart';
-
-// WidgetsFlutterBinding.ensureInitialized();
-// await Firebase.initializeApp(
-//   options: DefaultFirebaseOptions.currentPlatform,
-// );
-// runApp( MyApp());
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-      // options: DefaultFirebaseOptions.currentPlatform,
-      );
-  // runApp(
-  //   DevicePreview(
-  //     enabled: true,
-  //     tools: const [
-  //       ...DevicePreview.defaultTools,
-  //     ],
-  //     builder: (context) => const MyApp(),
-  //   ),
-  // );
+  await Firebase.initializeApp();
   runApp(MyApp());
 }
 
@@ -46,6 +27,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        fontFamily: 'Roboto',
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.appButtonColors),
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
       home: AuthenticationWrapper(),
     );
   }
@@ -70,7 +56,8 @@ class AuthenticationWrapper extends StatelessWidget {
             _handleUserProfile(context);
             return BottomBar();
           } else {
-            return WelcomeScreen();
+            return BottomBar();
+            //return WelcomeScreen();
           }
         },
       ),

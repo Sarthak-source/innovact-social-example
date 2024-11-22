@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/core/common_widgets/search_field.dart';
+import 'package:myapp/core/common_widgets/svg_icon.dart';
 import 'package:myapp/features/home/presentation/widgets/key_word_chip.dart';
 
 class SearchScreen extends StatelessWidget {
@@ -13,8 +14,10 @@ class SearchScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          icon: SvgIconWidget(assetName: 'assets/back_icon.svg'),
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
       ),
       body: Padding(
@@ -23,19 +26,8 @@ class SearchScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Search bar
-            TextField(
-              decoration: InputDecoration(
-                prefixIcon: Icon(Icons.search),
-                hintText: 'Search',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10.0),
-                  borderSide: BorderSide.none,
-                ),
-                filled: true,
-                fillColor: Colors.grey[200],
-              ),
-            ),
-            SizedBox(height: 20),
+            
+            SizedBox(height: 10),
 
             // Search keyword section
             Text('Search keyword',
@@ -57,7 +49,7 @@ class SearchScreen extends StatelessWidget {
               }).toList(),
             ),
 
-            SizedBox(height: 30),
+            SizedBox(height: 10),
 
             // Recent section
             Row(

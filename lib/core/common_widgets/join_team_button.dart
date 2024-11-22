@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/common_widgets/svg_icon.dart';
 import 'package:myapp/core/extensions/responsive_ext.dart';
 
 class JoinTeamButton extends StatelessWidget {
@@ -25,7 +26,7 @@ class JoinTeamButton extends StatelessWidget {
               child: Center(
                 child: Row(
                   children: [
-                    Image.asset('assets/toProject.png'), // Join team icon
+                    SvgIconWidget(assetName:'assets/join_arrow.svg',color: Colors.white), // Join team icon
                     const SizedBox(width: 8),
                     const Text('Join team',overflow: TextOverflow.ellipsis,), // Join team button text
                   ],

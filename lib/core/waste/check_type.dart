@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:myapp/features/auth/presentation/screens/project_indicator.dart';
+import 'package:myapp/core/constants/app_colors.dart';
+import 'package:myapp/features/auth/presentation/widgets/project_indicator.dart';
 
 
 class InterestCheckScreen extends StatefulWidget {
@@ -58,7 +59,7 @@ class _InterestCheckScreenState extends State<InterestCheckScreen> {
                     child: Container(
                       margin: const EdgeInsets.only(bottom: 16.0),
                       decoration: BoxDecoration(
-                        color: isSelected ? Color(0xff1070FF) : Colors.white,
+                        color: isSelected ? AppColors.appButtonColors : Colors.white,
                         borderRadius: BorderRadius.circular(12.0),
                         boxShadow: [
                           BoxShadow(
@@ -104,7 +105,7 @@ class _InterestCheckScreenState extends State<InterestCheckScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  backgroundColor: Color(0xff1070FF),
+                  backgroundColor: AppColors.appButtonColors,
                   minimumSize: Size(double.infinity, 48),
                 ),
                 child: Text(
@@ -148,7 +149,7 @@ class ProfileOption extends StatelessWidget {
           margin: EdgeInsets.symmetric(vertical: 8.0),
           decoration: BoxDecoration(
             color: isSelected
-                ? Color(0xff1070FF)
+                ? AppColors.appButtonColors
                 : const Color.fromARGB(255, 255, 248, 248),
             borderRadius: BorderRadius.circular(8.0),
           ),
