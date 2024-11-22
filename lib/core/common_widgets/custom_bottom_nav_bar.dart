@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/auth/presentation/screens/confirmation_screen.dart';
-import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
 import 'package:myapp/features/connections/presentation/screens/connections_screen.dart';
+import 'package:myapp/features/groups/presentation/screens/team_screen.dart';
 import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
+import 'package:myapp/features/messages/presentation/screens/messages_screen.dart';
 import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
 
 class BottomBar extends HookWidget {
@@ -24,8 +24,10 @@ class BottomBar extends HookWidget {
       ConnectionRequestsScreen(),
       //ProfileScreen(),
       WelcomeScreen(),
-      LoginScreen(),
-      ConfirmationScreen(),
+      TeamsScreen(),
+      //LoginScreen(),
+      MessageListScreen(),
+      //ConfirmationScreen(),
     ];
 
     return Scaffold(

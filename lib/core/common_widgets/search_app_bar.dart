@@ -7,14 +7,14 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   const SearchAppBar(
       {super.key,
       required this.context,
-      required this.tabController,
+      this.tabController,
       this.cubit,
-      required this.bottom,
+      this.bottom,
       this.onTap,
       this.onSearchTap});
 
   final BuildContext context;
-  final TabController tabController;
+  final TabController? tabController;
   final Cubit? cubit;
   final PreferredSizeWidget? bottom;
   final void Function()? onTap;
