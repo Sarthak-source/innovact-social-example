@@ -1,16 +1,14 @@
 import 'dart:convert';
 
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart'; // Import Firebase Auth for token
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/core/services/http_error_handler.dart';
 
-
 class ApiService {
-  static final String baseUrl="http://api.inovact.in:3000/v1";
-  final FirebaseFunctions functions = FirebaseFunctions.instance;
+  static final String baseUrl = "http://api.inovact.in:3000/v1";
+
   Future<void> fetchAllProject({required BuildContext context}) async {
     try {
       final User? user = FirebaseAuth.instance.currentUser;
@@ -25,7 +23,7 @@ class ApiService {
         },
       );
 
-      if(context.mounted){
+      if (context.mounted) {
         httpErrorHandle(
           res: response,
           context: context,
@@ -43,11 +41,28 @@ class ApiService {
       }
     }
   }
+
+  // Replace HttpsCallable with standard HTTP request
   Future<List<dynamic>> fetchAllProjects() async {
     try {
-      final HttpsCallable callable = functions.httpsCallable('fetchAllProjects');
-      final result = await callable.call();
-      return result.data; // Assuming the API returns a list of projects
+      final url = Uri.parse('$baseUrl/projects'); // Replace with your actual endpoint
+      String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
+
+      final response = await http.get(
+        url,
+        headers: {
+          "Authorization": "Bearer $firebaseToken", // Add token if needed
+          "Content-Type": "application/json",
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final List<dynamic> projects = jsonDecode(response.body);
+        return projects;
+      } else {
+        print("Error fetching projects: ${response.statusCode}");
+        return [];
+      }
     } catch (error) {
       print("Error fetching projects: $error");
       return [];
@@ -57,27 +72,24 @@ class ApiService {
   static Future<http.Response> fetchRequest(String endPoint) async {
     final url = Uri.parse('$baseUrl$endPoint'); // Replace endpoint as needed
     String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
-    print(firebaseToken);
     final response = await http.get(
       url,
       headers: {
         "Content-Type": "application/json",
-        "Authorization": "$firebaseToken", // Add token if needed
+        "Authorization": "Bearer $firebaseToken", // Add token if needed
       },
     );
     return response;
   }
 
-  static Future<http.Response> updateRequest(String endPoint,Map<String, dynamic> newData) async {
+  static Future<http.Response> updateRequest(String endPoint, Map<String, dynamic> newData) async {
     final url = Uri.parse('$baseUrl$endPoint'); // Replace endpoint as needed
-    print(url);
     String? firebaseToken = await FirebaseAuth.instance.currentUser?.getIdToken();
-    print(firebaseToken);
     final response = await http.put(
       url,
       headers: {
         "Content-Type": "application/json",
-        "Authorization": "$firebaseToken", // Add token if needed
+        "Authorization": "Bearer $firebaseToken", // Add token if needed
       },
       body: jsonEncode(newData),
     );
@@ -91,7 +103,7 @@ class ApiService {
       url,
       headers: {
         "Content-Type": "application/json",
-        "Authorization": "$firebaseToken",
+        "Authorization": "Bearer $firebaseToken",
       },
       body: jsonEncode(newData),
     );
@@ -105,7 +117,7 @@ class ApiService {
       url,
       headers: {
         "Content-Type": "application/json",
-        "Authorization": "$firebaseToken",
+        "Authorization": "Bearer $firebaseToken",
       },
     );
     return response;
