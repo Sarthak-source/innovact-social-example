@@ -56,7 +56,7 @@ class BottomBar extends HookWidget {
                     isSelected: selectedIndex.value == 0,
                   ),
                   title: const Text(
-                    'Feed',
+                    '',
                     style: TextStyle(fontSize: 12),
                   ),
                   activeTextColor: Colors.white,
@@ -69,7 +69,7 @@ class BottomBar extends HookWidget {
                     isSelected: selectedIndex.value == 1,
                   ),
                   title: const Text(
-                    'Connection',
+                    '',
                     style: TextStyle(fontSize: 12),
                   ),
                   activeColor: AppColors.appButtonColors,
@@ -91,7 +91,7 @@ class BottomBar extends HookWidget {
                     ),
                   ),
                   title: const Text(
-                    'Add',
+                    '',
                     style: TextStyle(fontSize: 12),
                   ),
                   activeColor: AppColors.appButtonColors,
@@ -104,7 +104,7 @@ class BottomBar extends HookWidget {
                     isSelected: selectedIndex.value == 3,
                   ),
                   title: const Text(
-                    'Groups',
+                    '',
                     style: TextStyle(fontSize: 12),
                   ),
                   activeColor: AppColors.appButtonColors,
