@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/common_widgets/chat_text_field.dart';
+import 'package:myapp/core/common_widgets/message_bubble.dart';
 
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});
@@ -9,45 +11,33 @@ class ChatsScreen extends StatelessWidget {
       children: [
         Expanded(
           child: ListView(
+            padding: EdgeInsets.all(10),
             children: [
-              Card(
-                child: Column(
-                  children: [
-                    Image.asset('assets/cat.jpg'),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text('Look what I built this week'),
-                    ),
-                  ],
-                ),
+              MessageBubble(
+                text: "Look what I built this week",
+                time: "16:46",
+                isMe: false,
               ),
-              ListTile(
-                title: Text('Can I come over?'),
-                subtitle: Text('Of course, let me know if you’re on your way'),
+              MessageBubble(
+                text: "Can I come over?",
+                time: "16:50",
+                isMe: true,
               ),
-              ListTile(
-                title: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text('K, I’m on my way', textAlign: TextAlign.right),
-                ),
-                subtitle: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text('16:50 - Read', textAlign: TextAlign.right),
-                ),
+              MessageBubble(
+                text: "Of course, let me know if you're on your way",
+                time: "16:46",
+                isMe: false,
+              ),
+              MessageBubble(
+                text: "K, I'm on my way",
+                time: "16:50",
+                isMe: true,
+                status: "Read",
               ),
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: TextField(
-            decoration: InputDecoration(
-              hintText: 'Good morning...',
-              prefixIcon: Icon(Icons.add),
-              border: OutlineInputBorder(),
-            ),
-          ),
-        ),
+        ChatTextFiled(),
       ],
     );
   }

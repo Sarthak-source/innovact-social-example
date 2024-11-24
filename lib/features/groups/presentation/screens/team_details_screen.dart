@@ -60,20 +60,33 @@ class TeamDetailsScreenState extends State<TeamDetailsScreen>
         children: [
           // Team Header
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Container(
-              decoration: BoxDecoration(color: Color(0xFFF9F9F9)),
+              decoration: BoxDecoration(
+                  color: Color(0xFFF9F9F9),
+                  borderRadius: BorderRadius.circular(4)),
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CircleAvatar(
-                          radius: 30,
-                          backgroundImage: AssetImage(
-                              'assets/team_image.jpg'), // Replace with your image
+                        Container(
+                          width: 110, // Set the width
+                          height: 80, // Set the height
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(
+                                  'assets/rectangle_home.png'), // Replace with your image
+                              fit: BoxFit
+                                  .cover, // Ensures the image covers the box
+                            ),
+                            borderRadius: BorderRadius.circular(
+                                8), // For rounded corners (optional)
+                          ),
                         ),
                         SizedBox(width: 16),
                         Expanded(
@@ -83,43 +96,78 @@ class TeamDetailsScreenState extends State<TeamDetailsScreen>
                               Text(
                                 "DevPlatform by SOS team",
                                 style: TextStyle(
-                                    fontSize: 18, fontWeight: FontWeight.bold),
+                                    fontSize: 14, fontWeight: FontWeight.w500),
                               ),
                               SizedBox(height: 4),
                               Text(
                                 "Developing a pin-less UPI transaction app involves leveraging biometric authentication for secure international transaction",
-                                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey[600],
+                                    fontWeight: FontWeight.w300),
                               ),
                             ],
                           ),
                         ),
-                        
                       ],
                     ),
-                    DropdownButton<String>(
-                      value: "ideation",
-                      underline: Container(),
-                      items: ["ideation", "development", "completed"]
-                          .map((status) => DropdownMenuItem(
-                                value: status,
-                                child: Text(status),
-                              ))
-                          .toList(),
-                      onChanged: (value) {},
+                    SizedBox(
+                      height: 15,
                     ),
+                    Container(
+                      height: 25,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF33A837), // Background color
+                        borderRadius: BorderRadius.circular(
+                            20.0), // Adjust the radius as needed
+                      ),
+
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6.0,
+                          vertical:
+                              1.0), // Optional: adds padding inside the container
+                      child: DropdownButton<String>(
+                        value: "ideation",
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                        ),
+
+                        icon: const Icon(
+                          Icons.arrow_drop_down, // Dropdown icon
+                          color: Colors.white, // Icon color
+                        ),
+
+                        underline: Container(), // Removes the default underline
+                        dropdownColor: const Color(
+                            0xFF33A837), // Optional: Matches dropdown color with container
+                        items: ["ideation", "development", "completed"]
+                            .map((status) => DropdownMenuItem(
+                                  value: status,
+                                  child: Text(status),
+                                ))
+                            .toList(),
+                        onChanged: (value) {
+                          // Your logic here
+                        },
+                      ),
+                    )
                   ],
                 ),
               ),
             ),
           ),
-          Divider(),
 
           // Tab Bar
           TabBar(
             controller: _tabController,
-            labelColor: Theme.of(context).primaryColor,
+            labelColor: const Color.fromRGBO(15, 111, 255, 1),
             unselectedLabelColor: Colors.grey,
-            indicatorColor: Theme.of(context).primaryColor,
+            indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
+            tabAlignment: TabAlignment.fill,
+            indicatorWeight: 4.0,
+            //isScrollable: true,
             tabs: [
               Tab(text: "Chats"),
               Tab(text: "Members"),
@@ -134,9 +182,9 @@ class TeamDetailsScreenState extends State<TeamDetailsScreen>
               controller: _tabController,
               children: [
                 ChatsScreen(),
-                MembersScreen(),
+                ConnectionsTab(),
                 DocumentsScreen(),
-                RequestsScreen(),
+                RequestsTab(),
               ],
             ),
           ),

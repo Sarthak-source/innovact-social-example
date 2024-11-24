@@ -1,34 +1,30 @@
 import 'package:flutter/material.dart';
 
-class MembersScreen extends StatelessWidget {
-  const MembersScreen({super.key});
+class ConnectionsTab extends StatelessWidget {
+  const ConnectionsTab({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-        children: [
-          ListTile(
-            leading: CircleAvatar(backgroundImage: AssetImage('assets/shivam.jpg')),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: ListView.separated(
+        separatorBuilder: (context, index) => Divider(
+          color: Colors.grey.shade300,
+          thickness: 1,
+        ),
+        itemCount: 4,
+        itemBuilder: (context, index) {
+          return ListTile(
+            leading: CircleAvatar(
+              backgroundImage: AssetImage(
+                  'assets/splash_image.png'), // Replace with your image
+            ),
             title: Text('Shivam K'),
-            subtitle: Text('Admin'),
-          ),
-          ListTile(
-            leading: CircleAvatar(backgroundImage: AssetImage('assets/anshul.jpg')),
-            title: Text('Anshul Soni'),
-            subtitle: Text('Tech research analyst'),
-          ),
-          ListTile(
-            leading: CircleAvatar(backgroundImage: AssetImage('assets/pranay.jpg')),
-            title: Text('Pranay Das'),
-            subtitle: Text('Web Developer'),
-          ),
-          ListTile(
-            leading: CircleAvatar(backgroundImage: AssetImage('assets/divjot.jpg')),
-            title: Text('Divjot Singh Arora'),
-            subtitle: Text('AI researcher'),
-          ),
-        ],
-      );
-    
+            subtitle: Text('Last seen yesterday', style: TextStyle(color: Color(0xFFADB5BD),fontSize: 12),),
+            
+          );
+        },
+      ),
+    );
   }
 }
