@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:myapp/features/add_post/presentation/controller/add_post_cubit.dart';
 import 'package:myapp/features/connections/presentation/controllers/connections_cubit.dart';
 import 'package:myapp/features/home/presentation/controllers/home_cubit.dart';
 
@@ -11,6 +12,9 @@ class BlocProviderList {
       ),
       BlocProvider<ConnectionsCubit>(
         create: (_) => ConnectionsCubit(),
+      ),
+      BlocProvider<PostBloc>(
+        create: (_) => PostBloc(),
       ),
     ];
   }

@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/core/constants/app_colors.dart';
+import 'package:myapp/features/add_post/presentation/screens/add_post_screen.dart';
 import 'package:myapp/features/connections/presentation/screens/connections_screen.dart';
 import 'package:myapp/features/groups/presentation/screens/team_screen.dart';
 import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
 import 'package:myapp/features/messages/presentation/screens/messages_screen.dart';
-import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
 
 class BottomBar extends HookWidget {
   const BottomBar({super.key});
@@ -23,7 +23,8 @@ class BottomBar extends HookWidget {
       const HomePage(),
       ConnectionRequestsScreen(),
       //ProfileScreen(),
-      WelcomeScreen(),
+      Step1TitleScreen(),
+      //WelcomeScreen(),
       TeamsScreen(),
       //LoginScreen(),
       MessageListScreen(),
@@ -76,9 +77,18 @@ class BottomBar extends HookWidget {
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
-                  icon: ReusableIcon(
-                    assetPath: "assets/bottom_icon_add.svg",
-                    isSelected: selectedIndex.value == 2,
+                  icon: InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => Step1TitleScreen()),
+                      );
+                    },
+                    child: ReusableIcon(
+                      assetPath: "assets/bottom_icon_add.svg",
+                      isSelected: selectedIndex.value == 2,
+                    ),
                   ),
                   title: const Text(
                     'Add',

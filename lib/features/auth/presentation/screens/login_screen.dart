@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:myapp/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:myapp/core/common_widgets/custom_text_field.dart';
 import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/core/utils/snackbar.dart';
-import 'package:myapp/features/landing/presentation/screens/bottom_bar.dart';
 
 class LoginScreen extends HookWidget {
   const LoginScreen({super.key});

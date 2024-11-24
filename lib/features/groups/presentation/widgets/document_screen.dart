@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/core/common_widgets/svg_icon.dart';
 import 'package:myapp/core/constants/app_colors.dart';
+import 'package:myapp/features/groups/presentation/widgets/upload_card.dart';
 
 class DocumentsScreen extends StatelessWidget {
   const DocumentsScreen({super.key});
@@ -12,22 +13,23 @@ class DocumentsScreen extends StatelessWidget {
       {
         'title': 'Pitch_deck4.pdf',
         'subtitle': '30 MB / 74 MB',
-        'leading': CircularProgressIndicator(value: 0.59),
-        'trailing': Icons.close,
+        'leading': 'assets/document_one.svg',
+        
         'in_progress': true,
       },
       {
         'title': 'Contentplan.doc',
         'subtitle': '12 KB',
-        'leading': Icon(Icons.file_copy),
-        'trailing': Icons.cloud_upload,
+        'leading': 'assets/document_two.svg',
         'in_progress': false,
+        
+        
       },
       {
         'title': 'Picture_ss90.jpeg',
         'subtitle': '5.2 MB',
-        'leading': Icon(Icons.image),
-        'trailing': Icons.cloud_upload,
+        'leading': 'assets/document_three.svg',
+        
         'in_progress': false,
       },
     ];
@@ -67,6 +69,9 @@ class DocumentsScreen extends StatelessWidget {
               ),
             ),
           ),
+          SizedBox(
+            height: 10,
+          ),
           // ListView.builder to generate the list dynamically
           ListView.builder(
             shrinkWrap: true, // Allow ListView to shrink wrap its content
@@ -84,33 +89,7 @@ class DocumentsScreen extends StatelessWidget {
   }
 }
 
-class UploadCard extends StatelessWidget {
-  const UploadCard({
-    super.key,
-    required this.document,
-    
-  });
 
-  final Map<String, dynamic> document;
-  
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Column(
-        children: [
-          ListTile(
-            leading:  Icon(Icons.insert_drive_file),
-            title: Text(document['title'] ?? 'No title'),
-            subtitle: Text(document['subtitle'] ?? 'No subtitle'),
-            trailing: Icon(document['trailing'] ?? Icons.error),
-          ),
-          document['in_progress']!? LinearProgressIndicator():SizedBox.shrink()
-        ],
-      ),
-    );
-  }
-}
 
 class DottedBorderPainter extends CustomPainter {
   @override

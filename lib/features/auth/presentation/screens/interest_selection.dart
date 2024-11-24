@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:myapp/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/widgets/project_indicator.dart';
-import 'package:myapp/features/landing/presentation/screens/bottom_bar.dart';
 
 class InterestSelectionScreen extends HookWidget {
   const InterestSelectionScreen({super.key, required this.uid});

@@ -1,0 +1,137 @@
+import 'package:flutter/material.dart';
+import 'package:myapp/core/common_widgets/svg_icon.dart';
+import 'package:myapp/core/extensions/responsive_ext.dart';
+
+class UploadCard extends StatelessWidget {
+  const UploadCard({
+    super.key,
+    required this.document,
+  });
+
+  final Map<String, dynamic> document;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SvgIconWidget(
+              assetName: document['leading'],
+              size: 55,
+              filterColor: false,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        document['title'] ?? 'No title',
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w500),
+                      ),
+                      if (document['in_progress']!)
+                      Transform.scale(
+                        scale: 1.3,
+                        child: SvgIconWidget(
+                          assetName: 'assets/cloud_cancel.svg',
+                          filterColor: false,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 5),
+                          Text(
+                            document['subtitle'] ?? 'No subtitle',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w300,
+                              color: Color(0xFF857E95),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                          width: context.width * 0.15,
+                          height: 20,
+                          child: !document['in_progress']
+                              ? Row(
+                                  children: [
+                                    Transform.scale(
+                                      scale: 1.3,
+                                      child: SvgIconWidget(
+                                        assetName: 'assets/remove_cloud.svg',
+                                        filterColor: false,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Transform.scale(
+                                      scale: 1.3,
+                                      child: SvgIconWidget(
+                                        assetName: 'assets/download_cloud.svg',
+                                        filterColor: false,
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : SizedBox.shrink()),
+                    ],
+                  ),
+                  if (document['in_progress']!)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              height: 8,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFF3ACCED),
+                                    Color(0xFF006FFF),
+                                    Color(0xFFE3E3ED),
+                                  ],
+                                  stops: [0.3, 0.5, 0.3],
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          const Text(
+                            '58%',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w300,
+                              color: Color(0xFF857E95),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            //const SizedBox(width: 10),
+          ],
+        ),
+      ),
+    );
+  }
+}
