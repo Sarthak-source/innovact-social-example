@@ -76,7 +76,7 @@ class TeamDetailsScreenState extends State<TeamDetailsScreen>
                       children: [
                         Container(
                           width: 110, // Set the width
-                          height: 80, // Set the height
+                          height: 90, // Set the height
                           decoration: BoxDecoration(
                             image: DecorationImage(
                               image: AssetImage(
