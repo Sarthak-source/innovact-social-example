@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 class DocumentsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Documents')),
-      body: Column(
+    return Column(
         children: [
           ElevatedButton.icon(
             onPressed: () {},
@@ -31,7 +29,6 @@ class DocumentsScreen extends StatelessWidget {
             trailing: Icon(Icons.cloud_upload),
           ),
         ],
-      ),
     );
   }
 }

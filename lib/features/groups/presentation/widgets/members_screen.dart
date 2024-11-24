@@ -5,9 +5,7 @@ class MembersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Members')),
-      body: ListView(
+    return ListView(
         children: [
           ListTile(
             leading: CircleAvatar(backgroundImage: AssetImage('assets/shivam.jpg')),
@@ -30,7 +28,7 @@ class MembersScreen extends StatelessWidget {
             subtitle: Text('AI researcher'),
           ),
         ],
-      ),
-    );
+      );
+    
   }
 }

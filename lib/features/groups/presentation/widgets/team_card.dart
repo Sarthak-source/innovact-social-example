@@ -5,6 +5,7 @@ class TeamCard extends StatelessWidget {
   final String title;
   final String status;
   final List<String> avatars;
+  final void Function()? onTap;
 
   const TeamCard({
     super.key,
@@ -12,6 +13,7 @@ class TeamCard extends StatelessWidget {
     required this.title,
     required this.status,
     required this.avatars,
+    this.onTap,
   });
 
   @override
@@ -20,54 +22,58 @@ class TeamCard extends StatelessWidget {
       color: Colors.white,
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.asset(
-                imagePath,
-                width: 110,
-                height: 110,
-                fit: BoxFit.cover,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset(
+                  imagePath,
+                  width: 110,
+                  height: 110,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    'Project status: $status',
-                    style: TextStyle(color: Colors.grey),
-                  ),
-                  SizedBox(height: 8),
-                  SizedBox(
-                    height: 24,
-                    child: Stack(
-                      children: avatars.asMap().entries.map((entry) {
-                        int index = entry.key;
-                        String avatar = entry.value;
-                        return Positioned(
-                          left: index * 15.0,
-                          child: CircleAvatar(
-                            radius: 12,
-                            backgroundImage: AssetImage(avatar),
-                          ),
-                        );
-                      }).toList(),
+              SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style:
+                          TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),
-                  ),
-                ],
+                    SizedBox(height: 4),
+                    Text(
+                      'Project status: $status',
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                    SizedBox(height: 8),
+                    SizedBox(
+                      height: 24,
+                      child: Stack(
+                        children: avatars.asMap().entries.map((entry) {
+                          int index = entry.key;
+                          String avatar = entry.value;
+                          return Positioned(
+                            left: index * 15.0,
+                            child: CircleAvatar(
+                              radius: 12,
+                              backgroundImage: AssetImage(avatar),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
