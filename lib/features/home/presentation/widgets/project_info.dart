@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/core/common_widgets/key_word_chip.dart';
 import 'package:myapp/core/common_widgets/svg_icon.dart';
 import 'package:myapp/core/constants/app_colors.dart';
+import 'package:myapp/core/extensions/responsive_ext.dart';
 import 'package:myapp/features/home/presentation/widgets/comments/data/comment.dart';
 import 'package:myapp/features/home/presentation/widgets/comments/widgets/comment_tree_widget.dart';
 import 'package:myapp/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
@@ -26,21 +27,21 @@ class ProjectInfo extends StatelessWidget {
         ),
         actions: [
           Container(
-          margin: EdgeInsets.only(right: 10),
-          width: 38, // Ensures the container is a perfect circle
-          height: 38, // Same as width
-          decoration: BoxDecoration(
-            color: const Color.fromRGBO(242, 242, 242, 1), // Grey color
-            shape: BoxShape.circle, // Makes it circular
-          ),
-          child: IconButton(
-            icon: const SvgIconWidget(
-              assetName: 'assets/notification.svg',
-              size: 18, // Size of the icon
+            margin: EdgeInsets.only(right: 10),
+            width: 38, // Ensures the container is a perfect circle
+            height: 38, // Same as width
+            decoration: BoxDecoration(
+              color: const Color.fromRGBO(242, 242, 242, 1), // Grey color
+              shape: BoxShape.circle, // Makes it circular
             ),
-            onPressed: () {},
+            child: IconButton(
+              icon: const SvgIconWidget(
+                assetName: 'assets/notification.svg',
+                size: 18, // Size of the icon
+              ),
+              onPressed: () {},
+            ),
           ),
-        ),
         ],
       ),
       body: Column(
@@ -168,7 +169,11 @@ class ProjectInfo extends StatelessWidget {
                             Center(
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(8.0),
-                                child: Image.asset('assets/rectangle_home.png'),
+                                child: Image.asset(
+                                  'assets/rectangle_home.png',
+                                  fit: BoxFit.cover,
+                                  width: context.width,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 16),
