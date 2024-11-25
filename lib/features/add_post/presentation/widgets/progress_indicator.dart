@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/core/constants/app_colors.dart';
+import 'package:myapp/core/extensions/responsive_ext.dart';
 
 class ProgressIndicatorWidget extends StatelessWidget {
   final int currentStep;
@@ -13,7 +14,7 @@ class ProgressIndicatorWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(numberOfSteps, (index) {
         return Container(
-          width: 100,
+          width: (context.width/(numberOfSteps+1)),
           height: 5,
           margin: EdgeInsets.symmetric(horizontal: 4),
           color: index < currentStep ? AppColors.appButtonColors : Color(0xffBDD8FF),

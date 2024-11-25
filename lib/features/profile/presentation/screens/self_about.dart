@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/core/common_widgets/key_word_chip.dart';
 import 'package:myapp/core/common_widgets/svg_icon.dart';
 import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/profile/presentation/screens/edit_about.dart';
@@ -43,11 +44,47 @@ class _AboutScreenState extends State<AboutScreen> {
             ],
           ),
           const SizedBox(height: 10),
-          const Row(
+          Row(
             children: [
-              Icon(Icons.coffee, color: Colors.grey),
+              Container(
+                width: 38, // Ensures the container is a perfect circle
+                height: 38,
+                padding: EdgeInsets.zero,
+                decoration: BoxDecoration(
+                  color: const Color.fromRGBO(242, 242, 242, 1),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: const SvgIconWidget(
+                    assetName: 'assets/github.svg',
+                    //color: Colors.black,
+                    size: 22,
+                  ),
+                  onPressed: () {},
+                  // Placeholder for notisettingsfication action
+                ),
+              ),
               SizedBox(width: 10),
-              Icon(Icons.linked_camera, color: Colors.grey),
+              Container(
+                width: 38, // Ensures the container is a perfect circle
+                height: 38,
+                padding: EdgeInsets.zero,
+                decoration: BoxDecoration(
+                  color: const Color.fromRGBO(242, 242, 242, 1),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: const SvgIconWidget(
+                    assetName: 'assets/linkedin.svg',
+                    //color: Colors.black,
+                    size: 22,
+                  ),
+                  onPressed: () {},
+                  // Placeholder for notisettingsfication action
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -58,16 +95,39 @@ class _AboutScreenState extends State<AboutScreen> {
           const SizedBox(height: 20),
           const Row(
             children: [
-              Icon(Icons.school, color: Colors.grey),
-              SizedBox(width: 8),
-              Text('Btech, CSE, 2025'),
-            ],
-          ),
-          const Row(
-            children: [
-              Icon(Icons.location_on, color: Colors.grey),
-              SizedBox(width: 8),
-              Text('Kolkata, India'),
+              Column(
+                children: [
+                  SvgIconWidget(
+                    assetName: 'assets/school.svg',
+                    filterColor: false,
+                    //color: Colors.black,
+                    size: 20,
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  SvgIconWidget(
+                    assetName: 'assets/profile_location.svg',
+                    filterColor: false,
+                    //color: Colors.black,
+                    size: 20,
+                  ),
+                ],
+              ),
+              SizedBox(
+                width: 15,
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Btech, CSE, 2025'),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  Text('Kolkata, India'),
+                ],
+              )
             ],
           ),
           const SizedBox(height: 20),
@@ -138,24 +198,17 @@ class _AboutScreenState extends State<AboutScreen> {
         ),
         const SizedBox(height: 6),
         LinearProgressIndicator(
+          minHeight: 6,
           value: progress,
-          color: AppColors.appButtonColors,
-          backgroundColor: AppColors.appButtonColors,
+          color: AppColors.appProgressColors,
+          backgroundColor: Color(0xFFD4E5FF),
+          borderRadius: BorderRadius.circular(4),
         ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8.0,
-          children: skills
-              .map((skill) => Chip(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          50), // Same border radius as Container
-                    ),
-                    label: Text(skill),
-                    backgroundColor: const Color(0xffF2F2F2),
-                  ))
-              .toList(),
+          children:
+              skills.map((skill) => BuildKeywordChip(keyword: skill)).toList(),
         ),
       ],
     );
@@ -168,17 +221,8 @@ class _AboutScreenState extends State<AboutScreen> {
         const SizedBox(height: 10),
         Wrap(
           spacing: 8.0,
-          children: skills
-              .map((skill) => Chip(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          50), // Same border radius as Container
-                    ),
-                    label: Text(skill),
-                    backgroundColor: const Color(0xffF2F2F2),
-                  ))
-              .toList(),
+          children:
+              skills.map((skill) => BuildKeywordChip(keyword: skill)).toList(),
         ),
       ],
     );

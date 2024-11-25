@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:myapp/features/add_post/presentation/controller/add_post_cubit.dart';
 import 'package:myapp/features/connections/presentation/controllers/connections_cubit.dart';
 import 'package:myapp/features/home/presentation/controllers/home_cubit.dart';
+import 'package:myapp/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
 
 class BlocProviderList {
   static List<BlocProvider> getProviders(BuildContext context) {
@@ -15,6 +16,9 @@ class BlocProviderList {
       ),
       BlocProvider<PostBloc>(
         create: (_) => PostBloc(),
+      ),
+      BlocProvider<TreeThemeCubit>(
+        create: (_) => TreeThemeCubit(),
       ),
     ];
   }
