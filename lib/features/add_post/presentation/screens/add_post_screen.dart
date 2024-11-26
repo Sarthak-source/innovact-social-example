@@ -1,7 +1,9 @@
+import 'dart:developer';
 import 'dart:io'; // Import for File
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:myapp/core/common_widgets/svg_icon.dart';
 import 'package:myapp/core/extensions/responsive_ext.dart';
 import 'package:myapp/features/add_post/presentation/controller/add_post_cubit.dart';
 import 'package:myapp/features/add_post/presentation/widgets/bottom_part.dart';
@@ -73,8 +75,7 @@ class Step1TitleScreen extends StatelessWidget {
                                 },
                               ),
                               // Display the image if it exists
-                              if (state.imageUrl != null &&
-                                  state.imageUrl!.isNotEmpty)
+                              if (state.imageUrl.isNotEmpty)
                                 Padding(
                                   padding: const EdgeInsets.only(top: 16.0),
                                   child: SizedBox(
@@ -82,7 +83,7 @@ class Step1TitleScreen extends StatelessWidget {
                                         200, // Adjust height to fit your needs
                                     child: ListView.builder(
                                       scrollDirection: Axis.horizontal,
-                                      itemCount: state.imageUrl!.length,
+                                      itemCount: state.imageUrl.length,
                                       itemBuilder: (context, index) {
                                         return Padding(
                                           padding: const EdgeInsets.symmetric(
@@ -100,11 +101,10 @@ class Step1TitleScreen extends StatelessWidget {
                                                 children: [
                                                   // Background Image
                                                   Image.file(
-                                                    File(
-                                                        state.imageUrl![index]),
+                                                    File(state.imageUrl[index]),
                                                     height:
                                                         200, // Adjust image size as needed
-                                                    width: context.width,
+                                                    width: context.width - 80,
                                                     fit: BoxFit.cover,
                                                   ),
 
@@ -114,16 +114,15 @@ class Step1TitleScreen extends StatelessWidget {
                                                     right: 8,
                                                     child: GestureDetector(
                                                       onTap: () {
-                                                        // Remove the image from the list
-                                                        final updatedImages =
-                                                            List<String>.from(
-                                                                state
-                                                                    .imageUrl!);
-                                                        updatedImages
+                                                        log('Removing image at index: $index');
+
+                                                        state.imageUrl
                                                             .removeAt(index);
+                                                        //log('Updated images: $updatedImages'); // Debug print
                                                         context.read<PostBloc>().add(
                                                             UpdateImageUrlEvent(
-                                                                updatedImages));
+                                                                state
+                                                                    .imageUrl));
                                                       },
                                                       child: CircleAvatar(
                                                         radius: 12,
@@ -145,15 +144,21 @@ class Step1TitleScreen extends StatelessWidget {
                                                     right: 8,
                                                     child: ElevatedButton.icon(
                                                       onPressed: () {
-                                                        // Action for "Add" button
+                                                        context
+                                                            .read<PostBloc>()
+                                                            .pickImage(context);
                                                       },
-                                                      icon: const Icon(
-                                                          Icons.add,
-                                                          size: 18),
+                                                      icon: SvgIconWidget(
+                                                        assetName:
+                                                            'assets/add_image.svg',
+                                                        size: 15,
+                                                      ),
                                                       label: const Text("Add"),
                                                       style: ElevatedButton
                                                           .styleFrom(
                                                         elevation: 2,
+                                                        minimumSize:
+                                                            Size(50, 30),
                                                         backgroundColor: Colors
                                                             .white
                                                             .withOpacity(0.8),
@@ -162,13 +167,12 @@ class Step1TitleScreen extends StatelessWidget {
                                                         padding:
                                                             const EdgeInsets
                                                                 .symmetric(
-                                                                horizontal: 8,
-                                                                vertical: 4),
+                                                                horizontal: 20),
                                                         shape:
                                                             RoundedRectangleBorder(
                                                           borderRadius:
                                                               BorderRadius
-                                                                  .circular(8),
+                                                                  .circular(20),
                                                         ),
                                                       ),
                                                     ),
@@ -179,6 +183,22 @@ class Step1TitleScreen extends StatelessWidget {
                                           ),
                                         );
                                       },
+                                    ),
+                                  ),
+                                ),
+                              if (state.isLinkFieldVisible)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 16.0),
+                                  child: TextField(
+                                    onChanged: (value) {
+                                      log('messsdfsdfsdfdage');
+                                      context
+                                          .read<PostBloc>()
+                                          .add(UpdateLinkUrlEvent(value));
+                                    },
+                                    decoration: const InputDecoration(
+                                      hintText: "Enter link URL",
+                                      border: OutlineInputBorder(),
                                     ),
                                   ),
                                 ),

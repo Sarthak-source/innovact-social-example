@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
 class PostState {
   final String title;
@@ -7,8 +9,9 @@ class PostState {
   final String status;
   final String teamRole;
   final String mentorSkills;
-  final List<String>? imageUrl; // New property for image URL
-  final String linkUrl; // New property for link URL
+  final List<String> imageUrl; // New property for image URL
+  final String? linkUrl; // New property for link URL
+  final bool isLinkFieldVisible;
 
   const PostState({
     this.title = '',
@@ -17,8 +20,9 @@ class PostState {
     this.status = 'Just started',
     this.teamRole = '',
     this.mentorSkills = '',
-    this.imageUrl, // Default empty string for image
+    this.imageUrl = const [], // Default empty string for image
     this.linkUrl = '', // Default empty string for link
+    this.isLinkFieldVisible = false,
   });
 
   PostState copyWith({
@@ -30,6 +34,7 @@ class PostState {
     String? mentorSkills,
     List<String>? imageUrl,
     String? linkUrl,
+    bool? isLinkFieldVisible,
   }) {
     return PostState(
       title: title ?? this.title,
@@ -40,6 +45,7 @@ class PostState {
       mentorSkills: mentorSkills ?? this.mentorSkills,
       imageUrl: imageUrl ?? this.imageUrl, // Set image if provided
       linkUrl: linkUrl ?? this.linkUrl, // Set link if provided
+      isLinkFieldVisible: isLinkFieldVisible ?? this.isLinkFieldVisible,
     );
   }
 
@@ -154,7 +160,17 @@ class UpdateLinkUrlEvent extends PostEvent {
   List<Object> get props => [linkUrl];
 }
 
+class ToggleLinkFieldVisibilityEvent extends PostEvent {
+  final bool isLinkFieldVisible;
+  ToggleLinkFieldVisibilityEvent(this.isLinkFieldVisible);
+
+  @override
+  List<Object> get props => [isLinkFieldVisible];
+}
+
 class PostBloc extends Bloc<PostEvent, PostState> {
+  final ImagePicker _picker = ImagePicker();
+
   PostBloc() : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
       emit(state.copyWith(title: event.title));
@@ -179,15 +195,32 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     on<UpdateMentorSkillsEvent>((event, emit) {
       emit(state.copyWith(mentorSkills: event.mentorSkills));
     });
-    // Handle Image URL update
+
     on<UpdateImageUrlEvent>((event, emit) {
-      final updatedImages = [...state.imageUrl ?? [], ...event.imageUrl];
-      emit(state.copyWith(imageUrl: updatedImages));
+      emit(state.copyWith(imageUrl: event.imageUrl));
     });
 
-    // Handle Link URL update
     on<UpdateLinkUrlEvent>((event, emit) {
       emit(state.copyWith(linkUrl: event.linkUrl));
     });
+
+    on<ToggleLinkFieldVisibilityEvent>((event, emit) {
+      emit(state.copyWith(isLinkFieldVisible: event.isLinkFieldVisible));
+    });
+  }
+
+  /// Pick multiple images and update state
+  Future<void> pickImage(BuildContext context) async {
+    try {
+      final List<XFile>? images = await _picker.pickMultiImage();
+      if (images != null && images.isNotEmpty) {
+        final List<String> imagePaths =
+            images.map((image) => image.path).toList();
+        add(UpdateImageUrlEvent(imagePaths));
+      }
+    } catch (e) {
+      // Handle any errors
+      debugPrint('Error picking images: $e');
+    }
   }
 }
