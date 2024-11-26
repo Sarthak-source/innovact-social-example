@@ -7,6 +7,8 @@ class PostState {
   final String status;
   final String teamRole;
   final String mentorSkills;
+  final List<String>? imageUrl; // New property for image URL
+  final String linkUrl; // New property for link URL
 
   const PostState({
     this.title = '',
@@ -15,6 +17,8 @@ class PostState {
     this.status = 'Just started',
     this.teamRole = '',
     this.mentorSkills = '',
+    this.imageUrl, // Default empty string for image
+    this.linkUrl = '', // Default empty string for link
   });
 
   PostState copyWith({
@@ -24,6 +28,8 @@ class PostState {
     String? status,
     String? teamRole,
     String? mentorSkills,
+    List<String>? imageUrl,
+    String? linkUrl,
   }) {
     return PostState(
       title: title ?? this.title,
@@ -32,6 +38,8 @@ class PostState {
       status: status ?? this.status,
       teamRole: teamRole ?? this.teamRole,
       mentorSkills: mentorSkills ?? this.mentorSkills,
+      imageUrl: imageUrl ?? this.imageUrl, // Set image if provided
+      linkUrl: linkUrl ?? this.linkUrl, // Set link if provided
     );
   }
 
@@ -39,22 +47,26 @@ class PostState {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PostState &&
-      other.title == title &&
-      other.description == description &&
-      _listEquals(other.keywords, keywords) &&  // Use the custom list comparison function
-      other.status == status &&
-      other.teamRole == teamRole &&
-      other.mentorSkills == mentorSkills;
+        other.title == title &&
+        other.description == description &&
+        _listEquals(other.keywords, keywords) &&
+        other.status == status &&
+        other.teamRole == teamRole &&
+        other.mentorSkills == mentorSkills &&
+        other.imageUrl == imageUrl &&
+        other.linkUrl == linkUrl;
   }
 
   @override
   int get hashCode {
     return title.hashCode ^
-      description.hashCode ^
-      keywords.hashCode ^
-      status.hashCode ^
-      teamRole.hashCode ^
-      mentorSkills.hashCode;
+        description.hashCode ^
+        keywords.hashCode ^
+        status.hashCode ^
+        teamRole.hashCode ^
+        mentorSkills.hashCode ^
+        imageUrl.hashCode ^
+        linkUrl.hashCode;
   }
 
   bool _listEquals(List<String> list1, List<String> list2) {
@@ -124,6 +136,24 @@ class UpdateMentorSkillsEvent extends PostEvent {
   List<Object> get props => [mentorSkills];
 }
 
+class UpdateImageUrlEvent extends PostEvent {
+  final List<String> imageUrl;
+
+  UpdateImageUrlEvent(this.imageUrl);
+
+  @override
+  List<Object> get props => [imageUrl];
+}
+
+class UpdateLinkUrlEvent extends PostEvent {
+  final String linkUrl;
+
+  UpdateLinkUrlEvent(this.linkUrl);
+
+  @override
+  List<Object> get props => [linkUrl];
+}
+
 class PostBloc extends Bloc<PostEvent, PostState> {
   PostBloc() : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
@@ -148,6 +178,16 @@ class PostBloc extends Bloc<PostEvent, PostState> {
 
     on<UpdateMentorSkillsEvent>((event, emit) {
       emit(state.copyWith(mentorSkills: event.mentorSkills));
+    });
+    // Handle Image URL update
+    on<UpdateImageUrlEvent>((event, emit) {
+      final updatedImages = [...state.imageUrl ?? [], ...event.imageUrl];
+      emit(state.copyWith(imageUrl: updatedImages));
+    });
+
+    // Handle Link URL update
+    on<UpdateLinkUrlEvent>((event, emit) {
+      emit(state.copyWith(linkUrl: event.linkUrl));
     });
   }
 }

@@ -22,7 +22,6 @@ class _UserViewAboutState extends State<UserViewAbout> {
                 'About me',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
-              
             ],
           ),
           const SizedBox(height: 10),
@@ -61,7 +60,6 @@ class _UserViewAboutState extends State<UserViewAbout> {
                 'Skills',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
-           
             ],
           ),
           const SizedBox(height: 10),
@@ -70,20 +68,17 @@ class _UserViewAboutState extends State<UserViewAbout> {
           _buildSkillLevel('Intermediate', ['Figma'], 0.5),
           const SizedBox(height: 10),
           _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.2),
-
-           Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
                 'Area of Interest',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
-           
             ],
           ),
-
           const SizedBox(height: 10),
-          _buildInterest( ['NodeJS', 'MongoDB']),
+          _buildInterest(['NodeJS', 'MongoDB']),
         ],
       ),
     );
@@ -122,12 +117,10 @@ class _UserViewAboutState extends State<UserViewAbout> {
     );
   }
 
-   Widget _buildInterest( List<String> skills) {
+  Widget _buildInterest(List<String> skills) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-       
-      
         const SizedBox(height: 10),
         Wrap(
           spacing: 8.0,
@@ -146,5 +139,4 @@ class _UserViewAboutState extends State<UserViewAbout> {
       ],
     );
   }
-
 }

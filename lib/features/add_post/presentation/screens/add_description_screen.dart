@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:myapp/features/add_post/presentation/controller/add_post_cubit.dart';
+import 'package:myapp/features/add_post/presentation/widgets/bottom_part.dart';
 
 class Step2DescriptionScreen extends StatelessWidget {
   final TextEditingController descriptionController = TextEditingController();
@@ -36,12 +37,13 @@ class Step2DescriptionScreen extends StatelessWidget {
               },
             ),
             const Spacer(),
-            ElevatedButton(
+            const Spacer(),
+            BottomPart(
               onPressed: () {
-                Navigator.pushNamed(context, '/keywords'); // Navigate to the next screen
+                Navigator.pushNamed(context, '/keywords');
               },
-              child: const Text("Next"),
             ),
+            
           ],
         ),
       ),

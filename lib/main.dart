@@ -11,12 +11,8 @@ import 'package:myapp/core/services/api_services/user_services.dart';
 import 'package:myapp/core/shared_cubits/bloc_provider_list.dart';
 import 'package:myapp/core/utils/snackbar.dart';
 import 'package:myapp/features/add_post/presentation/screens/add_confimation_screen.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_description_screen.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_key_word.dart';
 import 'package:myapp/features/add_post/presentation/screens/add_post_screen.dart';
 import 'package:myapp/features/add_post/presentation/screens/add_skill_screen.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_status_screen.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_team_role_screen.dart';
 import 'package:myapp/features/auth/presentation/screens/profile_type.dart';
 
 import 'core/common_widgets/custom_bottom_nav_bar.dart';
@@ -39,10 +35,6 @@ class MyApp extends StatelessWidget {
         //initialRoute: '/',
         routes: {
           '/title-screen': (context) => Step1TitleScreen(),
-          '/description': (context) => Step2DescriptionScreen(),
-          '/keywords': (context) => Step3KeywordsScreen(),
-          '/status': (context) => Step4StatusScreen(),
-          '/team-role': (context) => Step5TeamRoleScreen(),
           '/mentor-skills': (context) => Step6MentorSkillsScreen(),
           '/confirmation': (context) => Step7ConfirmationScreen(),
         },
