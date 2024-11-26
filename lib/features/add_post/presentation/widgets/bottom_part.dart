@@ -15,21 +15,20 @@ class BottomPart extends StatelessWidget {
 
   // Function to pick an image and update the state
   Future<void> _pickImage(BuildContext context) async {
-    final picker = ImagePicker();
+  final picker = ImagePicker();
 
-    // Allow multiple image selection
-    final List<XFile> images = await picker.pickMultiImage();
+  // Allow multiple image selection
+  final List<XFile> images = await picker.pickMultiImage();
 
-    if (images.isNotEmpty) {
-      // Convert the selected images to their paths
-      final List<String> imagePaths =
-          images.map((image) => image.path).toList();
+  if (images.isNotEmpty) {
+    // Convert the selected images to their paths
+    final List<String> imagePaths = images.map((image) => image.path).toList();
 
-      // Dispatch UpdateImageUrlEvent with the list of image paths
-      context.read<PostBloc>().add(UpdateImageUrlEvent(imagePaths.cast<String>()));
-
-    }
+    // Dispatch UpdateImageUrlEvent with the list of image paths
+    context.read<PostBloc>().add(UpdateImageUrlEvent(imagePaths));
   }
+}
+
 
   // Function to pick a link and update the state
   Future<void> _pickLink(BuildContext context) async {
