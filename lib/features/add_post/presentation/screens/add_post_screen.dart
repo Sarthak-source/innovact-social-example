@@ -6,6 +6,7 @@ import 'package:myapp/core/extensions/responsive_ext.dart';
 import 'package:myapp/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:myapp/features/add_post/presentation/widgets/add_post_type.dart';
 import 'package:myapp/features/add_post/presentation/widgets/bottom_part.dart';
+import 'package:myapp/features/add_post/presentation/widgets/post_container.dart';
 import 'package:myapp/features/add_post/presentation/widgets/post_image_card.dart';
 import 'package:myapp/features/add_post/presentation/widgets/progress_indicator.dart';
 
@@ -30,37 +31,7 @@ class Step1TitleScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white, // Background color
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(8) ,topRight: Radius.circular(8))   , // Rounded corners
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey
-                            .withOpacity(0.2), // Top shadow with higher opacity
-                        offset:
-                            Offset(0, -4), // Shadow on top (negative y-axis)
-                        blurRadius: 4, // Smoother top shadow
-                        spreadRadius: 1, // Slight spread on top
-                      ),
-                      BoxShadow(
-                        color: Colors.grey
-                            .withOpacity(0.1), // Lighter shadow on sides
-                        offset: Offset(-2, 0), // Shadow on the left side
-                        blurRadius: 2, // Smoother left shadow
-                        spreadRadius: 1, // Slight spread for the sides
-                      ),
-                      BoxShadow(
-                        color: Colors.grey
-                            .withOpacity(0.1), // Same shadow for the right side
-                        offset: Offset(2, 0), // Shadow on the right side
-                        blurRadius: 2,
-                        spreadRadius: 1,
-                      ),
-                    ],
-                  ),
-
-                  //elevation: 3,
+                PostContainer(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 10),
@@ -130,9 +101,24 @@ class Step1TitleScreen extends StatelessWidget {
                                           .read<PostBloc>()
                                           .add(UpdateLinkUrlEvent(value));
                                     },
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintText: "Enter link URL",
-                                      border: OutlineInputBorder(),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(
+                                            8.0), // Adjust the radius as needed
+                                        borderSide: BorderSide(
+                                          color: Color(0xFFABABAB),
+                                          width: 1.5,
+                                        ),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(
+                                            8.0), // Same radius for focused border
+                                        borderSide: BorderSide(
+                                          color: Color(0xFFABABAB),
+                                          width: 1.5,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
