@@ -35,7 +35,7 @@ class BottomPart extends StatelessWidget {
                       context.read<PostBloc>().state.isLinkFieldVisible;
                   context
                       .read<PostBloc>()
-                      .add(ToggleLinkFieldVisibilityEvent(isVisible));
+                      .add(ToggleLinkFieldVisibilityEvent(!isVisible));
                 },
                 child: SvgIconWidget(assetName: 'assets/union.svg'),
               ),
