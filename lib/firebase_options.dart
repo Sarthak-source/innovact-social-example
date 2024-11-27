@@ -41,51 +41,58 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAFPFPJ0JDj0bskBIUR3A_xxkIIgSu_3dI',
-    appId: '1:696224122993:web:75fb8488c963bd0aecf3d0',
-    messagingSenderId: '696224122993',
-    projectId: 'bytedocker-meet',
-    authDomain: 'bytedocker-meet.firebaseapp.com',
-    storageBucket: 'bytedocker-meet.firebasestorage.app',
-    measurementId: 'G-ET9E75QYCN',
+    apiKey: 'AIzaSyCp8sg__8K3Qz6mA-8h80L9IkVzIxbfEtQ',
+    appId: '1:235607756881:web:5b05521ec6e22127f0e870',
+    messagingSenderId: '235607756881',
+    projectId: 'inovact-social',
+    authDomain: 'inovact-social.firebaseapp.com',
+    databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'inovact-social.firebasestorage.app',
+    measurementId: 'G-ZN0R94SN5K',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDd9wxsvHrPmacw-jCPLTzTl78Yhr6NdpQ',
-    appId: '1:696224122993:android:4becb92514d03810ecf3d0',
-    messagingSenderId: '696224122993',
-    projectId: 'bytedocker-meet',
-    storageBucket: 'bytedocker-meet.firebasestorage.app',
+    apiKey: 'AIzaSyA0ccX__fVW3-Ms5nc7-1z31xShwm6vCM4',
+    appId: '1:235607756881:android:97cbf6c825205940f0e870',
+    messagingSenderId: '235607756881',
+    projectId: 'inovact-social',
+    databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'inovact-social.firebasestorage.app',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyC9ScKIZq_303nrUnq9v7rjZX-qbl8nuFo',
-    appId: '1:696224122993:ios:982f190a3885e9e6ecf3d0',
-    messagingSenderId: '696224122993',
-    projectId: 'bytedocker-meet',
-    storageBucket: 'bytedocker-meet.firebasestorage.app',
-    iosClientId: '696224122993-vr89c602lltel8f6a0l645mnsbjq16v7.apps.googleusercontent.com',
+    apiKey: 'AIzaSyDS89Gt9TgBM0mEKBZxWt2tFMk0u4X7Akk',
+    appId: '1:235607756881:ios:f85dd211744edbd3f0e870',
+    messagingSenderId: '235607756881',
+    projectId: 'inovact-social',
+    databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'inovact-social.firebasestorage.app',
+    androidClientId: '235607756881-07ds2qddr23oevlq7vcps01ls31bj0rp.apps.googleusercontent.com',
+    iosClientId: '235607756881-4kdafsgscqh463ucc5jdh6f1lmlvvv1s.apps.googleusercontent.com',
     iosBundleId: 'com.example.inovactFlutter',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyC9ScKIZq_303nrUnq9v7rjZX-qbl8nuFo',
-    appId: '1:696224122993:ios:982f190a3885e9e6ecf3d0',
-    messagingSenderId: '696224122993',
-    projectId: 'bytedocker-meet',
-    storageBucket: 'bytedocker-meet.firebasestorage.app',
-    iosClientId: '696224122993-vr89c602lltel8f6a0l645mnsbjq16v7.apps.googleusercontent.com',
-    iosBundleId: 'com.example.inovactFlutter',
+    apiKey: 'AIzaSyDS89Gt9TgBM0mEKBZxWt2tFMk0u4X7Akk',
+    appId: '1:235607756881:ios:97e1616b0ecb86b0f0e870',
+    messagingSenderId: '235607756881',
+    projectId: 'inovact-social',
+    databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'inovact-social.firebasestorage.app',
+    androidClientId: '235607756881-07ds2qddr23oevlq7vcps01ls31bj0rp.apps.googleusercontent.com',
+    iosClientId: '235607756881-md3dnam71paqkusu89b5a1sr9n00har6.apps.googleusercontent.com',
+    iosBundleId: 'in.pranaydas.inovact',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAFPFPJ0JDj0bskBIUR3A_xxkIIgSu_3dI',
-    appId: '1:696224122993:web:f819f211d25835cbecf3d0',
-    messagingSenderId: '696224122993',
-    projectId: 'bytedocker-meet',
-    authDomain: 'bytedocker-meet.firebaseapp.com',
-    storageBucket: 'bytedocker-meet.firebasestorage.app',
-    measurementId: 'G-S8N4PPVM52',
+    apiKey: 'AIzaSyCWfLPNkx8bYjap07asombrhXqMZ_CLz1w',
+    appId: '1:235607756881:web:b2f14a20c3ec83f1f0e870',
+    messagingSenderId: '235607756881',
+    projectId: 'inovact-social',
+    authDomain: 'inovact-social.firebaseapp.com',
+    databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'inovact-social.firebasestorage.app',
+    measurementId: 'G-NT818SD2P4',
   );
 
 }

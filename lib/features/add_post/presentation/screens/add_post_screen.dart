@@ -59,64 +59,77 @@ class Step1TitleScreen extends StatelessWidget {
                           height: context.height * 0.6,
                           child: Column(
                             children: [
-                              TextField(
-                                controller:
-                                    context.read<PostBloc>().titleController,
-                                decoration: const InputDecoration(
-                                  hintText: "Give your project a title",
-                                  border: InputBorder.none,
-                                ),
-                                maxLength: 100,
-                                onChanged: (value) {
-                                  context
-                                      .read<PostBloc>()
-                                      .add(UpdateTitleEvent(value));
-                                },
-                              ),
-
-                              if (state.title != '')
-                                TextField(
-                                  controller: context
-                                      .read<PostBloc>()
-                                      .descriptionController,
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                child: TextField(
+                                  
+                                  controller:
+                                      context.read<PostBloc>().titleController,
                                   decoration: const InputDecoration(
-                                    hintText: "Describe your project",
+                                    hintText: "Give your project a title",
                                     border: InputBorder.none,
                                   ),
                                   maxLength: 100,
                                   onChanged: (value) {
                                     context
                                         .read<PostBloc>()
-                                        .add(UpdateDescriptionEvent(value));
+                                        .add(UpdateTitleEvent(value));
                                   },
+                                ),
+                              ),
+
+                              if (state.title != '')
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                                  child: TextField(
+                                    controller: context
+                                        .read<PostBloc>()
+                                        .descriptionController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Describe your project",
+                                      border: InputBorder.none,
+                                    ),
+                                    maxLength: 100,
+                                    onChanged: (value) {
+                                      context
+                                          .read<PostBloc>()
+                                          .add(UpdateDescriptionEvent(value));
+                                    },
+                                  ),
                                 ),
 
                               if (state.isLinkFieldVisible)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 16.0),
-                                  child: TextField(
-                                    onChanged: (value) {
-                                      log('messsdfsdfsdfdage');
-                                      context
-                                          .read<PostBloc>()
-                                          .add(UpdateLinkUrlEvent(value));
-                                    },
-                                    decoration: InputDecoration(
-                                      hintText: "Enter link URL",
-                                      enabledBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(
-                                            8.0), // Adjust the radius as needed
-                                        borderSide: BorderSide(
-                                          color: Color(0xFFABABAB),
-                                          width: 1.5,
+                                  padding: const EdgeInsets.only(top: 16.0,left: 12,right: 12),
+                                  child: SizedBox(
+                                    height: 50,
+                                    child: TextField(
+                                      
+                                      
+                                      onChanged: (value) {
+                                        log('messsdfsdfsdfdage');
+                                        context
+                                            .read<PostBloc>()
+                                            .add(UpdateLinkUrlEvent(value));
+                                      },
+                                      decoration: InputDecoration(
+                                        hintText: "Enter link URL",
+                                        contentPadding: EdgeInsets.symmetric(vertical: 10.0,horizontal:10),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              8.0), // Adjust the radius as needed
+                                          borderSide: BorderSide(
+                                            color: Color(0xFFABABAB),
+                                            width: 1.5,
+                                          ),
                                         ),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(
-                                            8.0), // Same radius for focused border
-                                        borderSide: BorderSide(
-                                          color: Color(0xFFABABAB),
-                                          width: 1.5,
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              8.0), // Same radius for focused border
+                                          borderSide: BorderSide(
+                                            color: Color(0xFFABABAB),
+                                            width: 1.5,
+                                          ),
                                         ),
                                       ),
                                     ),

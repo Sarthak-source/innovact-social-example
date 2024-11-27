@@ -67,7 +67,10 @@ class AuthenticationWrapper extends StatelessWidget {
               child: CircularProgressIndicator(
                   color: Colors.cyanAccent, strokeWidth: 2));
         } else if (snapshot.hasData) {
-          log(snapshot.data!.refreshToken.toString());
+
+          snapshot.data!.getIdToken().then((onValue){
+            log(onValue.toString());
+          });
           _handleUserProfile(context);
           return BottomBar();
         } else {

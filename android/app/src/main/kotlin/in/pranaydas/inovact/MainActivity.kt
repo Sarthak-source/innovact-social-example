@@ -1,4 +1,4 @@
-package inovact.app
+package in.pranaydas.inovact
 
 import io.flutter.embedding.android.FlutterActivity
 

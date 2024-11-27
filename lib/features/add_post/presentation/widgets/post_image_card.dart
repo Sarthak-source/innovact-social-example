@@ -30,7 +30,7 @@ class PostImageCard extends StatelessWidget {
                 Image.file(
                   File(state.imageUrl[index]),
                   height: 200, // Adjust image size as needed
-                  width: context.width - 80,
+                  width: context.width - 75,
                   fit: BoxFit.cover,
                 ),
 

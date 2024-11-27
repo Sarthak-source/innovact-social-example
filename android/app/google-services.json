@@ -1,41 +1,51 @@
 {
   "project_info": {
-    "project_number": "696224122993",
-    "project_id": "bytedocker-meet",
-    "storage_bucket": "bytedocker-meet.firebasestorage.app"
+    "project_number": "235607756881",
+    "firebase_url": "https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "inovact-social",
+    "storage_bucket": "inovact-social.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:696224122993:android:4becb92514d03810ecf3d0",
+        "mobilesdk_app_id": "1:235607756881:android:97cbf6c825205940f0e870",
         "android_client_info": {
-          "package_name": "inovact.app"
+          "package_name": "in.pranaydas.inovact"
         }
       },
       "oauth_client": [
         {
-          "client_id": "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+          "client_id": "235607756881-07ds2qddr23oevlq7vcps01ls31bj0rp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.pranaydas.inovact",
+            "certificate_hash": "0196df612f2e4585433ef6eefc70fac8071c6e24"
+          }
+        },
+        {
+          "client_id": "235607756881-7qqot4rjb9p66t6b6qv722vqteclle57.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.pranaydas.inovact",
+            "certificate_hash": "f40251e5e22dc26ced0c8116a8568bdf72d3582e"
+          }
+        },
+        {
+          "client_id": "235607756881-qfjtvusa4vp070rrimdjfpnnkcct2cif.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDd9wxsvHrPmacw-jCPLTzTl78Yhr6NdpQ"
+          "current_key": "AIzaSyA0ccX__fVW3-Ms5nc7-1z31xShwm6vCM4"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "696224122993-v7mho71rrgv5s98k2vo1cf09i7ggcv94.apps.googleusercontent.com",
+              "client_id": "235607756881-qfjtvusa4vp070rrimdjfpnnkcct2cif.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "696224122993-7n4t67hgb8mcv3f972ovp0c3aa4l52ti.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "inovact.app"
-              }
             }
           ]
         }
