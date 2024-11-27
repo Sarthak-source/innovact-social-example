@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 //import 'package:device_preview/device_preview.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -14,6 +15,7 @@ import 'package:myapp/features/add_post/presentation/screens/add_confimation_scr
 import 'package:myapp/features/add_post/presentation/screens/add_post_screen.dart';
 import 'package:myapp/features/add_post/presentation/screens/add_skill_screen.dart';
 import 'package:myapp/features/auth/presentation/screens/profile_type.dart';
+import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
 
 import 'core/common_widgets/custom_bottom_nav_bar.dart';
 
@@ -65,11 +67,12 @@ class AuthenticationWrapper extends StatelessWidget {
               child: CircularProgressIndicator(
                   color: Colors.cyanAccent, strokeWidth: 2));
         } else if (snapshot.hasData) {
+          log(snapshot.data!.refreshToken.toString());
           _handleUserProfile(context);
           return BottomBar();
         } else {
-          return BottomBar();
-          //return WelcomeScreen();
+          //return BottomBar();
+          return WelcomeScreen();
         }
       },
     );

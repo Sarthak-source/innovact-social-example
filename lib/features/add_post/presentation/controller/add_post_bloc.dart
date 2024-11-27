@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 class PostState {
+  final int currentStep;
+  final int numberOfSteps;
   final String title;
   final String description;
   final List<String> keywords;
@@ -14,6 +16,8 @@ class PostState {
   final bool isLinkFieldVisible;
 
   const PostState({
+    this.currentStep = 0,
+    this.numberOfSteps = 2,
     this.title = '',
     this.description = '',
     this.keywords = const [],
@@ -26,6 +30,8 @@ class PostState {
   });
 
   PostState copyWith({
+    int? currentStep,
+    int? numberOfSteps,
     String? title,
     String? description,
     List<String>? keywords,
@@ -37,6 +43,8 @@ class PostState {
     bool? isLinkFieldVisible,
   }) {
     return PostState(
+      currentStep: currentStep ?? this.currentStep,
+      numberOfSteps: numberOfSteps ?? this.numberOfSteps,
       title: title ?? this.title,
       description: description ?? this.description,
       keywords: keywords ?? this.keywords,
@@ -53,26 +61,33 @@ class PostState {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PostState &&
+        other.currentStep == currentStep &&
+        other.numberOfSteps == numberOfSteps &&
         other.title == title &&
         other.description == description &&
         _listEquals(other.keywords, keywords) &&
         other.status == status &&
         other.teamRole == teamRole &&
         other.mentorSkills == mentorSkills &&
-        other.imageUrl == imageUrl &&
-        other.linkUrl == linkUrl;
+        _listEquals(other.imageUrl, imageUrl) &&
+
+        other.linkUrl == linkUrl &&
+        other.isLinkFieldVisible == isLinkFieldVisible;
   }
 
   @override
   int get hashCode {
-    return title.hashCode ^
+    return currentStep.hashCode ^
+        numberOfSteps.hashCode ^
+        title.hashCode ^
         description.hashCode ^
         keywords.hashCode ^
         status.hashCode ^
         teamRole.hashCode ^
         mentorSkills.hashCode ^
         imageUrl.hashCode ^
-        linkUrl.hashCode;
+        linkUrl.hashCode ^
+        isLinkFieldVisible.hashCode;
   }
 
   bool _listEquals(List<String> list1, List<String> list2) {
@@ -170,6 +185,8 @@ class ToggleLinkFieldVisibilityEvent extends PostEvent {
 
 class PostBloc extends Bloc<PostEvent, PostState> {
   final ImagePicker _picker = ImagePicker();
+  final TextEditingController titleController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
 
   PostBloc() : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
@@ -205,18 +222,18 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     });
 
     on<ToggleLinkFieldVisibilityEvent>((event, emit) {
-      emit(state.copyWith(isLinkFieldVisible: event.isLinkFieldVisible));
+      emit(state.copyWith(isLinkFieldVisible: !state.isLinkFieldVisible));
     });
   }
 
   /// Pick multiple images and update state
   Future<void> pickImage(BuildContext context) async {
     try {
-      final List<XFile>? images = await _picker.pickMultiImage();
-      if (images != null && images.isNotEmpty) {
+      final List<XFile> images = await _picker.pickMultiImage();
+      if (images.isNotEmpty) {
         final List<String> imagePaths =
             images.map((image) => image.path).toList();
-        add(UpdateImageUrlEvent(imagePaths));
+        add(UpdateImageUrlEvent([...imagePaths,...state.imageUrl]));
       }
     } catch (e) {
       // Handle any errors

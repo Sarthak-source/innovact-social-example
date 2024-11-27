@@ -1,7 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/features/add_post/presentation/controller/add_post_cubit.dart';
+import 'package:myapp/core/constants/app_colors.dart';
+import 'package:myapp/core/extensions/bool_ext.dart';
+import 'package:myapp/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:myapp/features/add_post/presentation/widgets/next_button.dart';
 
 class BottomPart extends StatelessWidget {
@@ -14,39 +18,67 @@ class BottomPart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 4,
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
+    return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
+      return Container(
+        decoration: BoxDecoration(
+          color: Color(0xFFF4F4F4),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.1), // Lighter shadow on sides
+              offset: Offset(-2, -2), // Shadow on the left side only
+              blurRadius: 1, // Smoother left shadow
+              spreadRadius: 1, // Slight spread for the sides
+            ),
+            BoxShadow(
+              color: Colors.grey
+                  .withOpacity(0.1), // Same shadow for the right side
+              offset: Offset(2, -2), // Shadow on the right side only
+              blurRadius: 1,
+              spreadRadius: 1,
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Image pick icon
-              InkWell(
-                onTap: () => context.read<PostBloc>().pickImage(context),
-                child: SvgIconWidget(assetName: 'assets/gallery.svg'),
+              Row(
+                children: [
+                  // Image pick icon
+                  InkWell(
+                    onTap: () => context.read<PostBloc>().pickImage(context),
+                    child: SvgIconWidget(
+                      assetName: 'assets/gallery.svg',
+                      color: AppColors.appButtonColors,
+                      filterColor: state.imageUrl.isNotEmpty,
+                    ),
+                  ),
+                  SizedBox(width: 20),
+                  InkWell(
+                    onTap: () {
+                      bool toggled = state.isLinkFieldVisible.toggle();
+                      log(toggled.toString());
+                      context
+                          .read<PostBloc>()
+                          .add(ToggleLinkFieldVisibilityEvent(toggled));
+                    },
+                    child: SvgIconWidget(
+                      assetName: 'assets/union.svg',
+                      color: AppColors.appButtonColors,
+                      filterColor: (state.linkUrl != ''),
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(width: 20),
-              InkWell(
-                onTap: () {
-                  final isVisible =
-                      context.read<PostBloc>().state.isLinkFieldVisible;
-                  context
-                      .read<PostBloc>()
-                      .add(ToggleLinkFieldVisibilityEvent(!isVisible));
-                },
-                child: SvgIconWidget(assetName: 'assets/union.svg'),
+              NextButton(
+                onPressed: onPressed,
+                //child: Text("Next"),
               ),
             ],
           ),
-          NextButton(
-            onPressed: onPressed,
-            //child: Text("Next"),
-          ),
-        ],
-      ),
-    );
+        ),
+      );
+    });
   }
 }

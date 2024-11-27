@@ -14,7 +14,7 @@ class ProgressIndicatorWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(numberOfSteps, (index) {
         return Container(
-          width: (context.width/(numberOfSteps+1)),
+          width: ((context.width/1.28)/(numberOfSteps)),
           height: 5,
           margin: EdgeInsets.symmetric(horizontal: 4),
           color: index < currentStep ? AppColors.appButtonColors : Color(0xffBDD8FF),

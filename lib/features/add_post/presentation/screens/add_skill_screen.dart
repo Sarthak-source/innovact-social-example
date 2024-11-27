@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:myapp/features/add_post/presentation/controller/add_post_cubit.dart';
+import 'package:myapp/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:myapp/features/add_post/presentation/widgets/bottom_part.dart';
 
 class Step6MentorSkillsScreen extends StatelessWidget {

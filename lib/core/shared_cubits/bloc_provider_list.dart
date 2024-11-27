@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:myapp/features/add_post/presentation/controller/add_post_cubit.dart';
+import 'package:myapp/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:myapp/features/connections/presentation/controllers/connections_cubit.dart';
 import 'package:myapp/features/home/presentation/controllers/home_cubit.dart';
 import 'package:myapp/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
