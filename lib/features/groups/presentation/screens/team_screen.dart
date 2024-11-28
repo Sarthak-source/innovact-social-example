@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/search_app_bar.dart';
-import 'package:myapp/features/groups/presentation/widgets/team_card.dart';
+import 'package:inovact/core/common_widgets/search_app_bar.dart';
+import 'package:inovact/features/groups/presentation/widgets/team_card.dart';
 
 import 'team_details_screen.dart';
 

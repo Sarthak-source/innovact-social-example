@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/key_word_chip.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/core/extensions/responsive_ext.dart';
-import 'package:myapp/features/home/presentation/widgets/comments/data/comment.dart';
-import 'package:myapp/features/home/presentation/widgets/comments/widgets/comment_tree_widget.dart';
-import 'package:myapp/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
+import 'package:inovact/core/common_widgets/key_word_chip.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/features/home/presentation/widgets/comments/data/comment.dart';
+import 'package:inovact/features/home/presentation/widgets/comments/widgets/comment_tree_widget.dart';
+import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
 
 class ProjectInfo extends StatelessWidget {
   const ProjectInfo({super.key});

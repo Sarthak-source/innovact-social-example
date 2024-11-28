@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/chat_text_field.dart';
-import 'package:myapp/core/common_widgets/message_bubble.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/common_widgets/chat_text_field.dart';
+import 'package:inovact/core/common_widgets/message_bubble.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 
 class MessageDetailScreen extends StatelessWidget {
   const MessageDetailScreen({super.key});

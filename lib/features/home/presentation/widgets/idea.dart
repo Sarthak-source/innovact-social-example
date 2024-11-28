@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/features/home/presentation/widgets/post_card.dart';
+import 'package:inovact/features/home/presentation/widgets/post_card.dart';
 
 class IdeasView extends StatelessWidget {
   const IdeasView({super.key});

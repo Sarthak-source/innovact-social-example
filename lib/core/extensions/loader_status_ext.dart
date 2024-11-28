@@ -1,5 +1,5 @@
 
-import 'package:myapp/core/constants/enums.dart';
+import 'package:inovact/core/constants/enums.dart';
 
 extension LoaderStatusExtension on LoaderStatus {
   bool get isInitial => this == LoaderStatus.initial;

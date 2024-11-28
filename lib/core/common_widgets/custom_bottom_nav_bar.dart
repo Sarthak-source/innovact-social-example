@@ -3,12 +3,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_post_screen.dart';
-import 'package:myapp/features/connections/presentation/screens/connections_screen.dart';
-import 'package:myapp/features/groups/presentation/screens/team_screen.dart';
-import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
-import 'package:myapp/features/messages/presentation/screens/messages_screen.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/add_post/presentation/screens/add_post_screen.dart';
+import 'package:inovact/features/connections/presentation/screens/connections_screen.dart';
+import 'package:inovact/features/groups/presentation/screens/team_screen.dart';
+import 'package:inovact/features/home/presentation/screens/home_feed_screen.dart';
+import 'package:inovact/features/messages/presentation/screens/messages_screen.dart';
 
 class BottomBar extends HookWidget {
   const BottomBar({super.key});

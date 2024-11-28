@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/extensions/responsive_ext.dart';
 
 class JoinTeamButton extends StatelessWidget {
   const JoinTeamButton({

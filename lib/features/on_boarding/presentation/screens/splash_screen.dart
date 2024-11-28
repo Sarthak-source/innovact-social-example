@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/auth/presentation/screens/create_your_account.dart';
-import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/auth/presentation/screens/create_your_account.dart';
+import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});

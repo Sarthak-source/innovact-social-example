@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:myapp/core/common_widgets/search_field.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/common_widgets/search_field.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 
 class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   const SearchAppBar(

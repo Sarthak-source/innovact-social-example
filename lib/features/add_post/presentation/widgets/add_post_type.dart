@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/utils/snackbar.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 
 class ShareProjectButton extends StatelessWidget {
   const ShareProjectButton({super.key});

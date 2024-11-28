@@ -2,13 +2,13 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:myapp/core/extensions/responsive_ext.dart';
-import 'package:myapp/features/add_post/presentation/controller/add_post_bloc.dart';
-import 'package:myapp/features/add_post/presentation/widgets/add_post_type.dart';
-import 'package:myapp/features/add_post/presentation/widgets/bottom_part.dart';
-import 'package:myapp/features/add_post/presentation/widgets/post_container.dart';
-import 'package:myapp/features/add_post/presentation/widgets/post_image_card.dart';
-import 'package:myapp/features/add_post/presentation/widgets/progress_indicator.dart';
+import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
+import 'package:inovact/features/add_post/presentation/widgets/add_post_type.dart';
+import 'package:inovact/features/add_post/presentation/widgets/bottom_part.dart';
+import 'package:inovact/features/add_post/presentation/widgets/post_container.dart';
+import 'package:inovact/features/add_post/presentation/widgets/post_image_card.dart';
+import 'package:inovact/features/add_post/presentation/widgets/progress_indicator.dart';
 
 class Step1TitleScreen extends StatelessWidget {
   const Step1TitleScreen({super.key});

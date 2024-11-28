@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:myapp/core/common_widgets/custom_text_field.dart'; // Ensure you import your custom text field widget
+import 'package:inovact/core/common_widgets/custom_text_field.dart'; // Ensure you import your custom text field widget
 
 class EntreprenuerSignupDetails extends HookWidget {
   const EntreprenuerSignupDetails({super.key});

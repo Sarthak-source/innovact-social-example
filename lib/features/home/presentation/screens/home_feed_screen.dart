@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:myapp/core/common_widgets/search_app_bar.dart';
-import 'package:myapp/features/home/presentation/controllers/home_cubit.dart';
-import 'package:myapp/features/home/presentation/screens/home_search_screen.dart';
-import 'package:myapp/features/home/presentation/widgets/idea.dart';
-import 'package:myapp/features/home/presentation/widgets/projects.dart';
-import 'package:myapp/features/home/presentation/widgets/thoughts.dart';
-import 'package:myapp/features/profile/presentation/screens/profile.dart';
+import 'package:inovact/core/common_widgets/search_app_bar.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
+import 'package:inovact/features/home/presentation/screens/home_search_screen.dart';
+import 'package:inovact/features/home/presentation/widgets/idea.dart';
+import 'package:inovact/features/home/presentation/widgets/projects.dart';
+import 'package:inovact/features/home/presentation/widgets/thoughts.dart';
+import 'package:inovact/features/profile/presentation/screens/profile.dart';
 
 class HomePage extends HookWidget {
   const HomePage({super.key});

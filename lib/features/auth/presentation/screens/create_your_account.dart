@@ -1,9 +1,9 @@
 //import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/core/utils/snackbar.dart';
-import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/utils/snackbar.dart';
+import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});

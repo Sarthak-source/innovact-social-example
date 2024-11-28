@@ -1,8 +1,8 @@
 //import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/auth/presentation/screens/more_about_you.dart';
-import 'package:myapp/features/auth/presentation/widgets/project_indicator.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/auth/presentation/screens/more_about_you.dart';
+import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
 
 
 class BasicDetailsScreen extends StatefulWidget {

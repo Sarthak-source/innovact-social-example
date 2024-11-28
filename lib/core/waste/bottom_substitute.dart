@@ -1,11 +1,11 @@
 // import 'dart:ui'; // For ImageFilter (blur effect)
 
 // import 'package:flutter/material.dart';
-// import 'package:myapp/features/auth/presentation/screens/confirmation_screen.dart';
-// import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
-// import 'package:myapp/features/home/presentation/screens/home_feed_screen.dart';
-// import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
-// import 'package:myapp/features/profile/presentation/screens/profile.dart';
+// import 'package:inovact/features/auth/presentation/screens/confirmation_screen.dart';
+// import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
+// import 'package:inovact/features/home/presentation/screens/home_feed_screen.dart';
+// import 'package:inovact/features/on_boarding/presentation/screens/splash_screen.dart';
+// import 'package:inovact/features/profile/presentation/screens/profile.dart';
 
 // class BottomBar extends StatefulWidget {
 //   const BottomBar({super.key});
@@ -169,21 +169,21 @@
 
 // // import 'dart:ui'; // For ImageFilter (blur effect)
 // // import 'package:flutter/material.dart';
-// // import 'package:myapp/homeScreens/profile/profile.dart';
-// // import 'package:myapp/landingScreens/a_Home.dart';
-// // import 'package:myapp/landingScreens/b_Connection.dart';
-// // import 'package:myapp/landingScreens/c_post.dart';
-// // import 'package:myapp/landingScreens/d_Groups.dart';
-// // import 'package:myapp/landingScreens/e_Messages.dart';
-// // import 'package:myapp/onBoarding/login_screen.dart';
-// // import 'package:myapp/onBoarding/signUp/confirmation_screen.dart';
-// // import 'package:myapp/onBoarding/signUp/create_your_account.dart';
-// // import 'package:myapp/onBoarding/signUp/entreprenuer_signup_details.dart';
-// // import 'package:myapp/onBoarding/splash_screen.dart';
-// // import 'package:myapp/waste/trial.dart';
-// // import 'package:myapp/waste/trial2.dart';
-// // import 'package:myapp/waste/trial3.dart';
-// // import 'package:myapp/waste/trial9.dart';
+// // import 'package:inovact/homeScreens/profile/profile.dart';
+// // import 'package:inovact/landingScreens/a_Home.dart';
+// // import 'package:inovact/landingScreens/b_Connection.dart';
+// // import 'package:inovact/landingScreens/c_post.dart';
+// // import 'package:inovact/landingScreens/d_Groups.dart';
+// // import 'package:inovact/landingScreens/e_Messages.dart';
+// // import 'package:inovact/onBoarding/login_screen.dart';
+// // import 'package:inovact/onBoarding/signUp/confirmation_screen.dart';
+// // import 'package:inovact/onBoarding/signUp/create_your_account.dart';
+// // import 'package:inovact/onBoarding/signUp/entreprenuer_signup_details.dart';
+// // import 'package:inovact/onBoarding/splash_screen.dart';
+// // import 'package:inovact/waste/trial.dart';
+// // import 'package:inovact/waste/trial2.dart';
+// // import 'package:inovact/waste/trial3.dart';
+// // import 'package:inovact/waste/trial9.dart';
 
 // // class BottomBar extends StatefulWidget {
 // //   const BottomBar({super.key});

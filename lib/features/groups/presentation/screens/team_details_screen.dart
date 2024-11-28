@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/features/groups/presentation/widgets/chat_screen.dart';
-import 'package:myapp/features/groups/presentation/widgets/document_screen.dart';
-import 'package:myapp/features/groups/presentation/widgets/members_screen.dart';
-import 'package:myapp/features/groups/presentation/widgets/request_screen.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/features/groups/presentation/widgets/chat_screen.dart';
+import 'package:inovact/features/groups/presentation/widgets/document_screen.dart';
+import 'package:inovact/features/groups/presentation/widgets/members_screen.dart';
+import 'package:inovact/features/groups/presentation/widgets/request_screen.dart';
 
 class TeamDetailsScreen extends StatefulWidget {
   const TeamDetailsScreen({super.key});

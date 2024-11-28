@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/constants/app_colors.dart';
+import 'package:inovact/core/constants/app_colors.dart';
 
 class EditInterest extends StatefulWidget {
   const EditInterest({super.key});

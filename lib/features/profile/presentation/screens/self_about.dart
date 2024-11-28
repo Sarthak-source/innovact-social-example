@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/key_word_chip.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/profile/presentation/screens/edit_about.dart';
-import 'package:myapp/features/profile/presentation/screens/edit_interest.dart';
-import 'package:myapp/features/profile/presentation/screens/edit_skill.dart';
+import 'package:inovact/core/common_widgets/key_word_chip.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/profile/presentation/screens/edit_about.dart';
+import 'package:inovact/features/profile/presentation/screens/edit_interest.dart';
+import 'package:inovact/features/profile/presentation/screens/edit_skill.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});

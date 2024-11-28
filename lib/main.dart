@@ -5,12 +5,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/core/shared_cubits/bloc_provider_list.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_confimation_screen.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_post_screen.dart';
-import 'package:myapp/features/add_post/presentation/screens/add_skill_screen.dart';
-import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/shared_cubits/bloc_provider_list.dart';
+import 'package:inovact/features/add_post/presentation/screens/add_confimation_screen.dart';
+import 'package:inovact/features/add_post/presentation/screens/add_post_screen.dart';
+import 'package:inovact/features/add_post/presentation/screens/add_skill_screen.dart';
+import 'package:inovact/features/on_boarding/presentation/screens/splash_screen.dart';
 
 import 'core/common_widgets/custom_bottom_nav_bar.dart';
 

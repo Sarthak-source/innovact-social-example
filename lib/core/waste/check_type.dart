@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/auth/presentation/widgets/project_indicator.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
 
 
 class InterestCheckScreen extends StatefulWidget {

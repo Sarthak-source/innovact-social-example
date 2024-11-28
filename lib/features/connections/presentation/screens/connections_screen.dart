@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:myapp/core/common_widgets/search_app_bar.dart';
-import 'package:myapp/features/connections/presentation/controllers/connections_cubit.dart';
-import 'package:myapp/features/connections/presentation/widgets/connections.dart';
-import 'package:myapp/features/connections/presentation/widgets/requests.dart';
+import 'package:inovact/core/common_widgets/search_app_bar.dart';
+import 'package:inovact/features/connections/presentation/controllers/connections_cubit.dart';
+import 'package:inovact/features/connections/presentation/widgets/connections.dart';
+import 'package:inovact/features/connections/presentation/widgets/requests.dart';
 
 class ConnectionRequestsScreen extends HookWidget {
   const ConnectionRequestsScreen({super.key});

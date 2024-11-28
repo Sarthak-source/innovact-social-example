@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/key_word_chip.dart';
-import 'package:myapp/core/common_widgets/search_field.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/core/constants/app_colors.dart';
+import 'package:inovact/core/common_widgets/key_word_chip.dart';
+import 'package:inovact/core/common_widgets/search_field.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/constants/app_colors.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});

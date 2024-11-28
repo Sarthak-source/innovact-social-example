@@ -7,12 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
-import 'package:myapp/features/profile/presentation/screens/feedback_page.dart';
-import 'package:myapp/features/profile/presentation/screens/self_about.dart';
-import 'package:myapp/features/profile/presentation/widgets/coin_widget.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
+import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
+import 'package:inovact/features/profile/presentation/screens/self_about.dart';
+import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
 
 class ProfileScreen extends HookWidget {
   const ProfileScreen({super.key});

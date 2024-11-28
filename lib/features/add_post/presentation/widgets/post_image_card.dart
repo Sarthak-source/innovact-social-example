@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:myapp/core/common_widgets/svg_icon.dart';
-import 'package:myapp/core/extensions/responsive_ext.dart';
-import 'package:myapp/features/add_post/presentation/controller/add_post_bloc.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 
 class PostImageCard extends StatelessWidget {
   //final PostState state;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/search_app_bar.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/features/messages/presentation/screens/message_details_screen.dart';
+import 'package:inovact/core/common_widgets/search_app_bar.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/messages/presentation/screens/message_details_screen.dart';
 
 class MessageListScreen extends StatelessWidget {
   const MessageListScreen({super.key});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/core/common_widgets/custom_bottom_nav_bar.dart';
+import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 
 class ConfirmationScreen extends StatelessWidget {
   const ConfirmationScreen({super.key});

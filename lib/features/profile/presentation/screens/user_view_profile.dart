@@ -2,12 +2,12 @@ import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/core/utils/snackbar.dart';
-import 'package:myapp/features/auth/presentation/screens/login_screen.dart';
-import 'package:myapp/features/profile/presentation/screens/feedback_page.dart';
-import 'package:myapp/features/profile/presentation/screens/user_view_about.dart';
-import 'package:myapp/features/profile/presentation/widgets/coin_widget.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/utils/snackbar.dart';
+import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
+import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
+import 'package:inovact/features/profile/presentation/screens/user_view_about.dart';
+import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
 
 class UserViewProfile extends StatefulWidget {
   const UserViewProfile({super.key});
