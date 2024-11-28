@@ -46,6 +46,13 @@
             {
               "client_id": "235607756881-qfjtvusa4vp070rrimdjfpnnkcct2cif.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "235607756881-4kdafsgscqh463ucc5jdh6f1lmlvvv1s.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.inovactFlutter"
+              }
             }
           ]
         }

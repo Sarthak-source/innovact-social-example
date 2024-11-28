@@ -62,7 +62,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDS89Gt9TgBM0mEKBZxWt2tFMk0u4X7Akk',
-    appId: '1:235607756881:ios:f85dd211744edbd3f0e870',
+    appId: '1:235607756881:ios:f76f17d3b58908eef0e870',
     messagingSenderId: '235607756881',
     projectId: 'inovact-social',
     databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
@@ -74,7 +74,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDS89Gt9TgBM0mEKBZxWt2tFMk0u4X7Akk',
-    appId: '1:235607756881:ios:97e1616b0ecb86b0f0e870',
+    appId: '1:235607756881:ios:eb2d44b7d018435bf0e870',
     messagingSenderId: '235607756881',
     projectId: 'inovact-social',
     databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
@@ -86,13 +86,13 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyCWfLPNkx8bYjap07asombrhXqMZ_CLz1w',
-    appId: '1:235607756881:web:b2f14a20c3ec83f1f0e870',
+    appId: '1:235607756881:web:be7f9248505144dcf0e870',
     messagingSenderId: '235607756881',
     projectId: 'inovact-social',
     authDomain: 'inovact-social.firebaseapp.com',
     databaseURL: 'https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'inovact-social.firebasestorage.app',
-    measurementId: 'G-NT818SD2P4',
+    measurementId: 'G-MXHRT6NF69',
   );
 
 }

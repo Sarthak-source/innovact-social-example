@@ -31,7 +31,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:235607756881:ios:f85dd211744edbd3f0e870</string>
+	<string>1:235607756881:ios:f76f17d3b58908eef0e870</string>
 	<key>DATABASE_URL</key>
 	<string>https://inovact-social-default-rtdb.asia-southeast1.firebasedatabase.app</string>
 </dict>
