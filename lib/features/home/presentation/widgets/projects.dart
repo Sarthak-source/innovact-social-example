@@ -4,7 +4,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/core/common_widgets/key_word_chip.dart';
-import 'package:myapp/core/services/http_api_service.dart';
 import 'package:myapp/features/home/presentation/widgets/post_card.dart';
 import 'package:myapp/features/home/presentation/widgets/project_info.dart';
 
@@ -20,7 +19,7 @@ class _ProjectsViewState extends State<ProjectsView> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    sample();
+    //sample();
   }
 
   @override
@@ -34,7 +33,7 @@ class _ProjectsViewState extends State<ProjectsView> {
     );
   }
 
-  Future<void> sample() async {
-    await ApiService().fetchAllProject(context: context);
-  }
+  // Future<void> sample() async {
+  //   await ApiService().fetchAllProject(context: context);
+  // }
 }

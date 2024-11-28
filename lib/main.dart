@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 
 //import 'package:device_preview/device_preview.dart';
@@ -6,15 +5,11 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:http/http.dart' as http;
 import 'package:myapp/core/constants/app_colors.dart';
-import 'package:myapp/core/services/api_services/user_services.dart';
 import 'package:myapp/core/shared_cubits/bloc_provider_list.dart';
-import 'package:myapp/core/utils/snackbar.dart';
 import 'package:myapp/features/add_post/presentation/screens/add_confimation_screen.dart';
 import 'package:myapp/features/add_post/presentation/screens/add_post_screen.dart';
 import 'package:myapp/features/add_post/presentation/screens/add_skill_screen.dart';
-import 'package:myapp/features/auth/presentation/screens/profile_type.dart';
 import 'package:myapp/features/on_boarding/presentation/screens/splash_screen.dart';
 
 import 'core/common_widgets/custom_bottom_nav_bar.dart';
@@ -71,7 +66,7 @@ class AuthenticationWrapper extends StatelessWidget {
           snapshot.data!.getIdToken().then((onValue){
             log(onValue.toString());
           });
-          _handleUserProfile(context);
+          //_handleUserProfile(context);
           return BottomBar();
         } else {
           //return BottomBar();
@@ -81,38 +76,38 @@ class AuthenticationWrapper extends StatelessWidget {
     );
   }
 
-  Future<void> _handleUserProfile(BuildContext context) async {
-    try {
-      http.Response res = await UserServices.fetchCurrentUser();
-      if (context.mounted) {
-        if (res.statusCode == 200) {
-          try {
-            final data = jsonDecode(res.body);
-            bool isProfileCompleted = data['profile_complete'] ?? false;
-            if (context.mounted) {
-              if (isProfileCompleted) {
-                Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(builder: (context) => BottomBar()),
-                    (route) => false);
-              } else {
-                showSnackbar("Please complete your profile", context);
-                Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (context) => ProfileTypeScreen(
-                          uid: '',
-                        )));
-              }
-            }
-          } catch (e) {
-            // Handle JSON parsing error
-            showSnackbar("Error parsing data", context);
-          }
-        } else {
-          showSnackbar("Server error: ${res.statusCode}", context);
-        }
-      }
-    } catch (e) {
-      // Handle network errors
-      showSnackbar("Network error: $e", context);
-    }
-  }
+  // Future<void> _handleUserProfile(BuildContext context) async {
+  //   try {
+  //     http.Response res = await UserServices.fetchCurrentUser();
+  //     if (context.mounted) {
+  //       if (res.statusCode == 200) {
+  //         try {
+  //           final data = jsonDecode(res.body);
+  //           bool isProfileCompleted = data['profile_complete'] ?? false;
+  //           if (context.mounted) {
+  //             if (isProfileCompleted) {
+  //               Navigator.of(context).pushAndRemoveUntil(
+  //                   MaterialPageRoute(builder: (context) => BottomBar()),
+  //                   (route) => false);
+  //             } else {
+  //               showSnackbar("Please complete your profile", context);
+  //               Navigator.of(context).pushReplacement(MaterialPageRoute(
+  //                   builder: (context) => ProfileTypeScreen(
+  //                         uid: '',
+  //                       )));
+  //             }
+  //           }
+  //         } catch (e) {
+  //           // Handle JSON parsing error
+  //           showSnackbar("Error parsing data", context);
+  //         }
+  //       } else {
+  //         showSnackbar("Server error: ${res.statusCode}", context);
+  //       }
+  //     }
+  //   } catch (e) {
+  //     // Handle network errors
+  //     showSnackbar("Network error: $e", context);
+  //   }
+  // }
 }
