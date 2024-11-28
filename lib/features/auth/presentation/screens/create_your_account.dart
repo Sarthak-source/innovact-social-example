@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+//import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/core/constants/app_colors.dart';
@@ -232,15 +232,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               "Something went wrong, Please try again!",
                               context);
                         } else {
-                          final uid = user.uid;
-                          await FirebaseFirestore.instance
-                              .collection('users')
-                              .doc(uid)
-                              .set({
-                            'email': user.email,
-                            'uid': uid,
-                            'isProfileCompleted': false
-                          });
+                          //final uid = user.uid;
+                          // await FirebaseFirestore.instance
+                          //     .collection('users')
+                          //     .doc(uid)
+                          //     .set({
+                          //   'email': user.email,
+                          //   'uid': uid,
+                          //   'isProfileCompleted': false
+                          // });
                           _showCustomDialog();
                         }
                       }

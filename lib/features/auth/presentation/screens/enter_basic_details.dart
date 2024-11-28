@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+//import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/core/constants/app_colors.dart';
 import 'package:myapp/features/auth/presentation/screens/more_about_you.dart';
@@ -156,11 +156,11 @@ class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
               margin: EdgeInsets.all(10),
               child: ElevatedButton(
                 onPressed: () async{
-                  await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                    'firstName': firstNameController.text,
-                    'lastName': lastNameController.text,
-                    'bio': bioController.text
-                  });
+                  // await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
+                  //   'firstName': firstNameController.text,
+                  //   'lastName': lastNameController.text,
+                  //   'bio': bioController.text
+                  // });
                   Navigator.push(
                     context,
                     MaterialPageRoute(

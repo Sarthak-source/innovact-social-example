@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+//import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:myapp/core/common_widgets/custom_text_field.dart';
@@ -82,15 +82,15 @@ class MoreAboutYouScreen extends HookWidget {
             const Spacer(),
             ElevatedButton(
               onPressed: () async {
-                await FirebaseFirestore.instance
-                    .collection('users')
-                    .doc(uid)
-                    .update({
-                  'institute': instituteController.text,
-                  'location': locationController.text,
-                  'degree': selectedDegree.value,
-                  'graduationYear': graduationYear.value,
-                });
+                // await FirebaseFirestore.instance
+                //     .collection('users')
+                //     .doc(uid)
+                //     .update({
+                //   'institute': instituteController.text,
+                //   'location': locationController.text,
+                //   'degree': selectedDegree.value,
+                //   'graduationYear': graduationYear.value,
+                // });
                 Navigator.push(
                   context,
                   MaterialPageRoute(

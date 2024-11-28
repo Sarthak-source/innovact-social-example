@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+//import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:myapp/core/constants/app_colors.dart';
@@ -86,13 +86,13 @@ class ProfileTypeScreen extends HookWidget {
               onPressed: selectedIndex.value == -1
                   ? null
                   : () async {
-                      await FirebaseFirestore.instance
-                          .collection('users')
-                          .doc(uid)
-                          .update({
-                        'profileType': profileOptions[selectedIndex.value]
-                            ['text'],
-                      });
+                      // await FirebaseFirestore.instance
+                      //     .collection('users')
+                      //     .doc(uid)
+                      //     .update({
+                      //   'profileType': profileOptions[selectedIndex.value]
+                      //       ['text'],
+                      // });
                       Navigator.push(
                         context,
                         MaterialPageRoute(
