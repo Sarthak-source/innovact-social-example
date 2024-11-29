@@ -1,0 +1,258 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:inovact/core/common_widgets/custom_text_field.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/utils/snackbar.dart';
+import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
+
+class CreateAccountScreen extends HookWidget {
+  const CreateAccountScreen({super.key});
+
+  bool _isEmailValid(String email) {
+    String pattern = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
+    RegExp regex = RegExp(pattern);
+    return regex.hasMatch(email);
+  }
+
+  bool _isPasswordValid(String password) {
+    return password.length >= 6;
+  }
+
+  bool _isPasswordMatching(String password, String confirmPassword) {
+    return password == confirmPassword;
+  }
+
+  Future<User?> createAccountWithEmail(
+      BuildContext context, String email, String password) async {
+    try {
+      UserCredential userCredential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(email: email, password: password);
+      FirebaseAuth.instance.currentUser?.sendEmailVerification();
+      return userCredential.user;
+    } catch (e) {
+      if (e is FirebaseAuthException) {
+        if (e.code == 'weak-password') {
+          showSnackbar("Password must be at least 6 characters long", context);
+        } else if (e.code == 'invalid-email') {
+          showSnackbar("Please enter a valid email address", context);
+        } else if (e.code == 'email-already-in-use') {
+          showSnackbar("Email is already registered. Please log in.", context);
+        } else {
+          showSnackbar("Signup Failed: ${e.message}", context);
+        }
+      } else {
+        showSnackbar("Signup Failed: $e", context);
+      }
+      return null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final emailController = useTextEditingController();
+    final passwordController = useTextEditingController();
+    final confirmPasswordController = useTextEditingController();
+    final isPasswordVisible = useState(false);
+    final isConfirmPasswordVisible = useState(false);
+
+    final isButtonEnabled = useState(false);
+
+    useEffect(() {
+      void checkFieldsFilled() {
+        isButtonEnabled.value = emailController.text.isNotEmpty &&
+            passwordController.text.isNotEmpty &&
+            confirmPasswordController.text.isNotEmpty;
+      }
+
+      emailController.addListener(checkFieldsFilled);
+      passwordController.addListener(checkFieldsFilled);
+      confirmPasswordController.addListener(checkFieldsFilled);
+
+      return () {
+        emailController.removeListener(checkFieldsFilled);
+        passwordController.removeListener(checkFieldsFilled);
+        confirmPasswordController.removeListener(checkFieldsFilled);
+      };
+    }, []);
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: const Text(
+          "Create your account",
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
+        centerTitle: true,
+        leading: IconButton(
+          icon: SvgIconWidget(
+            assetName: 'assets/back_icon.svg',
+            size: 25,
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        children: [
+          const SizedBox(height: 20),
+          const Text("Email address",
+              style: TextStyle(color: Color(0xff5A5961))),
+          TextField(
+            controller: emailController,
+            decoration: InputDecoration(
+              hintText: "Enter email address",
+              focusedBorder: OutlineInputBorder(
+                borderSide:
+                    BorderSide(color: AppColors.appButtonColors, width: 2),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          const Text("Password", style: TextStyle(color: Color(0xff5A5961))),
+          TextField(
+            controller: passwordController,
+            obscureText: !isPasswordVisible.value,
+            decoration: InputDecoration(
+              hintText: "Enter your password",
+              focusedBorder: OutlineInputBorder(
+                borderSide:
+                    BorderSide(color: AppColors.appButtonColors, width: 2),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              suffixIcon: IconButton(
+                icon: Icon(isPasswordVisible.value
+                    ? Icons.visibility
+                    : Icons.visibility_off),
+                onPressed: () {
+                  isPasswordVisible.value = !isPasswordVisible.value;
+                },
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          const Text("Confirm Password",
+              style: TextStyle(color: Color(0xff5A5961))),
+          CustomTextField(
+            controller: confirmPasswordController,
+            obscureText: !isConfirmPasswordVisible.value,
+            // decoration: InputDecoration(
+            //   hintText: "Confirm your password",
+            //   focusedBorder: OutlineInputBorder(
+            //     borderSide:
+            //         BorderSide(color: AppColors.appButtonColors, width: 2),
+            //   ),
+            //   border: OutlineInputBorder(
+            //     borderRadius: BorderRadius.circular(8),
+            //   ),
+            //   suffixIcon: IconButton(
+            //     icon: Icon(isConfirmPasswordVisible.value
+            //         ? Icons.visibility
+            //         : Icons.visibility_off),
+            //     onPressed: () {
+            //       isConfirmPasswordVisible.value =
+            //           !isConfirmPasswordVisible.value;
+            //     },
+            //   ),
+            // ),
+            label: 'Confirm your password',
+            hintText: '"Confirm your password"',
+          ),
+          const SizedBox(height: 30),
+          ElevatedButton(
+            onPressed: isButtonEnabled.value
+                ? () async {
+                    if (!_isEmailValid(emailController.text)) {
+                      showSnackbar(
+                          "Please enter a valid email address", context);
+                      return;
+                    }
+                    if (!_isPasswordValid(passwordController.text)) {
+                      showSnackbar(
+                          "Password must be at least 6 characters long",
+                          context);
+                      return;
+                    }
+                    if (!_isPasswordMatching(passwordController.text,
+                        confirmPasswordController.text)) {
+                      showSnackbar("Passwords do not match", context);
+                      return;
+                    }
+                    User? user = await createAccountWithEmail(
+                        context, emailController.text, passwordController.text);
+                    if (user != null) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: const Text("Email Verification Sent"),
+                          content: const Text(
+                              "Please verify your email. After verifying, log in."),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => LoginView()),
+                                );
+                              },
+                              child: const Text("OK"),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                  }
+                : null,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: isButtonEnabled.value
+                  ? AppColors.appButtonColors
+                  : const Color(0xff9C9C9C),
+              minimumSize: const Size(double.infinity, 48),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: const Text(
+              "Continue",
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.white,
+        child: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text("Already have an account? ",
+                  style: TextStyle(color: Colors.black)),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => LoginView()),
+                  );
+                },
+                child: const Text(
+                  " Log in",
+                  style: TextStyle(color: Colors.blue),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

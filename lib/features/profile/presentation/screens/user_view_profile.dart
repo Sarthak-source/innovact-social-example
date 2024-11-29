@@ -365,7 +365,7 @@ class _LogoutPageState extends State<LogoutPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-            builder: (context) => LoginScreen()), // Your LoginPage path
+            builder: (context) => LoginView()), // Your LoginPage path
       );
     } catch (e) {
       // Handle any errors here (optional)

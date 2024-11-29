@@ -321,7 +321,7 @@ class LogoutPage extends StatelessWidget {
       await Future.delayed(Duration(seconds: 1));
       if (context.mounted) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => LoginScreen()),
+          MaterialPageRoute(builder: (context) => LoginView()),
         );
       }
     } catch (e) {

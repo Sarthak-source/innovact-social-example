@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inovact/core/constants/app_colors.dart';
-import 'package:inovact/features/auth/presentation/screens/create_your_account.dart';
 import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
+import 'package:inovact/features/sign_up/presentation/screens/create_your_account.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -139,7 +139,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     Navigator.push(
                       context,
                       // MaterialPageRoute(builder: (context) => LoginScreen()),
-                      MaterialPageRoute(builder: (context) => LoginScreen()),
+                      MaterialPageRoute(builder: (context) => LoginView()),
                     );
                   },
                   child: Text(

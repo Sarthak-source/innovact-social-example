@@ -1,52 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class MentorSignupDetails extends StatefulWidget {
+class MentorSignupDetails extends HookWidget {
   const MentorSignupDetails({super.key});
-
-  @override
-  _MentorSignupDetailsState createState() => _MentorSignupDetailsState();
-}
-
-class _MentorSignupDetailsState extends State<MentorSignupDetails> {
-  final TextEditingController _instituteController = TextEditingController();
-  final TextEditingController _graduationYearController =
-      TextEditingController();
-  final TextEditingController _companyController = TextEditingController();
-  final TextEditingController _locationController = TextEditingController();
-
-  String? _selectedDegree;
-  String? _selectedRole;
-
-  final List<String> _degrees = [
-    'B.Sc in Computer Science',
-    'B.Tech',
-    'M.Sc',
-    'MBA'
-  ];
-  final List<String> _roles = [
-    'Founder',
-    'Engineer',
-    'Designer',
-    'Product Manager'
-  ];
-
-  final FocusNode _instituteFocus = FocusNode();
-  final FocusNode _graduationYearFocus = FocusNode();
-  final FocusNode _companyFocus = FocusNode();
-  final FocusNode _locationFocus = FocusNode();
-
-  @override
-  void dispose() {
-    _instituteController.dispose();
-    _graduationYearController.dispose();
-    _companyController.dispose();
-    _locationController.dispose();
-    _instituteFocus.dispose();
-    _graduationYearFocus.dispose();
-    _companyFocus.dispose();
-    _locationFocus.dispose();
-    super.dispose();
-  }
 
   OutlineInputBorder _getInputBorder(FocusNode focusNode) {
     return OutlineInputBorder(
@@ -59,10 +15,36 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
 
   @override
   Widget build(BuildContext context) {
+    final _instituteController = useTextEditingController();
+    final _graduationYearController = useTextEditingController();
+    final _companyController = useTextEditingController();
+    final _locationController = useTextEditingController();
+
+    final _instituteFocus = useFocusNode();
+    final _graduationYearFocus = useFocusNode();
+    final _companyFocus = useFocusNode();
+    final _locationFocus = useFocusNode();
+
+    final _selectedDegree = useState<String?>(null);
+    final _selectedRole = useState<String?>(null);
+
+    final List<String> _degrees = [
+      'B.Sc in Computer Science',
+      'B.Tech',
+      'M.Sc',
+      'MBA'
+    ];
+    final List<String> _roles = [
+      'Founder',
+      'Engineer',
+      'Designer',
+      'Product Manager'
+    ];
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text("Tell us more about you"),
+        title: const Text("Tell us more about you"),
         centerTitle: true,
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
@@ -73,7 +55,7 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             TextField(
               controller: _instituteController,
               focusNode: _instituteFocus,
@@ -84,26 +66,22 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 focusedBorder: _getInputBorder(_instituteFocus),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _selectedDegree,
+              value: _selectedDegree.value,
               items: _degrees.map((degree) {
                 return DropdownMenuItem(
                   value: degree,
                   child: Text(degree),
                 );
               }).toList(),
-              onChanged: (value) {
-                setState(() {
-                  _selectedDegree = value;
-                });
-              },
-              decoration: InputDecoration(
+              onChanged: (value) => _selectedDegree.value = value,
+              decoration: const InputDecoration(
                 hintText: "Select your degree",
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             TextField(
               controller: _graduationYearController,
               focusNode: _graduationYearFocus,
@@ -114,7 +92,7 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 focusedBorder: _getInputBorder(_graduationYearFocus),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             TextField(
               controller: _companyController,
               focusNode: _companyFocus,
@@ -125,26 +103,22 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 focusedBorder: _getInputBorder(_companyFocus),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _selectedRole,
+              value: _selectedRole.value,
               items: _roles.map((role) {
                 return DropdownMenuItem(
                   value: role,
                   child: Text(role),
                 );
               }).toList(),
-              onChanged: (value) {
-                setState(() {
-                  _selectedRole = value;
-                });
-              },
-              decoration: InputDecoration(
+              onChanged: (value) => _selectedRole.value = value,
+              decoration: const InputDecoration(
                 labelText: "Role",
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             TextField(
               controller: _locationController,
               focusNode: _locationFocus,
@@ -155,16 +129,16 @@ class _MentorSignupDetailsState extends State<MentorSignupDetails> {
                 focusedBorder: _getInputBorder(_locationFocus),
               ),
             ),
-            Spacer(),
+            const Spacer(),
             ElevatedButton(
               onPressed: () {
                 // Handle save and continue action
               },
               style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, 48),
+                minimumSize: const Size(double.infinity, 48),
                 backgroundColor: Colors.blue,
               ),
-              child: Text("Save & Continue",
+              child: const Text("Save & Continue",
                   style: TextStyle(color: Colors.white)),
             ),
           ],

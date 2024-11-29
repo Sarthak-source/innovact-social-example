@@ -41,7 +41,7 @@ class CustomTextField extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: hintText,
                   filled: true,
-                  fillColor: hasFocus ? const Color(0xffEFF8FF) : Colors.white,
+                  fillColor: (hasFocus|| controller.text!='')  ? const Color(0xffEFF8FF) : Colors.white,
                   suffixIcon: showToggleIcon && visibilityNotifier != null
                       ? ValueListenableBuilder<bool>(
                           valueListenable: visibilityNotifier!,
@@ -58,7 +58,8 @@ class CustomTextField extends StatelessWidget {
                         )
                       : null,
                   focusedBorder:  OutlineInputBorder(
-                    borderSide: BorderSide(color: AppColors.appButtonColors, width: 2),
+                    borderSide: BorderSide(color: AppColors.appButtonColors, width: 1,),
+                     borderRadius: BorderRadius.circular(8),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
