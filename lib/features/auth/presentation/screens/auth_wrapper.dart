@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
+import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 import 'package:inovact/features/on_boarding/presentation/screens/splash_screen.dart';
 import 'package:inovact/features/sign_up/presentation/screens/profile_type.dart';
 

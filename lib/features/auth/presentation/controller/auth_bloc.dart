@@ -3,70 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
+import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
+import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 import 'package:inovact/features/sign_up/presentation/screens/profile_type.dart';
 
-class AuthState {
-  final bool isLoading;
-  final bool isGoogleLoading;
-  final bool isPasswordVisible; // Add this field
-  final User? user;
-  final String? errorMessage;
 
-  const AuthState({
-    this.isLoading = false,
-    this.isGoogleLoading = false,
-    this.isPasswordVisible = false, // Default to false
-    this.user,
-    this.errorMessage,
-  });
 
-  // Helper method to copy the current state with updated values
-  AuthState copyWith({
-    bool? isLoading,
-    bool? isGoogleLoading,
-    bool? isPasswordVisible, // Include this field in copyWith
-    User? user,
-    String? errorMessage,
-  }) {
-    return AuthState(
-      isLoading: isLoading ?? this.isLoading,
-      isGoogleLoading: isGoogleLoading ?? this.isGoogleLoading,
-      isPasswordVisible:
-          isPasswordVisible ?? this.isPasswordVisible, // Update visibility
-      user: user ?? this.user,
-      errorMessage: errorMessage,
-    );
-  }
-}
-
-abstract class AuthEvent {}
-
-class LoginWithEmail extends AuthEvent {
-  final String email;
-  final String password;
-  final BuildContext context;
-
-  LoginWithEmail(this.email, this.password, this.context);
-}
-
-class LoginWithGoogle extends AuthEvent {
-  final BuildContext context;
-   LoginWithGoogle(this.context);
-}
-
-class SendPasswordResetEmail extends AuthEvent {
-  final String email;
-
-  SendPasswordResetEmail(this.email);
-}
-
-class _AuthStateChanged extends AuthEvent {
-  final User? user;
-
-  _AuthStateChanged(this.user);
-}
-
-class TogglePasswordVisibility extends AuthEvent {}
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final FirebaseAuth _auth;
@@ -79,10 +21,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<LoginWithEmail>(_handleLoginWithEmail);
     on<LoginWithGoogle>(_handleLoginWithGoogle);
     on<SendPasswordResetEmail>(_handlePasswordResetEmail);
-    on<_AuthStateChanged>(_handleAuthStateChanged);
+    on<AuthStateChanged>(_handleAuthStateChanged);
     on<TogglePasswordVisibility>(_handleTogglePasswordVisibility);
     _auth.authStateChanges().listen((user) {
-      add(_AuthStateChanged(user)); // Automatically update state
+      add(AuthStateChanged(user)); // Automatically update state
     });
   }
 
@@ -151,7 +93,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _handleAuthStateChanged(
-      _AuthStateChanged event, Emitter<AuthState> emit) async {
+      AuthStateChanged event, Emitter<AuthState> emit) async {
     emit(state.copyWith(user: event.user));
   }
 

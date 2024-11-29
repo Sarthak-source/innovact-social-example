@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inovact/core/common_widgets/custom_text_field.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
+import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
+import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
@@ -48,7 +50,8 @@ class LoginView extends StatelessWidget {
                   onPressed: () async {
                     context.read<AuthBloc>().add(LoginWithEmail(
                         context.read<AuthBloc>().emailController.text,
-                        context.read<AuthBloc>().passwordController.text,context));
+                        context.read<AuthBloc>().passwordController.text,
+                        context));
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.appButtonColors,
