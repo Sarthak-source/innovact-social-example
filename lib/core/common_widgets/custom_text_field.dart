@@ -7,7 +7,7 @@ class CustomTextField extends StatelessWidget {
   final String hintText;
   final bool obscureText;
   final bool showToggleIcon;
-  final ValueNotifier<bool>? visibilityNotifier;
+
   final VoidCallback? toggleVisibility;
 
   const CustomTextField({
@@ -17,7 +17,6 @@ class CustomTextField extends StatelessWidget {
     required this.hintText,
     this.obscureText = false,
     this.showToggleIcon = false,
-    this.visibilityNotifier,
     this.toggleVisibility,
   });
 
@@ -37,29 +36,31 @@ class CustomTextField extends StatelessWidget {
               final bool hasFocus = Focus.of(context).hasFocus;
               return TextField(
                 controller: controller,
-                obscureText: obscureText && !(visibilityNotifier?.value ?? true),
+                obscureText: obscureText,
                 decoration: InputDecoration(
                   hintText: hintText,
+                  hintStyle: TextStyle(
+                      color: Color(0xFF93919E),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400),
                   filled: true,
-                  fillColor: (hasFocus|| controller.text!='')  ? const Color(0xffEFF8FF) : Colors.white,
-                  suffixIcon: showToggleIcon && visibilityNotifier != null
-                      ? ValueListenableBuilder<bool>(
-                          valueListenable: visibilityNotifier!,
-                          builder: (context, isVisible, child) {
-                            return IconButton(
-                              icon: Icon(
-                                isVisible
-                                    ? Icons.visibility
-                                    : Icons.visibility_off,
-                              ),
-                              onPressed: toggleVisibility,
-                            );
-                          },
+                  fillColor: (hasFocus || controller.text != '')
+                      ? const Color(0xffEFF8FF)
+                      : Colors.white,
+                  suffixIcon: showToggleIcon
+                      ? IconButton(
+                          icon: Icon(
+                            obscureText
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                          ),
+                          onPressed: toggleVisibility,
                         )
                       : null,
-                  focusedBorder:  OutlineInputBorder(
-                    borderSide: BorderSide(color: AppColors.appButtonColors, width: 1,),
-                     borderRadius: BorderRadius.circular(8),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide:
+                        BorderSide(color: AppColors.appButtonColors, width: 1),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),

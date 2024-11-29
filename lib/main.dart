@@ -1,7 +1,3 @@
-import 'dart:developer';
-
-//import 'package:device_preview/device_preview.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,13 +6,12 @@ import 'package:inovact/core/shared_cubits/bloc_provider_list.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_confimation_screen.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_post_screen.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_skill_screen.dart';
-import 'package:inovact/features/on_boarding/presentation/screens/splash_screen.dart';
-
-import 'core/common_widgets/custom_bottom_nav_bar.dart';
+import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  //FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
   runApp(MyApp());
 }
 
@@ -49,32 +44,8 @@ class MyApp extends StatelessWidget {
 }
 
 // This widget checks the auth state and navigates accordingly
-class AuthenticationWrapper extends StatelessWidget {
-  const AuthenticationWrapper({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(
-              child: CircularProgressIndicator(
-                  color: Colors.cyanAccent, strokeWidth: 2));
-        } else if (snapshot.hasData) {
-
-          snapshot.data!.getIdToken().then((onValue){
-            log(onValue.toString());
-          });
-          //_handleUserProfile(context);
-          return BottomBar();
-        } else {
-          //return BottomBar();
-          return WelcomeScreen();
-        }
-      },
-    );
-  }
+ 
+  
 
   // Future<void> _handleUserProfile(BuildContext context) async {
   //   try {
@@ -110,4 +81,4 @@ class AuthenticationWrapper extends StatelessWidget {
   //     showSnackbar("Network error: $e", context);
   //   }
   // }
-}
+

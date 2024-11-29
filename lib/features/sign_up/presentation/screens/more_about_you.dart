@@ -71,7 +71,7 @@ class MoreAboutYouScreen extends HookWidget {
               obscureText: false,
               showToggleIcon: false,
               toggleVisibility: null,
-              visibilityNotifier: null,
+              
             ),
             const SizedBox(height: 20),
             CustomTextField(
