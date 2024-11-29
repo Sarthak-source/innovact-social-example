@@ -1,6 +1,7 @@
 //import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
 import 'package:inovact/features/sign_up/presentation/screens/enter_basic_details.dart';
@@ -14,9 +15,9 @@ class ProfileTypeScreen extends HookWidget {
     final selectedIndex = useState<int>(-1);
 
     final List<Map<String, dynamic>> profileOptions = [
-      {"svgPath": "assets/smiley3.png", "text": "I'm a student"},
-      {"svgPath": 'assets/smiley1.png', "text": "I'm an entrepreneur"},
-      {"svgPath": 'assets/smiley2.png', "text": "I can be a mentor"},
+      {"svgPath": '😁', "text": "I'm a student"},
+      {"svgPath": '😎', "text": "I'm an entrepreneur"},
+      {"svgPath": '☺️', "text": "I can be a mentor"},
     ];
 
     void selectProfileType(int index) {
@@ -30,7 +31,10 @@ class ProfileTypeScreen extends HookWidget {
         title: const Text("Select your profile type"),
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: SvgIconWidget(
+            assetName: 'assets/back_icon.svg',
+            size: 25,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -49,9 +53,11 @@ class ProfileTypeScreen extends HookWidget {
                     onTap: () => selectProfileType(index),
                     child: Container(
                       margin: const EdgeInsets.only(bottom: 16.0),
+                      padding: EdgeInsets.symmetric(horizontal: 8,vertical: 12),
                       decoration: BoxDecoration(
-                        color:
-                            isSelected ?  AppColors.appButtonColors : Colors.white,
+                        color: isSelected
+                            ? AppColors.appButtonColors
+                            : Colors.white,
                         borderRadius: BorderRadius.circular(12.0),
                         boxShadow: [
                           BoxShadow(
@@ -63,10 +69,23 @@ class ProfileTypeScreen extends HookWidget {
                         ],
                       ),
                       child: ListTile(
-                        leading: Image.asset(
-                          profileOptions[index]["svgPath"],
-                          height: 40.0,
-                          width: 40.0,
+                        leading: Container(
+                          padding: EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(0.3),
+                                blurRadius: 6,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
+                          child: Text(
+                            profileOptions[index]['svgPath'],
+                            style: TextStyle(fontSize: 24),
+                          ),
                         ),
                         title: Text(
                           profileOptions[index]["text"],
@@ -86,13 +105,6 @@ class ProfileTypeScreen extends HookWidget {
               onPressed: selectedIndex.value == -1
                   ? null
                   : () async {
-                      // await FirebaseFirestore.instance
-                      //     .collection('users')
-                      //     .doc(uid)
-                      //     .update({
-                      //   'profileType': profileOptions[selectedIndex.value]
-                      //       ['text'],
-                      // });
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -103,7 +115,7 @@ class ProfileTypeScreen extends HookWidget {
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
-                backgroundColor:  AppColors.appButtonColors,
+                backgroundColor: AppColors.appButtonColors,
                 minimumSize: const Size(double.infinity, 48),
               ),
               child: const Text(

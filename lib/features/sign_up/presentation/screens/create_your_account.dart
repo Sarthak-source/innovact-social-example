@@ -83,7 +83,7 @@ class CreateAccountScreen extends HookWidget {
         backgroundColor: Colors.white,
         title: const Text(
           "Create your account",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          //style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
         leading: IconButton(
@@ -98,51 +98,50 @@ class CreateAccountScreen extends HookWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         children: [
           const SizedBox(height: 20),
-          const Text("Email address",
-              style: TextStyle(color: Color(0xff5A5961))),
-          TextField(
-            controller: emailController,
-            decoration: InputDecoration(
-              hintText: "Enter email address",
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    BorderSide(color: AppColors.appButtonColors, width: 2),
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
+          CustomTextField(
+            controller: emailController, label: 'Enter email address',
+            hintText: 'Enter email address',
+            // decoration: InputDecoration(
+            //   hintText: "Enter email address",
+            //   focusedBorder: OutlineInputBorder(
+            //     borderSide:
+            //         BorderSide(color: AppColors.appButtonColors, width: 2),
+            //   ),
+            //   border: OutlineInputBorder(
+            //     borderRadius: BorderRadius.circular(8),
+            //   ),
+            // ),
           ),
           const SizedBox(height: 20),
-          const Text("Password", style: TextStyle(color: Color(0xff5A5961))),
-          TextField(
+          CustomTextField(
             controller: passwordController,
-            obscureText: !isPasswordVisible.value,
-            decoration: InputDecoration(
-              hintText: "Enter your password",
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    BorderSide(color: AppColors.appButtonColors, width: 2),
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              suffixIcon: IconButton(
-                icon: Icon(isPasswordVisible.value
-                    ? Icons.visibility
-                    : Icons.visibility_off),
-                onPressed: () {
-                  isPasswordVisible.value = !isPasswordVisible.value;
-                },
-              ),
-            ),
+            obscureText: !isPasswordVisible.value, label: 'Enter your password',
+            hintText: 'Enter your password',
+            showToggleIcon: true,
+            // decoration: InputDecoration(
+            //   hintText: "Enter your password",
+            //   focusedBorder: OutlineInputBorder(
+            //     borderSide:
+            //         BorderSide(color: AppColors.appButtonColors, width: 2),
+            //   ),
+            //   border: OutlineInputBorder(
+            //     borderRadius: BorderRadius.circular(8),
+            //   ),
+            //   suffixIcon: IconButton(
+            //     icon: Icon(isPasswordVisible.value
+            //         ? Icons.visibility
+            //         : Icons.visibility_off),
+            //     onPressed: () {
+            //       isPasswordVisible.value = !isPasswordVisible.value;
+            //     },
+            //   ),
+            // ),
           ),
           const SizedBox(height: 20),
-          const Text("Confirm Password",
-              style: TextStyle(color: Color(0xff5A5961))),
           CustomTextField(
             controller: confirmPasswordController,
             obscureText: !isConfirmPasswordVisible.value,
+            showToggleIcon: true,
             // decoration: InputDecoration(
             //   hintText: "Confirm your password",
             //   focusedBorder: OutlineInputBorder(
@@ -163,7 +162,7 @@ class CreateAccountScreen extends HookWidget {
             //   ),
             // ),
             label: 'Confirm your password',
-            hintText: '"Confirm your password"',
+            hintText: 'Confirm your password',
           ),
           const SizedBox(height: 30),
           ElevatedButton(

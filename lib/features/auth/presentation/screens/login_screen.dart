@@ -48,7 +48,7 @@ class LoginView extends StatelessWidget {
                   onPressed: () async {
                     context.read<AuthBloc>().add(LoginWithEmail(
                         context.read<AuthBloc>().emailController.text,
-                        context.read<AuthBloc>().passwordController.text));
+                        context.read<AuthBloc>().passwordController.text,context));
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.appButtonColors,
@@ -73,7 +73,7 @@ class LoginView extends StatelessWidget {
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: () async {
-                    context.read<AuthBloc>().add(LoginWithGoogle());
+                    context.read<AuthBloc>().add(LoginWithGoogle(context));
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
@@ -97,9 +97,9 @@ class LoginView extends StatelessWidget {
                           ],
                         ),
                 ),
-                if (state.errorMessage != null)
-                  Text(state.errorMessage!,
-                      style: const TextStyle(color: Colors.red)),
+                // if (state.errorMessage != null)
+                //   Text(state.errorMessage!,
+                //       style: const TextStyle(color: Colors.red)),
               ],
             ),
           );
