@@ -1,7 +1,9 @@
 //import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:inovact/core/common_widgets/custom_drop_down.dart';
 import 'package:inovact/core/common_widgets/custom_text_field.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
 import 'package:inovact/features/sign_up/presentation/screens/interest_selection.dart';
@@ -24,7 +26,10 @@ class MoreAboutYouScreen extends HookWidget {
         title: const Text("Tell us more about you"),
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: SvgIconWidget(
+            assetName: 'assets/back_icon.svg',
+            size: 25,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -41,28 +46,20 @@ class MoreAboutYouScreen extends HookWidget {
               hintText: "Enter your institute name",
             ),
             const SizedBox(height: 20),
-            const Text('Select your degree'),
-            DropdownButtonFormField<String>(
-              value: selectedDegree.value,
-              items: const [
-                DropdownMenuItem(
-                  value: "B.Sc in Computer Science",
-                  child: Text("B.Sc in Computer Science"),
-                ),
-                DropdownMenuItem(
-                  value: "B.A in Business Management",
-                  child: Text("B.A in Business Management"),
-                ),
+            //const Text('Select your degree'),
+            CustomDropdown(
+              label: "Select your degree",
+              selectedValue: selectedDegree.value,
+              items: [
+                "B.Sc in Computer Science",
+                "B.A in Business Management",
                 // Add more degrees here
               ],
               onChanged: (value) {
                 selectedDegree.value = value;
               },
-              decoration: const InputDecoration(
-                hintText: "Select your degree",
-                border: OutlineInputBorder(),
-              ),
             ),
+
             const SizedBox(height: 20),
             CustomTextField(
               label: "Year of graduation",
@@ -71,7 +68,6 @@ class MoreAboutYouScreen extends HookWidget {
               obscureText: false,
               showToggleIcon: false,
               toggleVisibility: null,
-              
             ),
             const SizedBox(height: 20),
             CustomTextField(
@@ -82,15 +78,7 @@ class MoreAboutYouScreen extends HookWidget {
             const Spacer(),
             ElevatedButton(
               onPressed: () async {
-                // await FirebaseFirestore.instance
-                //     .collection('users')
-                //     .doc(uid)
-                //     .update({
-                //   'institute': instituteController.text,
-                //   'location': locationController.text,
-                //   'degree': selectedDegree.value,
-                //   'graduationYear': graduationYear.value,
-                // });
+                
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -102,7 +90,7 @@ class MoreAboutYouScreen extends HookWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
-                backgroundColor:  AppColors.appButtonColors,
+                backgroundColor: AppColors.appButtonColors,
                 minimumSize: const Size(double.infinity, 48),
               ),
               child: const Text(

@@ -7,6 +7,8 @@ class CustomTextField extends StatelessWidget {
   final String hintText;
   final bool obscureText;
   final bool showToggleIcon;
+  final int? maxLines;
+  final int? maxLength;
 
   final VoidCallback? toggleVisibility;
 
@@ -18,6 +20,8 @@ class CustomTextField extends StatelessWidget {
     this.obscureText = false,
     this.showToggleIcon = false,
     this.toggleVisibility,
+    this.maxLines,
+    this.maxLength,
   });
 
   @override
@@ -37,6 +41,8 @@ class CustomTextField extends StatelessWidget {
               return TextField(
                 controller: controller,
                 obscureText: obscureText,
+                maxLines: maxLines,
+                maxLength: maxLength,
                 decoration: InputDecoration(
                   hintText: hintText,
                   hintStyle: TextStyle(

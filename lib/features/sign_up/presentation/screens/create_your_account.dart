@@ -118,49 +118,14 @@ class CreateAccountScreen extends HookWidget {
             obscureText: !isPasswordVisible.value, label: 'Enter your password',
             hintText: 'Enter your password',
             showToggleIcon: true,
-            // decoration: InputDecoration(
-            //   hintText: "Enter your password",
-            //   focusedBorder: OutlineInputBorder(
-            //     borderSide:
-            //         BorderSide(color: AppColors.appButtonColors, width: 2),
-            //   ),
-            //   border: OutlineInputBorder(
-            //     borderRadius: BorderRadius.circular(8),
-            //   ),
-            //   suffixIcon: IconButton(
-            //     icon: Icon(isPasswordVisible.value
-            //         ? Icons.visibility
-            //         : Icons.visibility_off),
-            //     onPressed: () {
-            //       isPasswordVisible.value = !isPasswordVisible.value;
-            //     },
-            //   ),
-            // ),
+           
           ),
           const SizedBox(height: 20),
           CustomTextField(
             controller: confirmPasswordController,
             obscureText: !isConfirmPasswordVisible.value,
             showToggleIcon: true,
-            // decoration: InputDecoration(
-            //   hintText: "Confirm your password",
-            //   focusedBorder: OutlineInputBorder(
-            //     borderSide:
-            //         BorderSide(color: AppColors.appButtonColors, width: 2),
-            //   ),
-            //   border: OutlineInputBorder(
-            //     borderRadius: BorderRadius.circular(8),
-            //   ),
-            //   suffixIcon: IconButton(
-            //     icon: Icon(isConfirmPasswordVisible.value
-            //         ? Icons.visibility
-            //         : Icons.visibility_off),
-            //     onPressed: () {
-            //       isConfirmPasswordVisible.value =
-            //           !isConfirmPasswordVisible.value;
-            //     },
-            //   ),
-            // ),
+            
             label: 'Confirm your password',
             hintText: 'Confirm your password',
           ),

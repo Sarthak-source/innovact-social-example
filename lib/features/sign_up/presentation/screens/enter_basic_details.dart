@@ -1,185 +1,122 @@
-//import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:inovact/core/common_widgets/custom_text_field.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
+import 'package:inovact/features/sign_up/presentation/bloc/sign_up_cubit.dart';
 import 'package:inovact/features/sign_up/presentation/screens/more_about_you.dart';
 
-
-class BasicDetailsScreen extends StatefulWidget {
+class BasicDetailsScreen extends HookWidget {
   const BasicDetailsScreen({super.key, required this.uid});
   final String uid;
 
   @override
-  _BasicDetailsScreenState createState() => _BasicDetailsScreenState();
-}
-
-class _BasicDetailsScreenState extends State<BasicDetailsScreen> {
-  TextEditingController firstNameController = TextEditingController();
-  TextEditingController lastNameController = TextEditingController();
-  TextEditingController bioController = TextEditingController();
-   final TextEditingController _controller = TextEditingController();
-  int _charCount = 0;
-  final int _maxCharCount = 500;
-  final FocusNode _focusNode = FocusNode();
-  final FocusNode _focusNode1 = FocusNode();
-  final FocusNode _focusNode2 = FocusNode();
-  
-
-  @override
-  void initState() {
-    super.initState();
-    _focusNode.addListener(() {
-      setState(() {});
-    });
-    _focusNode1.addListener(() {
-      setState(() {});
-    });
-    _focusNode2.addListener(() {
-      setState(() {});
-    });
-    _controller.addListener(() {
-      setState(() {
-        _charCount = _controller.text.length;
-      });
-    });
-  }
-  @override
   Widget build(BuildContext context) {
-     bool isFocused = _focusNode.hasFocus;
-     bool isFocused1 = _focusNode1.hasFocus;
-     bool isFocused2 = _focusNode2.hasFocus;
+    // Using hooks for text controllers
+    final firstNameController = useTextEditingController();
+    final lastNameController = useTextEditingController();
+    final bioController = useTextEditingController();
+    final maxCharCount = 500;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Enter basic details"),
+        title: const Text("Enter basic details"),
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const SvgIconWidget(
+            assetName: 'assets/back_icon.svg',
+            size: 25,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            ProgressIndicatorWidget(currentStep: 1),
-            SizedBox(height: 20),
-            Text('First Name'),
-            TextField(
-              controller: firstNameController,
-              focusNode: _focusNode,
-              decoration: InputDecoration(
-                 hintText: "First Name",
-                border: OutlineInputBorder(),
-                filled: true,
-                fillColor: isFocused ? Color(0xffEFF8FF) : Colors.white,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.appButtonColors, width: 1),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 1),
-                ),
-                counterText: '', // Hide default counter
-              ),
-            
-            ),
-            SizedBox(height: 20),
-             Text('Last Name'),
-            TextField(
-              controller: lastNameController,
-              focusNode: _focusNode1,
-              decoration: InputDecoration(
-                 hintText: "Last Name",
-                border: OutlineInputBorder(),
-                filled: true,
-                fillColor: isFocused1 ? Color(0xffEFF8FF) : Colors.white,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.appButtonColors, width: 2),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 2),
-                ),
-                counterText: '', // Hide default counter
-              ),
-        
-            ),
-            SizedBox(height: 20),
-             Text('Bio'),
+            const ProgressIndicatorWidget(currentStep: 1),
+            const SizedBox(height: 20),
 
-            Stack(// TextField(
-              //   controller: _controller,
-              //   maxLines: 5,
-              //   decoration: InputDecoration(
-              //     suffixText: '$_charCount/$_maxCharCount', // Display count in right corner
-              //     suffixStyle: TextStyle(color: Colors.grey), // Style the counter text
-              //     hintText: "Tell people about yourself",
-              //     border: OutlineInputBorder(),
-              //   ),
-              // ),
-          children: [
-            TextField(
-              controller: _controller,
-              focusNode: _focusNode2,
-              decoration: InputDecoration(
-                 hintText: "Tell people about yourself",
-                border: OutlineInputBorder(),
-                filled: true,
-                fillColor: isFocused2 ? Color(0xffEFF8FF) : Colors.white,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.appButtonColors, width: 2),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 2),
-                ),
-                counterText: '', // Hide default counter
-              ),
-              maxLength: _maxCharCount,
-              maxLines: 5,
+            // First Name TextField
+            CustomTextField(
+              controller: firstNameController,
+              label: 'First Name',
+              hintText: 'Enter your First name',
             ),
-            Positioned(
-              right: 10,
-              bottom: 10,
-              child: Text(
-                '$_charCount/$_maxCharCount',
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontSize: 12,
-                ),
-              ),
+            const SizedBox(height: 20),
+
+            // Last Name TextField
+            CustomTextField(
+              controller: lastNameController,
+              label: "Last Name",
+              hintText: "Enter your last name",
             ),
-          ],
-        ),
-            Spacer(),
+            const SizedBox(height: 20),
+
+            // Bio TextField
+            Stack(
+              children: [
+                CustomTextField(
+                  controller: bioController,
+                  maxLength: maxCharCount,
+                  maxLines: 5,
+                  label: "Bio",
+                  hintText: "Tell people about yourself",
+                ),
+              ],
+            ),
+            const Spacer(),
+
+            // Continue Button
             Container(
-              margin: EdgeInsets.all(10),
+              margin: const EdgeInsets.all(10),
               child: ElevatedButton(
-                onPressed: () async{
-                  // await FirebaseFirestore.instance.collection('users').doc(widget.uid).update({
-                  //   'firstName': firstNameController.text,
-                  //   'lastName': lastNameController.text,
-                  //   'bio': bioController.text
-                  // });
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => MoreAboutYouScreen(uid:widget.uid)),
-                  );
+                onPressed: () {
+                  final firstName = firstNameController.text.trim();
+                  final lastName = lastNameController.text.trim();
+                  final bio = bioController.text.trim();
+
+                  if (firstName.isEmpty || lastName.isEmpty || bio.isEmpty) {
+                    showSnackbar('All fields are required.', context);
+                  } else {
+                    final userProfileCubit = context.read<UserProfileCubit>();
+                    userProfileCubit.updateBasicDetails(
+                      firstName: firstName,
+                      lastName: lastName,
+                      bio: bio,
+                    );
+
+                    // Navigate to the next screen
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => MoreAboutYouScreen(uid: uid),
+                      ),
+                    );
+                  }
+
+                  // Access the cubit and update state
                 },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
-                 backgroundColor: AppColors.appButtonColors,
-                  minimumSize: Size(double.infinity, 48),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  backgroundColor: AppColors.appButtonColors,
+                  minimumSize: const Size(double.infinity, 48),
                 ),
-                child: Text(
+                child: const Text(
                   "Continue",
                   style: TextStyle(color: Colors.white),
                 ),
               ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
           ],
         ),
       ),

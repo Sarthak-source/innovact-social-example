@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 
 class ConfirmationScreen extends StatelessWidget {
   const ConfirmationScreen({super.key});
@@ -11,11 +11,11 @@ class ConfirmationScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => BottomBar()),
-                ),
+          icon: SvgIconWidget(
+            assetName: 'assets/back_icon.svg',
+            size: 25,
+          ),
+          onPressed: () => Navigator.pop(context),
         ),
       ),
       body: Center(
@@ -25,11 +25,6 @@ class ConfirmationScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image.asset('assets/confirmation_image.png', height: 150),
-              // SvgPicture.asset(
-              //   "confirmation_screen_jelly.svg",
-                
-              // ),
-// Add an asset image for the pink character
               SizedBox(height: 20),
               Text(
                 "🎉 You're Officially In!",

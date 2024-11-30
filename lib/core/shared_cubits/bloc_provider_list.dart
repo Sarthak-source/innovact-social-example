@@ -7,12 +7,16 @@ import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:inovact/features/connections/presentation/controllers/connections_cubit.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
+import 'package:inovact/features/sign_up/presentation/bloc/sign_up_cubit.dart';
 
 class BlocProviderList {
   static List<BlocProvider> getProviders(BuildContext context) {
     return [
       BlocProvider<AuthBloc>(
         create: (_) => AuthBloc(FirebaseAuth.instance, GoogleSignIn()),
+      ),
+      BlocProvider<UserProfileCubit>(
+        create: (_) => UserProfileCubit(),
       ),
       BlocProvider<HomeCubit>(
         create: (_) => HomeCubit(),

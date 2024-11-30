@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 class UserProfileState {
   final bool isLoading;
   final bool isProfileComplete;
@@ -100,5 +102,62 @@ class UserProfileState {
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+
+    return other is UserProfileState &&
+        other.isLoading == isLoading &&
+        other.isProfileComplete == isProfileComplete &&
+        other.firstName == firstName &&
+        other.lastName == lastName &&
+        other.emailId == emailId &&
+        other.phoneNumber == phoneNumber &&
+        other.avatar == avatar &&
+        other.bio == bio &&
+        other.cognitoSub == cognitoSub &&
+        other.designation == designation &&
+        other.graduationYear == graduationYear &&
+        other.journeyStartDate == journeyStartDate &&
+        other.organization == organization &&
+        other.organizationalRole == organizationalRole &&
+        other.university == university &&
+        other.website == website &&
+        listEquals(other.userInterests, userInterests) &&
+        listEquals(other.userSkills, userSkills) &&
+        other.role == role &&
+        other.userName == userName &&
+        other.yearsOfProfessionalExperience == yearsOfProfessionalExperience &&
+        other.createdAt == createdAt &&
+        other.updatedAt == updatedAt;
+  }
+
+  @override
+  int get hashCode {
+    return isLoading.hashCode ^
+        isProfileComplete.hashCode ^
+        firstName.hashCode ^
+        lastName.hashCode ^
+        emailId.hashCode ^
+        phoneNumber.hashCode ^
+        avatar.hashCode ^
+        bio.hashCode ^
+        cognitoSub.hashCode ^
+        designation.hashCode ^
+        graduationYear.hashCode ^
+        journeyStartDate.hashCode ^
+        organization.hashCode ^
+        organizationalRole.hashCode ^
+        university.hashCode ^
+        website.hashCode ^
+        userInterests.hashCode ^
+        userSkills.hashCode ^
+        role.hashCode ^
+        userName.hashCode ^
+        yearsOfProfessionalExperience.hashCode ^
+        createdAt.hashCode ^
+        updatedAt.hashCode;
   }
 }

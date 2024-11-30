@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
 
@@ -19,7 +20,7 @@ class InterestSelectionScreen extends HookWidget {
       "Marketer",
       "MongoDB",
       "Developer",
-      "Backend engineer",
+      //"Backend engineer",
     ];
 
     // Hook to manage selected interests
@@ -41,21 +42,20 @@ class InterestSelectionScreen extends HookWidget {
         backgroundColor: Colors.white,
         title: const Text("Choose your area of interest"),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+            icon: SvgIconWidget(
+              assetName: 'assets/back_icon.svg',
+              size: 25,
+            ),
+            onPressed: () => Navigator.pop(context),
+          ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const SizedBox(height: 20),
-            Row(
-              children: [
-                ProgressIndicatorWidget(currentStep: 4),
-              ],
-            ),
+            ProgressIndicatorWidget(currentStep: 4),
             const SizedBox(height: 20),
             const Text(
               "Select 3 or more to continue",
@@ -67,25 +67,36 @@ class InterestSelectionScreen extends HookWidget {
               runSpacing: 8,
               children: interests.map((interest) {
                 final isSelected = selectedInterests.value.contains(interest);
+                //return BuildKeywordChip(keyword: interest);
+
                 return ChoiceChip(
                   padding: const EdgeInsets.symmetric(horizontal: 0),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(50),
                   ),
                   showCheckmark: false,
-                  label: Text(interest),
+                  label: Text(
+                    interest,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight:!isSelected ? FontWeight.w300:FontWeight.w500,
+                      color:
+                          !isSelected ? Colors.black : AppColors.appButtonColors,
+                    ),
+                  ),
                   selected: isSelected,
                   onSelected: (_) => toggleInterest(interest),
                   selectedColor: const Color(0xffE3EEFF),
                   backgroundColor: Colors.grey.shade200,
                   labelStyle: TextStyle(
-                    color: isSelected ?  AppColors.appButtonColors : Colors.black,
+                    color:
+                        isSelected ? Colors.black : AppColors.appButtonColors,
                   ),
                   side: BorderSide(
                     color: isSelected
-                        ?  AppColors.appButtonColors
-                        : Colors.transparent,
-                    width: 1,
+                        ? AppColors.appButtonColors
+                        : Color.fromRGBO(156, 156, 156, 1),
+                    width: 0.5,
                   ),
                 );
               }).toList(),
@@ -94,13 +105,6 @@ class InterestSelectionScreen extends HookWidget {
             ElevatedButton(
               onPressed: selectedInterests.value.length >= 3
                   ? () async {
-                      // await FirebaseFirestore.instance
-                      //     .collection('users')
-                      //     .doc(uid)
-                      //     .update({
-                      //   'interests': selectedInterests.value,
-                      //   'isProfileCompleted': true,
-                      // });
                       Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => BottomBar()),
@@ -110,7 +114,7 @@ class InterestSelectionScreen extends HookWidget {
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
-                backgroundColor:  AppColors.appButtonColors,
+                backgroundColor: AppColors.appButtonColors,
                 minimumSize: const Size(double.infinity, 48),
               ),
               child: const Text(
