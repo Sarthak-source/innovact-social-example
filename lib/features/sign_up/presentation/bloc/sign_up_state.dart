@@ -24,32 +24,33 @@ class UserProfileState {
   final String yearsOfProfessionalExperience;
   final String createdAt;
   final String updatedAt;
+  final String? location;
 
-  const UserProfileState({
-    this.isLoading = false,
-    this.isProfileComplete = false,
-    this.firstName = "",
-    this.lastName = "",
-    this.emailId = "",
-    this.phoneNumber = "",
-    this.avatar = "",
-    this.bio = "",
-    this.cognitoSub = "",
-    this.designation = "",
-    this.graduationYear = "",
-    this.journeyStartDate = "",
-    this.organization = "",
-    this.organizationalRole = "",
-    this.university = "",
-    this.website = "",
-    this.userInterests = const [],
-    this.userSkills = const [],
-    this.role = "",
-    this.userName = "",
-    this.yearsOfProfessionalExperience = "",
-    this.createdAt = "",
-    this.updatedAt = "",
-  });
+  const UserProfileState(
+      {this.isLoading = false,
+      this.isProfileComplete = false,
+      this.firstName = "",
+      this.lastName = "",
+      this.emailId = "",
+      this.phoneNumber = "",
+      this.avatar = "",
+      this.bio = "",
+      this.cognitoSub = "",
+      this.designation = "",
+      this.graduationYear = "",
+      this.journeyStartDate = "",
+      this.organization = "",
+      this.organizationalRole = "",
+      this.university = "",
+      this.website = "",
+      this.userInterests = const [],
+      this.userSkills = const [],
+      this.role = "",
+      this.userName = "",
+      this.yearsOfProfessionalExperience = "",
+      this.createdAt = "",
+      this.updatedAt = "",
+      this.location = ""});
 
   // CopyWith method to update specific fields
   UserProfileState copyWith({
@@ -76,6 +77,7 @@ class UserProfileState {
     String? yearsOfProfessionalExperience,
     String? createdAt,
     String? updatedAt,
+    String? location,
   }) {
     return UserProfileState(
       isLoading: isLoading ?? this.isLoading,
@@ -98,9 +100,11 @@ class UserProfileState {
       userSkills: userSkills ?? this.userSkills,
       role: role ?? this.role,
       userName: userName ?? this.userName,
-      yearsOfProfessionalExperience: yearsOfProfessionalExperience ?? this.yearsOfProfessionalExperience,
+      yearsOfProfessionalExperience:
+          yearsOfProfessionalExperience ?? this.yearsOfProfessionalExperience,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      location: location ?? this.location,
     );
   }
 
@@ -131,7 +135,8 @@ class UserProfileState {
         other.userName == userName &&
         other.yearsOfProfessionalExperience == yearsOfProfessionalExperience &&
         other.createdAt == createdAt &&
-        other.updatedAt == updatedAt;
+        other.updatedAt == updatedAt &&
+        other.location == location;
   }
 
   @override
@@ -158,6 +163,7 @@ class UserProfileState {
         userName.hashCode ^
         yearsOfProfessionalExperience.hashCode ^
         createdAt.hashCode ^
+        location.hashCode ^
         updatedAt.hashCode;
   }
 }

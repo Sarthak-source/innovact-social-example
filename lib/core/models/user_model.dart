@@ -1,7 +1,7 @@
 //need to change this to divide those to student ,professional user's model
 
 import 'dart:convert';
-import 'package:http/http.dart' as http;
+
 
 // // class StudentModel {
 //   String? firstName;

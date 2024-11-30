@@ -1,14 +1,14 @@
+import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 import 'package:inovact/features/sign_up/presentation/screens/profile_type.dart';
-
-
-
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final FirebaseAuth _auth;
@@ -16,6 +16,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final FlutterSecureStorage _storage =
+      FlutterSecureStorage(); // Secure storage instance
 
   AuthBloc(this._auth, this._googleSignIn) : super(const AuthState()) {
     on<LoginWithEmail>(_handleLoginWithEmail);
@@ -24,8 +26,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthStateChanged>(_handleAuthStateChanged);
     on<TogglePasswordVisibility>(_handleTogglePasswordVisibility);
     _auth.authStateChanges().listen((user) {
-      add(AuthStateChanged(user)); // Automatically update state
+      user!.getIdToken().then((onValue) {
+        log('token $onValue');
+        _storeUserToken(onValue!);
+      });
+      add(AuthStateChanged(user)); 
     });
+  }
+
+  void _storeUserToken(String token) async {
+    // Store the user token securely
+    await _storage.write(key: 'user_token', value: token);
+    log('User token stored securely');
   }
 
   void _handleTogglePasswordVisibility(
@@ -117,7 +129,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       }
     }
   }
-
 
   void authNavigationLogicForGoogleSingUp(LoginWithGoogle event) {
     final currentUser = state.user;

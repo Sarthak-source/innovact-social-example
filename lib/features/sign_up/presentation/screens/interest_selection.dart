@@ -1,10 +1,11 @@
 //import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
+import 'package:inovact/features/sign_up/presentation/bloc/sign_up_cubit.dart';
 
 class InterestSelectionScreen extends HookWidget {
   const InterestSelectionScreen({super.key, required this.uid});
@@ -12,42 +13,18 @@ class InterestSelectionScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final interests = [
-      "IOS developer",
-      "Backend engineer",
-      "Designer",
-      "Legal head",
-      "Marketer",
-      "MongoDB",
-      "Developer",
-      //"Backend engineer",
-    ];
-
-    // Hook to manage selected interests
-    final selectedInterests = useState<List<String>>([]);
-
-    void toggleInterest(String interest) {
-      if (selectedInterests.value.contains(interest)) {
-        selectedInterests.value = List.from(selectedInterests.value)
-          ..remove(interest);
-      } else {
-        selectedInterests.value = List.from(selectedInterests.value)
-          ..add(interest);
-      }
-    }
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: const Text("Choose your area of interest"),
         leading: IconButton(
-            icon: SvgIconWidget(
-              assetName: 'assets/back_icon.svg',
-              size: 25,
-            ),
-            onPressed: () => Navigator.pop(context),
+          icon: SvgIconWidget(
+            assetName: 'assets/back_icon.svg',
+            size: 25,
           ),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -65,10 +42,13 @@ class InterestSelectionScreen extends HookWidget {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: interests.map((interest) {
-                final isSelected = selectedInterests.value.contains(interest);
-                //return BuildKeywordChip(keyword: interest);
-
+              children:
+                  context.watch<UserProfileCubit>().interests.map((interest) {
+                final isSelected = context
+                    .watch<UserProfileCubit>()
+                    .state
+                    .userInterests
+                    .contains(interest);
                 return ChoiceChip(
                   padding: const EdgeInsets.symmetric(horizontal: 0),
                   shape: RoundedRectangleBorder(
@@ -79,13 +59,16 @@ class InterestSelectionScreen extends HookWidget {
                     interest,
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight:!isSelected ? FontWeight.w300:FontWeight.w500,
+                      fontWeight:
+                          isSelected ? FontWeight.w500 : FontWeight.w300,
                       color:
-                          !isSelected ? Colors.black : AppColors.appButtonColors,
+                          isSelected ? AppColors.appButtonColors : Colors.black,
                     ),
                   ),
                   selected: isSelected,
-                  onSelected: (_) => toggleInterest(interest),
+                  onSelected: (_) {
+                    context.read<UserProfileCubit>().toggleInterest(interest);
+                  },
                   selectedColor: const Color(0xffE3EEFF),
                   backgroundColor: Colors.grey.shade200,
                   labelStyle: TextStyle(
@@ -103,12 +86,21 @@ class InterestSelectionScreen extends HookWidget {
             ),
             const Spacer(),
             ElevatedButton(
-              onPressed: selectedInterests.value.length >= 3
+              onPressed: context
+                          .watch<UserProfileCubit>()
+                          .state
+                          .userInterests
+                          .length >=
+                      3
                   ? () async {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => BottomBar()),
-                      );
+
+                    context
+                          .read<UserProfileCubit>().logData();
+                    
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(builder: (context) => BottomBar()),
+                      // );
                     }
                   : null,
               style: ElevatedButton.styleFrom(

@@ -3,6 +3,7 @@ import 'package:inovact/core/constants/app_colors.dart';
 
 class CustomDropdown extends StatelessWidget {
   final String label;
+  final String hint;
   final String? selectedValue;
   final List<String> items;
   final ValueChanged<String?> onChanged;
@@ -10,6 +11,7 @@ class CustomDropdown extends StatelessWidget {
   const CustomDropdown({
     super.key,
     required this.label,
+    required this.hint,
     required this.selectedValue,
     required this.items,
     required this.onChanged,
@@ -30,6 +32,18 @@ class CustomDropdown extends StatelessWidget {
             builder: (BuildContext context) {
               final bool hasFocus = Focus.of(context).hasFocus;
               return DropdownButtonFormField<String>(
+                alignment: Alignment.centerRight,
+                hint: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      hint,
+                      style: TextStyle(
+                          color: Color(0xFF93919E),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400),
+                    )),
+
+                isExpanded: true,
                 value: selectedValue,
                 items: items.map((degree) {
                   return DropdownMenuItem(
@@ -38,12 +52,13 @@ class CustomDropdown extends StatelessWidget {
                   );
                 }).toList(),
                 onChanged: onChanged,
+                //alignment: AlignmentDirectional.center,
                 decoration: InputDecoration(
-                  hintText: "Select your degree",
-                  hintStyle: TextStyle(
-                      color: Color(0xFF93919E),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400),
+                  alignLabelWithHint: true,
+                  //hintText: "Select your degree",
+                  //contentPadding: const EdgeInsets.only(bottom: 32.0,left: 8,top: 8),
+                  //conte
+
                   filled: true,
                   fillColor: hasFocus ? const Color(0xffEFF8FF) : Colors.white,
                   focusedBorder: OutlineInputBorder(
