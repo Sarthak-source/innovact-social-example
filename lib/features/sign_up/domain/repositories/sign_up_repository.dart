@@ -1,5 +1,5 @@
-import 'package:dio/dio.dart';
+import 'package:inovact/features/sign_up/domain/entities/user_entity.dart';
 
-abstract class SignUpRepository {
-  Future<Response> signUp(Map<String, dynamic> userData);
+abstract class AuthRepository {
+  Future<void> signUp(UserEntity user);
 }

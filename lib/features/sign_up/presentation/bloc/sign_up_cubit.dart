@@ -1,105 +1,77 @@
-import 'dart:developer';
-
+import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_state.dart';
+import 'package:inovact/core/utils/snackbar.dart';
+import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
+import 'package:inovact/features/sign_up/data/datasources/sign_up_remote_datasource.dart';
+import 'package:inovact/features/sign_up/data/models/sign_up_request_model.dart';
+import 'package:inovact/features/sign_up/presentation/bloc/sign_up_state.dart';
 
-class UserProfileCubit extends Cubit<UserProfileState> {
-  UserProfileCubit() : super(const UserProfileState());
+class CreateAccountCubit extends Cubit<CreateAccountState> {
+  final SignUpRemoteDataSource signUpRemoteDataSource;
 
-  final List<String> selectedInterests = [];
+  CreateAccountCubit({required this.signUpRemoteDataSource})
+      : super(CreateAccountState());
 
-  final List<Map<String, dynamic>> profileOptions = [
-    {
-      "svgPath": '😁',
-      "text": "I'm a student",
-      "value": "student",
-      "index": 0,
-    },
-    {
-      "svgPath": '😎',
-      "text": "I'm an entrepreneur",
-      "value": "entrepreneur",
-      "index": 1
-    },
-    {
-      "svgPath": '☺️',
-      "text": "I can be a mentor",
-      "value": "mentor",
-      "index": 2
-    },
-  ];
-
-  final interests = [
-    "IOS developer",
-    "Backend engineer",
-    "Designer",
-    "Legal head",
-    "Marketer",
-    "MongoDB",
-    "Developer",
-  ];
-
-  void selectProfileType(String profileType) {
-    emit(state.copyWith(role: profileType));
+  bool _isEmailValid(String email) {
+    String pattern = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
+    RegExp regex = RegExp(pattern);
+    return regex.hasMatch(email);
   }
 
-  void updateBasicDetails({
-    required String firstName,
-    required String lastName,
-    required String bio,
-  }) {
-    emit(state.copyWith(
-      firstName: firstName,
-      lastName: lastName,
-      bio: bio,
-    ));
+  bool _isPasswordValid(String password) {
+    return password.length >= 6;
   }
 
-  void updateMoreAboutYou(
-      {required String instituteName,
-      required String graduationYear,
-      required String location,
-      String? degree,
-      String? organization,
-      String? organizationalRole}) {
-    emit(state.copyWith(
-      university: instituteName,
-      graduationYear: graduationYear,
-      organization: organization,
-      location: location,
-      designation:
-          degree ?? state.designation, // Update only if degree is provided
-      organizationalRole: organizationalRole ?? state.organizationalRole,
-    ));
+  bool _isPasswordMatching(String password, String confirmPassword) {
+    return password == confirmPassword;
   }
 
-  void updateInterests(List<String> newInterests) {
-    emit(state.copyWith(userInterests: newInterests));
-  }
-
-  // Toggle an interest selection
-  void toggleInterest(String interest) {
-    final currentInterests = List<String>.from(
-        state.userInterests); // Make a copy of the current selected interests
-    if (currentInterests.contains(interest)) {
-      currentInterests.remove(interest);
-    } else {
-      currentInterests.add(interest);
+  Future<void> createAccount(BuildContext context, String email,
+      String password, String confirmPassword) async {
+    if (!_isEmailValid(email)) {
+      emit(state.copyWith(isLoading: false));
+      showSnackbar("Please enter a valid email address", context);
+      return;
     }
 
-    // Emit the updated state
-    emit(state.copyWith(userInterests: currentInterests));
-  }
+    if (!_isPasswordValid(password)) {
+      emit(state.copyWith(isLoading: false));
+      showSnackbar("Password must be at least 6 characters long", context);
+      return;
+    }
 
-  void logData() {
-    log("\nCurrent User Profile:");
-    log("First Name: ${state.firstName}");
-    log("Last Name: ${state.lastName}");
-    log("Bio: ${state.bio}");
-    log("University: ${state.university}");
-    log("Graduation Year: ${state.graduationYear}");
-    log("Location: ${state.location}");
-    log("Role: ${state.role}");
-    log("Selected Interests: ${state.userInterests.join(', ')}");
+    if (!_isPasswordMatching(password, confirmPassword)) {
+      emit(state.copyWith(isLoading: false));
+      showSnackbar("Passwords do not match", context);
+      return;
+    }
+
+    emit(state.copyWith(isLoading: true));
+
+    try {
+      UserCredential userCredential = await signUpRemoteDataSource
+          .signUpWithEmailPassword(UserModel(email: email, password: password));
+
+      Response<dynamic> apiResponse = await signUpRemoteDataSource
+          .signUp({email: email, password: password});
+
+      FirebaseAuth.instance.currentUser?.sendEmailVerification();
+
+      showSnackbar(
+          "A verification email has been sent. Please verify your email and log in.",
+          context);
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginView()),
+      );
+
+      emit(state.copyWith(isLoading: false, isAccountCreated: true));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false));
+      showSnackbar("Signup Failed: $e", context);
+    }
   }
 }
