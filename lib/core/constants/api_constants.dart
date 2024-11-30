@@ -1,6 +1,6 @@
 class ApiEndpoints {
   // Base URL
-  static const String baseUrl = "https://api.inovact.in/v1";
+  static const String baseUrl = "https://api.inovact.in:3000/v1";
 
   // User Endpoints
   static const String users = "$baseUrl/users";

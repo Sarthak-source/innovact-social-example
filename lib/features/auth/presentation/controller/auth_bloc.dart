@@ -8,7 +8,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
-import 'package:inovact/features/sign_up/presentation/screens/profile_type.dart';
+import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final FirebaseAuth _auth;

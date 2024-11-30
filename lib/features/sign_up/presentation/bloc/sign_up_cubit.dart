@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:inovact/features/sign_up/presentation/bloc/sign_up_state.dart';
+import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_state.dart';
 
 class UserProfileCubit extends Cubit<UserProfileState> {
   UserProfileCubit() : super(const UserProfileState());

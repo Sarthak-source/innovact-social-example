@@ -41,7 +41,7 @@ class CustomTextField extends StatelessWidget {
               return TextField(
                 controller: controller,
                 obscureText: obscureText,
-                maxLines: maxLines,
+                maxLines: obscureText ? 1 : maxLines,
                 maxLength: maxLength,
                 decoration: InputDecoration(
                   hintText: hintText,

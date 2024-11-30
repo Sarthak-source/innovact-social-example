@@ -101,16 +101,7 @@ class CreateAccountScreen extends HookWidget {
           CustomTextField(
             controller: emailController, label: 'Enter email address',
             hintText: 'Enter email address',
-            // decoration: InputDecoration(
-            //   hintText: "Enter email address",
-            //   focusedBorder: OutlineInputBorder(
-            //     borderSide:
-            //         BorderSide(color: AppColors.appButtonColors, width: 2),
-            //   ),
-            //   border: OutlineInputBorder(
-            //     borderRadius: BorderRadius.circular(8),
-            //   ),
-            // ),
+            
           ),
           const SizedBox(height: 20),
           CustomTextField(

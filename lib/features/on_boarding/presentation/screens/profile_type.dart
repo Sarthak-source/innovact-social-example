@@ -5,9 +5,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
-import 'package:inovact/features/sign_up/presentation/bloc/sign_up_cubit.dart';
-import 'package:inovact/features/sign_up/presentation/bloc/sign_up_state.dart';
-import 'package:inovact/features/sign_up/presentation/screens/enter_basic_details.dart';
+import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_cubit.dart';
+import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_state.dart';
+import 'package:inovact/features/on_boarding/presentation/screens/enter_basic_details.dart';
 
 class ProfileTypeScreen extends HookWidget {
   const ProfileTypeScreen({super.key, required this.uid});
