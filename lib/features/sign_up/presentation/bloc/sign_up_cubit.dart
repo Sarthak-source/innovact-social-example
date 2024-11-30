@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -54,8 +56,16 @@ class CreateAccountCubit extends Cubit<CreateAccountState> {
       UserCredential userCredential = await signUpRemoteDataSource
           .signUpWithEmailPassword(UserModel(email: email, password: password));
 
-      Response<dynamic> apiResponse = await signUpRemoteDataSource
-          .signUp({email: email, password: password});
+      log(userCredential.toString());
+
+      Response<dynamic> apiResponse =
+          await signUpRemoteDataSource.signUpOnInovact({'email_id': email});
+
+      if (apiResponse.data['success']) {
+        showSnackbar("Sign up completed, Please login to proceed", context);
+      } else {
+        showSnackbar("Sign up completed", context);
+      }
 
       FirebaseAuth.instance.currentUser?.sendEmailVerification();
 

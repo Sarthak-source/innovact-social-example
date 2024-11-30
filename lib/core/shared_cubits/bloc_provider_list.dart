@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:inovact/features/connections/presentation/controllers/connections_cubit.dart';
@@ -19,6 +20,9 @@ class BlocProviderList {
     return [
       BlocProvider<AuthBloc>(
         create: (_) => AuthBloc(FirebaseAuth.instance, GoogleSignIn()),
+      ),
+      BlocProvider<ProfileCubit>(
+        create: (_) => ProfileCubit(dioClient),
       ),
       BlocProvider<CreateAccountCubit>(
         create: (_) => CreateAccountCubit(

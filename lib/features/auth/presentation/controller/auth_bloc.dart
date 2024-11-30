@@ -124,7 +124,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         Navigator.pushReplacement(
           event.context,
           MaterialPageRoute(
-              builder: (context) => ProfileTypeScreen(uid: currentUser.uid)),
+              builder: (context) => ProfileTypeScreen()),
         );
       }
     }
@@ -145,7 +145,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         Navigator.pushReplacement(
           event.context,
           MaterialPageRoute(
-              builder: (context) => ProfileTypeScreen(uid: currentUser.uid)),
+              builder: (context) => ProfileTypeScreen()),
         );
       }
     }

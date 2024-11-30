@@ -10,8 +10,8 @@ import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_state.dar
 import 'package:inovact/features/on_boarding/presentation/screens/enter_basic_details.dart';
 
 class ProfileTypeScreen extends HookWidget {
-  const ProfileTypeScreen({super.key, required this.uid});
-  final String uid;
+  const ProfileTypeScreen({super.key});
+  
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +113,7 @@ class ProfileTypeScreen extends HookWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => BasicDetailsScreen(uid: uid),
+                            builder: (context) => BasicDetailsScreen(),
                           ),
                         );
                       },

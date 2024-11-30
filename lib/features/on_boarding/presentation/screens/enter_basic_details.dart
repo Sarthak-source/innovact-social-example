@@ -10,8 +10,8 @@ import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_cubit.dar
 import 'package:inovact/features/on_boarding/presentation/screens/more_about_you.dart';
 
 class BasicDetailsScreen extends HookWidget {
-  const BasicDetailsScreen({super.key, required this.uid});
-  final String uid;
+  const BasicDetailsScreen({super.key});
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +96,7 @@ class BasicDetailsScreen extends HookWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => MoreAboutYouScreen(uid: uid),
+                        builder: (context) => MoreAboutYouScreen(),
                       ),
                     );
                   }

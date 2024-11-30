@@ -2,9 +2,11 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class DioClient {
   final Dio _dio;
+  final FlutterSecureStorage _secureStorage = FlutterSecureStorage();
 
   DioClient(String baseUrl) : _dio = Dio(BaseOptions(baseUrl: baseUrl)) {
     CacheStore cacheStore =
@@ -15,6 +17,16 @@ class DioClient {
     );
 
     _dio.interceptors.add(DioCacheInterceptor(options: cacheOptions));
+
+    _dio.interceptors.add(InterceptorsWrapper(
+      onRequest: (options, handler) async {
+        String? token = await _secureStorage.read(key: 'user_token');
+        if (token != null) {
+          options.headers['Authorization'] = token;
+        }
+        return handler.next(options);
+      },
+    ));
 
     _dio.interceptors.add(LogInterceptor(responseBody: true)); // For logging
   }
@@ -76,6 +88,10 @@ class DioClient {
     // Check if the error has an associated response from the server
     if (e.response != null) {
       switch (e.response?.statusCode) {
+        case 200:
+          log("Bad request: ${e.response?.data}");
+          
+          break;
         case 400:
           log("Bad request: ${e.response?.data}");
           break;

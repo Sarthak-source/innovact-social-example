@@ -13,8 +13,8 @@ import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_state.dar
 import 'package:inovact/features/on_boarding/presentation/screens/interest_selection.dart';
 
 class MoreAboutYouScreen extends HookWidget {
-  const MoreAboutYouScreen({super.key, required this.uid});
-  final String uid;
+  const MoreAboutYouScreen({super.key});
+  
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +135,7 @@ class MoreAboutYouScreen extends HookWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => InterestSelectionScreen(uid: uid),
+                        builder: (context) => InterestSelectionScreen(),
                       ),
                     );
                   }

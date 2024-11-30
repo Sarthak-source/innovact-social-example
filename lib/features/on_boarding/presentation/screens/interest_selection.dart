@@ -8,8 +8,7 @@ import 'package:inovact/features/auth/presentation/widgets/project_indicator.dar
 import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_cubit.dart';
 
 class InterestSelectionScreen extends HookWidget {
-  const InterestSelectionScreen({super.key, required this.uid});
-  final String uid;
+  const InterestSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
