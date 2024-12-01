@@ -1,10 +1,14 @@
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_state.dart';
+import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
+import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_state.dart';
 
 class UserProfileCubit extends Cubit<UserProfileState> {
-  UserProfileCubit() : super(const UserProfileState());
+  final UserProfileRemoteDataSource userProfileRemoteDataSource;
+
+  UserProfileCubit({required this.userProfileRemoteDataSource})
+      : super(const UserProfileState());
 
   final List<String> selectedInterests = [];
 
@@ -101,5 +105,63 @@ class UserProfileCubit extends Cubit<UserProfileState> {
     log("Location: ${state.location}");
     log("Role: ${state.role}");
     log("Selected Interests: ${state.userInterests.join(', ')}");
+  }
+
+  void updateProfile() async {
+    try {
+      // Show loading indicator
+      emit(state.copyWith(isLoading: true));
+
+      // Mapping the state to the userData map for the API call
+      final userData = {
+        'first_name': state.firstName,
+        'last_name': state.lastName,
+        'bio': state.bio,
+        'email_id': state.emailId,
+        'phone_number': state.phoneNumber,
+        'avatar': state.avatar,
+        'cognito_sub': state.cognitoSub,
+        'designation': state.designation,
+        'graduation_year': state.graduationYear,
+        'journey_start_date': state.journeyStartDate,
+        'organization': state.organization,
+        'organizational_role': state.organizationalRole,
+        'university': state.university,
+        'website': state.website,
+        'user_interests': state.userInterests,
+        'user_skills': state.userSkills,
+        'role': state.role,
+        'user_name': state.userName,
+        'years_of_professional_experience': state.yearsOfProfessionalExperience,
+        'created_at': state.createdAt,
+        'updated_at': state.updatedAt,
+        'location': state.location
+      };
+
+      // Making the API call to update user profile
+      final response =
+          await userProfileRemoteDataSource.updateUserProfile(userData);
+
+      // Handle response and emit new state
+      if (response.statusCode == 200) {
+        // Successfully updated profile
+        emit(state.copyWith(
+          isLoading: false,
+          firstName: state.firstName,
+          lastName: state.lastName,
+          bio: state.bio,
+          // Optionally, update other fields if needed
+        ));
+      } else {
+        // Handle error if status code is not 200
+        emit(state.copyWith(isLoading: false));
+        // Add error handling logic if necessary
+      }
+    } catch (e) {
+      emit(state.copyWith(isLoading: false));
+      // Handle error gracefully
+      // Optionally log the error for debugging
+      print("Error: $e");
+    }
   }
 }

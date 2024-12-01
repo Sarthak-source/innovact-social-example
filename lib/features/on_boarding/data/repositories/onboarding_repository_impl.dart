@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 
-import '../../domain/repositories/sign_up_repository.dart';
-import '../datasources/sign_up_remote_datasource.dart';
+import '../../domain/repositories/onboarding_repository.dart';
+import '../datasources/onboarding_remote_datasource.dart';
 
 class UserProfileRepositoryImpl implements UserProfileRepository {
   final UserProfileRemoteDataSource remoteDataSource;
