@@ -23,12 +23,12 @@ android {
     }
 
     defaultConfig {
+        ndkVersion = "25.1.8937393"
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "in.pranaydas.inovact"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        // Update minSdkVersion to 23
+        minSdk = 23 // Updated to 23 as required by firebase_auth
+        targetSdk = 34 // Target the latest SDK (or adjust based on your needs)
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
