@@ -94,6 +94,7 @@ class InterestSelectionScreen extends HookWidget {
                       3
                   ? () async {
                       context.read<UserProfileCubit>().logData();
+                      context.read<UserProfileCubit>().updateProfile();
 
                       Navigator.push(
                         context,

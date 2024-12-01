@@ -135,8 +135,10 @@ class UserProfileCubit extends Cubit<UserProfileState> {
         'years_of_professional_experience': state.yearsOfProfessionalExperience,
         'created_at': state.createdAt,
         'updated_at': state.updatedAt,
-        'location': state.location
+        //'location': state.location
       };
+
+      log(userData.toString());
 
       // Making the API call to update user profile
       final response =
@@ -161,7 +163,7 @@ class UserProfileCubit extends Cubit<UserProfileState> {
       emit(state.copyWith(isLoading: false));
       // Handle error gracefully
       // Optionally log the error for debugging
-      print("Error: $e");
+      log("Error: $e");
     }
   }
 }

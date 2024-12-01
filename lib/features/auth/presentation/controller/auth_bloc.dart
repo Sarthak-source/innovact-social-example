@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -19,25 +20,44 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final FlutterSecureStorage _storage =
       FlutterSecureStorage(); // Secure storage instance
 
+  late final StreamSubscription<User?> _authStateSubscription;
+
   AuthBloc(this._auth, this._googleSignIn) : super(const AuthState()) {
     on<LoginWithEmail>(_handleLoginWithEmail);
     on<LoginWithGoogle>(_handleLoginWithGoogle);
     on<SendPasswordResetEmail>(_handlePasswordResetEmail);
     on<AuthStateChanged>(_handleAuthStateChanged);
     on<TogglePasswordVisibility>(_handleTogglePasswordVisibility);
-    _auth.authStateChanges().listen((user) {
-      user!.getIdToken().then((onValue) {
-        log('token $onValue');
-        _storeUserToken(onValue!);
-      });
-      add(AuthStateChanged(user)); 
+    _initializeAuthStateListener();
+  }
+
+  void _initializeAuthStateListener() {
+    _authStateSubscription = _auth.authStateChanges().listen((user) async {
+      if (user != null) {
+        try {
+          final token = await user.getIdToken();
+          log('token $token');
+          await _storeUserToken(token.toString());
+          add(AuthStateChanged(user));
+        } catch (e) {
+          log('Error fetching token: $e');
+        }
+      }
     });
   }
 
-  void _storeUserToken(String token) async {
+  _storeUserToken(String token) async {
     // Store the user token securely
     await _storage.write(key: 'user_token', value: token);
     log('User token stored securely');
+  }
+
+  @override
+  Future<void> close() {
+    _authStateSubscription.cancel();
+    emailController.dispose();
+    passwordController.dispose();
+    return super.close();
   }
 
   void _handleTogglePasswordVisibility(
@@ -123,8 +143,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         // If email is not verified, navigate to ProfileTypeScreen
         Navigator.pushReplacement(
           event.context,
-          MaterialPageRoute(
-              builder: (context) => ProfileTypeScreen()),
+          MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
         );
       }
     }
@@ -144,8 +163,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         // If email is not verified, navigate to ProfileTypeScreen
         Navigator.pushReplacement(
           event.context,
-          MaterialPageRoute(
-              builder: (context) => ProfileTypeScreen()),
+          MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
         );
       }
     }

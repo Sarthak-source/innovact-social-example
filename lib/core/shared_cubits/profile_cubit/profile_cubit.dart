@@ -21,7 +21,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       // Making the API request to fetch the user profile
       final response = await dioClient.get(ApiEndpoints.user);
 
-      log('Response Data: ${response.data}');
+      log('Response Data fetchUserProfile: ${response.data}');
 
       if (response.statusCode == 200 && response.data['success'] == true) {
         // If the user profile exists and the request is successful
