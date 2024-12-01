@@ -6,6 +6,7 @@ import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/auth/presentation/widgets/project_indicator.dart';
 import 'package:inovact/features/on_boarding/presentation/bloc/sign_up_cubit.dart';
+import 'package:inovact/features/on_boarding/presentation/screens/confirmation_screen.dart';
 
 class InterestSelectionScreen extends HookWidget {
   const InterestSelectionScreen({super.key});
@@ -92,14 +93,13 @@ class InterestSelectionScreen extends HookWidget {
                           .length >=
                       3
                   ? () async {
+                      context.read<UserProfileCubit>().logData();
 
-                    context
-                          .read<UserProfileCubit>().logData();
-                    
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(builder: (context) => BottomBar()),
-                      // );
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => ConfirmationScreen()),
+                      );
                     }
                   : null,
               style: ElevatedButton.styleFrom(

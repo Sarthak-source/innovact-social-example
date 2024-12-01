@@ -15,13 +15,7 @@ class ProjectsView extends StatefulWidget {
 }
 
 class _ProjectsViewState extends State<ProjectsView> {
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    //sample();
-  }
-
+  
   @override
   Widget build(BuildContext context) {
     return ListView(
