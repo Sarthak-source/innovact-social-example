@@ -1,33 +1,46 @@
-// ignore_for_file: unused_import
+import 'dart:developer';
 
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:inovact/core/common_widgets/key_word_chip.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
+import 'package:inovact/features/home/presentation/controllers/home_state.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card.dart';
-import 'package:inovact/features/home/presentation/widgets/project_info.dart';
+import 'package:inovact/features/home/presentation/widgets/post_card_shimmer_loader.dart';
 
-class ProjectsView extends StatefulWidget {
+class ProjectsView extends StatelessWidget {
   const ProjectsView({super.key});
 
   @override
-  State<ProjectsView> createState() => _ProjectsViewState();
-}
-
-class _ProjectsViewState extends State<ProjectsView> {
-  
-  @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: const [
-        PostCard(showImage: true,), // Reusable project card widget
-        PostCard() // Another instance of ProjectCard
-        // You can add more ProjectCard() widgets if needed
-      ],
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) {
+        if (state.isLoading) {
+          return ListView.builder(
+            itemCount: 4,
+            itemBuilder: (context, index) {
+              return PostCardShimmer();
+            },
+          );
+        } else if (state.error != null) {
+          log(state.error.toString());
+          return Center(child: Text('Error: ${state.error}'));
+        } else if (state.projects.isEmpty) {
+          return const Center(child: Text('No projects available'));
+        } else {
+          return ListView.builder(
+            itemCount: state.projects.length,
+            itemBuilder: (context, index) {
+              final project = state.projects[index];
+              log(project.completed.toString());
+              return PostCard(
+                showImage: true, // Adjust this as needed
+                
+                project: project,
+              );
+            },
+          );
+        }
+      },
     );
   }
-
-  // Future<void> sample() async {
-  //   await ApiService().fetchAllProject(context: context);
-  // }
 }

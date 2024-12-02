@@ -1,18 +1,28 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
+import 'package:inovact/features/home/presentation/controllers/home_state.dart';
 
-// State for HomeCubit
-class HomeState {
-  final int currentIndex;
-
-  const HomeState(this.currentIndex);
-}
-
-// Cubit to manage HomePage state
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit() : super(const HomeState(0));
+  final HomeRemoteDataSource homeRemoteDataSource;
+
+  HomeCubit({required this.homeRemoteDataSource}) : super(const HomeState()){
+    loadProjects();
+
+  }
 
   // Change the selected tab
   void changeTab(int index) {
-    emit(HomeState(index));
+    emit(state.copyWith(currentIndex: index));
+  }
+
+  // Load projects
+  Future<void> loadProjects() async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final projects = await homeRemoteDataSource.fetchProjects();
+      emit(state.copyWith(projects: projects, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
   }
 }

@@ -68,8 +68,7 @@ class AuthenticationWrapper extends StatelessWidget {
                   return ProfileTypeScreen();
                 }
               } else if (profileState.errorMessage != null) {
-                return Center(
-                    child: Text('Error: ${profileState.errorMessage}'));
+                return WelcomeScreen();
               } else {
                 return const Center(child: Text('No profile data available'));
               }

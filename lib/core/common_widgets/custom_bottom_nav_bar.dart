@@ -289,10 +289,10 @@ class _ItemWidget extends StatelessWidget {
       child: AnimatedContainer(
         width: (showInactiveTitle)
             ? ((isSelected)
-                ? MediaQuery.of(context).size.width * 0.28
-                : MediaQuery.of(context).size.width * 0.15)
+                ? MediaQuery.of(context).size.width * 0.11
+                : MediaQuery.of(context).size.width * 0.13)
             : ((isSelected)
-                ? MediaQuery.of(context).size.width * 0.28
+                ? MediaQuery.of(context).size.width * 0.11
                 : MediaQuery.of(context).size.width * 0.5),
         height: double.maxFinite,
         duration: animationDuration,
@@ -309,10 +309,10 @@ class _ItemWidget extends StatelessWidget {
           child: Container(
             width: (showInactiveTitle)
                 ? ((isSelected)
-                    ? MediaQuery.of(context).size.width * 0.28
+                    ? MediaQuery.of(context).size.width * 0.11
                     : MediaQuery.of(context).size.width * 0.15)
                 : ((isSelected)
-                    ? MediaQuery.of(context).size.width * 0.28
+                    ? MediaQuery.of(context).size.width * 0.11
                     : MediaQuery.of(context).size.width * 0.5),
             padding: EdgeInsets.symmetric(horizontal: 4),
             child: Row(
@@ -321,24 +321,24 @@ class _ItemWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 item.icon,
-                if (isSelected)
-                  Flexible(
-                    child: Container(
-                      padding: itemPadding,
-                      child: DefaultTextStyle.merge(
-                        style: TextStyle(
-                          color: item.activeTextColor ?? item.activeColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        maxLines: 1,
-                        textAlign: item.textAlign,
-                        overflow: TextOverflow.ellipsis,
-                        child: item.title,
-                      ),
-                    ),
-                  )
-                else if (isSelected)
-                  SizedBox.shrink()
+                // if (isSelected)
+                //   Flexible(
+                //     child: Container(
+                //       padding: itemPadding,
+                //       child: DefaultTextStyle.merge(
+                //         style: TextStyle(
+                //           color: item.activeTextColor ?? item.activeColor,
+                //           fontWeight: FontWeight.bold,
+                //         ),
+                //         maxLines: 1,
+                //         textAlign: item.textAlign,
+                //         overflow: TextOverflow.ellipsis,
+                //         child: item.title,
+                //       ),
+                //     ),
+                //   )
+                // else if (isSelected)
+                //   SizedBox.shrink()
               ],
             ),
           ),

@@ -95,19 +95,18 @@ class MoreAboutYouScreen extends HookWidget {
                 ),
               ],
               const SizedBox(height: 20),
-              CustomTextField(
-                label: "Where are you from",
-                controller: locationController,
-                hintText: "Enter your location",
-              ),
+              // CustomTextField(
+              //   label: "Where are you from",
+              //   controller: locationController,
+              //   hintText: "Enter your location",
+              // ),
               const Spacer(),
               ElevatedButton(
                 onPressed: () async {
                   final userProfileCubit = context.read<UserProfileCubit>();
                   if (instituteController.text.isEmpty ||
                       graduationYear.text.isEmpty ||
-                      (state.role != "student" &&
-                          locationController.text.isEmpty)) {
+                      (state.role != "student" )) {
                     showSnackbar(
                         state.role == "student"
                             ? "Please fill all the required fields"
