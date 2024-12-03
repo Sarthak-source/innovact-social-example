@@ -214,6 +214,7 @@ class ProfileScreen extends HookWidget {
 
     // Navigate to the respective pages based on the selection
     if (result == 'deactivate') {
+      
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => DeactivateAccountPage()),
@@ -224,11 +225,13 @@ class ProfileScreen extends HookWidget {
         MaterialPageRoute(builder: (context) => DeleteAccountPage()),
       );
     } else if (result == 'feedback') {
+      if (!context.mounted) return;
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => FeedbackPage()),
       );
     } else if (result == 'logout') {
+      if (!context.mounted) return;
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => LogoutPage()),

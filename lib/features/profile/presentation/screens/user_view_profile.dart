@@ -263,21 +263,25 @@ class _UserViewProfileState extends State<UserViewProfile> {
 
     // Navigate to the respective pages based on the selection
     if (result == 'deactivate') {
+      if (!context.mounted) return;
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => DeactivateAccountPage()),
       );
     } else if (result == 'delete') {
+      if (!context.mounted) return;
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => DeleteAccountPage()),
       );
     } else if (result == 'feedback') {
+      if (!context.mounted) return;
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => FeedbackPage()),
       );
     } else if (result == 'logout') {
+      if (!context.mounted) return;
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => LogoutPage()),
@@ -326,6 +330,8 @@ class _ThoughtsScreen extends StatelessWidget {
 
 // Dummy pages for each menu item (replace with actual pages)
 class DeactivateAccountPage extends StatelessWidget {
+  const DeactivateAccountPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -336,6 +342,8 @@ class DeactivateAccountPage extends StatelessWidget {
 }
 
 class DeleteAccountPage extends StatelessWidget {
+  const DeleteAccountPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -346,6 +354,8 @@ class DeleteAccountPage extends StatelessWidget {
 }
 
 class LogoutPage extends StatefulWidget {
+  const LogoutPage({super.key});
+
   @override
   _LogoutPageState createState() => _LogoutPageState();
 }
@@ -359,8 +369,11 @@ class _LogoutPageState extends State<LogoutPage> {
     });
 
     try {
+     
       await FirebaseAuth.instance.signOut();
       // Redirect to Login page after successful logout
+      if (!context.mounted) return;
+
       showSnackbar("Logged out successfully", context);
       Navigator.pushReplacement(
         context,

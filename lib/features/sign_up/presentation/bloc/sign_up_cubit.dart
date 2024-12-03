@@ -62,13 +62,16 @@ class CreateAccountCubit extends Cubit<CreateAccountState> {
           await signUpRemoteDataSource.signUpOnInovact({'email_id': email});
 
       if (apiResponse.data['success']) {
+        if (!context.mounted) return;
         showSnackbar("Sign up completed, Please login to proceed", context);
       } else {
+        if (!context.mounted) return;
         showSnackbar("Sign up completed", context);
       }
 
       FirebaseAuth.instance.currentUser?.sendEmailVerification();
 
+if (!context.mounted) return;
       showSnackbar(
           "A verification email has been sent. Please verify your email and log in.",
           context);
@@ -81,6 +84,8 @@ class CreateAccountCubit extends Cubit<CreateAccountState> {
       emit(state.copyWith(isLoading: false, isAccountCreated: true));
     } catch (e) {
       emit(state.copyWith(isLoading: false));
+      if (!context.mounted) return;
+
       showSnackbar("Signup Failed: $e", context);
     }
   }
