@@ -1,14 +1,20 @@
+import 'package:inovact/features/home/domain/entities/idea.dart';
 import 'package:inovact/features/home/domain/entities/project.dart';
+import 'package:inovact/features/home/domain/entities/thoughts.dart';
 
 class HomeState {
   final int currentIndex; // Current tab index
   final List<Project> projects; // Loaded projects
+  final List<Thoughts> thoughts;
+  final List<Ideas> ideas;
   final bool isLoading; // Loading indicator for fetching projects
   final String? error; // Error message, if any
 
   const HomeState({
     this.currentIndex = 0,
     this.projects = const [],
+    this.thoughts = const [],
+    this.ideas = const [],
     this.isLoading = false,
     this.error,
   });
@@ -17,12 +23,16 @@ class HomeState {
   HomeState copyWith({
     int? currentIndex,
     List<Project>? projects,
+    List<Thoughts>? thoughts,
+    List<Ideas>? ideas,
     bool? isLoading,
     String? error,
   }) {
     return HomeState(
       currentIndex: currentIndex ?? this.currentIndex,
       projects: projects ?? this.projects,
+      thoughts: thoughts??this.thoughts,
+      ideas: ideas??this.ideas,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
     );

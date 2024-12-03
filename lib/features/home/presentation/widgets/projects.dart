@@ -34,8 +34,13 @@ class ProjectsView extends StatelessWidget {
               log(project.completed.toString());
               return PostCard(
                 showImage: true, // Adjust this as needed
-                
+
                 project: project,
+                onLike: () {
+                  context
+                      .read<HomeCubit>()
+                      .likeProject(project.id, project.projectLikes,context);
+                },
               );
             },
           );

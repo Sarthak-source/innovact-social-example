@@ -7,11 +7,13 @@ class SvgIconWidget extends StatelessWidget {
   final Color color; // Color to filter the SVG icon
   final BlendMode blendMode;
   final bool filterColor;
+  final void Function()? onTap;
 
   const SvgIconWidget(
       {super.key,
       required this.assetName,
       this.size = 24.0,
+      this.onTap,
       this.color = Colors.black, // Default color is black
       this.blendMode = BlendMode.srcIn,
       this.filterColor = true});
@@ -29,11 +31,14 @@ class SvgIconWidget extends StatelessWidget {
         : svgMethod();
   }
 
-  SvgPicture svgMethod() {
-    return SvgPicture.asset(
-      assetName,
-      width: size,
-      height: size,
+  InkWell svgMethod() {
+    return InkWell(
+      onTap: onTap,
+      child: SvgPicture.asset(
+        assetName,
+        width: size,
+        height: size,
+      ),
     );
   }
 }

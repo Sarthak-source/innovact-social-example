@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/join_team_button.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
-import 'package:inovact/features/home/domain/entities/project.dart';
+import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card_shimmer_loader.dart';
 import 'package:inovact/features/home/presentation/widgets/project_info.dart';
 
-class PostCard extends StatelessWidget {
-  final Project? project;
+class PostCard extends HookWidget {
+  final BaseProject? project;
   final bool showImage;
+  final void Function()? onLike;
 
   const PostCard({
     super.key,
     this.project,
     this.showImage = false,
+    this.onLike,
   });
 
   @override
@@ -27,6 +30,21 @@ class PostCard extends StatelessWidget {
     final String? imageUrl = project!.projectDocuments?.isNotEmpty == true
         ? project!.projectDocuments!.first['url'] as String?
         : null;
+
+    // Track if the project is liked and the like count
+    final isLiked = useState(project!.hasLiked);
+    final likesCount = useState(project!.projectLikes);
+
+    void handleLikeTap() {
+      // Check if already liked, if not, increment likes count
+      if (!isLiked.value) {
+        isLiked.value = true; // Set the like state to true
+        likesCount.value = likesCount.value + 1; // Increment the like count
+        if (onLike != null) {
+          onLike!();
+        }
+      }
+    }
 
     return Card(
       color: Colors.white,
@@ -90,11 +108,13 @@ class PostCard extends StatelessWidget {
                   ),
                 );
               },
-              child: Text(
-                project!.title,
-                style: const TextStyle(
-                    fontSize: 16.0, fontWeight: FontWeight.w500),
-              ),
+              child: project!.title != null
+                  ? Text(
+                      project!.title!,
+                      style: const TextStyle(
+                          fontSize: 16.0, fontWeight: FontWeight.w500),
+                    )
+                  : SizedBox.shrink(),
             ),
             const SizedBox(height: 8),
             Text(
@@ -108,30 +128,30 @@ class PostCard extends StatelessWidget {
             const SizedBox(height: 8),
 
             // Keywords section
-            if (project!.projectTags.isNotEmpty) ...[
-              const Text(
-                'Keywords',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 6.0,
-                children: project!.projectTags
-                    .map((tag) => BuildKeywordChip(keyword: tag))
-                    .toList(),
-              ),
-            ],
+            if (project!.projectTags != null)
+              if (project!.projectTags!.isNotEmpty) ...[
+                const Text(
+                  'Keywords',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 6.0,
+                  children: project!.projectTags!
+                      .map((tag) => BuildKeywordChip(keyword: tag))
+                      .toList(),
+                ),
+              ],
 
             const SizedBox(height: 16),
 
             // Display image if available and showImage is true
-            if (showImage)
+            if (showImage && imageUrl != null)
               Center(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8.0),
                   child: Image.network(
-                    imageUrl ??
-                        'assets/place_holder_image.png', // Default image if null
+                    imageUrl, // Default image if null
                     fit: BoxFit.cover,
                     width: context.width,
                     loadingBuilder: (BuildContext context, Widget child,
@@ -141,11 +161,15 @@ class PostCard extends StatelessWidget {
                       } else {
                         return Center(
                           // Display a loading spinner while the image is loading
-                          child: CircularProgressIndicator(
-                            value: loadingProgress.expectedTotalBytes != null
-                                ? loadingProgress.cumulativeBytesLoaded /
-                                    (loadingProgress.expectedTotalBytes ?? 1)
-                                : null,
+                          child: SizedBox(
+                            height: 200,
+                            width: context.width,
+                            child: CircularProgressIndicator(
+                              value: loadingProgress.expectedTotalBytes != null
+                                  ? loadingProgress.cumulativeBytesLoaded /
+                                      (loadingProgress.expectedTotalBytes ?? 1)
+                                  : null,
+                            ),
                           ),
                         );
                       }
@@ -161,18 +185,19 @@ class PostCard extends StatelessWidget {
                 ),
               ),
 
-            const SizedBox(height: 16),
-
-            // Like, comment, and share section
+            if (showImage) const SizedBox(height: 16),
             Row(
               children: [
                 SvgIconWidget(
-                  assetName: 'assets/likes_outlined.svg',
+                  assetName: isLiked.value
+                      ? 'assets/liked.svg'
+                      : 'assets/likes_outlined.svg',
                   size: 24.0,
+                  onTap: isLiked.value ? null : handleLikeTap,
                   color: Colors.black,
                 ),
                 const SizedBox(width: 5),
-                Text('${project!.projectLikes}'),
+                Text('${likesCount.value}'), // Use the likesCount state
                 const SizedBox(width: 9),
                 SvgIconWidget(
                   assetName: 'assets/chat_round.svg',
@@ -186,7 +211,7 @@ class PostCard extends StatelessWidget {
                   size: 24.0,
                 ),
                 const Spacer(),
-                JoinTeamButton(),
+                project!.title != null ? JoinTeamButton() : SizedBox.shrink(),
               ],
             ),
           ],

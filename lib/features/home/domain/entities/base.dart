@@ -1,0 +1,52 @@
+class BaseProject {
+  final int id;
+  final String? title;
+  final String? description;
+  final String? link;
+  final List<String>? projectTags;
+  final int projectLikes;
+  final bool hasLiked;
+  final bool completed;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final Map<String, dynamic>? user; // User field
+  final List<dynamic>? projectComments; // Comments field
+  final List<Map<String, dynamic>>? projectDocuments;
+
+  BaseProject(
+      {required this.id,
+      this.title,
+      this.description,
+      this.link,
+      this.projectTags,
+      required this.projectLikes,
+      required this.hasLiked,
+      required this.completed,
+      required this.createdAt,
+      required this.updatedAt,
+      this.user,
+      this.projectComments,
+      this.projectDocuments});
+
+  factory BaseProject.fromJson(Map<String, dynamic> json) {
+    return BaseProject(
+      id: json['id'] as int,
+      title: json['title'] as String,
+      description: json['description'] as String?,
+      link: json['link'] as String?,
+      projectTags: (json['project_tags'] as List<dynamic>)
+          .map((tag) => tag['name'] as String)
+          .toList(),
+      projectLikes: json['project_likes'] as int,
+      hasLiked: json['has_liked'] as bool,
+      completed: json['completed'] as bool,
+      createdAt: DateTime.parse(json['created_at']),
+      updatedAt: DateTime.parse(json['updated_at']),
+      user: json['user'] as Map<String, dynamic>?,
+      projectComments: json['project_comments'] as List<dynamic>?,
+      projectDocuments: (json['project_documents'] as List<dynamic>?)
+          ?.map((doc) => doc as Map<String, dynamic>)
+          .toList(),
+    );
+  }
+}

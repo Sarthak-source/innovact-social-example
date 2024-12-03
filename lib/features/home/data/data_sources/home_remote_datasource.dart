@@ -2,7 +2,9 @@ import 'dart:developer';
 
 import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
+import 'package:inovact/features/home/domain/entities/idea.dart';
 import 'package:inovact/features/home/domain/entities/project.dart';
+import 'package:inovact/features/home/domain/entities/thoughts.dart';
 
 class HomeRemoteDataSource {
   final DioClient dioClient;
@@ -19,6 +21,65 @@ class HomeRemoteDataSource {
           .toList();
     } else {
       throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<Map<String, dynamic>> likeProjects(int projectId) async {
+    final response = await dioClient.post(ApiEndpoints.postLike(projectId));
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a map.");
+    }
+  }
+
+  Future<List<Thoughts>> fetchThought() async {
+    final response = await dioClient.get(ApiEndpoints.thoughts);
+    log(response.data.toString());
+
+    if (response.data is List) {
+      return (response.data as List)
+          .map((projectJson) => Thoughts.fromJson(projectJson))
+          .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<Map<String, dynamic>> likeThoughts(int thoughtId) async {
+    final response = await dioClient.post(ApiEndpoints.thoughtLike(thoughtId));
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a map.");
+    }
+  }
+
+  Future<List<Ideas>> fetchIdeas() async {
+    final response = await dioClient.get(ApiEndpoints.idea);
+    log(response.data.toString());
+
+    if (response.data is List) {
+      return (response.data as List)
+          .map((projectJson) => Ideas.fromJson(projectJson))
+          .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<Map<String, dynamic>> likeIdeas(int ideaId) async {
+    final response = await dioClient.post(ApiEndpoints.ideaLike(ideaId));
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a map.");
     }
   }
 }

@@ -1,32 +1,20 @@
-class Project {
-  final int id;
-  final String title;
-  final String? description;
-  final String? link;
-  final List<String> projectTags;
-  final int projectLikes;
-  final bool hasLiked;
-  final bool completed;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final List<Map<String, dynamic>>? projectDocuments;
-  final Map<String, dynamic>? user; // User field
-  final List<dynamic>? projectComments; // Comments field
+import 'package:inovact/features/home/domain/entities/base.dart';
 
+class Project extends BaseProject {
   Project({
-    required this.id,
-    required this.title,
-    this.description,
-    this.link,
-    required this.projectTags,
-    required this.projectLikes,
-    required this.hasLiked,
-    required this.completed,
-    required this.createdAt,
-    required this.updatedAt,
-    this.projectDocuments,
-    this.user, // Added user
-    this.projectComments, // Added comments
+    required super.id,
+    required super.title,
+    super.description,
+    super.link,
+    required super.projectTags,
+    required super.projectLikes,
+    required super.hasLiked,
+    required super.completed,
+    required super.createdAt,
+    required super.updatedAt,
+    required super.projectDocuments,
+    super.user,
+    super.projectComments,
   });
 
   factory Project.fromJson(Map<String, dynamic> json) {
@@ -46,9 +34,41 @@ class Project {
       projectDocuments: (json['project_documents'] as List<dynamic>?)
           ?.map((doc) => doc as Map<String, dynamic>)
           .toList(),
-      user: json['user'] as Map<String, dynamic>?, // Mapping user field
-      projectComments:
-          json['project_comments'] as List<dynamic>?, // Mapping comments
+      user: json['user'] as Map<String, dynamic>?,
+      projectComments: json['project_comments'] as List<dynamic>?,
+    );
+  }
+
+  // Add copyWith method to update properties
+  Project copyWith({
+    int? id,
+    String? title,
+    String? description,
+    String? link,
+    List<String>? projectTags,
+    int? projectLikes,
+    bool? hasLiked,
+    bool? completed,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Map<String, dynamic>? user,
+    List<dynamic>? projectComments,
+    List<Map<String, dynamic>>? projectDocuments,
+  }) {
+    return Project(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      link: link ?? this.link,
+      projectTags: projectTags ?? this.projectTags,
+      projectLikes: projectLikes ?? this.projectLikes,
+      hasLiked: hasLiked ?? this.hasLiked,
+      completed: completed ?? this.completed,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      user: user ?? this.user,
+      projectComments: projectComments ?? this.projectComments,
+      projectDocuments: projectDocuments ?? this.projectDocuments,
     );
   }
 }
