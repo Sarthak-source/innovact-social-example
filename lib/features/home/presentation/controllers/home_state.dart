@@ -1,3 +1,4 @@
+import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/domain/entities/idea.dart';
 import 'package:inovact/features/home/domain/entities/project.dart';
 import 'package:inovact/features/home/domain/entities/thoughts.dart';
@@ -7,6 +8,7 @@ class HomeState {
   final List<Project> projects; // Loaded projects
   final List<Thoughts> thoughts;
   final List<Ideas> ideas;
+  final BaseProject? currentBaseProject;
   final bool isLoading; // Loading indicator for fetching projects
   final String? error; // Error message, if any
 
@@ -15,6 +17,7 @@ class HomeState {
     this.projects = const [],
     this.thoughts = const [],
     this.ideas = const [],
+    this.currentBaseProject,
     this.isLoading = false,
     this.error,
   });
@@ -25,14 +28,16 @@ class HomeState {
     List<Project>? projects,
     List<Thoughts>? thoughts,
     List<Ideas>? ideas,
+    BaseProject? currentBaseProject,
     bool? isLoading,
     String? error,
   }) {
     return HomeState(
       currentIndex: currentIndex ?? this.currentIndex,
       projects: projects ?? this.projects,
-      thoughts: thoughts??this.thoughts,
-      ideas: ideas??this.ideas,
+      thoughts: thoughts ?? this.thoughts,
+      ideas: ideas ?? this.ideas,
+      currentBaseProject: currentBaseProject ?? this.currentBaseProject,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
     );

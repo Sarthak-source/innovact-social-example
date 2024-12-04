@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/join_team_button.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/screens/base_info_screen.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card_shimmer_loader.dart';
 
@@ -100,13 +103,18 @@ class PostCard extends HookWidget {
             // Project details
             InkWell(
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        const ProjectInfo(), // Add appropriate arguments
-                  ),
-                );
+                context.read<HomeCubit>().currentBaseProject(null);
+                if (project != null) {
+                  context.read<HomeCubit>().currentBaseProject(project);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            ProjectInfo(onLike: onLike, showImage: showImage,project: project)),
+                  );
+                } else {
+                  showSnackbar('Something went wrong', context);
+                }
               },
               child: project!.title != null
                   ? Text(

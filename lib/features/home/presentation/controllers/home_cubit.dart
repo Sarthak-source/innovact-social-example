@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
+import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/presentation/controllers/home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
@@ -167,4 +168,14 @@ class HomeCubit extends Cubit<HomeState> {
       log("Error liking thought: $e");
     }
   }
+
+  Future<void> currentBaseProject(BaseProject? baseProject) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      emit(state.copyWith(currentBaseProject: baseProject, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+  
 }

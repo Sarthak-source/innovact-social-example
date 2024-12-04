@@ -1,20 +1,53 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/data/comment.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/comment_tree_widget.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
 
-class ProjectInfo extends StatelessWidget {
-  const ProjectInfo({super.key});
+class ProjectInfo extends HookWidget {
+  final BaseProject? project;
+
+  final bool showImage;
+  final void Function()? onLike;
+  const ProjectInfo({
+    super.key,
+    this.project,
+    this.showImage = false,
+    this.onLike,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final String? imageUrl = project!.projectDocuments?.isNotEmpty == true
+        ? project!.projectDocuments!.first['url'] as String?
+        : null;
+    final isLiked = useState(project!.hasLiked);
+    final likesCount = useState(project!.projectLikes);
+
+    void handleLikeTap() {
+      // Check if already liked, if not, increment likes count
+      if (!isLiked.value) {
+        isLiked.value = true; // Set the like state to true
+        likesCount.value = likesCount.value + 1; // Increment the like count
+        if (onLike != null) {
+          onLike!();
+        }
+      }
+    }
+
+    log(project!.projectComments.toString());
+
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromRGBO(255, 255, 255, 1),
+        elevation: 0,
+        backgroundColor: const Color.fromRGBO(242, 242, 242, 1),
         leading: IconButton(
           padding: EdgeInsets.zero,
           icon: SvgIconWidget(
@@ -59,20 +92,20 @@ class ProjectInfo extends StatelessWidget {
                           children: [
                             Container(
                               padding: const EdgeInsets.all(2),
-                              child: const CircleAvatar(
+                              child: CircleAvatar(
                                 backgroundImage:
-                                    AssetImage('assets/Ellipse 307.png'),
+                                    AssetImage(project!.user!['avatar']),
                                 radius: 23,
                               ),
                             ),
                             const SizedBox(width: 16),
-                            const Column(
+                            Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Sneha Das',
+                                  '${project!.user!['first_name']} ${project!.user!['last_name']}',
                                   style: TextStyle(
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                     fontSize: 16,
                                   ),
                                 ),
@@ -122,23 +155,23 @@ class ProjectInfo extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            InkWell(
-                              onTap: () {},
-                              child: const Text(
-                                'Building pin-less UPI transaction app',
-                                style: TextStyle(fontSize: 16.0),
-                              ),
-                            ),
+                            project!.title != null
+                                ? Text(
+                                    project!.title!,
+                                    style: const TextStyle(
+                                        fontSize: 16.0,
+                                        fontWeight: FontWeight.w500),
+                                  )
+                                : SizedBox.shrink(),
                             const SizedBox(height: 8),
                             Text(
-                              'Developing a pin-less UPI transaction app involves leveraging biometric authentication for secure',
+                              project!.description ??
+                                  'No description provided.',
                               style: TextStyle(
-                                  fontSize: 14, color: Colors.grey[600]),
-                            ),
-                            Text(
-                              'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore ',
-                              style: TextStyle(
-                                  fontSize: 14, color: Colors.grey[600]),
+                                fontSize: 14,
+                                color: Colors.grey[600],
+                                fontWeight: FontWeight.w300,
+                              ),
                             ),
                             const SizedBox(height: 8),
                             Column(
@@ -155,33 +188,70 @@ class ProjectInfo extends StatelessWidget {
                                 const SizedBox(height: 10),
                                 Wrap(
                                   spacing: 6.0,
-                                  children: [
-                                    _buildKeywordChip('IOS Developer'),
-                                    _buildKeywordChip('Backend Engineer'),
-                                    _buildKeywordChip('Designer'),
-                                    _buildKeywordChip('Legal Head'),
-                                    _buildKeywordChip('Marketer'),
-                                  ],
+                                  children: project!.projectTags!
+                                      .map((tag) =>
+                                          BuildKeywordChip(keyword: tag))
+                                      .toList(),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 16),
-                            Center(
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8.0),
-                                child: Image.asset(
-                                  'assets/rectangle_home.png',
-                                  fit: BoxFit.cover,
-                                  width: context.width,
+                            // Display image if available and showImage is true
+                            if (imageUrl != null)
+                              Center(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  child: Image.network(
+                                    imageUrl, // Default image if null
+                                    fit: BoxFit.cover,
+                                    width: context.width,
+                                    loadingBuilder: (BuildContext context,
+                                        Widget child,
+                                        ImageChunkEvent? loadingProgress) {
+                                      if (loadingProgress == null) {
+                                        return child; // When the image has loaded, display it
+                                      } else {
+                                        return Center(
+                                          // Display a loading spinner while the image is loading
+                                          child: SizedBox(
+                                            height: 200,
+                                            width: context.width,
+                                            child: CircularProgressIndicator(
+                                              value: loadingProgress
+                                                          .expectedTotalBytes !=
+                                                      null
+                                                  ? loadingProgress
+                                                          .cumulativeBytesLoaded /
+                                                      (loadingProgress
+                                                              .expectedTotalBytes ??
+                                                          1)
+                                                  : null,
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                    },
+                                    errorBuilder: (BuildContext context,
+                                        Object error, StackTrace? stackTrace) {
+                                      return Image.asset(
+                                          'assets/place_holder_image.png',
+                                          fit: BoxFit.cover,
+                                          width: context
+                                              .width); // Error image if the loading fails
+                                    },
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 16),
+
+                            if (imageUrl != null) const SizedBox(height: 16),
                             Row(
                               children: [
                                 SvgIconWidget(
-                                  assetName: 'assets/likes_outlined.svg',
+                                  assetName: isLiked.value
+                                      ? 'assets/liked.svg'
+                                      : 'assets/likes_outlined.svg',
                                   size: 24.0,
+                                  onTap: isLiked.value ? null : handleLikeTap,
                                   color: Colors.black,
                                 ),
                                 const SizedBox(width: 5),
@@ -229,7 +299,7 @@ class ProjectInfo extends StatelessWidget {
                 // Comments Section
 
                 _buildCommentSection(),
-                _buildCommentSection(),
+
                 //_buildCommentSection(),
               ],
             ),
@@ -275,54 +345,61 @@ class ProjectInfo extends StatelessWidget {
     );
   }
 
-  Widget _buildKeywordChip(String keyword) {
-    return BuildKeywordChip(keyword: keyword);
-  }
-
   Widget _buildCommentSection() {
+    if (project?.projectComments == null || project!.projectComments!.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Text(
+          'No comments yet.',
+          style: TextStyle(color: Colors.grey[600], fontSize: 14),
+        ),
+      );
+    }
+
+    // Assuming projectComments is a List of Maps
+    List<dynamic> comments = project!.projectComments!;
+
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(
+            'Comments',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 10),
           Container(
-            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-            child: CommentTreeWidget<Comment, Comment>(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            child: CommentTreeWidget<dynamic, dynamic>(
+              replyMode: false,
+              // Root comment placeholder
               Comment(
-                  avatar: 'null',
-                  userName: 'null',
-                  content: 'felangel made felangel/cubit_and_beyond public '),
-              [
-                // Comment(
-                //     avatar: 'null',
-                //     userName: 'null',
-                //     content: 'A Dart template generator which helps teams'),
-                // Comment(
-                //     avatar: 'null',
-                //     userName: 'null',
-                //     content:
-                //         'A Dart template generator which helps teams generator which helps teams generator which helps teams'),
-                // Comment(
-                //     avatar: 'null',
-                //     userName: 'null',
-                //     content: 'A Dart template generator which helps teams'),
-                // Comment(
-                //     avatar: 'null',
-                //     userName: 'null',
-                //     content:
-                //         'A Dart template generator which helps teams generator which helps teams '),
-              ],
-              treeThemeData:
-                  TreeThemeData(
-                    //lineColor: Colors.grey, 
-                  lineWidth: 0),
+                avatar: project!.user?['avatar'] ?? '',
+                userName:
+                    '${project!.user?['first_name'] ?? 'Unknown'} ${project!.user?['last_name'] ?? ''}',
+                content: 'Comments section',
+              ),
+              // Map project comments to the CommentTreeWidget's child list
+              comments.map((comment) {
+                final user = comment['user'];
+                return Comment(
+                  avatar: user?['avatar'] ?? 'assets/avatar_placeholder.png',
+                  userName:
+                      '${user?['first_name'] ?? 'Anonymous'} ${user?['last_name'] ?? ''}',
+                  content: comment['text'],
+                );
+              }).toList(),
+              treeThemeData: TreeThemeData(
+                lineWidth: 1.5,
+                lineColor: Colors.grey.shade300,
+              ),
               avatarRoot: (context, data) => PreferredSize(
                 preferredSize: Size.fromRadius(18),
                 child: CircleAvatar(
                   radius: 18,
                   backgroundColor: Colors.grey,
-                  backgroundImage: AssetImage('assets/avatar_2.png'),
+                  backgroundImage: AssetImage(data.avatar),
                 ),
               ),
               avatarChild: (context, data) => PreferredSize(
@@ -333,12 +410,8 @@ class ProjectInfo extends StatelessWidget {
                   backgroundImage: AssetImage('assets/avatar_1.png'),
                 ),
               ),
-              contentChild: (context, data) {
-                return childStyle(context, data);
-              },
-              contentRoot: (context, data) {
-                return rootStyle(context, data);
-              },
+              contentChild: (context, data) => childStyle(context, data),
+              contentRoot: (context, data) => rootStyle(context, data),
             ),
           ),
         ],
@@ -359,7 +432,7 @@ class ProjectInfo extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'dangngocduc',
+                data.userName!,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w600, color: Colors.black),
               ),
@@ -419,7 +492,7 @@ class ProjectInfo extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'dangngocduc',
+                data.userName!,
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall!

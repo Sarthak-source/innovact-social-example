@@ -23,6 +23,7 @@ class CommentTreeWidget<R, C> extends StatefulWidget {
   final AvatarWidgetBuilder<C>? avatarChild;
   final ContentBuilder<C>? contentChild;
   final TreeThemeData treeThemeData;
+  final bool replyMode;
 
   const CommentTreeWidget(
     this.root,
@@ -33,12 +34,48 @@ class CommentTreeWidget<R, C> extends StatefulWidget {
     this.contentRoot,
     this.avatarChild,
     this.contentChild,
+    required this.replyMode,
   });
 
   @override
   _CommentTreeWidgetState<R, C> createState() =>
       _CommentTreeWidgetState<R, C>();
 }
+
+// class _CommentTreeWidgetState<R, C> extends State<CommentTreeWidget<R, C>> {
+//   @override
+//   void initState() {
+//     super.initState();
+//     context.read<TreeThemeCubit>().updateTheme(widget.treeThemeData);
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final PreferredSize avatarRoot = widget.avatarRoot!(context, widget.root);
+
+//     return BlocBuilder<TreeThemeCubit, TreeThemeData>(
+//       builder: (context, treeThemeData) {
+//         return Column(
+//           children: [
+//            widget.replyMode? RootCommentWidget(
+//               avatarRoot,
+//               widget.contentRoot!(context, widget.root),
+//             ):SizedBox.shrink(),
+//             ...widget.replies.map(
+//               (e) => CommentChildWidget(
+//                 isLast:
+//                     widget.replies.indexOf(e) == (widget.replies.length - 1),
+//                 avatar: widget.avatarChild!(context, e),
+//                 avatarRoot: avatarRoot.preferredSize,
+//                 content: widget.contentChild!(context, e),
+//               ),
+//             ),
+//           ],
+//         );
+//       },
+//     );
+//   }
+// }
 
 class _CommentTreeWidgetState<R, C> extends State<CommentTreeWidget<R, C>> {
   @override
@@ -55,19 +92,30 @@ class _CommentTreeWidgetState<R, C> extends State<CommentTreeWidget<R, C>> {
       builder: (context, treeThemeData) {
         return Column(
           children: [
-            RootCommentWidget(
-              avatarRoot,
-              widget.contentRoot!(context, widget.root),
-            ),
-            ...widget.replies.map(
-              (e) => CommentChildWidget(
-                isLast:
-                    widget.replies.indexOf(e) == (widget.replies.length - 1),
-                avatar: widget.avatarChild!(context, e),
-                avatarRoot: avatarRoot.preferredSize,
-                content: widget.contentChild!(context, e),
+            if (widget.replyMode) ...[
+              RootCommentWidget(
+                avatarRoot,
+                widget.contentRoot!(context, widget.root),
               ),
-            ),
+              // Show only CommentChildWidget for replies
+              ...widget.replies.map((e) => CommentChildWidget(
+                    isLast: widget.replies.indexOf(e) ==
+                        (widget.replies.length - 1),
+                    avatar: widget.avatarChild!(context, e),
+                    avatarRoot: avatarRoot.preferredSize,
+                    content: widget.contentChild!(context, e),
+                  ))
+            ] else
+              // Wrap replies in RootCommentWidget
+
+              RootCommentWidget(
+                avatarRoot,
+                widget.contentRoot!(context, widget.root),
+              ),
+            ...widget.replies.map((e) => RootCommentWidget(
+                  avatarRoot,
+                  widget.contentChild!(context, e),
+                )),
           ],
         );
       },

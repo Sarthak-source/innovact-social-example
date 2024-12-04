@@ -11,7 +11,6 @@ import 'package:inovact/features/on_boarding/presentation/screens/more_about_you
 
 class BasicDetailsScreen extends HookWidget {
   const BasicDetailsScreen({super.key});
- 
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +18,8 @@ class BasicDetailsScreen extends HookWidget {
     final firstNameController = useTextEditingController();
     final lastNameController = useTextEditingController();
     final bioController = useTextEditingController();
-    final maxCharCount = 500;
+    final maxCharCount = 200;
+    final minCharCount = 20;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -66,6 +66,7 @@ class BasicDetailsScreen extends HookWidget {
                   controller: bioController,
                   maxLength: maxCharCount,
                   maxLines: 5,
+                  minLength: minCharCount,
                   label: "Bio",
                   hintText: "Tell people about yourself",
                 ),

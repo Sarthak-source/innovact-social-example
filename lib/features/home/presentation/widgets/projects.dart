@@ -39,7 +39,7 @@ class ProjectsView extends StatelessWidget {
                 onLike: () {
                   context
                       .read<HomeCubit>()
-                      .likeProject(project.id, project.projectLikes,context);
+                      .likeProject(project.id, project.projectLikes, context);
                 },
               );
             },

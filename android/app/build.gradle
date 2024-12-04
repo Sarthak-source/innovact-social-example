@@ -1,7 +1,7 @@
 plugins {
     id "com.android.application"
     // START: FlutterFire Configuration
-    id 'com.google.gms.google-services'
+    id 'com.google.gms.google-services' // Ensure Firebase services are correctly integrated
     // END: FlutterFire Configuration
     id "kotlin-android"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -24,24 +24,26 @@ android {
 
     defaultConfig {
         ndkVersion = "25.1.8937393"
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "in.pranaydas.inovact"
-        // Update minSdkVersion to 23
-        minSdk = 23 // Updated to 23 as required by firebase_auth
-        targetSdk = 34 // Target the latest SDK (or adjust based on your needs)
+        minSdk = 23 // Updated for compatibility with Firebase
+        targetSdk = 34 // Target the latest SDK version
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
+            minifyEnabled = true // Enable code shrinking, obfuscation, and optimization
+            shrinkResources = true // Enable resource shrinking
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro" // Make sure you have this file in place
+            )
+            signingConfig = signingConfigs.debug // Add your release signing config here
         }
     }
 }
 
 flutter {
-    source = "../.."
+    source = "../.." // Adjust if needed for your Flutter source path
 }

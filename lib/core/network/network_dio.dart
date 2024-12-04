@@ -89,8 +89,8 @@ class DioClient {
     if (e.response != null) {
       switch (e.response?.statusCode) {
         case 200:
-          log("Bad request: ${e.response?.data}");
-          
+          log("Good request: ${e.response?.data}");
+
           break;
         case 400:
           log("Bad request: ${e.response?.data}");
