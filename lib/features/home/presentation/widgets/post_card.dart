@@ -6,8 +6,8 @@ import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
+import 'package:inovact/features/home/presentation/screens/base_info_screen.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card_shimmer_loader.dart';
-import 'package:inovact/features/home/presentation/widgets/project_info.dart';
 
 class PostCard extends HookWidget {
   final BaseProject? project;

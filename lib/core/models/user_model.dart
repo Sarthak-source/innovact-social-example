@@ -1,331 +1,331 @@
-//need to change this to divide those to student ,professional user's model
+// //need to change this to divide those to student ,professional user's model
 
-import 'dart:convert';
+// import 'dart:convert';
 
 
-// // class StudentModel {
-//   String? firstName;
-//   String? lastName;
-//   String? email;
-//   String? profileType;
-//   String? institute;
-//   String? location;
-//   bool? isProfileCompleted;
-//   List<String>? interests;
-//   String? bio; // Added bio field
+// // // class StudentModel {
+// //   String? firstName;
+// //   String? lastName;
+// //   String? email;
+// //   String? profileType;
+// //   String? institute;
+// //   String? location;
+// //   bool? isProfileCompleted;
+// //   List<String>? interests;
+// //   String? bio; // Added bio field
+
+// //   // Constructor
+// //   StudentModel({
+// //     this.firstName,
+// //     this.lastName,
+// //     this.email,
+// //     this.profileType,
+// //     this.institute,
+// //     this.location,
+// //     this.isProfileCompleted,
+// //     this.interests,
+// //     this.bio, // Include bio in the constructor
+// //   });
+
+// //   // Factory constructor to create a StudentModel instance from JSON
+// //   factory StudentModel.fromJson(Map<String, dynamic> json) {
+// //     return StudentModel(
+// //       firstName: json['firstName'],
+// //       lastName: json['lastName'],
+// //       email: json['email'],
+// //       profileType: json['profileType'],
+// //       institute: json['institute'],
+// //       location: json['location'],
+// //       isProfileCompleted: json['isProfileCompleted'],
+// //       interests: List<String>.from(json['interests'] ?? []),
+// //       bio: json['bio'], // Parse bio from JSON
+// //     );
+// //   }
+
+// //   // Method to convert StudentModel to JSON
+// //   Map<String, dynamic> toJson() {
+// //     return {
+// //       'firstName': firstName,
+// //       'lastName': lastName,
+// //       'email': email,
+// //       'profileType': profileType,
+// //       'institute': institute,
+// //       'location': location,
+// //       'isProfileCompleted': isProfileCompleted,
+// //       'interests': interests,
+// //       'bio': bio, // Add bio to JSON conversion
+// //     };
+// //   }
+
+// //   // Setter methods for each field
+// //   void setFirstName(String? value) => firstName = value;
+// //   void setLastName(String? value) => lastName = value;
+// //   void setEmail(String? value) => email = value;
+// //   void setProfileType(String? value) => profileType = value;
+// //   void setInstitute(String? value) => institute = value;
+// //   void setLocation(String? value) => location = value;
+// //   void setIsProfileCompleted(bool? value) => isProfileCompleted = value;
+// //   void setInterests(List<String>? value) => interests = value;
+// //   void setBio(String? value) => bio = value; // Setter for bio
+// // }
+
+// class UserModel {
+//   int _id;
+//   String _userName;
+//   String _bio;
+//   String _avatar;
+//   String _email;
+//   String _organization;
+//   String _role;
+//   String _university;
+//   int _graduationYear;
+//   String _firstName;
+//   String _lastName;
+//   int _points;
+//   List<Skill> _userSkills;
+//   List<Interest> _userInterests;
 
 //   // Constructor
-//   StudentModel({
-//     this.firstName,
-//     this.lastName,
-//     this.email,
-//     this.profileType,
-//     this.institute,
-//     this.location,
-//     this.isProfileCompleted,
-//     this.interests,
-//     this.bio, // Include bio in the constructor
-//   });
+//   UserModel({
+//     required int id,
+//     required String userName,
+//     required String bio,
+//     required String avatar,
+//     required String email,
+//     required String organization,
+//     required String role,
+//     required String university,
+//     required int graduationYear,
+//     required String firstName,
+//     required String lastName,
+//     required int points,
+//     required List<Skill> userSkills,
+//     required List<Interest> userInterests,
+//   })  : _id = id,
+//         _userName = userName,
+//         _bio = bio,
+//         _avatar = avatar,
+//         _email = email,
+//         _organization = organization,
+//         _role = role,
+//         _university = university,
+//         _graduationYear = graduationYear,
+//         _firstName = firstName,
+//         _lastName = lastName,
+//         _points = points,
+//         _userSkills = userSkills,
+//         _userInterests = userInterests;
 
-//   // Factory constructor to create a StudentModel instance from JSON
-//   factory StudentModel.fromJson(Map<String, dynamic> json) {
-//     return StudentModel(
-//       firstName: json['firstName'],
-//       lastName: json['lastName'],
-//       email: json['email'],
-//       profileType: json['profileType'],
-//       institute: json['institute'],
-//       location: json['location'],
-//       isProfileCompleted: json['isProfileCompleted'],
-//       interests: List<String>.from(json['interests'] ?? []),
-//       bio: json['bio'], // Parse bio from JSON
+//   // Factory constructor for JSON parsing
+//   factory UserModel.fromJson(Map<String, dynamic> json) {
+//     return UserModel(
+//       id: json['id'],
+//       userName: json['user_name'],
+//       bio: json['bio'] ?? 'No bio available',
+//       avatar: json['avatar'] ?? 'assets/default_avatar.png',
+//       email: json['email_id'],
+//       organization: json['organization'] ?? 'Unknown',
+//       role: json['role'] ?? 'N/A',
+//       university: json['university'] ?? 'N/A',
+//       graduationYear: json['graduation_year'] ?? 0,
+//       firstName: json['first_name'] ?? '',
+//       lastName: json['last_name'] ?? '',
+//       points: json['user_point']['points'] ?? 0,
+//       userSkills: (json['user_skills'] as List<dynamic>?)
+//               ?.map((skill) => Skill.fromJson(skill))
+//               .toList() ??
+//           [],
+//       userInterests: (json['user_interests'] as List<dynamic>?)
+//               ?.map((interest) => Interest.fromJson(interest))
+//               .toList() ??
+//           [],
 //     );
 //   }
 
-//   // Method to convert StudentModel to JSON
 //   Map<String, dynamic> toJson() {
 //     return {
-//       'firstName': firstName,
-//       'lastName': lastName,
-//       'email': email,
-//       'profileType': profileType,
-//       'institute': institute,
-//       'location': location,
-//       'isProfileCompleted': isProfileCompleted,
-//       'interests': interests,
-//       'bio': bio, // Add bio to JSON conversion
+//       'id': _id,
+//       'user_name': _userName,
+//       'bio': _bio,
+//       'avatar': _avatar,
+//       'email_id': _email,
+//       'organization': _organization,
+//       'role': _role,
+//       'university': _university,
+//       'graduation_year': _graduationYear.toString(),
+//       'first_name': _firstName,
+//       'last_name': _lastName,
+//       'user_point': {'points': _points},
+//       'user_skills': _userSkills.map((skill) => skill.toJson()).toList(),
+//       'user_interests':
+//           _userInterests.map((interest) => interest.toJson()).toList(),
 //     };
 //   }
 
-//   // Setter methods for each field
-//   void setFirstName(String? value) => firstName = value;
-//   void setLastName(String? value) => lastName = value;
-//   void setEmail(String? value) => email = value;
-//   void setProfileType(String? value) => profileType = value;
-//   void setInstitute(String? value) => institute = value;
-//   void setLocation(String? value) => location = value;
-//   void setIsProfileCompleted(bool? value) => isProfileCompleted = value;
-//   void setInterests(List<String>? value) => interests = value;
-//   void setBio(String? value) => bio = value; // Setter for bio
+//   // Getters and setters
+//   int get id => _id;
+//   set id(int value) => _id = value;
+
+//   String get userName => _userName;
+//   set userName(String value) => _userName = value;
+
+//   String get bio => _bio;
+//   set bio(String value) => _bio = value;
+
+//   String get avatar => _avatar;
+//   set avatar(String value) => _avatar = value;
+
+//   String get email => _email;
+//   set email(String value) => _email = value;
+
+//   String get organization => _organization;
+//   set organization(String value) => _organization = value;
+
+//   String get role => _role;
+//   set role(String value) => _role = value;
+
+//   String get university => _university;
+//   set university(String value) => _university = value;
+
+//   int get graduationYear => _graduationYear;
+//   set graduationYear(int value) => _graduationYear = value;
+
+//   String get firstName => _firstName;
+//   set firstName(String value) => _firstName = value;
+
+//   String get lastName => _lastName;
+//   set lastName(String value) => _lastName = value;
+
+//   int get points => _points;
+//   set points(int value) => _points = value;
+
+//   List<Skill> get userSkills => _userSkills;
+//   set userSkills(List<Skill> value) => _userSkills = value;
+
+//   List<Interest> get userInterests => _userInterests;
+//   set userInterests(List<Interest> value) => _userInterests = value;
 // }
 
-class UserModel {
-  int _id;
-  String _userName;
-  String _bio;
-  String _avatar;
-  String _email;
-  String _organization;
-  String _role;
-  String _university;
-  int _graduationYear;
-  String _firstName;
-  String _lastName;
-  int _points;
-  List<Skill> _userSkills;
-  List<Interest> _userInterests;
+// class Skill {
+//   int _id;
+//   String _skill;
+//   String _level;
 
-  // Constructor
-  UserModel({
-    required int id,
-    required String userName,
-    required String bio,
-    required String avatar,
-    required String email,
-    required String organization,
-    required String role,
-    required String university,
-    required int graduationYear,
-    required String firstName,
-    required String lastName,
-    required int points,
-    required List<Skill> userSkills,
-    required List<Interest> userInterests,
-  })  : _id = id,
-        _userName = userName,
-        _bio = bio,
-        _avatar = avatar,
-        _email = email,
-        _organization = organization,
-        _role = role,
-        _university = university,
-        _graduationYear = graduationYear,
-        _firstName = firstName,
-        _lastName = lastName,
-        _points = points,
-        _userSkills = userSkills,
-        _userInterests = userInterests;
+//   Skill({required int id, required String skill, required String level})
+//       : _id = id,
+//         _skill = skill,
+//         _level = level;
 
-  // Factory constructor for JSON parsing
-  factory UserModel.fromJson(Map<String, dynamic> json) {
-    return UserModel(
-      id: json['id'],
-      userName: json['user_name'],
-      bio: json['bio'] ?? 'No bio available',
-      avatar: json['avatar'] ?? 'assets/default_avatar.png',
-      email: json['email_id'],
-      organization: json['organization'] ?? 'Unknown',
-      role: json['role'] ?? 'N/A',
-      university: json['university'] ?? 'N/A',
-      graduationYear: json['graduation_year'] ?? 0,
-      firstName: json['first_name'] ?? '',
-      lastName: json['last_name'] ?? '',
-      points: json['user_point']['points'] ?? 0,
-      userSkills: (json['user_skills'] as List<dynamic>?)
-              ?.map((skill) => Skill.fromJson(skill))
-              .toList() ??
-          [],
-      userInterests: (json['user_interests'] as List<dynamic>?)
-              ?.map((interest) => Interest.fromJson(interest))
-              .toList() ??
-          [],
-    );
-  }
+//   factory Skill.fromJson(Map<String, dynamic> json) {
+//     return Skill(
+//       id: json['id'],
+//       skill: json['skill'],
+//       level: json['level'],
+//     );
+//   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': _id,
-      'user_name': _userName,
-      'bio': _bio,
-      'avatar': _avatar,
-      'email_id': _email,
-      'organization': _organization,
-      'role': _role,
-      'university': _university,
-      'graduation_year': _graduationYear.toString(),
-      'first_name': _firstName,
-      'last_name': _lastName,
-      'user_point': {'points': _points},
-      'user_skills': _userSkills.map((skill) => skill.toJson()).toList(),
-      'user_interests':
-          _userInterests.map((interest) => interest.toJson()).toList(),
-    };
-  }
+//   // toJson method to convert Skill to JSON
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'id': _id,
+//       'skill': _skill,
+//       'level': _level,
+//     };
+//   }
 
-  // Getters and setters
-  int get id => _id;
-  set id(int value) => _id = value;
+//   // Getters and setters
+//   int get id => _id;
+//   set id(int value) => _id = value;
 
-  String get userName => _userName;
-  set userName(String value) => _userName = value;
+//   String get skill => _skill;
+//   set skill(String value) => _skill = value;
 
-  String get bio => _bio;
-  set bio(String value) => _bio = value;
+//   String get level => _level;
+//   set level(String value) => _level = value;
+// }
 
-  String get avatar => _avatar;
-  set avatar(String value) => _avatar = value;
+// class Interest {
+//   int _id;
+//   String _interest;
 
-  String get email => _email;
-  set email(String value) => _email = value;
+//   Interest({required int id, required String interest})
+//       : _id = id,
+//         _interest = interest;
 
-  String get organization => _organization;
-  set organization(String value) => _organization = value;
+//   factory Interest.fromJson(Map<String, dynamic> json) {
+//     return Interest(
+//       id: json['id'],
+//       interest: json['interest'],
+//     );
+//   }
 
-  String get role => _role;
-  set role(String value) => _role = value;
+//   // toJson method to convert Interest to JSON
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'id': _id,
+//       'interest': _interest,
+//     };
+//   }
 
-  String get university => _university;
-  set university(String value) => _university = value;
+//   // Getters and setters
+//   int get id => _id;
+//   set id(int value) => _id = value;
 
-  int get graduationYear => _graduationYear;
-  set graduationYear(int value) => _graduationYear = value;
+//   String get interest => _interest;
+//   set interest(String value) => _interest = value;
+// }
 
-  String get firstName => _firstName;
-  set firstName(String value) => _firstName = value;
+// class UserSkill {
+//   int _id;
+//   String _skill;
+//   String _level;
 
-  String get lastName => _lastName;
-  set lastName(String value) => _lastName = value;
+//   UserSkill({required int id, required String skill, required String level})
+//       : _id = id,
+//         _skill = skill,
+//         _level = level;
 
-  int get points => _points;
-  set points(int value) => _points = value;
+//   factory UserSkill.fromJson(Map<String, dynamic> json) {
+//     return UserSkill(
+//       id: json['id'],
+//       skill: json['skill'],
+//       level: json['level'],
+//     );
+//   }
 
-  List<Skill> get userSkills => _userSkills;
-  set userSkills(List<Skill> value) => _userSkills = value;
+//   // Getters and setters
+//   int get id => _id;
+//   set id(int value) => _id = value;
 
-  List<Interest> get userInterests => _userInterests;
-  set userInterests(List<Interest> value) => _userInterests = value;
-}
+//   String get skill => _skill;
+//   set skill(String value) => _skill = value;
 
-class Skill {
-  int _id;
-  String _skill;
-  String _level;
+//   String get level => _level;
+//   set level(String value) => _level = value;
+// }
 
-  Skill({required int id, required String skill, required String level})
-      : _id = id,
-        _skill = skill,
-        _level = level;
+// class UserInterest {
+//   int _id;
+//   String _interest;
 
-  factory Skill.fromJson(Map<String, dynamic> json) {
-    return Skill(
-      id: json['id'],
-      skill: json['skill'],
-      level: json['level'],
-    );
-  }
+//   UserInterest({required int id, required String interest})
+//       : _id = id,
+//         _interest = interest;
 
-  // toJson method to convert Skill to JSON
-  Map<String, dynamic> toJson() {
-    return {
-      'id': _id,
-      'skill': _skill,
-      'level': _level,
-    };
-  }
+//   factory UserInterest.fromJson(Map<String, dynamic> json) {
+//     return UserInterest(
+//       id: json['id'],
+//       interest: json['interest'],
+//     );
+//   }
 
-  // Getters and setters
-  int get id => _id;
-  set id(int value) => _id = value;
+//   // Getters and setters
+//   int get id => _id;
+//   set id(int value) => _id = value;
 
-  String get skill => _skill;
-  set skill(String value) => _skill = value;
-
-  String get level => _level;
-  set level(String value) => _level = value;
-}
-
-class Interest {
-  int _id;
-  String _interest;
-
-  Interest({required int id, required String interest})
-      : _id = id,
-        _interest = interest;
-
-  factory Interest.fromJson(Map<String, dynamic> json) {
-    return Interest(
-      id: json['id'],
-      interest: json['interest'],
-    );
-  }
-
-  // toJson method to convert Interest to JSON
-  Map<String, dynamic> toJson() {
-    return {
-      'id': _id,
-      'interest': _interest,
-    };
-  }
-
-  // Getters and setters
-  int get id => _id;
-  set id(int value) => _id = value;
-
-  String get interest => _interest;
-  set interest(String value) => _interest = value;
-}
-
-class UserSkill {
-  int _id;
-  String _skill;
-  String _level;
-
-  UserSkill({required int id, required String skill, required String level})
-      : _id = id,
-        _skill = skill,
-        _level = level;
-
-  factory UserSkill.fromJson(Map<String, dynamic> json) {
-    return UserSkill(
-      id: json['id'],
-      skill: json['skill'],
-      level: json['level'],
-    );
-  }
-
-  // Getters and setters
-  int get id => _id;
-  set id(int value) => _id = value;
-
-  String get skill => _skill;
-  set skill(String value) => _skill = value;
-
-  String get level => _level;
-  set level(String value) => _level = value;
-}
-
-class UserInterest {
-  int _id;
-  String _interest;
-
-  UserInterest({required int id, required String interest})
-      : _id = id,
-        _interest = interest;
-
-  factory UserInterest.fromJson(Map<String, dynamic> json) {
-    return UserInterest(
-      id: json['id'],
-      interest: json['interest'],
-    );
-  }
-
-  // Getters and setters
-  int get id => _id;
-  set id(int value) => _id = value;
-
-  String get interest => _interest;
-  set interest(String value) => _interest = value;
-}
+//   String get interest => _interest;
+//   set interest(String value) => _interest = value;
+// }
 
 
 

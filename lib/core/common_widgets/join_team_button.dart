@@ -25,6 +25,8 @@ class JoinTeamButton extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
               child: Center(
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SvgIconWidget(assetName:'assets/join_arrow.svg',color: Colors.white), // Join team icon
                     const SizedBox(width: 8),

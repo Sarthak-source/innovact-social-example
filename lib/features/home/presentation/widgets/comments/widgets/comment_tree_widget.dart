@@ -28,7 +28,7 @@ class CommentTreeWidget<R, C> extends StatefulWidget {
     this.root,
     this.replies, {
     super.key,
-    this.treeThemeData = const TreeThemeData(lineWidth: 1),
+    required this.treeThemeData,
     this.avatarRoot,
     this.contentRoot,
     this.avatarChild,

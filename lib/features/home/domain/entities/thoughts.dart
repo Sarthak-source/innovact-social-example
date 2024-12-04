@@ -3,9 +3,7 @@ import 'package:inovact/features/home/domain/entities/base.dart';
 class Thoughts extends BaseProject {
   Thoughts({
     required super.id,
-    //required super.title,
     super.description,
-    //required super.projectTags,
     required super.projectLikes,
     required super.hasLiked,
     required super.completed,
@@ -18,11 +16,7 @@ class Thoughts extends BaseProject {
   factory Thoughts.fromJson(Map<String, dynamic> json) {
     return Thoughts(
       id: json['id'] as int,
-      //title: json['title'] as String,
       description: json['thought'] as String?,
-      // projectTags: (json['thought_tags'] as List<dynamic>?)!
-      //     .map((tag) => tag['name'] as String)
-      //     .toList(),
       projectLikes: json['thought_likes'] as int,
       hasLiked: json['has_liked'] == null
           ? false
@@ -34,6 +28,30 @@ class Thoughts extends BaseProject {
       updatedAt: DateTime.parse(json['updated_at']),
       user: json['user'] as Map<String, dynamic>?,
       projectComments: json['thought_comments'] as List<dynamic>?,
+    );
+  }
+
+  Thoughts copyWith({
+    int? id,
+    String? description,
+    int? projectLikes,
+    bool? hasLiked,
+    bool? completed,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Map<String, dynamic>? user,
+    List<dynamic>? projectComments,
+  }) {
+    return Thoughts(
+      id: id ?? this.id,
+      description: description ?? this.description,
+      projectLikes: projectLikes ?? this.projectLikes,
+      hasLiked: hasLiked ?? this.hasLiked,
+      completed: completed ?? this.completed,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      user: user ?? this.user,
+      projectComments: projectComments ?? this.projectComments,
     );
   }
 }

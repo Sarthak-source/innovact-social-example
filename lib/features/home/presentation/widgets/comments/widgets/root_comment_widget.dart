@@ -53,11 +53,13 @@ class RootPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if(textDecoration == TextDirection.rtl)
-    canvas.translate(size.width, 0);
+    if(textDecoration == TextDirection.rtl) {
+      canvas.translate(size.width, 0);
+    }
     double dx = avatar!.width / 2;
-    if(textDecoration == TextDirection.rtl)
+    if(textDecoration == TextDirection.rtl) {
       dx *= -1;
+    }
     canvas.drawLine(
       Offset(dx, avatar!.height),
       Offset(dx, size.height),

@@ -229,6 +229,7 @@ class ProjectInfo extends StatelessWidget {
                 // Comments Section
 
                 _buildCommentSection(),
+                _buildCommentSection(),
                 //_buildCommentSection(),
               ],
             ),
@@ -293,27 +294,29 @@ class ProjectInfo extends StatelessWidget {
                   userName: 'null',
                   content: 'felangel made felangel/cubit_and_beyond public '),
               [
-                Comment(
-                    avatar: 'null',
-                    userName: 'null',
-                    content: 'A Dart template generator which helps teams'),
-                Comment(
-                    avatar: 'null',
-                    userName: 'null',
-                    content:
-                        'A Dart template generator which helps teams generator which helps teams generator which helps teams'),
-                Comment(
-                    avatar: 'null',
-                    userName: 'null',
-                    content: 'A Dart template generator which helps teams'),
-                Comment(
-                    avatar: 'null',
-                    userName: 'null',
-                    content:
-                        'A Dart template generator which helps teams generator which helps teams '),
+                // Comment(
+                //     avatar: 'null',
+                //     userName: 'null',
+                //     content: 'A Dart template generator which helps teams'),
+                // Comment(
+                //     avatar: 'null',
+                //     userName: 'null',
+                //     content:
+                //         'A Dart template generator which helps teams generator which helps teams generator which helps teams'),
+                // Comment(
+                //     avatar: 'null',
+                //     userName: 'null',
+                //     content: 'A Dart template generator which helps teams'),
+                // Comment(
+                //     avatar: 'null',
+                //     userName: 'null',
+                //     content:
+                //         'A Dart template generator which helps teams generator which helps teams '),
               ],
               treeThemeData:
-                  TreeThemeData(lineColor: Colors.grey, lineWidth: 1),
+                  TreeThemeData(
+                    //lineColor: Colors.grey, 
+                  lineWidth: 0),
               avatarRoot: (context, data) => PreferredSize(
                 preferredSize: Size.fromRadius(18),
                 child: CircleAvatar(
@@ -331,133 +334,136 @@ class ProjectInfo extends StatelessWidget {
                 ),
               ),
               contentChild: (context, data) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                      decoration: BoxDecoration(
-                          //color: Colors.grey[100],
-                          borderRadius: BorderRadius.circular(12)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'dangngocduc',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black),
-                          ),
-                          SizedBox(
-                            height: 4,
-                          ),
-                          Text(
-                            '${data.content}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w300,
-                                    color: Colors.black),
-                          ),
-                        ],
-                      ),
-                    ),
-                    DefaultTextStyle(
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: Colors.grey[700], fontWeight: FontWeight.bold),
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 4),
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 8,
-                            ),
-                            SvgIconWidget(
-                              assetName: 'assets/likes_outlined.svg',
-                              size: 15.0,
-                              color: Colors.black,
-                            ),
-                            SizedBox(
-                              width: 14,
-                            ),
-                            Text('Reply'),
-                          ],
-                        ),
-                      ),
-                    )
-                  ],
-                );
+                return childStyle(context, data);
               },
               contentRoot: (context, data) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                      decoration: BoxDecoration(
-                          //color: Colors.grey[100],
-                          borderRadius: BorderRadius.circular(12)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'dangngocduc',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black),
-                          ),
-                          SizedBox(
-                            height: 4,
-                          ),
-                          Text(
-                            '${data.content}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                    fontWeight: FontWeight.w300,
-                                    color: Colors.black),
-                          ),
-                        ],
-                      ),
-                    ),
-                    DefaultTextStyle(
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: Colors.grey[700], fontWeight: FontWeight.bold),
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 4),
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 8,
-                            ),
-                            SvgIconWidget(
-                              assetName: 'assets/likes_outlined.svg',
-                              size: 15.0,
-                              color: Colors.black,
-                            ),
-                            SizedBox(
-                              width: 14,
-                            ),
-                            Text('Reply'),
-                          ],
-                        ),
-                      ),
-                    )
-                  ],
-                );
+                return rootStyle(context, data);
               },
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Column childStyle(BuildContext context, Comment data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+          decoration: BoxDecoration(
+              //color: Colors.grey[100],
+              borderRadius: BorderRadius.circular(12)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'dangngocduc',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600, color: Colors.black),
+              ),
+              SizedBox(
+                height: 4,
+              ),
+              Text(
+                '${data.content}',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w300, color: Colors.black),
+              ),
+            ],
+          ),
+        ),
+        DefaultTextStyle(
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall!
+              .copyWith(color: Colors.grey[700], fontWeight: FontWeight.bold),
+          child: Padding(
+            padding: EdgeInsets.only(top: 4),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 8,
+                ),
+                SvgIconWidget(
+                  assetName: 'assets/likes_outlined.svg',
+                  size: 15.0,
+                  color: Colors.black,
+                ),
+                SizedBox(
+                  width: 14,
+                ),
+                Text(
+                  'Reply',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+        )
+      ],
+    );
+  }
+
+  Column rootStyle(BuildContext context, Comment data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+          decoration: BoxDecoration(
+              //color: Colors.grey[100],
+              borderRadius: BorderRadius.circular(12)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'dangngocduc',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall!
+                    .copyWith(fontWeight: FontWeight.w600, color: Colors.black),
+              ),
+              SizedBox(
+                height: 4,
+              ),
+              Text(
+                '${data.content}',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall!
+                    .copyWith(fontWeight: FontWeight.w300, color: Colors.black),
+              ),
+            ],
+          ),
+        ),
+        DefaultTextStyle(
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall!
+              .copyWith(color: Colors.grey[700], fontWeight: FontWeight.bold),
+          child: Padding(
+            padding: EdgeInsets.only(top: 4),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 8,
+                ),
+                SvgIconWidget(
+                  assetName: 'assets/likes_outlined.svg',
+                  size: 15.0,
+                  color: Colors.black,
+                ),
+                SizedBox(
+                  width: 14,
+                ),
+                Text('Reply'),
+              ],
+            ),
+          ),
+        )
+      ],
     );
   }
 }

@@ -41,6 +41,11 @@ class IdeasView extends StatelessWidget {
                 return PostCard(
                   showImage: false, // Adjust this as needed
                   project: idea, // Pass idea instead of project
+                  onLike: () {
+                    context
+                        .read<HomeCubit>()
+                        .likeIdea(idea.id, idea.projectLikes, context);
+                  },
                 );
               },
             );

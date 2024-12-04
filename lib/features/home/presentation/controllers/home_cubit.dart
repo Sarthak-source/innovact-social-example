@@ -96,23 +96,74 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   // Like an idea
-  Future<void> likeIdea(int ideaId) async {
+  // Like an idea
+  Future<void> likeIdea(
+      int ideaId, int currentLikes, BuildContext context) async {
     try {
       final response = await homeRemoteDataSource.likeIdeas(ideaId);
-      log("Idea Liked: ${response['data']}");
+      log("Idea Liked: $response");
+
+      if (context.mounted && response['success']) {
+        showSnackbar(response['data'], context);
+      }
+
+      // Update likes for the idea
+      final updatedLikes = currentLikes + 1;
+
+      // Find and update the specific idea in the state
+      final updatedIdeas = state.ideas.map((idea) {
+        if (idea.id == ideaId) {
+          return idea.copyWith(
+            hasLiked: true,
+            projectLikes: updatedLikes,
+          );
+        }
+        return idea;
+      }).toList();
+
+      // Emit the updated state with the updated ideas
+      emit(state.copyWith(ideas: updatedIdeas));
     } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context);
+      }
+
       log("Error liking idea: $e");
     }
   }
 
-  // Like a thought
-  Future<void> likeThought(int thoughtId) async {
+// Like a thought
+  Future<void> likeThought(
+      int thoughtId, int currentLikes, BuildContext context) async {
     try {
       final response = await homeRemoteDataSource.likeThoughts(thoughtId);
-      log("Thought Liked: ${response['data']}");
+      log("Thought Liked: $response");
 
-      // Optionally update the thoughts list if required
+      if (context.mounted && response['success']) {
+        showSnackbar(response['data'], context);
+      }
+
+      // Update likes for the thought
+      final updatedLikes = currentLikes + 1;
+
+      // Find and update the specific thought in the state
+      final updatedThoughts = state.thoughts.map((thought) {
+        if (thought.id == thoughtId) {
+          return thought.copyWith(
+            hasLiked: true,
+            projectLikes: updatedLikes,
+          );
+        }
+        return thought;
+      }).toList();
+
+      // Emit the updated state with the updated thoughts
+      emit(state.copyWith(thoughts: updatedThoughts));
     } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context);
+      }
+
       log("Error liking thought: $e");
     }
   }

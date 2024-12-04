@@ -38,4 +38,34 @@ class Ideas extends BaseProject {
       projectComments: json['idea_comments'] as List<dynamic>?,
     );
   }
+
+  Ideas copyWith({
+    int? id,
+    String? title,
+    String? description,
+    String? link,
+    List<String>? projectTags,
+    int? projectLikes,
+    bool? hasLiked,
+    bool? completed,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Map<String, dynamic>? user,
+    List<dynamic>? projectComments,
+  }) {
+    return Ideas(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      link: link ?? this.link,
+      projectTags: projectTags ?? this.projectTags,
+      projectLikes: projectLikes ?? this.projectLikes,
+      hasLiked: hasLiked ?? this.hasLiked,
+      completed: completed ?? this.completed,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      user: user ?? this.user,
+      projectComments: projectComments ?? this.projectComments,
+    );
+  }
 }
