@@ -44,4 +44,18 @@ class HomeRepositoryImpl implements HomeRepository {
     final likeIdeaResponse = await remoteDataSource.likeIdeas(ideaId);
     return likeIdeaResponse;
   }
+
+  @override
+  Future<Map<String, dynamic>> addComments(
+      String comment, int baseId, String type) async {
+    final addCommentsResponse =
+        await remoteDataSource.addComments(comment, baseId, type);
+    return addCommentsResponse;
+  }
+
+  @override
+  Future<Map<String, dynamic>> connect(int userId) async {
+    final connectResponse = await remoteDataSource.connect(userId);
+    return connectResponse;
+  }
 }

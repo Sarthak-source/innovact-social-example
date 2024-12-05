@@ -1,12 +1,17 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/data/comment.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/comment_tree_widget.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
@@ -16,15 +21,20 @@ class ProjectInfo extends HookWidget {
 
   final bool showImage;
   final void Function()? onLike;
+  final PostType? type;
+
   const ProjectInfo({
     super.key,
     this.project,
     this.showImage = false,
     this.onLike,
+    this.type,
   });
 
   @override
   Widget build(BuildContext context) {
+    final commentsController = useTextEditingController();
+
     final String? imageUrl = project!.projectDocuments?.isNotEmpty == true
         ? project!.projectDocuments!.first['url'] as String?
         : null;
@@ -44,10 +54,26 @@ class ProjectInfo extends HookWidget {
 
     log(project!.projectComments.toString());
 
+    final localComments =
+        useState<List<dynamic>>(project!.projectComments ?? []);
+
+    void addCommentToLocalList(String commentText) {
+      final newComment = {
+        'text': commentText,
+        'user': {
+          'avatar': project!.user!['avatar'],
+          'first_name': project!.user!['first_name'],
+          'last_name': project!.user!['last_name'],
+        }
+      };
+      localComments.value = [...localComments.value, newComment];
+    }
+
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: const Color.fromRGBO(242, 242, 242, 1),
+        backgroundColor: Colors.white,
         leading: IconButton(
           padding: EdgeInsets.zero,
           icon: SvgIconWidget(
@@ -77,276 +103,319 @@ class ProjectInfo extends HookWidget {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView(
-              children: [
-                Card(
-                  color: Colors.white,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(2),
-                              child: CircleAvatar(
-                                backgroundImage:
-                                    AssetImage(project!.user!['avatar']),
-                                radius: 23,
+      body: BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
+        return Column(
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  Card(
+                    color: Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(2),
+                                child: CircleAvatar(
+                                  backgroundImage:
+                                      AssetImage(project!.user!['avatar']),
+                                  radius: 23,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 16),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '${project!.user!['first_name']} ${project!.user!['last_name']}',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 16,
+                              const SizedBox(width: 16),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '${project!.user!['first_name']} ${project!.user!['last_name']}',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 16,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  'Student • 13h',
-                                  style: TextStyle(color: Colors.grey),
-                                ),
-                              ],
-                            ),
-                            const Spacer(),
-                            IconButton(
-                              icon: SvgIconWidget(
-                                assetName: 'assets/connect.svg',
-                                color: AppColors.appButtonColors,
-                                size: 16,
-                              ),
-                              onPressed: () {},
-                            ),
-                            Text(
-                              "Connect",
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: const Color.fromARGB(255, 0, 132, 255)
-                                    .withOpacity(1.0),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.fromLTRB(15, 4, 15, 4),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
-                                color: const Color.fromRGBO(51, 168, 55, 1),
-                              ),
-                              child: Text(
-                                "ideation",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  color:
-                                      const Color.fromARGB(255, 255, 255, 255)
-                                          .withOpacity(1.0),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            project!.title != null
-                                ? Text(
-                                    project!.title!,
-                                    style: const TextStyle(
-                                        fontSize: 16.0,
-                                        fontWeight: FontWeight.w500),
-                                  )
-                                : SizedBox.shrink(),
-                            const SizedBox(height: 8),
-                            Text(
-                              project!.description ??
-                                  'No description provided.',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[600],
-                                fontWeight: FontWeight.w300,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Keywords",
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    color: const Color.fromARGB(255, 0, 0, 0)
-                                        .withOpacity(1.0),
+                                  Text(
+                                    'Student • 13h',
+                                    style: TextStyle(color: Colors.grey),
                                   ),
-                                ),
-                                const SizedBox(height: 10),
-                                Wrap(
-                                  spacing: 6.0,
-                                  children: project!.projectTags!
-                                      .map((tag) =>
-                                          BuildKeywordChip(keyword: tag))
-                                      .toList(),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 16),
-                            // Display image if available and showImage is true
-                            if (imageUrl != null)
-                              Center(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(8.0),
-                                  child: Image.network(
-                                    imageUrl, // Default image if null
-                                    fit: BoxFit.cover,
-                                    width: context.width,
-                                    loadingBuilder: (BuildContext context,
-                                        Widget child,
-                                        ImageChunkEvent? loadingProgress) {
-                                      if (loadingProgress == null) {
-                                        return child; // When the image has loaded, display it
-                                      } else {
-                                        return Center(
-                                          // Display a loading spinner while the image is loading
-                                          child: SizedBox(
-                                            height: 200,
-                                            width: context.width,
-                                            child: CircularProgressIndicator(
-                                              value: loadingProgress
-                                                          .expectedTotalBytes !=
-                                                      null
-                                                  ? loadingProgress
-                                                          .cumulativeBytesLoaded /
-                                                      (loadingProgress
-                                                              .expectedTotalBytes ??
-                                                          1)
-                                                  : null,
-                                            ),
-                                          ),
-                                        );
-                                      }
-                                    },
-                                    errorBuilder: (BuildContext context,
-                                        Object error, StackTrace? stackTrace) {
-                                      return Image.asset(
-                                          'assets/place_holder_image.png',
-                                          fit: BoxFit.cover,
-                                          width: context
-                                              .width); // Error image if the loading fails
-                                    },
-                                  ),
-                                ),
+                                ],
                               ),
-
-                            if (imageUrl != null) const SizedBox(height: 16),
-                            Row(
-                              children: [
-                                SvgIconWidget(
-                                  assetName: isLiked.value
-                                      ? 'assets/liked.svg'
-                                      : 'assets/likes_outlined.svg',
-                                  size: 24.0,
-                                  onTap: isLiked.value ? null : handleLikeTap,
-                                  color: Colors.black,
-                                ),
-                                const SizedBox(width: 5),
-                                const Text('15'),
-                                const SizedBox(width: 9),
-                                SvgIconWidget(
-                                  assetName: 'assets/chat_round.svg',
-                                  size: 24.0,
-                                ),
-                                const SizedBox(width: 5),
-                                const Text('8'),
-                                const SizedBox(width: 8),
-                                SvgIconWidget(
-                                  assetName: 'assets/share.svg',
-                                  size: 24.0,
-                                ),
-                                const Spacer(),
-                                Row(
+                              const Spacer(),
+                              InkWell(
+                                onTap: () {
+                                  context.read<HomeCubit>().connectIdea(
+                                      project!.user!['id'], context);
+                                },
+                                child: Row(
                                   children: [
-                                    TextButton(
-                                      onPressed: () {},
-                                      style: TextButton.styleFrom(
-                                        foregroundColor: Colors.white,
-                                        backgroundColor: const Color.fromRGBO(
-                                            121, 124, 123, 1),
-                                      ),
-                                      child: const Row(
-                                        children: [
-                                          Icon(Icons.access_time),
-                                          SizedBox(width: 8),
-                                          Text('Requested'),
-                                        ],
+                                    SvgIconWidget(
+                                      assetName: project!.connectionStatus ==
+                                              'not connected'
+                                          ? 'assets/connect.svg'
+                                          : 'assets/connected.svg',
+                                      color: AppColors.appButtonColors,
+                                      size: 16,
+                                    ),
+                                    SizedBox(
+                                      width: 5,
+                                    ),
+                                    Text(
+                                      project!.connectionStatus ==
+                                              'not connected'
+                                          ? "Connect"
+                                          : 'Requested', // Connect button text
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: project!.connectionStatus ==
+                                                'not connected'
+                                            ? AppColors.appButtonColors
+                                            : Colors.grey,
                                       ),
                                     ),
                                   ],
-                                )
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding:
+                                    const EdgeInsets.fromLTRB(15, 4, 15, 4),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: const Color.fromRGBO(51, 168, 55, 1),
+                                ),
+                                child: Text(
+                                  "ideation",
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    color:
+                                        const Color.fromARGB(255, 255, 255, 255)
+                                            .withOpacity(1.0),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              project!.title != null
+                                  ? Text(
+                                      project!.title!,
+                                      style: const TextStyle(
+                                          fontSize: 16.0,
+                                          fontWeight: FontWeight.w500),
+                                    )
+                                  : SizedBox.shrink(),
+                              const SizedBox(height: 8),
+                              Text(
+                                project!.description ??
+                                    'No description provided.',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.grey[600],
+                                  fontWeight: FontWeight.w300,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Keywords",
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: const Color.fromARGB(255, 0, 0, 0)
+                                          .withOpacity(1.0),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Wrap(
+                                    spacing: 6.0,
+                                    children: project!.projectTags!
+                                        .map((tag) =>
+                                            BuildKeywordChip(keyword: tag))
+                                        .toList(),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+                              // Display image if available and showImage is true
+                              if (imageUrl != null)
+                                Center(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    child: Image.network(
+                                      imageUrl, // Default image if null
+                                      fit: BoxFit.cover,
+                                      width: context.width,
+                                      loadingBuilder: (BuildContext context,
+                                          Widget child,
+                                          ImageChunkEvent? loadingProgress) {
+                                        if (loadingProgress == null) {
+                                          return child; // When the image has loaded, display it
+                                        } else {
+                                          return Center(
+                                            // Display a loading spinner while the image is loading
+                                            child: SizedBox(
+                                              height: 200,
+                                              width: context.width,
+                                              child: CircularProgressIndicator(
+                                                value: loadingProgress
+                                                            .expectedTotalBytes !=
+                                                        null
+                                                    ? loadingProgress
+                                                            .cumulativeBytesLoaded /
+                                                        (loadingProgress
+                                                                .expectedTotalBytes ??
+                                                            1)
+                                                    : null,
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                      },
+                                      errorBuilder: (BuildContext context,
+                                          Object error,
+                                          StackTrace? stackTrace) {
+                                        return Image.asset(
+                                            'assets/place_holder_image.png',
+                                            fit: BoxFit.cover,
+                                            width: context
+                                                .width); // Error image if the loading fails
+                                      },
+                                    ),
+                                  ),
+                                ),
+
+                              if (imageUrl != null) const SizedBox(height: 16),
+                              Row(
+                                children: [
+                                  SvgIconWidget(
+                                    assetName: isLiked.value
+                                        ? 'assets/liked.svg'
+                                        : 'assets/likes_outlined.svg',
+                                    size: 24.0,
+                                    onTap: isLiked.value ? null : handleLikeTap,
+                                    color: Colors.black,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Text('${likesCount.value}'),
+                                  const SizedBox(width: 9),
+                                  SvgIconWidget(
+                                    assetName: 'assets/chat_round.svg',
+                                    size: 24.0,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                      '${project!.projectComments?.length ?? 0}'),
+                                  const SizedBox(width: 8),
+                                  SvgIconWidget(
+                                    assetName: 'assets/share.svg',
+                                    size: 24.0,
+                                  ),
+                                  const Spacer(),
+                                  Row(
+                                    children: [
+                                      TextButton(
+                                        onPressed: () {},
+                                        style: TextButton.styleFrom(
+                                          foregroundColor: Colors.white,
+                                          backgroundColor: const Color.fromRGBO(
+                                              121, 124, 123, 1),
+                                        ),
+                                        child: const Row(
+                                          children: [
+                                            Icon(Icons.access_time),
+                                            SizedBox(width: 8),
+                                            Text('Requested'),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                // Comments Section
+                  // Comments Section
 
-                _buildCommentSection(),
+                  _buildCommentSection(localComments.value),
 
-                //_buildCommentSection(),
-              ],
+                  //_buildCommentSection(),
+                ],
+              ),
             ),
-          ),
-          // Add Comment Section
-          Padding(
-            padding: const EdgeInsets.only(right: 15, left: 15, bottom: 24),
-            child: Row(
-              children: [
-                Expanded(
-                    child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200], // Light grey background
-                    borderRadius: BorderRadius.circular(8), // Rounded corners
-                  ),
-                  child: TextField(
-                    decoration: InputDecoration(
-                      hintText: "Leave a comment",
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(horizontal: 20),
+            // Add Comment Section
+            Padding(
+              padding: const EdgeInsets.only(right: 15, left: 15, bottom: 24),
+              child: Row(
+                children: [
+                  Expanded(
+                      child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200], // Light grey background
+                      borderRadius: BorderRadius.circular(8), // Rounded corners
                     ),
+                    child: TextField(
+                      controller: commentsController,
+                      decoration: InputDecoration(
+                        hintText: "Leave a comment",
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.symmetric(horizontal: 20),
+                      ),
+                    ),
+                  )),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    padding: EdgeInsets.zero,
+                    onPressed: () {
+                      context
+                          .read<HomeCubit>()
+                          .addComment(
+                              comment: commentsController.text,
+                              itemId: project!.id,
+                              type: type!,
+                              user: {
+                                "id": state.profileData!['id'],
+                                "avatar": state.profileData!['avatar'],
+                                "first_name": state.profileData!['first_name'],
+                                "last_name": state.profileData!['last_name'],
+                                "role": state.profileData!['role'],
+                              },
+                              context: context)
+                          .then((success) {
+                        if (success) {
+                          addCommentToLocalList(commentsController.text);
+                          commentsController.clear();
+                        }
+                      });
+                    },
+                    icon: Transform.scale(
+                        scale: 1.4,
+                        child: const SvgIconWidget(
+                          assetName: 'assets/send_comment.svg',
+                          filterColor: false,
+                        )),
+                    //color: Theme.of(context).primaryColor,
                   ),
-                )),
-                const SizedBox(width: 8),
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  onPressed: () {
-                    // Handle comment send
-                  },
-                  icon: Transform.scale(
-                      scale: 1.4,
-                      child: const SvgIconWidget(
-                        assetName: 'assets/send_comment.svg',
-                        filterColor: false,
-                      )),
-                  //color: Theme.of(context).primaryColor,
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 
-  Widget _buildCommentSection() {
-    if (project?.projectComments == null || project!.projectComments!.isEmpty) {
+  Widget _buildCommentSection(List comments) {
+    if (comments.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(16.0),
         child: Text(
@@ -357,7 +426,6 @@ class ProjectInfo extends HookWidget {
     }
 
     // Assuming projectComments is a List of Maps
-    List<dynamic> comments = project!.projectComments!;
 
     return Padding(
       padding: const EdgeInsets.all(16.0),

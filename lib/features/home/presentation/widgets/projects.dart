@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/controllers/home_state.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card.dart';
@@ -33,15 +34,19 @@ class ProjectsView extends StatelessWidget {
               final project = state.projects[index];
               log(project.completed.toString());
               return PostCard(
-                showImage: true, // Adjust this as needed
-
-                project: project,
-                onLike: () {
-                  context
-                      .read<HomeCubit>()
-                      .likeProject(project.id, project.projectLikes, context);
-                },
-              );
+                  showImage: true, // Adjust this as needed
+                  onConnect: () {
+                    context
+                        .read<HomeCubit>()
+                        .connectProject(project.user!['id'], context);
+                  },
+                  project: project,
+                  onLike: () {
+                    context
+                        .read<HomeCubit>()
+                        .likeProject(project.id, project.projectLikes, context);
+                  },
+                  type: PostType.project);
             },
           );
         }

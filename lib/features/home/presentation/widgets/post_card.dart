@@ -5,6 +5,7 @@ import 'package:inovact/core/common_widgets/join_team_button.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
@@ -16,13 +17,17 @@ class PostCard extends HookWidget {
   final BaseProject? project;
   final bool showImage;
   final void Function()? onLike;
+  final void Function()? onConnect;
 
-  const PostCard({
-    super.key,
-    this.project,
-    this.showImage = false,
-    this.onLike,
-  });
+  final PostType? type;
+
+  const PostCard(
+      {super.key,
+      this.project,
+      this.showImage = false,
+      this.onLike,
+      this.type,
+      this.onConnect});
 
   @override
   Widget build(BuildContext context) {
@@ -81,19 +86,32 @@ class PostCard extends HookWidget {
                   ],
                 ),
                 const Spacer(), // Spacer to push buttons to the right
-                SvgIconWidget(
-                  assetName: 'assets/connect.svg',
-                  color: AppColors.appButtonColors,
-                  size: 16,
-                ),
-                SizedBox(
-                  width: 5,
-                ),
-                Text(
-                  "Connect", // Connect button text
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.appButtonColors,
+                InkWell(
+                  onTap: onConnect,
+                  child: Row(
+                    children: [
+                      SvgIconWidget(
+                        assetName: project!.connectionStatus == 'not connected'
+                            ? 'assets/connect.svg'
+                            : 'assets/connected.svg',
+                        color: AppColors.appButtonColors,
+                        size: 16,
+                      ),
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Text(
+                        project!.connectionStatus == 'not connected'
+                            ? "Connect"
+                            : 'Requested', // Connect button text
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: project!.connectionStatus == 'not connected'
+                              ? AppColors.appButtonColors
+                              : Colors.grey,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -109,8 +127,12 @@ class PostCard extends HookWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) =>
-                            ProjectInfo(onLike: onLike, showImage: showImage,project: project)),
+                        builder: (context) => ProjectInfo(
+                              onLike: onLike,
+                              showImage: showImage,
+                              project: project,
+                              type: type,
+                            )),
                   );
                 } else {
                   showSnackbar('Something went wrong', context);

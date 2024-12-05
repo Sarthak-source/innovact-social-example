@@ -12,11 +12,13 @@ class BaseProject {
   final Map<String, dynamic>? user; // User field
   final List<dynamic>? projectComments; // Comments field
   final List<Map<String, dynamic>>? projectDocuments;
+  final String connectionStatus;
 
   BaseProject(
       {required this.id,
       this.title,
       this.description,
+      required this.connectionStatus,
       this.link,
       this.projectTags,
       required this.projectLikes,
@@ -32,6 +34,8 @@ class BaseProject {
     return BaseProject(
       id: json['id'] as int,
       title: json['title'] as String,
+            connectionStatus: json['connections_status'] as String,
+
       description: json['description'] as String?,
       link: json['link'] as String?,
       projectTags: (json['project_tags'] as List<dynamic>)

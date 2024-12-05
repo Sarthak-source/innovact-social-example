@@ -11,6 +11,7 @@ class Thoughts extends BaseProject {
     required super.updatedAt,
     super.user,
     super.projectComments,
+    required super.connectionStatus,
   });
 
   factory Thoughts.fromJson(Map<String, dynamic> json) {
@@ -28,6 +29,7 @@ class Thoughts extends BaseProject {
       updatedAt: DateTime.parse(json['updated_at']),
       user: json['user'] as Map<String, dynamic>?,
       projectComments: json['thought_comments'] as List<dynamic>?,
+      connectionStatus: json['connections_status'] as String,
     );
   }
 
@@ -41,6 +43,7 @@ class Thoughts extends BaseProject {
     DateTime? updatedAt,
     Map<String, dynamic>? user,
     List<dynamic>? projectComments,
+    String? connectionStatus,
   }) {
     return Thoughts(
       id: id ?? this.id,
@@ -52,6 +55,7 @@ class Thoughts extends BaseProject {
       updatedAt: updatedAt ?? this.updatedAt,
       user: user ?? this.user,
       projectComments: projectComments ?? this.projectComments,
+      connectionStatus: connectionStatus ?? this.connectionStatus,
     );
   }
 }

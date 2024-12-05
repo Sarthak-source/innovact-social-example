@@ -10,3 +10,5 @@ enum FieldTypes {
   checkBox,
   date,
 }
+
+enum PostType { project, idea, thought }

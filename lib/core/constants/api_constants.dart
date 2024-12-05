@@ -34,7 +34,7 @@ class ApiEndpoints {
       "$team/messages?team_id=$teamId&timeStamp=$timeStamp&limit=$limit";
 
   // Connections Endpoints
-  static const String connections = "http://api.inovact.in/v1/connections";
+  static const String connections = "http://api.inovact.in:3000/v1/connections";
   static String connectionRequest(int userId) =>
       "$connections/request?user_id=$userId";
   static String connectionAccept(int userId) =>

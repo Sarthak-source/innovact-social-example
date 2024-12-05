@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/controllers/home_state.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card.dart';
@@ -39,14 +40,13 @@ class ThoughtsView extends StatelessWidget {
                 final thought = state.thoughts[index];
                 //log(thought.title); // Assuming `thought` has a `title` field
                 return PostCard(
-                  showImage: false, // Adjust this as needed
-                  project: thought, // Pass thought instead of project
-                  onLike: () {
-                    context
-                        .read<HomeCubit>()
-                        .likeThought(thought.id, thought.projectLikes, context);
-                  },
-                );
+                    showImage: false, // Adjust this as needed
+                    project: thought, // Pass thought instead of project
+                    onLike: () {
+                      context.read<HomeCubit>().likeThought(
+                          thought.id, thought.projectLikes, context);
+                    },
+                    type: PostType.thought);
               },
             );
           }

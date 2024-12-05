@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
@@ -177,5 +178,214 @@ class HomeCubit extends Cubit<HomeState> {
       emit(state.copyWith(isLoading: false, error: e.toString()));
     }
   }
-  
+
+  String postTypeToString(PostType type) {
+    switch (type) {
+      case PostType.project:
+        return 'post';
+      case PostType.idea:
+        return 'idea';
+      case PostType.thought:
+        return 'thought';
+      default:
+        throw Exception('Invalid PostType: $type');
+    }
+  }
+
+  Future<bool> addComment({
+    required String comment,
+    required int itemId,
+    required PostType type,
+    required Map<String, dynamic> user,
+    required BuildContext context,
+  }) async {
+    emit(state.copyWith(isLoading: true, error: null)); // Show loading state
+    try {
+      final response = await homeRemoteDataSource.addComments(
+        comment, // Pass comment text
+        itemId,
+        postTypeToString(type), // Use type to determine the category
+      );
+
+      log("$type Comment Added: $response");
+
+      if (context.mounted && response['success']) {
+        showSnackbar(
+          'Comment added successfully!',
+          context,
+        ); // Display success message
+
+        // Build the new comment map from API response
+        final newComment = {
+          "id": response['data']['id'],
+          "text": response['data']['text'],
+          "created_at": response['data']['created_at'],
+          "updated_at": response['data']['updated_at'],
+          "user": user, // Pass user as provided
+        };
+
+        // Update the specific list of items based on the type
+        switch (type) {
+          case PostType.project:
+            final updatedProjects = state.projects.map((project) {
+              if (project.id == itemId) {
+                return project.copyWith(
+                  projectComments: [...project.projectComments!, newComment],
+                );
+              }
+              return project;
+            }).toList();
+            emit(state.copyWith(projects: updatedProjects, isLoading: false));
+            break;
+
+          case PostType.idea:
+            final updatedIdeas = state.ideas.map((idea) {
+              if (idea.id == itemId) {
+                return idea.copyWith(
+                  projectComments: [...idea.projectComments!, newComment],
+                );
+              }
+              return idea;
+            }).toList();
+            emit(state.copyWith(ideas: updatedIdeas, isLoading: false));
+            break;
+
+          case PostType.thought:
+            final updatedThoughts = state.thoughts.map((thought) {
+              if (thought.id == itemId) {
+                return thought.copyWith(
+                  projectComments: [...thought.projectComments!, newComment],
+                );
+              }
+              return thought;
+            }).toList();
+            emit(state.copyWith(thoughts: updatedThoughts, isLoading: false));
+            break;
+
+          default:
+            throw Exception('Invalid type: $type');
+        }
+
+        return true; // Ensure a boolean is returned
+      }
+
+      return false; // Return false if success condition is not met
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context); // Display error message
+      }
+
+      log("Error adding $type comment: $e");
+      return false; // Ensure a boolean is returned in case of error
+    }
+  }
+
+
+  // Connect to a project
+Future<void> connectProject(
+    int projectId,  BuildContext context) async {
+  try {
+    final response = await homeRemoteDataSource.connect(projectId);
+    log("Project Connected: $response");
+
+    if (context.mounted && response['success']) {
+      showSnackbar('request sent', context);
+    }
+
+    // Update connections for the project
+
+    // Find and update the specific project in the state
+    final updatedProjects = state.projects.map((project) {
+      if (project.id == projectId) {
+        return project.copyWith(
+         
+          connectionStatus: 'request sent',
+        );
+      }
+      return project;
+    }).toList();
+
+    // Emit the updated state with the updated projects
+    emit(state.copyWith(projects: updatedProjects));
+  } catch (e) {
+    if (context.mounted) {
+      showSnackbar('Something went wrong', context);
+    }
+
+    log("Error connecting project: $e");
+  }
+}
+
+// Connect to an idea
+Future<void> connectIdea(
+    int ideaId,  BuildContext context) async {
+  try {
+    final response = await homeRemoteDataSource.connect(ideaId);
+    log("Idea Connected: $response");
+
+    if (context.mounted && response['success']) {
+      showSnackbar(response['data'], context);
+    }
+
+    // Update connections for the idea
+
+    // Find and update the specific idea in the state
+    final updatedIdeas = state.ideas.map((idea) {
+      if (idea.id == ideaId) {
+        return idea.copyWith(
+         
+          connectionStatus: 'updatedConnections',
+        );
+      }
+      return idea;
+    }).toList();
+
+    // Emit the updated state with the updated ideas
+    emit(state.copyWith(ideas: updatedIdeas));
+  } catch (e) {
+    if (context.mounted) {
+      showSnackbar('Something went wrong', context);
+    }
+
+    log("Error connecting idea: $e");
+  }
+}
+
+// Connect to a thought
+Future<void> connectThought(
+    int thoughtId,  BuildContext context) async {
+  try {
+    final response = await homeRemoteDataSource.connect(thoughtId);
+    log("Thought Connected: $response");
+
+    if (context.mounted && response['success']) {
+      showSnackbar(response['data'], context);
+    }
+
+    // Update connections for the thought
+
+    // Find and update the specific thought in the state
+    final updatedThoughts = state.thoughts.map((thought) {
+      if (thought.id == thoughtId) {
+        return thought.copyWith(
+          
+          connectionStatus: 'updatedConnections',
+        );
+      }
+      return thought;
+    }).toList();
+
+    // Emit the updated state with the updated thoughts
+    emit(state.copyWith(thoughts: updatedThoughts));
+  } catch (e) {
+    if (context.mounted) {
+      showSnackbar('Something went wrong', context);
+    }
+
+    log("Error connecting thought: $e");
+  }
+}
+
 }

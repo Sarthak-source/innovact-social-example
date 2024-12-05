@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/controllers/home_state.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card.dart';
@@ -41,6 +42,7 @@ class IdeasView extends StatelessWidget {
                 return PostCard(
                   showImage: false, // Adjust this as needed
                   project: idea, // Pass idea instead of project
+                  type: PostType.idea,
                   onLike: () {
                     context
                         .read<HomeCubit>()

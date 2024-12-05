@@ -82,4 +82,34 @@ class HomeRemoteDataSource {
       throw Exception("Unexpected response format: expected a map.");
     }
   }
+
+  Future<Map<String, dynamic>> addComments(
+      String comment, int baseId, String type) async {
+    log("postingcommnrts ${{
+      "text": comment,
+      "article_id": baseId,
+      "article_type": type
+    }.toString()}");
+    final response = await dioClient.post(ApiEndpoints.comment,
+        data: {"text": comment, "article_id": baseId, "article_type": type});
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<Map<String, dynamic>> connect(int userId) async {
+    final response =
+        await dioClient.post(ApiEndpoints.connectionRequest(userId));
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a map.");
+    }
+  }
 }

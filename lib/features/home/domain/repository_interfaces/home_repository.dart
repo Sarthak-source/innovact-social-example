@@ -9,4 +9,8 @@ abstract class HomeRepository {
   Future<Map<String, dynamic>> likeProject(int projectId);
   Future<Map<String, dynamic>> likeThought(int projectId);
   Future<Map<String, dynamic>> likeIdea(int projectId);
+  Future<Map<String, dynamic>> addComments(
+      String comment, int baseId, String type);
+
+  Future<Map<String, dynamic>> connect(int userId);
 }
