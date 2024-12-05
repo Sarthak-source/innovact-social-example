@@ -282,110 +282,102 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-
   // Connect to a project
-Future<void> connectProject(
-    int projectId,  BuildContext context) async {
-  try {
-    final response = await homeRemoteDataSource.connect(projectId);
-    log("Project Connected: $response");
+  Future<void> connectProject(int projectId, BuildContext context) async {
+    try {
+      final response = await homeRemoteDataSource.connect(projectId);
+      log("Project Connected: $response");
 
-    if (context.mounted && response['success']) {
-      showSnackbar('request sent', context);
-    }
-
-    // Update connections for the project
-
-    // Find and update the specific project in the state
-    final updatedProjects = state.projects.map((project) {
-      if (project.id == projectId) {
-        return project.copyWith(
-         
-          connectionStatus: 'request sent',
-        );
+      if (context.mounted && response['success']) {
+        showSnackbar('request sent', context);
       }
-      return project;
-    }).toList();
 
-    // Emit the updated state with the updated projects
-    emit(state.copyWith(projects: updatedProjects));
-  } catch (e) {
-    if (context.mounted) {
-      showSnackbar('Something went wrong', context);
+      // Update connections for the project
+
+      // Find and update the specific project in the state
+      final updatedProjects = state.projects.map((project) {
+        if (project.id == projectId) {
+          return project.copyWith(
+            connectionStatus: 'request sent',
+          );
+        }
+        return project;
+      }).toList();
+
+      // Emit the updated state with the updated projects
+      emit(state.copyWith(projects: updatedProjects));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context);
+      }
+
+      log("Error connecting project: $e");
     }
-
-    log("Error connecting project: $e");
   }
-}
 
 // Connect to an idea
-Future<void> connectIdea(
-    int ideaId,  BuildContext context) async {
-  try {
-    final response = await homeRemoteDataSource.connect(ideaId);
-    log("Idea Connected: $response");
+  Future<void> connectIdea(int ideaId, BuildContext context) async {
+    try {
+      final response = await homeRemoteDataSource.connect(ideaId);
+      log("Idea Connected: $response");
 
-    if (context.mounted && response['success']) {
-      showSnackbar(response['data'], context);
-    }
-
-    // Update connections for the idea
-
-    // Find and update the specific idea in the state
-    final updatedIdeas = state.ideas.map((idea) {
-      if (idea.id == ideaId) {
-        return idea.copyWith(
-         
-          connectionStatus: 'updatedConnections',
-        );
+      if (context.mounted && response['success']) {
+        showSnackbar(response['data'], context);
       }
-      return idea;
-    }).toList();
 
-    // Emit the updated state with the updated ideas
-    emit(state.copyWith(ideas: updatedIdeas));
-  } catch (e) {
-    if (context.mounted) {
-      showSnackbar('Something went wrong', context);
+      // Update connections for the idea
+
+      // Find and update the specific idea in the state
+      final updatedIdeas = state.ideas.map((idea) {
+        if (idea.id == ideaId) {
+          return idea.copyWith(
+            connectionStatus: 'updatedConnections',
+          );
+        }
+        return idea;
+      }).toList();
+
+      // Emit the updated state with the updated ideas
+      emit(state.copyWith(ideas: updatedIdeas));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context);
+      }
+
+      log("Error connecting idea: $e");
     }
-
-    log("Error connecting idea: $e");
   }
-}
 
 // Connect to a thought
-Future<void> connectThought(
-    int thoughtId,  BuildContext context) async {
-  try {
-    final response = await homeRemoteDataSource.connect(thoughtId);
-    log("Thought Connected: $response");
+  Future<void> connectThought(int thoughtId, BuildContext context) async {
+    try {
+      final response = await homeRemoteDataSource.connect(thoughtId);
+      log("Thought Connected: $response");
 
-    if (context.mounted && response['success']) {
-      showSnackbar(response['data'], context);
-    }
-
-    // Update connections for the thought
-
-    // Find and update the specific thought in the state
-    final updatedThoughts = state.thoughts.map((thought) {
-      if (thought.id == thoughtId) {
-        return thought.copyWith(
-          
-          connectionStatus: 'updatedConnections',
-        );
+      if (context.mounted && response['success']) {
+        showSnackbar(response['data'], context);
       }
-      return thought;
-    }).toList();
 
-    // Emit the updated state with the updated thoughts
-    emit(state.copyWith(thoughts: updatedThoughts));
-  } catch (e) {
-    if (context.mounted) {
-      showSnackbar('Something went wrong', context);
+      // Update connections for the thought
+
+      // Find and update the specific thought in the state
+      final updatedThoughts = state.thoughts.map((thought) {
+        if (thought.id == thoughtId) {
+          return thought.copyWith(
+            connectionStatus: 'updatedConnections',
+          );
+        }
+        return thought;
+      }).toList();
+
+      // Emit the updated state with the updated thoughts
+      emit(state.copyWith(thoughts: updatedThoughts));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context);
+      }
+
+      log("Error connecting thought: $e");
     }
-
-    log("Error connecting thought: $e");
   }
-}
-
 }
