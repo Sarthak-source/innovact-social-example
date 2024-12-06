@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 
 class JoinTeamButton extends StatelessWidget {
-  const JoinTeamButton({
+
+   const JoinTeamButton({
     super.key,
+    required this.teamId,
   });
+
+  final int? teamId;
 
   @override
   Widget build(BuildContext context) {
@@ -13,11 +20,11 @@ class JoinTeamButton extends StatelessWidget {
       children: [
         TextButton(
           onPressed: () {
-            // Handle Join Team action
+            context.read<HomeCubit>().joinTeam(teamId!, context);
           },
           style: TextButton.styleFrom(
             foregroundColor: Colors.white,
-            backgroundColor: const Color.fromRGBO(16, 112, 255, 1), // Button background color
+            backgroundColor:  AppColors.appButtonColors, // Button background color
           ),
           child: Center(
             child: Container(

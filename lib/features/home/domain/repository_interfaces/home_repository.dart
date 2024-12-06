@@ -13,4 +13,5 @@ abstract class HomeRepository {
       String comment, int baseId, String type);
 
   Future<Map<String, dynamic>> connect(int userId);
+  Future<Map<String, dynamic>> joinTeam(int teamId);
 }

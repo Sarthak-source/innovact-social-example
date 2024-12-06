@@ -7,6 +7,7 @@ import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/presentation/controllers/home_state.dart';
+import 'package:inovact/features/home/presentation/widgets/join_team_dialog.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final HomeRemoteDataSource homeRemoteDataSource;
@@ -322,7 +323,7 @@ class HomeCubit extends Cubit<HomeState> {
       log("Idea Connected: $response");
 
       if (context.mounted && response['success']) {
-        showSnackbar(response['data'], context);
+        showSnackbar('Request sent', context);
       }
 
       // Update connections for the idea
@@ -331,7 +332,7 @@ class HomeCubit extends Cubit<HomeState> {
       final updatedIdeas = state.ideas.map((idea) {
         if (idea.id == ideaId) {
           return idea.copyWith(
-            connectionStatus: 'updatedConnections',
+            connectionStatus: 'pending',
           );
         }
         return idea;
@@ -372,6 +373,23 @@ class HomeCubit extends Cubit<HomeState> {
 
       // Emit the updated state with the updated thoughts
       emit(state.copyWith(thoughts: updatedThoughts));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context);
+      }
+
+      log("Error connecting thought: $e");
+    }
+  }
+
+  Future<void> joinTeam(int teamId, BuildContext context) async {
+    try {
+      final response = await homeRemoteDataSource.joinTeam(teamId);
+      log("Thought Connected: $response");
+
+      if (context.mounted) {
+        showTeamRoleRequirementsDialog(context, response);
+      }
     } catch (e) {
       if (context.mounted) {
         showSnackbar('Something went wrong', context);

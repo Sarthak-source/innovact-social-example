@@ -52,3 +52,14 @@ extension StringAscii on String {
     return RegExp(r'^[\x00-\x7F]+$').hasMatch(this);
   }
 }
+
+
+extension StringCapitalizeWords on String {
+  String capitalizeWords() {
+    return split(' ')
+        .map((word) => word.isNotEmpty
+            ? word[0].toUpperCase() + word.substring(1).toLowerCase()
+            : word)
+        .join(' ');
+  }
+}

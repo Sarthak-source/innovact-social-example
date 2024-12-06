@@ -13,33 +13,35 @@ class BaseProject {
   final List<dynamic>? projectComments; // Comments field
   final List<Map<String, dynamic>>? projectDocuments;
   final String connectionStatus;
+  final Map<String, dynamic>? team; // Team field
 
-  BaseProject(
-      {required this.id,
-      this.title,
-      this.description,
-      required this.connectionStatus,
-      this.link,
-      this.projectTags,
-      required this.projectLikes,
-      required this.hasLiked,
-      required this.completed,
-      required this.createdAt,
-      required this.updatedAt,
-      this.user,
-      this.projectComments,
-      this.projectDocuments});
+  BaseProject({
+    required this.id,
+    this.title,
+    this.description,
+    required this.connectionStatus,
+    this.link,
+    this.projectTags,
+    required this.projectLikes,
+    required this.hasLiked,
+    required this.completed,
+    required this.createdAt,
+    required this.updatedAt,
+    this.user,
+    this.projectComments,
+    this.projectDocuments,
+    this.team, // Initialize team field
+  });
 
   factory BaseProject.fromJson(Map<String, dynamic> json) {
     return BaseProject(
       id: json['id'] as int,
-      title: json['title'] as String,
-            connectionStatus: json['connections_status'] as String,
-
+      title: json['title'] as String?,
       description: json['description'] as String?,
+      connectionStatus: json['connections_status'] as String,
       link: json['link'] as String?,
-      projectTags: (json['project_tags'] as List<dynamic>)
-          .map((tag) => tag['name'] as String)
+      projectTags: (json['project_tags'] as List<dynamic>?)
+          ?.map((tag) => tag['name'] as String)
           .toList(),
       projectLikes: json['project_likes'] as int,
       hasLiked: json['has_liked'] as bool,
@@ -51,6 +53,7 @@ class BaseProject {
       projectDocuments: (json['project_documents'] as List<dynamic>?)
           ?.map((doc) => doc as Map<String, dynamic>)
           .toList(),
+      team: json['team'] as Map<String, dynamic>?, // Parse team data
     );
   }
 }

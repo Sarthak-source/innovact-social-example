@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
-import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
@@ -15,18 +14,22 @@ import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/data/comment.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/comment_tree_widget.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
+import 'package:inovact/features/home/presentation/widgets/connection_button.dart';
 
 class ProjectInfo extends HookWidget {
   final BaseProject? project;
 
   final bool showImage;
   final void Function()? onLike;
+  final void Function()? onConnect;
+
   final PostType? type;
 
   const ProjectInfo({
     super.key,
     this.project,
     this.showImage = false,
+    this.onConnect,
     this.onLike,
     this.type,
   });
@@ -143,40 +146,8 @@ class ProjectInfo extends HookWidget {
                                 ],
                               ),
                               const Spacer(),
-                              InkWell(
-                                onTap: () {
-                                  context.read<HomeCubit>().connectIdea(
-                                      project!.user!['id'], context);
-                                },
-                                child: Row(
-                                  children: [
-                                    SvgIconWidget(
-                                      assetName: project!.connectionStatus ==
-                                              'not connected'
-                                          ? 'assets/connect.svg'
-                                          : 'assets/connected.svg',
-                                      color: AppColors.appButtonColors,
-                                      size: 16,
-                                    ),
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    Text(
-                                      project!.connectionStatus ==
-                                              'not connected'
-                                          ? "Connect"
-                                          : 'Requested', // Connect button text
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color: project!.connectionStatus ==
-                                                'not connected'
-                                            ? AppColors.appButtonColors
-                                            : Colors.grey,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
+                              ConnectionButton(
+                                  project: project, onConnect: onConnect),
                             ],
                           ),
                           const SizedBox(height: 16),

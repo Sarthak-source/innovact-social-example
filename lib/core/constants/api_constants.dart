@@ -30,6 +30,8 @@ class ApiEndpoints {
   static const String teamDocuments = "$team/documents";
   static const String teamMember = "$team/member";
   static const String teamToggleAdmin = "$team/member/toggleadmin";
+    static String getTeam(int teamId) => "$team/?team_id=$teamId";
+
   static String teamMessages(int teamId, String timeStamp, int limit) =>
       "$team/messages?team_id=$teamId&timeStamp=$timeStamp&limit=$limit";
 

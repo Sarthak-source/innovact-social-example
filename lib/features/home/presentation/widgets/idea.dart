@@ -43,6 +43,11 @@ class IdeasView extends StatelessWidget {
                   showImage: false, // Adjust this as needed
                   project: idea, // Pass idea instead of project
                   type: PostType.idea,
+                  onConnect: () {
+                    context
+                        .read<HomeCubit>()
+                        .connectIdea(idea.user!['id'], context);
+                  },
                   onLike: () {
                     context
                         .read<HomeCubit>()

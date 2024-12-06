@@ -42,6 +42,11 @@ class ThoughtsView extends StatelessWidget {
                 return PostCard(
                     showImage: false, // Adjust this as needed
                     project: thought, // Pass thought instead of project
+                    onConnect: () {
+                      context
+                          .read<HomeCubit>()
+                          .connectIdea(thought.user!['id'], context);
+                    },
                     onLike: () {
                       context.read<HomeCubit>().likeThought(
                           thought.id, thought.projectLikes, context);

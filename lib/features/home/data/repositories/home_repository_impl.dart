@@ -58,4 +58,10 @@ class HomeRepositoryImpl implements HomeRepository {
     final connectResponse = await remoteDataSource.connect(userId);
     return connectResponse;
   }
+
+  @override
+  Future<Map<String, dynamic>> joinTeam(int teamId) async {
+    final connectResponse = await remoteDataSource.joinTeam(teamId);
+    return connectResponse;
+  }
 }
