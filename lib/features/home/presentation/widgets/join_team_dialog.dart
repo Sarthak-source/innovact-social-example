@@ -18,18 +18,23 @@ void showTeamRoleRequirementsDialog(
       return StatefulBuilder(
         builder: (context, setState) {
           return Dialog(
+            backgroundColor: Colors.white,
             insetPadding:
                 EdgeInsets.zero, // Removes default padding around the dialog
             child: Container(
-              width: context.width*0.90, // Full width
+              width: context.width * 0.90, // Full width
               padding: const EdgeInsets.all(16),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "Join team as a...",
-                    style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 12),
+                    child: const Text(
+                      "Join team as a...",
+                      style:
+                          TextStyle(fontWeight: FontWeight.w500, fontSize: 18),
+                    ),
                   ),
                   const SizedBox(height: 10),
                   SizedBox(
@@ -60,7 +65,7 @@ void showTeamRoleRequirementsDialog(
                               children: [
                                 SvgIconWidget(
                                   assetName: selectedIndex == index
-                                      ? 'assets/join_role'
+                                      ? 'assets/join_role.svg'
                                       : 'assets/yet_to_join_role.svg',
                                   filterColor: false,
                                   size: 35,
@@ -73,12 +78,13 @@ void showTeamRoleRequirementsDialog(
                                       style: const TextStyle(
                                           fontSize: 15,
                                           fontWeight: FontWeight.w500,
-                                          color: Colors.black),
+                                          color: Color(0xFF545454)),
                                       children: [
                                         TextSpan(
                                           text: " - $skills",
                                           style: const TextStyle(
-                                              fontWeight: FontWeight.normal),
+                                              fontWeight: FontWeight.normal,
+                                              fontSize: 15),
                                         ),
                                       ],
                                     ),

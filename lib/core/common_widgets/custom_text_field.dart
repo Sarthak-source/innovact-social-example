@@ -24,7 +24,7 @@ class CustomTextField extends StatelessWidget {
     this.showToggleIcon = false,
     this.toggleVisibility,
     this.maxLines,
-    this.maxLength = 4, // Optional: max length can still be passed
+    this.maxLength, // Optional: max length can still be passed
     this.keyboardType = TextInputType.text, // Default to text if not specified
     this.minLength = 20,  // Default minimum length to 20
   });
@@ -93,14 +93,14 @@ class CustomTextField extends StatelessWidget {
           ),
         ),
         // Show error message if the text is less than the minimum length
-        if (controller.text.length < minLength)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(
-              'Minimum length should be $minLength characters.',
-              style: TextStyle(color: Colors.red, fontSize: 12),
-            ),
-          ),
+        // if (controller.text.length < minLength)
+        //   Padding(
+        //     padding: const EdgeInsets.only(top: 8),
+        //     child: Text(
+        //       'Minimum length should be $minLength characters.',
+        //       style: TextStyle(color: Colors.red, fontSize: 12),
+        //     ),
+        //   ),
       ],
     );
   }

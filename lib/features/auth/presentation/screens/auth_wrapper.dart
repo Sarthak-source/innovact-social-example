@@ -16,14 +16,14 @@ class AuthenticationWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthBloc, AuthState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         log('Authentication State: ${state.user.toString()}');
 
         if (state.user != null && state.user!.emailVerified) {
           log('Authenticated user: ${state.user!.email}, email verified.');
 
           // Trigger fetching the user profile when the user is authenticated
-          context.read<ProfileCubit>().fetchUserProfile();
+          await context.read<ProfileCubit>().fetchUserProfile();
         } else if (state.user == null) {
           log('User not authenticated, navigating to WelcomeScreen');
           Navigator.pushReplacement(
