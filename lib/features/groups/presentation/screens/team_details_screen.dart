@@ -128,6 +128,8 @@ class TeamDetailsScreenState extends State<TeamDetailsScreen>
                               1.0), // Optional: adds padding inside the container
                       child: DropdownButton<String>(
                         value: "ideation",
+                        padding: EdgeInsets.only(left: 10),
+
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,

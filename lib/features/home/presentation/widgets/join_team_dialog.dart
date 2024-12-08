@@ -41,64 +41,78 @@ void showTeamRoleRequirementsDialog(BuildContext context,
                   ),
                   const SizedBox(height: 10),
                   SizedBox(
-                    height: roleRequirements.length * 60,
-                    child: ListView.builder(
-                      itemCount: roleRequirements.length,
-                      itemBuilder: (context, index) {
-                        final requirement = roleRequirements[index];
-                        final roleName = requirement['role_name'] ?? 'Role';
-                        final skills = (requirement['team_skill_requirements']
-                                    as List<dynamic>?)
-                                ?.join(", ") ??
-                            'No skills listed';
-
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              selectedIndex = index;
-                            });
-                          },
-                          child: Container(
-                            margin: const EdgeInsets.symmetric(vertical: 5),
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
+                    height: 50, // Fixed height even for no data
+                    child: roleRequirements.isEmpty
+                        ? Center(
+                            child: Text(
+                              "No roles currently",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey[600],
+                              ),
                             ),
-                            child: Row(
-                              children: [
-                                SvgIconWidget(
-                                  assetName: selectedIndex == index
-                                      ? 'assets/join_role.svg'
-                                      : 'assets/yet_to_join_role.svg',
-                                  filterColor: false,
-                                  size: 35,
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: RichText(
-                                    text: TextSpan(
-                                      text: roleName,
-                                      style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xFF545454)),
-                                      children: [
-                                        TextSpan(
-                                          text: " - $skills",
-                                          style: const TextStyle(
-                                              fontWeight: FontWeight.normal,
-                                              fontSize: 15),
+                          )
+                        : ListView.builder(
+                            itemCount: roleRequirements.length,
+                            itemBuilder: (context, index) {
+                              final requirement = roleRequirements[index];
+                              final roleName =
+                                  requirement['role_name'] ?? 'Role';
+                              final skills =
+                                  (requirement['team_skill_requirements']
+                                              as List<dynamic>?)
+                                          ?.join(", ") ??
+                                      'No skills listed';
+
+                              return GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    selectedIndex = index;
+                                  });
+                                },
+                                child: Container(
+                                  margin:
+                                      const EdgeInsets.symmetric(vertical: 5),
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      SvgIconWidget(
+                                        assetName: selectedIndex == index
+                                            ? 'assets/join_role.svg'
+                                            : 'assets/yet_to_join_role.svg',
+                                        filterColor: false,
+                                        size: 35,
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: RichText(
+                                          text: TextSpan(
+                                            text: roleName,
+                                            style: const TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w500,
+                                                color: Color(0xFF545454)),
+                                            children: [
+                                              TextSpan(
+                                                text: " - $skills",
+                                                style: const TextStyle(
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                    fontSize: 15),
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ],
-                            ),
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
                   ),
                   const SizedBox(height: 10),
                   Align(

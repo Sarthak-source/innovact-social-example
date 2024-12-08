@@ -58,7 +58,9 @@ class AuthenticationWrapper extends StatelessWidget {
                 );
               } else if (profileState.profileData != null) {
                 bool isProfileComplete =
-                    profileState.profileData!['first_name'] != null;
+                    profileState.profileData!['first_name'] != null || profileState.profileData!['first_name'].toString().isEmpty;
+
+                log("isProfileComplete ${isProfileComplete.toString()}");
 
                 if (isProfileComplete) {
                   log('Profile is complete, navigating to BottomBar');

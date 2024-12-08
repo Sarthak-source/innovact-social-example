@@ -122,7 +122,7 @@ class UserProfileCubit extends Cubit<UserProfileState> {
         'avatar': state.avatar,
         'cognito_sub': state.cognitoSub,
         'designation': state.designation,
-        'graduation_year': state.graduationYear,
+        'graduation_year': state.graduationYear.toString(),
         'journey_start_date': state.journeyStartDate,
         'organization': state.organization,
         'organizational_role': state.organizationalRole,
@@ -138,7 +138,7 @@ class UserProfileCubit extends Cubit<UserProfileState> {
         //'location': state.location
       };
 
-      log(userData.toString());
+      log("meme user ${userData.toString()}");
 
       // Making the API call to update user profile
       final response =

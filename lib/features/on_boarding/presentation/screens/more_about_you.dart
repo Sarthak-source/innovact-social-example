@@ -76,6 +76,8 @@ class MoreAboutYouScreen extends HookWidget {
                 hintText: "Enter your graduation year",
                 obscureText: false,
                 showToggleIcon: false,
+                maxLength: 4,
+                keyboardType: TextInputType.number,
                 toggleVisibility: null,
               ),
               const SizedBox(height: 20),
@@ -105,8 +107,8 @@ class MoreAboutYouScreen extends HookWidget {
                 onPressed: () async {
                   final userProfileCubit = context.read<UserProfileCubit>();
                   if (instituteController.text.isEmpty ||
-                      graduationYear.text.isEmpty ||
-                      (state.role != "student" )) {
+                      graduationYear.text.isEmpty 
+                      ) {
                     showSnackbar(
                         state.role == "student"
                             ? "Please fill all the required fields"
@@ -116,14 +118,14 @@ class MoreAboutYouScreen extends HookWidget {
                     if (state.role == "student") {
                       userProfileCubit.updateMoreAboutYou(
                         instituteName: instituteController.text,
-                        graduationYear: graduationYear.text,
+                        graduationYear: graduationYear.text.toString(),
                         location: locationController.text,
                         degree: selectedDegree.value,
                       );
                     } else {
                       userProfileCubit.updateMoreAboutYou(
                         instituteName: instituteController.text,
-                        graduationYear: graduationYear.text,
+                        graduationYear: graduationYear.text.toString(),
                         location: locationController.text,
                         degree: selectedDegree.value,
                         organization: workController.text,

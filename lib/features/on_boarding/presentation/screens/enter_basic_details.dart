@@ -66,6 +66,7 @@ class BasicDetailsScreen extends HookWidget {
                   controller: bioController,
                   maxLength: maxCharCount,
                   maxLines: 5,
+                  
                   minLength: minCharCount,
                   label: "Bio",
                   hintText: "Tell people about yourself",

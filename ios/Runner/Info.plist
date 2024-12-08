@@ -55,5 +55,26 @@
 			<true />
 		</dict>
 
+		<!-- Google Sign-In Permissions -->
+		<key>GIDClientID</key>
+		<string>235607756881-md3dnam71paqkusu89b5a1sr9n00har6.apps.googleusercontent.com</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<!-- Replace with your REVERSED_CLIENT_ID from GoogleService-Info.plist -->
+					<string>com.googleusercontent.apps.235607756881-md3dnam71paqkusu89b5a1sr9n00har6</string>
+				</array>
+			</dict>
+		</array>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>We need permission to save photos to your library.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>We need access to the camera for capturing photos.</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>We need access to your location to enhance your app experience.</string>
 	</dict>
 </plist>

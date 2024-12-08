@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 import 'package:inovact/features/auth/presentation/widgets/verify_email_dialog.dart';
@@ -78,8 +79,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         password: event.password,
       );
 
-      emit(state.copyWith(isLoading: false, user: userCredential.user));
       authNavigationLogic(event);
+
+      emit(state.copyWith(isLoading: false, user: userCredential.user));
     } catch (e) {
       emit(state.copyWith(
           isLoading: false, errorMessage: "Login failed: ${e.toString()}"));
@@ -164,6 +166,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
         );
       }
+    } else {
+      showSnackbar('Something went wrong', event.context);
     }
   }
 }
