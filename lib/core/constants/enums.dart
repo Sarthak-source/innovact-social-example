@@ -12,3 +12,6 @@ enum FieldTypes {
 }
 
 enum PostType { project, idea, thought }
+
+enum JoinTeamButtonState { inTeam, requested, joinable }
+

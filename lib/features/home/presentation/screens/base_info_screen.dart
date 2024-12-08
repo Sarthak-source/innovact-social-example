@@ -291,7 +291,12 @@ class ProjectInfo extends HookWidget {
                                   const Spacer(),
                                   const Spacer(),
                                   if (project?.team != null)
-                                    JoinTeamButton(teamId: project!.team!.id),
+                                    JoinTeamButton(
+                                      teamId: project!.team!.id,
+                                      teamRequests: project!.team!.teamRequests,
+                                      teamList: project!.team!.teamMembers,
+                                      type: type,
+                                    ),
                                   if (project?.team == null)
                                     SizedBox.shrink(), // Row(
                                   //   children: [

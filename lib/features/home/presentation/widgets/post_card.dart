@@ -146,7 +146,7 @@ class PostCard extends HookWidget {
                 ),
               ],
 
-           if (showImage && imageUrl != null) const SizedBox(height: 16),
+            if (showImage && imageUrl != null) const SizedBox(height: 16),
 
             // Display image if available and showImage is true
             if (showImage && imageUrl != null)
@@ -215,9 +215,13 @@ class PostCard extends HookWidget {
                 ),
                 const Spacer(),
                 if (project?.team != null)
-                  JoinTeamButton(teamId: project!.team!.id),
-                if (project?.team == null)
-                  SizedBox.shrink(),
+                  JoinTeamButton(
+                    teamId: project!.team!.id,
+                    teamRequests: project!.team!.teamRequests,
+                    teamList: project!.team!.teamMembers,
+                    type: type,
+                  ),
+                if (project?.team == null) SizedBox.shrink(),
               ],
             ),
           ],

@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 
-void showTeamRoleRequirementsDialog(
-    BuildContext context, Map<String, dynamic> teamData) {
+void showTeamRoleRequirementsDialog(BuildContext context,
+    Map<String, dynamic> teamData, PostType type, int joinId) {
   showDialog(
     context: context,
     builder: (context) {
@@ -114,7 +115,12 @@ void showTeamRoleRequirementsDialog(
                           final selectedRole = roleRequirements[selectedIndex];
 
                           log("Selected Role: ${roleRequirements[selectedIndex]}");
-                          context.read<HomeCubit>().joinTeam(teamData['id'], selectedRole['id'], context);
+                          context.read<HomeCubit>().joinTeam(
+                              teamId: teamData['id'],
+                              roleRequirementId: selectedRole['id'],
+                              type: type,
+                              joinId: joinId,
+                              context: context);
                         }
                         Navigator.of(context).pop();
                       },

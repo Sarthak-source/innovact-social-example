@@ -5,6 +5,7 @@ class Team {
   final bool lookingForMentors;
   final bool lookingForMembers;
   final List<User>? teamMembers;
+  final List<int>? teamRequests; // New field
 
   Team({
     required this.id,
@@ -13,6 +14,7 @@ class Team {
     required this.lookingForMentors,
     required this.lookingForMembers,
     this.teamMembers,
+    this.teamRequests, // New field
   });
 
   factory Team.fromJson(Map<String, dynamic> json) {
@@ -23,8 +25,11 @@ class Team {
       lookingForMentors: (json['looking_for_mentors'] as bool?) ?? false,
       lookingForMembers: (json['looking_for_members'] as bool?) ?? false,
       teamMembers: (json['team_members'] as List<dynamic>?)
-          ?.map((member) => User.fromJson(member))
+          ?.map((member) => User.fromJson(member['user']))
           .toList(),
+      teamRequests: (json['team_requests'] as List<dynamic>?)
+          ?.map((request) => request['user_id'] as int)
+          .toList(), // Parse user_id
     );
   }
 
@@ -35,6 +40,7 @@ class Team {
     bool? lookingForMentors,
     bool? lookingForMembers,
     List<User>? teamMembers,
+    List<int>? teamRequests,
   }) {
     return Team(
       id: id ?? this.id,
@@ -43,6 +49,7 @@ class Team {
       lookingForMentors: lookingForMentors ?? this.lookingForMentors,
       lookingForMembers: lookingForMembers ?? this.lookingForMembers,
       teamMembers: teamMembers ?? this.teamMembers,
+      teamRequests: teamRequests ?? this.teamRequests,
     );
   }
 }
