@@ -116,14 +116,14 @@ class _CommentTreeWidgetState<R, C> extends State<CommentTreeWidget<R, C>> {
               }),
             ] else ...[
               if (widget.contentRoot != null && avatarRoot != null)
-                RootCommentWidget(
-                  avatarRoot,
-                  widget.contentRoot!(context, widget.root),
-                ),
+                // RootCommentWidget(
+                //   avatarRoot,
+                //   widget.contentRoot!(context, widget.root),
+                // ),
               // Wrap replies in RootCommentWidget
               ...widget.replies.map((e) {
                 final childContent = widget.contentChild?.call(context, e);
-                return childContent != null && avatarRoot != null
+                return childContent != null
                     ? RootCommentWidget(
                         avatarRoot,
                         childContent,

@@ -1,3 +1,5 @@
+import 'package:inovact/features/home/domain/entities/team.dart';
+
 class BaseProject {
   final int id;
   final String? title;
@@ -13,7 +15,7 @@ class BaseProject {
   final List<dynamic>? projectComments; // Comments field
   final List<Map<String, dynamic>>? projectDocuments;
   final String connectionStatus;
-  final Map<String, dynamic>? team; // Team field
+  final Team? team; // Team field
 
   BaseProject({
     required this.id,
@@ -53,7 +55,7 @@ class BaseProject {
       projectDocuments: (json['project_documents'] as List<dynamic>?)
           ?.map((doc) => doc as Map<String, dynamic>)
           .toList(),
-      team: json['team'] as Map<String, dynamic>?, // Parse team data
+      team: json['team'] != null ? Team.fromJson(json['team']) : null,
     );
   }
 }

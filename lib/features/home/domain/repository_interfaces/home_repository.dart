@@ -1,5 +1,6 @@
 import 'package:inovact/features/home/domain/entities/idea.dart';
 import 'package:inovact/features/home/domain/entities/project.dart';
+import 'package:inovact/features/home/domain/entities/team.dart';
 import 'package:inovact/features/home/domain/entities/thoughts.dart';
 
 abstract class HomeRepository {
@@ -13,5 +14,7 @@ abstract class HomeRepository {
       String comment, int baseId, String type);
 
   Future<Map<String, dynamic>> connect(int userId);
-  Future<Map<String, dynamic>> joinTeam(int teamId);
+  Future<Map<String, dynamic>> joinTeam(int teamId, int roleRequirementId);
+  Future<Map<String, dynamic>> getTeam(int teamId);
+  Future<List<User>> getUsers();
 }

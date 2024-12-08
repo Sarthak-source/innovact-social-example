@@ -22,6 +22,7 @@ class ApiEndpoints {
 
   // Team Endpoints
   static const String team = "$baseUrl/team";
+    static const String request = "$baseUrl/team/request";
   static const String teamRequestAccept = "$team/request/accept";
   static const String teamRequestReject = "$team/request/reject";
   static const String teamInvite = "$team/invite";

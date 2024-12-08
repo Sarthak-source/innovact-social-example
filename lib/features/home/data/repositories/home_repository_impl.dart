@@ -1,6 +1,7 @@
 import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
 import 'package:inovact/features/home/domain/entities/idea.dart';
 import 'package:inovact/features/home/domain/entities/project.dart';
+import 'package:inovact/features/home/domain/entities/team.dart';
 import 'package:inovact/features/home/domain/entities/thoughts.dart';
 import 'package:inovact/features/home/domain/repository_interfaces/home_repository.dart';
 
@@ -60,8 +61,22 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  Future<Map<String, dynamic>> joinTeam(int teamId) async {
-    final connectResponse = await remoteDataSource.joinTeam(teamId);
+  Future<Map<String, dynamic>> getTeam(int teamId) async {
+    final connectResponse = await remoteDataSource.getTeam(teamId);
+    return connectResponse;
+  }
+
+  @override
+  Future<Map<String, dynamic>> joinTeam(
+      int teamId, int roleRequirementId) async {
+    final connectResponse =
+        await remoteDataSource.joinTeam(teamId, roleRequirementId);
+    return connectResponse;
+  }
+
+  @override
+  Future<List<User>> getUsers() async {
+    final connectResponse = await remoteDataSource.getUsers();
     return connectResponse;
   }
 }

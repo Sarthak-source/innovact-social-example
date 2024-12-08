@@ -133,10 +133,10 @@ class PostCard extends HookWidget {
             // Keywords section
             if (project!.projectTags != null)
               if (project!.projectTags!.isNotEmpty) ...[
-                const Text(
-                  'Keywords',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                ),
+                // const Text(
+                //   'Keywords',
+                //   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                // ),
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 6.0,
@@ -146,7 +146,7 @@ class PostCard extends HookWidget {
                 ),
               ],
 
-            const SizedBox(height: 16),
+           if (showImage && imageUrl != null) const SizedBox(height: 16),
 
             // Display image if available and showImage is true
             if (showImage && imageUrl != null)
@@ -199,14 +199,14 @@ class PostCard extends HookWidget {
                   onTap: isLiked.value ? null : handleLikeTap,
                   color: Colors.black,
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: 8),
                 Text('${likesCount.value}'), // Use the likesCount state
                 const SizedBox(width: 9),
                 SvgIconWidget(
                   assetName: 'assets/chat_round.svg',
                   size: 24.0,
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: 8),
                 Text('${project!.projectComments?.length ?? 0}'),
                 const SizedBox(width: 8),
                 SvgIconWidget(
@@ -214,9 +214,9 @@ class PostCard extends HookWidget {
                   size: 24.0,
                 ),
                 const Spacer(),
-                if (project?.team != null && project!.team!['id'] != null)
-                  JoinTeamButton(teamId: project!.team!['id']),
-                if (project?.team == null || project!.team!['id'] == null)
+                if (project?.team != null)
+                  JoinTeamButton(teamId: project!.team!.id),
+                if (project?.team == null)
                   SizedBox.shrink(),
               ],
             ),

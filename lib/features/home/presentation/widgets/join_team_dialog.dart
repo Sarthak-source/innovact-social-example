@@ -1,9 +1,11 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 
 void showTeamRoleRequirementsDialog(
     BuildContext context, Map<String, dynamic> teamData) {
@@ -109,10 +111,10 @@ void showTeamRoleRequirementsDialog(
                       ),
                       onPressed: () {
                         if (selectedIndex != -1) {
-                          final selectedRole = roleRequirements[selectedIndex]
-                                  ['role_name'] ??
-                              'Role';
-                          log("Selected Role: $selectedRole");
+                          final selectedRole = roleRequirements[selectedIndex];
+
+                          log("Selected Role: ${roleRequirements[selectedIndex]}");
+                          context.read<HomeCubit>().joinTeam(teamData['id'], selectedRole['id'], context);
                         }
                         Navigator.of(context).pop();
                       },

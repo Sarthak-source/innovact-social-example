@@ -1,4 +1,5 @@
 import 'package:inovact/features/home/domain/entities/base.dart';
+import 'package:inovact/features/home/domain/entities/team.dart';
 
 class Project extends BaseProject {
   Project({
@@ -39,7 +40,7 @@ class Project extends BaseProject {
       user: json['user'] as Map<String, dynamic>?,
       projectComments: json['project_comments'] as List<dynamic>?,
       connectionStatus: json['connections_status'] as String,
-      team: json['team'] as Map<String, dynamic>?, // Parse team data
+      team: json['team'] != null ? Team.fromJson(json['team']) : null,
     );
   }
 
@@ -59,7 +60,7 @@ class Project extends BaseProject {
     List<dynamic>? projectComments,
     List<Map<String, dynamic>>? projectDocuments,
     String? connectionStatus,
-     Map<String, dynamic>? team, // Team field
+    Team? team, // Team field
   }) {
     return Project(
       id: id ?? this.id,

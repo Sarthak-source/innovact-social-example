@@ -1,17 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/search_field.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
-import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/home/domain/entities/team.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
+import 'package:inovact/features/home/presentation/controllers/home_state.dart';
+import 'package:shimmer/shimmer.dart';
 
-class SearchScreen extends StatelessWidget {
+class SearchScreen extends HookWidget {
   const SearchScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final TextEditingController searchController = useTextEditingController();
+    final filteredUsers = useState<List<User>>([]);
+    final cubit = context.read<HomeCubit>();
+
+    useEffect(() {
+      cubit.getUsers(); // Fetch users initially
+      searchController.addListener(() {
+        final query = searchController.text.toLowerCase();
+        filteredUsers.value = cubit.state.users
+            .where((user) =>
+                user.firstName.toLowerCase().contains(query) ||
+                user.lastName.toLowerCase().contains(query) ||
+                user.userName.toLowerCase().contains(query))
+            .toList();
+      });
+
+      // Clean up listener on dispose
+      return searchController.dispose;
+    }, [cubit]);
+
     return Scaffold(
       appBar: AppBar(
-        title: SearchField(),
+        title: SearchField(controller: searchController),
         backgroundColor: Colors.white,
         elevation: 0,
         leadingWidth: 50,
@@ -26,74 +51,104 @@ class SearchScreen extends StatelessWidget {
           },
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Search bar
-
-            SizedBox(height: 10),
-
-            // Search keyword section
-            Text('Search keyword',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            SizedBox(height: 10),
-            Wrap(
-              spacing: 8.0,
-              runSpacing: 8.0,
-              children: [
-                'IOS developer',
-                'Backend engineer',
-                'Designer',
-                'Legal head',
-                'Marketer',
-              ].map((keyword) {
-                return BuildKeywordChip(
-                  keyword: keyword,
-                );
-              }).toList(),
-            ),
-
-            SizedBox(height: 10),
-
-            // Recent section
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('Recent',
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
-                TextButton(
-                    onPressed: () {},
-                    child: Text(
-                      'See all',
-                      style: TextStyle(color: AppColors.appButtonColors),
-                    )),
-              ],
-            ),
-            Expanded(
+      body: BlocBuilder<HomeCubit, HomeState>(
+        builder: (context, state) {
+          if (state.isLoading) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
               child: ListView.separated(
-                itemCount: 3,
-                separatorBuilder: (context, index) => Divider(
-                  color: Colors.grey.shade300,
-                  thickness: 1,
-                ),
+                itemCount: 10, // Placeholder item count
+                separatorBuilder: (context, index) =>
+                    Divider(color: Colors.grey.shade300, thickness: 1),
                 itemBuilder: (context, index) {
                   return ListTile(
-                    leading: CircleAvatar(
-                      backgroundImage: AssetImage(
-                          'assets/splash_image.png'), // Replace with your image
+                    leading: Shimmer.fromColors(
+                      baseColor: Colors.grey.shade300,
+                      highlightColor: Colors.grey.shade100,
+                      child: CircleAvatar(
+                        radius: 25,
+                        backgroundColor: Colors.grey.shade300,
+                      ),
                     ),
-                    title: Text('Shivam K'),
-                    subtitle:
-                        Text(['Student', 'Entrepreneur', 'Mentor'][index]),
+                    title: Shimmer.fromColors(
+                      baseColor: Colors.grey.shade300,
+                      highlightColor: Colors.grey.shade100,
+                      child: Container(
+                        height: 16,
+                        width: double.infinity,
+                        color: Colors.grey.shade300,
+                      ),
+                    ),
+                    subtitle: Shimmer.fromColors(
+                      baseColor: Colors.grey.shade300,
+                      highlightColor: Colors.grey.shade100,
+                      child: Container(
+                        height: 14,
+                        width: MediaQuery.of(context).size.width * 0.5,
+                        color: Colors.grey.shade300,
+                      ),
+                    ),
                   );
                 },
               ),
+            );
+          }
+
+          final users =
+              searchController.text.isEmpty ? state.users : filteredUsers.value;
+
+          return Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Search keyword',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8.0,
+                  runSpacing: 8.0,
+                  children: [
+                    'IOS developer',
+                    'Backend engineer',
+                    'Designer',
+                    'Legal head',
+                    'Marketer',
+                  ].map((keyword) {
+                    return BuildKeywordChip(
+                      keyword: keyword,
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 10),
+                Expanded(
+                  child: ListView.separated(
+                    itemCount: users.length,
+                    separatorBuilder: (context, index) =>
+                        Divider(color: Colors.grey.shade300, thickness: 1),
+                    itemBuilder: (context, index) {
+                      final user = users[index];
+                      return ListTile(
+                        leading: CircleAvatar(
+                          backgroundImage: user.avatar != null
+                              ? NetworkImage(user.avatar!)
+                              : null,
+                          child: user.avatar == null
+                              ? const Icon(Icons.person)
+                              : null,
+                        ),
+                        title: Text('${user.firstName} ${user.lastName}'),
+                        subtitle: Text(user.role),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

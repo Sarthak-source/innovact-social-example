@@ -382,9 +382,9 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  Future<void> joinTeam(int teamId, BuildContext context) async {
+  Future<void> getTeam(int teamId, BuildContext context) async {
     try {
-      final response = await homeRemoteDataSource.joinTeam(teamId);
+      final response = await homeRemoteDataSource.getTeam(teamId);
       log("Thought Connected: $response");
 
       if (context.mounted) {
@@ -396,6 +396,51 @@ class HomeCubit extends Cubit<HomeState> {
       }
 
       log("Error connecting thought: $e");
+    }
+  }
+
+  Future<void> joinTeam(
+      int teamId, int roleRequirementId, BuildContext context) async {
+    try {
+      final response =
+          await homeRemoteDataSource.joinTeam(teamId, roleRequirementId);
+      log("join Team: $response");
+
+      if (context.mounted && response['success']) {
+        showSnackbar('request sent', context);
+      }
+
+      // Update connections for the project
+
+      // Find and update the specific project in the state
+      // final updatedProjects = state.projects.map((project) {
+      //   if (project.id == teamId) {
+      //     return project.copyWith(
+      //       connectionStatus: 'request sent',
+      //     );
+      //   }
+      //   return project;
+      // }).toList();
+
+      // Emit the updated state with the updated projects
+      //emit(state.copyWith(projects: updatedProjects));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Something went wrong', context);
+      }
+
+      log("Error connecting project: $e");
+    }
+  }
+
+  Future<void> getUsers() async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final response = await homeRemoteDataSource.getUsers();
+
+      emit(state.copyWith(users: response, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
     }
   }
 }

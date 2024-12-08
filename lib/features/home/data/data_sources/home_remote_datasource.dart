@@ -4,6 +4,7 @@ import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
 import 'package:inovact/features/home/domain/entities/idea.dart';
 import 'package:inovact/features/home/domain/entities/project.dart';
+import 'package:inovact/features/home/domain/entities/team.dart';
 import 'package:inovact/features/home/domain/entities/thoughts.dart';
 
 class HomeRemoteDataSource {
@@ -113,9 +114,8 @@ class HomeRemoteDataSource {
     }
   }
 
-  Future<Map<String, dynamic>> joinTeam(int teamId) async {
-    final response =
-        await dioClient.get(ApiEndpoints.getTeam(teamId));
+  Future<Map<String, dynamic>> getTeam(int teamId) async {
+    final response = await dioClient.get(ApiEndpoints.getTeam(teamId));
     log(response.data.toString());
 
     if (response.data is Map<String, dynamic>) {
@@ -124,4 +124,33 @@ class HomeRemoteDataSource {
       throw Exception("Unexpected response format: expected a map.");
     }
   }
+
+  Future<Map<String, dynamic>> joinTeam(
+      int teamId, int roleRequirementId) async {
+    final response = await dioClient.post(ApiEndpoints.request, data: {
+      "team_id": teamId,
+      "role_requirement_id": roleRequirementId,
+    });
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a map.");
+    }
+  }
+
+  Future<List<User>> getUsers() async {
+  final response = await dioClient.get(ApiEndpoints.users);
+  log(response.data.toString());
+
+  if (response.data is List) {
+    return (response.data as List)
+        .map((item) => User.fromJson(item as Map<String, dynamic>))
+        .toList();
+  } else {
+    throw Exception("Unexpected response format: expected a list of users.");
+  }
+}
+
 }

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:inovact/core/common_widgets/join_team_button.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/enums.dart';
@@ -124,7 +125,7 @@ class ProjectInfo extends HookWidget {
                                 padding: const EdgeInsets.all(2),
                                 child: CircleAvatar(
                                   backgroundImage:
-                                      AssetImage(project!.user!['avatar']),
+                                      NetworkImage(project!.user!['avatar']),
                                   radius: 23,
                                 ),
                               ),
@@ -194,15 +195,15 @@ class ProjectInfo extends HookWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    "Keywords",
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: const Color.fromARGB(255, 0, 0, 0)
-                                          .withOpacity(1.0),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
+                                  // Text(
+                                  //   "Keywords",
+                                  //   style: TextStyle(
+                                  //     fontSize: 15,
+                                  //     color: const Color.fromARGB(255, 0, 0, 0)
+                                  //         .withOpacity(1.0),
+                                  //   ),
+                                  // ),
+                                  // const SizedBox(height: 10),
                                   Wrap(
                                     spacing: 6.0,
                                     children: project!.projectTags!
@@ -288,25 +289,29 @@ class ProjectInfo extends HookWidget {
                                     size: 24.0,
                                   ),
                                   const Spacer(),
-                                  Row(
-                                    children: [
-                                      TextButton(
-                                        onPressed: () {},
-                                        style: TextButton.styleFrom(
-                                          foregroundColor: Colors.white,
-                                          backgroundColor: const Color.fromRGBO(
-                                              121, 124, 123, 1),
-                                        ),
-                                        child: const Row(
-                                          children: [
-                                            Icon(Icons.access_time),
-                                            SizedBox(width: 8),
-                                            Text('Requested'),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  )
+                                  const Spacer(),
+                                  if (project?.team != null)
+                                    JoinTeamButton(teamId: project!.team!.id),
+                                  if (project?.team == null)
+                                    SizedBox.shrink(), // Row(
+                                  //   children: [
+                                  //     TextButton(
+                                  //       onPressed: () {},
+                                  //       style: TextButton.styleFrom(
+                                  //         foregroundColor: Colors.white,
+                                  //         backgroundColor: const Color.fromRGBO(
+                                  //             121, 124, 123, 1),
+                                  //       ),
+                                  //       child: const Row(
+                                  //         children: [
+                                  //           Icon(Icons.access_time),
+                                  //           SizedBox(width: 8),
+                                  //           Text('Requested'),
+                                  //         ],
+                                  //       ),
+                                  //     ),
+                                  //   ],
+                                  // )
                                 ],
                               ),
                             ],

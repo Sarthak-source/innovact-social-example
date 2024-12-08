@@ -20,7 +20,7 @@ class JoinTeamButton extends StatelessWidget {
       children: [
         TextButton(
           onPressed: () {
-            context.read<HomeCubit>().joinTeam(teamId!, context);
+            context.read<HomeCubit>().getTeam(teamId!, context);
           },
           style: TextButton.styleFrom(
             foregroundColor: Colors.white,
