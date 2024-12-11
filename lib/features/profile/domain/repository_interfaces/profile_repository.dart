@@ -1,0 +1,9 @@
+import 'package:inovact/features/profile/domain/entities/idea.dart';
+import 'package:inovact/features/profile/domain/entities/project.dart';
+import 'package:inovact/features/profile/domain/entities/thoughts.dart';
+
+abstract class ProfileRepository {
+  Future<List<Project>> getProfileProjects();
+  Future<List<Thoughts>> getProfileThoughts();
+  Future<List<Ideas>> getProfileIdeas();
+}

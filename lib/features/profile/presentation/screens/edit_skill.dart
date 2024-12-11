@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/profile/presentation/widgets/edit_container.dart';
 
 class EditSkill extends StatefulWidget {
   const EditSkill({super.key});
@@ -46,13 +47,8 @@ class _EditSkillState extends State<EditSkill> {
           ),
         ],
       ),
-      body: Container(
-        margin: EdgeInsets.all(12),
-        padding: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
+      body: EditContainer(
+        
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,

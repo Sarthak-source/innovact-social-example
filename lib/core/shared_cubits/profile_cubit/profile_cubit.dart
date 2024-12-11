@@ -19,18 +19,18 @@ class ProfileCubit extends Cubit<ProfileState> {
 
     try {
       // Making the API request to fetch the user profile
-      final response = await dioClient.get(ApiEndpoints.user);
+      await dioClient.get(ApiEndpoints.user).then((onValue) {
+        log('Response Data fetchUserProfile: ${onValue.data}');
 
-      log('Response Data fetchUserProfile: ${response.data}');
-
-      if (response.statusCode == 200 && response.data['success'] == true) {
-        // If the user profile exists and the request is successful
-        emit(ProfileState.loaded(response.data));
-      } else {
-        // If the user is not found or an error occurred
-        emit(ProfileState.error(
-            response.data['errorMessage'] ?? 'Unknown error occurred'));
-      }
+        if (onValue.statusCode == 200 && onValue.data['success'] == true) {
+          // If the user profile exists and the request is successful
+          emit(ProfileState.loaded(onValue.data));
+        } else {
+          // If the user is not found or an error occurred
+          emit(ProfileState.error(
+              onValue.data['errorMessage'] ?? 'Unknown error occurred'));
+        }
+      });
     } on DioException catch (e) {
       // Handle Dio specific errors (e.g., network errors)
       emit(ProfileState.error(e.response?.data['errorMessage'] ?? e.message));

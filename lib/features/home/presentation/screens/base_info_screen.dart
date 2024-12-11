@@ -45,6 +45,8 @@ class ProjectInfo extends HookWidget {
     final isLiked = useState(project!.hasLiked);
     final likesCount = useState(project!.projectLikes);
 
+    final commentsCount = useState(project!.projectComments?.length);
+
     void handleLikeTap() {
       // Check if already liked, if not, increment likes count
       if (!isLiked.value) {
@@ -54,6 +56,11 @@ class ProjectInfo extends HookWidget {
           onLike!();
         }
       }
+    }
+
+    void handleCommentsTap() {
+      commentsCount.value =
+          commentsCount.value! + 1; // Increment the like count
     }
 
     log(project!.projectComments.toString());
@@ -281,14 +288,13 @@ class ProjectInfo extends HookWidget {
                                     size: 24.0,
                                   ),
                                   const SizedBox(width: 5),
-                                  Text(
-                                      '${project!.projectComments?.length ?? 0}'),
+                                  Text('${commentsCount.value}'),
                                   const SizedBox(width: 8),
                                   SvgIconWidget(
                                     assetName: 'assets/share.svg',
                                     size: 24.0,
                                   ),
-                                  const Spacer(),
+                                  //const Spacer(),
                                   const Spacer(),
                                   if (project?.team != null)
                                     JoinTeamButton(
@@ -375,6 +381,7 @@ class ProjectInfo extends HookWidget {
                         if (success) {
                           addCommentToLocalList(commentsController.text);
                           commentsController.clear();
+                          handleCommentsTap();
                         }
                       });
                     },

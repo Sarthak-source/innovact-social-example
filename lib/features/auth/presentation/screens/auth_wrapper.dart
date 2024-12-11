@@ -23,10 +23,10 @@ class AuthenticationWrapper extends StatelessWidget {
           log('Authenticated user: ${state.user!.email}, email verified.');
 
           // Trigger fetching the user profile when the user is authenticated
-          await context.read<ProfileCubit>().fetchUserProfile();
+          //await context.read<ProfileCubit>().fetchUserProfile();
         } else if (state.user == null) {
           log('User not authenticated, navigating to WelcomeScreen');
-          Navigator.pushReplacement(
+          await Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => const WelcomeScreen()),
           );
@@ -56,9 +56,16 @@ class AuthenticationWrapper extends StatelessWidget {
                     child: CircularProgressIndicator(color: Colors.green),
                   ),
                 );
-              } else if (profileState.profileData != null) {
+              } 
+              // else if (profileState.profileData == null) {
+              //   return Text('something went wrong');
+              // } 
+              else if (profileState.profileData != null) {
                 bool isProfileComplete =
-                    profileState.profileData!['first_name'] != null || profileState.profileData!['first_name'].toString().isEmpty;
+                    profileState.profileData!['first_name'] != null ||
+                        profileState.profileData!['first_name']
+                            .toString()
+                            .isEmpty;
 
                 log("isProfileComplete ${isProfileComplete.toString()}");
 

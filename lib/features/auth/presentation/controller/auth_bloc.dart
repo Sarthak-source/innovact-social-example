@@ -74,12 +74,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(state.copyWith(isLoading: true, errorMessage: null));
     try {
-      final userCredential = await _auth.signInWithEmailAndPassword(
+      final userCredential = await _auth
+          .signInWithEmailAndPassword(
         email: event.email,
         password: event.password,
-      );
-
-      authNavigationLogic(event);
+      )
+          .then((onValue) {
+        authNavigationLogic(event);
+      });
 
       emit(state.copyWith(isLoading: false, user: userCredential.user));
     } catch (e) {
@@ -104,9 +106,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         idToken: googleAuth.idToken,
       );
 
-      final userCredential = await _auth.signInWithCredential(credential);
+      final userCredential =
+          await _auth.signInWithCredential(credential).then((onValue) {
+        authNavigationLogicForGoogleSingUp(event);
+      });
       emit(state.copyWith(isGoogleLoading: false, user: userCredential.user));
-      authNavigationLogicForGoogleSingUp(event);
     } catch (e) {
       emit(state.copyWith(
           isGoogleLoading: false,
@@ -132,13 +136,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(state.copyWith(user: event.user));
   }
 
-  void authNavigationLogic(LoginWithEmail event) {
+  void authNavigationLogic(LoginWithEmail event) async {
     final currentUser = state.user;
 
     if (currentUser != null) {
       if (currentUser.emailVerified) {
         // If email is verified, navigate to HomeScreen
-        Navigator.pushReplacement(
+        await Navigator.pushReplacement(
           event.context,
           MaterialPageRoute(builder: (context) => const BottomBar()),
         );
@@ -149,19 +153,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  void authNavigationLogicForGoogleSingUp(LoginWithGoogle event) {
+  void authNavigationLogicForGoogleSingUp(LoginWithGoogle event) async {
     final currentUser = state.user;
 
     if (currentUser != null) {
       if (currentUser.emailVerified) {
         // If email is verified, navigate to HomeScreen
-        Navigator.pushReplacement(
+        await Navigator.pushReplacement(
           event.context,
           MaterialPageRoute(builder: (context) => const BottomBar()),
         );
       } else {
         // If email is not verified, navigate to ProfileTypeScreen
-        Navigator.pushReplacement(
+        await Navigator.pushReplacement(
           event.context,
           MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
         );

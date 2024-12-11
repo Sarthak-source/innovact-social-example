@@ -22,10 +22,16 @@ void showTeamRoleRequirementsDialog(BuildContext context,
         builder: (context, setState) {
           return Dialog(
             backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius:
+                  BorderRadius.circular(10.0), // Set the radius for the corners
+            ),
             insetPadding:
                 EdgeInsets.zero, // Removes default padding around the dialog
             child: Container(
               width: context.width * 0.90, // Full width
+              decoration: BoxDecoration(borderRadius:
+                  BorderRadius.circular(10.0),),
               padding: const EdgeInsets.all(16),
               child: Column(
                 mainAxisSize: MainAxisSize.min,

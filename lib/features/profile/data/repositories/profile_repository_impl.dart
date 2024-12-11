@@ -1,0 +1,29 @@
+import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
+import 'package:inovact/features/profile/domain/entities/idea.dart';
+import 'package:inovact/features/profile/domain/entities/project.dart';
+import 'package:inovact/features/profile/domain/entities/thoughts.dart';
+import 'package:inovact/features/profile/domain/repository_interfaces/profile_repository.dart';
+
+class ProfileRepositoryImpl implements ProfileRepository {
+  final ProfileRemoteDataSource remoteDataSource;
+
+  ProfileRepositoryImpl(this.remoteDataSource);
+
+  @override
+  Future<List<Project>> getProfileProjects() async {
+    final projectsData = await remoteDataSource.fetchProfileProjects();
+    return projectsData;
+  }
+
+  @override
+  Future<List<Thoughts>> getProfileThoughts() async {
+    final thoughtsData = await remoteDataSource.fetchProfileThought();
+    return thoughtsData;
+  }
+
+  @override
+  Future<List<Ideas>> getProfileIdeas() async {
+    final ideasData = await remoteDataSource.fetchProfileIdeas();
+    return ideasData;
+  }
+}

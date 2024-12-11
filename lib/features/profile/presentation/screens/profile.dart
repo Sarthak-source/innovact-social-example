@@ -37,6 +37,9 @@ class ProfileScreen extends HookWidget {
     return DefaultTabController(
       length: 4,
       child: BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
+        if (state.profileData == null) {
+          context.read<ProfileCubit>().fetchUserProfile();
+        }
         return Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(

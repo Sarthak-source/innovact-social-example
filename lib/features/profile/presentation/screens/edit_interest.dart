@@ -1,32 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:inovact/core/common_widgets/custom_text_field.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
+import 'package:inovact/features/profile/presentation/widgets/edit_container.dart';
 
-class EditInterest extends StatefulWidget {
+class EditInterest extends HookWidget {
   const EditInterest({super.key});
 
   @override
-  State<EditInterest> createState() => _EditInterestState();
-}
-
-class _EditInterestState extends State<EditInterest> {
-   List<String> interests = [
-    "IOS developer", "Backend engineer", "Designer", "Legal head",
-    "Marketer", "MongoDB"," developer", "Backend engineer", 
-  ];
-  List<String> selectedInterests = [];
-
-  void toggleInterest(String interest) {
-    setState(() {
-      if (selectedInterests.contains(interest)) {
-        selectedInterests.remove(interest);
-      } else {
-        selectedInterests.add(interest);
-      }
-    });
-  }
-  @override
   Widget build(BuildContext context) {
-         return Scaffold(
+    final bioController = useTextEditingController();
+
+    // Use hooks for state management
+    final interests = useState<List<String>>([
+      "IOS developer",
+      "Backend engineer",
+      "Designer",
+      "Legal head",
+      "Marketer",
+      "MongoDB",
+      "Developer",
+      "Backend engineer",
+    ]);
+    final selectedInterests = useState<List<String>>([]);
+
+    void toggleInterest(String interest) {
+      if (selectedInterests.value.contains(interest)) {
+        selectedInterests.value =
+            selectedInterests.value.where((i) => i != interest).toList();
+      } else {
+        selectedInterests.value = [...selectedInterests.value, interest];
+      }
+    }
+
+    return Scaffold(
       appBar: AppBar(
         title: const Text(
           'Profile',
@@ -37,115 +45,95 @@ class _EditInterestState extends State<EditInterest> {
         iconTheme: const IconThemeData(color: Colors.black),
         actions: [
           Container(
-            margin: EdgeInsets.only(right: 16),
+            margin: const EdgeInsets.only(right: 16),
             child: Row(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.yellow,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Row(
-                    children: const [
-                      Icon(Icons.monetization_on, color: Colors.black, size: 18),
-                      SizedBox(width: 4),
-                      Text('110', style: TextStyle(color: Colors.black)),
-                    ],
-                  ),
+                CoinWidget(
+                  iconPath: "assets/profile_coin.svg", // Your icon path
+                  label: '100',
+                  //'${state.profileData!['user_point']['points']}', // The label text
+                  onPressed: () {
+                    // Define the action when the icon is pressed
+                    print("Icon pressed!");
+                  },
                 ),
-                SizedBox(width: 16),
-                Icon(Icons.settings, color: Colors.black),
+                const SizedBox(width: 16),
+                const Icon(Icons.settings, color: Colors.black),
               ],
             ),
           ),
         ],
       ),
-      body: Container(
-        margin: EdgeInsets.all(12),
-        padding: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
+      body: EditContainer(
+        
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             const Text(
-              'I am interested in  ',
+              'I am interested in',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
             const SizedBox(height: 4),
-          
-           
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                
-                TextField(
-                  decoration: InputDecoration(
-                    hintText: 'Marketing,machine learning,etc',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-              ],
+            CustomTextField(
+              label: '',
+              hintText: 'Marketing, machine learning, etc.',
+              maxLines: 1,
+              controller: bioController,
             ),
-           
             const SizedBox(height: 16),
             const Text(
               'Location',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
             const SizedBox(height: 4),
-            Text("Let everyone know what you’re interested in"),
-             Wrap(
+            const Text("Let everyone know what you’re interested in"),
+            const SizedBox(height: 8),
+            Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: interests.map((interest) {
-                bool isSelected = selectedInterests.contains(interest);
+              children: interests.value.map((interest) {
+                bool isSelected = selectedInterests.value.contains(interest);
                 return ChoiceChip(
-                  padding: EdgeInsets.symmetric(horizontal: 0),
-                    shape: RoundedRectangleBorder(
-                    
-                          borderRadius: BorderRadius.circular(50), // Same border radius as Container
-                        ),
+                  padding: const EdgeInsets.symmetric(horizontal: 0),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(50),
+                  ),
                   showCheckmark: false,
                   label: Text(interest),
                   selected: isSelected,
-                 
-                  onSelected: (selected) => toggleInterest(interest),
-                  selectedColor: Color(0xffE3EEFF),
+                  onSelected: (_) => toggleInterest(interest),
+                  selectedColor: const Color(0xffE3EEFF),
                   backgroundColor: Colors.grey.shade200,
                   labelStyle: TextStyle(
-                    color: isSelected ? AppColors.appButtonColors : Colors.black,
+                    color:
+                        isSelected ? AppColors.appButtonColors : Colors.black,
                   ),
-                   side: BorderSide(
+                  side: BorderSide(
                     color: isSelected
                         ? AppColors.appButtonColors
-                        : Colors
-                            .transparent, // Blue border when selected, transparent when not
-                    width: 1, // Border width
+                        : Colors.transparent,
+                    width: 1,
                   ),
                 );
               }).toList(),
             ),
-         
             const SizedBox(height: 16),
-            
-         
-           
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 SizedBox(
                   width: 100,
                   child: ElevatedButton(
-                    onPressed: () {},
-                    child: const Text('Save',style: TextStyle(color: Colors.white),),
+                    onPressed: () {
+                      // Save action
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.appButtonColors,
-                      padding: EdgeInsets.symmetric(vertical: 16),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: const Text(
+                      'Save',
+                      style: TextStyle(color: Colors.white),
                     ),
                   ),
                 ),
@@ -155,5 +143,5 @@ class _EditInterestState extends State<EditInterest> {
         ),
       ),
     );
-    }
+  }
 }

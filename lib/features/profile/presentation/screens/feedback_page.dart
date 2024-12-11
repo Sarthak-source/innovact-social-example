@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/profile/presentation/widgets/edit_container.dart';
 
 class FeedbackPage extends StatefulWidget {
   const FeedbackPage({super.key});
@@ -47,13 +48,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
           ),
         ],
       ),
-      body: Container(
-        margin: EdgeInsets.all(12),
-        padding: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
+      body: EditContainer(
+        
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,

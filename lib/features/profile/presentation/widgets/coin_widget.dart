@@ -24,16 +24,17 @@ class CoinWidget extends StatelessWidget {
           // Gradient container for the label
           Container(
             height: 30,
-            width: 80,
-            margin: const EdgeInsets.only(left: 20), // Push gradient to the right
+            width: 88,
+            margin: const EdgeInsets.only(left: 15), // Push gradient to the right
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                    Color(0xffFFE65B), // End color
                   Color(0xffFFC300), // Start color
-                  Color(0xffFFE65B), // End color
+                
                 ],
-                begin: Alignment.topLeft, // Gradient direction
-                end: Alignment.bottomRight, // Gradient direction
+                begin: Alignment.centerLeft, // Gradient direction
+                end: Alignment.centerRight, // Gradient direction
               ),
               borderRadius: BorderRadius.circular(22),
             ),
@@ -54,12 +55,12 @@ class CoinWidget extends StatelessWidget {
           ),
           // Positioned coin (SVG)
           Positioned(
-            top: -5, // Slightly raise the coin for better overlap
-            left: 25, // Position the coin to overlap the gradient
+            top: -8, // Slightly raise the coin for better overlap
+            left: 22, // Position the coin to overlap the gradient
             child: SvgPicture.asset(
               iconPath,
-              width: 38, // Adjust size to fit the design
-              height: 38,
+              width: 42, // Adjust size to fit the design
+              height: 42,
             ),
           ),
         ],

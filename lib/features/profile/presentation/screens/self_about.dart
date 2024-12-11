@@ -1,230 +1,226 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/profile/presentation/screens/edit_about.dart';
 import 'package:inovact/features/profile/presentation/screens/edit_interest.dart';
 import 'package:inovact/features/profile/presentation/screens/edit_skill.dart';
 
-class AboutScreen extends StatefulWidget {
+class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
   @override
-  State<AboutScreen> createState() => _AboutScreenState();
-}
-
-class _AboutScreenState extends State<AboutScreen> {
-  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'About me',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              IconButton(
-                icon: SvgIconWidget(
-                  assetName: 'assets/edit.svg',
-                  //color: Colors.black,
-                  size: 20,
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => EditAboutMe()),
-                  );
-                },
-              ),
-            ],
+    return BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
+      if (state.profileData == null) {
+        context.read<ProfileCubit>().fetchUserProfile();
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      final profileData = state.profileData!;
+
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildSectionTitle('About me', EditAboutMe(), context),
+            const SizedBox(height: 10),
+            Text(
+              profileData['bio'] ?? 'No bio available',
+              style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+            ),
+            const SizedBox(height: 20),
+            _buildSocialLinks(profileData),
+            const SizedBox(height: 20),
+            _buildUserInfo(profileData),
+            const SizedBox(height: 20),
+            _buildSkills(profileData['skills'], context),
+            const SizedBox(height: 20),
+            _buildInterests(profileData['interests'], context),
+          ],
+        ),
+      );
+    });
+  }
+
+  Widget _buildSectionTitle(String title, Widget editScreen, BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+        IconButton(
+          icon: SvgIconWidget(
+            assetName: 'assets/edit.svg',
+            size: 20,
           ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Container(
-                width: 38, // Ensures the container is a perfect circle
-                height: 38,
-                padding: EdgeInsets.zero,
-                decoration: BoxDecoration(
-                  color: const Color.fromRGBO(242, 242, 242, 1),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: const SvgIconWidget(
-                    assetName: 'assets/github.svg',
-                    //color: Colors.black,
-                    size: 22,
-                  ),
-                  onPressed: () {},
-                  // Placeholder for notisettingsfication action
-                ),
-              ),
-              SizedBox(width: 10),
-              Container(
-                width: 38, // Ensures the container is a perfect circle
-                height: 38,
-                padding: EdgeInsets.zero,
-                decoration: BoxDecoration(
-                  color: const Color.fromRGBO(242, 242, 242, 1),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: const SvgIconWidget(
-                    assetName: 'assets/linkedin.svg',
-                    //color: Colors.black,
-                    size: 22,
-                  ),
-                  onPressed: () {},
-                  // Placeholder for notisettingsfication action
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium...',
-            style: TextStyle(fontSize: 14, color: Colors.grey[700]),
-          ),
-          const SizedBox(height: 20),
-          const Row(
-            children: [
-              Column(
-                children: [
-                  SvgIconWidget(
-                    assetName: 'assets/school.svg',
-                    filterColor: false,
-                    //color: Colors.black,
-                    size: 20,
-                  ),
-                  SizedBox(
-                    height: 15,
-                  ),
-                  SvgIconWidget(
-                    assetName: 'assets/profile_location.svg',
-                    filterColor: false,
-                    //color: Colors.black,
-                    size: 20,
-                  ),
-                ],
-              ),
-              SizedBox(
-                width: 15,
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Btech, CSE, 2025'),
-                  SizedBox(
-                    height: 15,
-                  ),
-                  Text('Kolkata, India'),
-                ],
-              )
-            ],
-          ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Skills',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              IconButton(
-                icon: SvgIconWidget(
-                  assetName: 'assets/edit.svg',
-                  //color: Colors.black,
-                  size: 20,
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => EditSkill()),
-                  );
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          _buildSkillLevel('Advanced', ['NodeJS', 'MongoDB'], 0.8),
-          const SizedBox(height: 10),
-          _buildSkillLevel('Intermediate', ['Figma'], 0.5),
-          const SizedBox(height: 10),
-          _buildSkillLevel('Just started', ['Cloudflare', 'NLP'], 0.2),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Area of Interest',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              IconButton(
-                icon: SvgIconWidget(
-                  assetName: 'assets/edit.svg',
-                  //color: Colors.black,
-                  size: 20,
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => EditInterest()),
-                  );
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          _buildInterest(['NodeJS', 'MongoDB']),
-        ],
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => editScreen),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSocialLinks(Map<String, dynamic> profileData) {
+    return Row(
+      children: [
+       
+          _buildSocialIcon('assets/github.svg', () {
+            // Navigate to GitHub profile
+          }),
+       
+          _buildSocialIcon('assets/linkedin.svg', () {
+            // Navigate to LinkedIn profile
+          }),
+      ],
+    );
+  }
+
+  Widget _buildSocialIcon(String asset, VoidCallback onPressed) {
+    return Container(
+      margin: const EdgeInsets.only(right: 8.0),
+      width: 38,
+      height: 38,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF2F2F2),
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: IconButton(
+        icon: SvgIconWidget(
+          assetName: asset,
+          size: 22,
+        ),
+        onPressed: onPressed,
       ),
     );
   }
 
-  Widget _buildSkillLevel(String level, List<String> skills, double progress) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildUserInfo(Map<String, dynamic> profileData) {
+    return Row(
       children: [
-        Text(
-          level,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        const Column(
+          children: [
+            SvgIconWidget(assetName: 'assets/school.svg', size: 20),
+            SizedBox(height: 15),
+            SvgIconWidget(assetName: 'assets/profile_location.svg', size: 20),
+          ],
         ),
-        const SizedBox(height: 6),
-        LinearProgressIndicator(
-          minHeight: 6,
-          value: progress,
-          color: AppColors.appProgressColors,
-          backgroundColor: Color(0xFFD4E5FF),
-          borderRadius: BorderRadius.circular(4),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8.0,
-          children:
-              skills.map((skill) => BuildKeywordChip(keyword: skill)).toList(),
+        const SizedBox(width: 15),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(profileData['education'] ?? 'No education info'),
+            const SizedBox(height: 15),
+            Text(profileData['location'] ?? 'No location info'),
+          ],
         ),
       ],
     );
   }
 
-  Widget _buildInterest(List<String> skills) {
+  Widget _buildSkills(List<dynamic>? skills, BuildContext context) {
+  if (skills == null || skills.isEmpty) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _buildSectionTitle('Skills', EditSkill(), context),
         const SizedBox(height: 10),
-        Wrap(
-          spacing: 8.0,
-          children:
-              skills.map((skill) => BuildKeywordChip(keyword: skill)).toList(),
+        const Text(
+          'No skills added yet',
+          style: TextStyle(fontSize: 14, color: Colors.grey),
         ),
       ],
     );
   }
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      _buildSectionTitle('Skills', EditSkill(), context),
+      const SizedBox(height: 10),
+      ...skills.map((skillLevel) => _buildSkillLevel(
+            skillLevel['level'] ?? 'Unknown level',
+            skillLevel['list'] ?? [],
+            skillLevel['progress'] ?? 0.0,
+          )),
+    ],
+  );
+}
+
+
+  Widget _buildInterests(List<dynamic>? interests, BuildContext context) {
+  if (interests == null || interests.isEmpty) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionTitle('Area of Interest', EditInterest(), context),
+        const SizedBox(height: 10),
+        const Text(
+          'No interests added yet',
+          style: TextStyle(fontSize: 14, color: Colors.grey),
+        ),
+      ],
+    );
+  }
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      _buildSectionTitle('Area of Interest', EditInterest(), context),
+      const SizedBox(height: 10),
+      Wrap(
+        spacing: 8.0,
+        children: interests
+            .map((interest) => BuildKeywordChip(keyword: interest))
+            .toList(),
+      ),
+    ],
+  );
+}
+
+Widget _buildSkillLevel(String level, List<String> skills, double progress) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      // Skill Level Title
+      Text(
+        level,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+      const SizedBox(height: 6),
+
+      // Progress Indicator
+      LinearProgressIndicator(
+        minHeight: 6,
+        value: progress,
+        color: AppColors.appProgressColors,
+        backgroundColor: const Color(0xFFD4E5FF),
+      ),
+      const SizedBox(height: 10),
+
+      // Skills Chip Display
+      if (skills.isNotEmpty)
+        Wrap(
+          spacing: 8.0,
+          children: skills.map((skill) => BuildKeywordChip(keyword: skill)).toList(),
+        )
+      else
+        const Text(
+          'No specific skills listed',
+          style: TextStyle(fontSize: 14, color: Colors.grey),
+        ),
+    ],
+  );
+}
+
 }
