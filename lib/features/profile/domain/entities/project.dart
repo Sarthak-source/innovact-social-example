@@ -26,20 +26,22 @@ class Project extends BaseProject {
       title: json['title'] as String,
       description: json['description'] as String?,
       link: json['link'] as String?,
-      projectTags: (json['project_tags'] as List<dynamic>)
-          .map((tag) => tag['name'] as String)
-          .toList(),
-      projectLikes: json['project_likes'] as int,
-      hasLiked: json['has_liked'] as bool,
-      completed: json['completed'] as bool,
-      createdAt: DateTime.parse(json['created_at']),
-      updatedAt: DateTime.parse(json['updated_at']),
+      projectTags: (json['project_tags'] as List<dynamic>?)
+              ?.map((tag) => tag['name'] as String)
+              .toList() ??
+          [],  // Provide an empty list if project_tags is null
+      projectLikes: json['project_likes'] as int? ?? 0,  // Provide a default if project_likes is null
+      hasLiked: json['has_liked'] as bool? ?? false,  // Provide a default if has_liked is null
+      completed: json['completed'] as bool? ?? false,  // Default false if completed is null
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
       projectDocuments: (json['project_documents'] as List<dynamic>?)
           ?.map((doc) => doc as Map<String, dynamic>)
-          .toList(),
+          .toList() ??
+          [],  // Provide an empty list if project_documents is null
       user: json['user'] as Map<String, dynamic>?,
       projectComments: json['project_comments'] as List<dynamic>?,
-      connectionStatus: json['connections_status'] as String,
+      connectionStatus: json['connections_status'] as String? ?? '',
       team: json['team'] != null ? Team.fromJson(json['team']) : null,
     );
   }

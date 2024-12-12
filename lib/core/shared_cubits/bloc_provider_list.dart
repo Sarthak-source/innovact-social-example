@@ -13,6 +13,8 @@ import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
 import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
 import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_cubit.dart';
+import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
+import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
 import 'package:inovact/features/sign_up/data/datasources/sign_up_remote_datasource.dart';
 import 'package:inovact/features/sign_up/presentation/bloc/sign_up_cubit.dart';
 
@@ -46,6 +48,10 @@ class BlocProviderList {
       BlocProvider<HomeCubit>(
         create: (_) =>
             HomeCubit(homeRemoteDataSource: HomeRemoteDataSource(dioClient)),
+      ),
+      BlocProvider<ProfileScreenCubit>(
+        create: (_) => ProfileScreenCubit(
+            profileRemoteDataSource: ProfileRemoteDataSource(dioClient)),
       ),
       BlocProvider<ConnectionsCubit>(
         create: (_) => ConnectionsCubit(),

@@ -1,0 +1,40 @@
+import 'package:inovact/features/profile/domain/entities/idea.dart';
+import 'package:inovact/features/profile/domain/entities/project.dart';
+import 'package:inovact/features/profile/domain/entities/thoughts.dart';
+
+class ProfileScreenState {
+  final int currentIndex; // Current tab index
+  final List<Project> projects; // Loaded projects
+  final List<Thoughts> thoughts; // Loaded thoughts
+  final List<Ideas> ideas; // Loaded ideas
+  final bool isLoading; // Loading indicator for fetching data
+  final String? error; // Error message, if any
+
+  const ProfileScreenState({
+    this.currentIndex = 0,
+    this.projects = const [],
+    this.thoughts = const [],
+    this.ideas = const [],
+    this.isLoading = false,
+    this.error,
+  });
+
+  // Copy constructor for immutability
+  ProfileScreenState copyWith({
+    int? currentIndex,
+    List<Project>? projects,
+    List<Thoughts>? thoughts,
+    List<Ideas>? ideas,
+    bool? isLoading,
+    String? error,
+  }) {
+    return ProfileScreenState(
+      currentIndex: currentIndex ?? this.currentIndex,
+      projects: projects ?? this.projects,
+      thoughts: thoughts ?? this.thoughts,
+      ideas: ideas ?? this.ideas,
+      isLoading: isLoading ?? this.isLoading,
+      error: error ?? this.error,
+    );
+  }
+}

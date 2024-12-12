@@ -7,11 +7,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 import 'package:inovact/features/auth/presentation/widgets/verify_email_dialog.dart';
 import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
+import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final FirebaseAuth _auth;
@@ -74,16 +76,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(state.copyWith(isLoading: true, errorMessage: null));
     try {
-      final userCredential = await _auth
+      await _auth
           .signInWithEmailAndPassword(
         email: event.email,
         password: event.password,
       )
           .then((onValue) {
         authNavigationLogic(event);
+        emit(state.copyWith(isLoading: false, user: onValue.user));
       });
-
-      emit(state.copyWith(isLoading: false, user: userCredential.user));
     } catch (e) {
       emit(state.copyWith(
           isLoading: false, errorMessage: "Login failed: ${e.toString()}"));
@@ -106,11 +107,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         idToken: googleAuth.idToken,
       );
 
-      final userCredential =
-          await _auth.signInWithCredential(credential).then((onValue) {
+      await _auth.signInWithCredential(credential).then((onValue) {
         authNavigationLogicForGoogleSingUp(event);
+        emit(state.copyWith(isGoogleLoading: false, user: onValue.user));
       });
-      emit(state.copyWith(isGoogleLoading: false, user: userCredential.user));
     } catch (e) {
       emit(state.copyWith(
           isGoogleLoading: false,
@@ -142,14 +142,27 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     if (currentUser != null) {
       if (currentUser.emailVerified) {
         // If email is verified, navigate to HomeScreen
-        await Navigator.pushReplacement(
-          event.context,
-          MaterialPageRoute(builder: (context) => const BottomBar()),
-        );
+
+        await event.context
+            .read<ProfileCubit>()
+            .fetchUserProfile()
+            .then((onValue) {
+          if (event.context.mounted) {
+            Navigator.pushReplacement(
+              event.context,
+              MaterialPageRoute(builder: (context) => const BottomBar()),
+            );
+          }
+        });
       } else {
         // If email is not verified, navigate to ProfileTypeScreen
         showEmailVerificationDialog(event.context);
       }
+    } else {
+      await Navigator.pushReplacement(
+        event.context,
+        MaterialPageRoute(builder: (context) => const WelcomeScreen()),
+      );
     }
   }
 
@@ -158,11 +171,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     if (currentUser != null) {
       if (currentUser.emailVerified) {
+        await event.context
+            .read<ProfileCubit>()
+            .fetchUserProfile()
+            .then((onValue) {
+          if (event.context.mounted) {
+            Navigator.pushReplacement(
+              event.context,
+              MaterialPageRoute(builder: (context) => const BottomBar()),
+            );
+          }
+        });
+
         // If email is verified, navigate to HomeScreen
-        await Navigator.pushReplacement(
-          event.context,
-          MaterialPageRoute(builder: (context) => const BottomBar()),
-        );
       } else {
         // If email is not verified, navigate to ProfileTypeScreen
         await Navigator.pushReplacement(

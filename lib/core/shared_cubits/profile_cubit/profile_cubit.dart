@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
@@ -38,5 +39,9 @@ class ProfileCubit extends Cubit<ProfileState> {
       // Handle any other unexpected errors
       emit(ProfileState.error('An unexpected error occurred: $e'));
     }
+  }
+
+  void resetProfile() {
+    emit(ProfileState.loading());
   }
 }
