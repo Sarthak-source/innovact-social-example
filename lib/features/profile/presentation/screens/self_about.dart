@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/profile/presentation/screens/edit_about.dart';
@@ -36,11 +37,11 @@ class AboutScreen extends StatelessWidget {
             const SizedBox(height: 20),
             _buildSocialLinks(profileData),
             const SizedBox(height: 20),
-            _buildUserInfo(profileData),
+            _buildUserInfo(profileData, context),
             const SizedBox(height: 20),
-            _buildSkills(profileData['skills'], context),
+            _buildSkills(profileData['user_skills'], context),
             const SizedBox(height: 20),
-            _buildInterests(profileData['interests'], context),
+            _buildInterests(profileData['user_interests'], context),
           ],
         ),
       );
@@ -104,23 +105,27 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildUserInfo(Map<String, dynamic> profileData) {
+  Widget _buildUserInfo(
+      Map<String, dynamic> profileData, BuildContext context) {
     return Row(
       children: [
         const Column(
           children: [
             SvgIconWidget(assetName: 'assets/school.svg', size: 20),
             SizedBox(height: 15),
-            SvgIconWidget(assetName: 'assets/profile_location.svg', size: 20),
+            //SvgIconWidget(assetName: 'assets/profile_location.svg', size: 20),
           ],
         ),
         const SizedBox(width: 15),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(profileData['education'] ?? 'No education info'),
+            SizedBox(
+                width: (context.width * 0.80),
+                child: Text(profileData['university'] ?? 'No education info',
+                    overflow: TextOverflow.ellipsis)),
             const SizedBox(height: 15),
-            Text(profileData['location'] ?? 'No location info'),
+            //Text(profileData['location'] ?? 'No location info'),
           ],
         ),
       ],
@@ -178,9 +183,18 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 10),
         Wrap(
           spacing: 8.0,
-          children: interests
-              .map((interest) => BuildKeywordChip(keyword: interest))
-              .toList(),
+          children: interests.map((interest) {
+            if (interest is String) {
+              // If the interest is a simple string
+              return BuildKeywordChip(keyword: interest);
+            } else if (interest is Map<String, dynamic>) {
+              // If the interest is a map, use a key, e.g., 'interest'
+              return BuildKeywordChip(
+                  keyword: interest['interest'] ?? 'Unknown');
+            } else {
+              return const SizedBox(); // Fallback for unexpected types
+            }
+          }).toList(),
         ),
       ],
     );

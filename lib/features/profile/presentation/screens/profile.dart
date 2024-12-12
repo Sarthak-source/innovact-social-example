@@ -38,8 +38,6 @@ class ProfileScreen extends HookWidget {
       }
     }
 
-    
-
     return DefaultTabController(
       length: 4,
       child: BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
@@ -187,6 +185,9 @@ class ProfileScreen extends HookWidget {
                 TabBar(
                   isScrollable: false,
                   tabAlignment: TabAlignment.center,
+                  onTap: (value) {
+                    context.read<ProfileScreenCubit>().changeTab(value);
+                  },
                   labelColor: AppColors.appButtonColors,
                   unselectedLabelColor: Colors.grey,
                   indicatorColor: AppColors.appButtonColors,

@@ -40,6 +40,11 @@ class ProjectsView extends StatelessWidget {
                         .read<HomeCubit>()
                         .connectProject(project.user!['id'], context);
                   },
+                  onDisconnect: () {
+                    context
+                        .read<HomeCubit>()
+                        .removeProjectConnection(project.user!['id'], context);
+                  },
                   project: project,
                   onLike: () {
                     context

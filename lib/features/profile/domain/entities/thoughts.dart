@@ -18,18 +18,17 @@ class Thoughts extends BaseProject {
     return Thoughts(
       id: json['id'] as int,
       description: json['thought'] as String?,
-      projectLikes: json['thought_likes'] as int,
-      hasLiked: json['has_liked'] == null
-          ? false
-          : json['has_liked'] as bool, // Default to false if null
-      completed: json['completed'] == null
-          ? false
-          : json['completed'] as bool, // Default to false if null
-      createdAt: DateTime.parse(json['created_at']),
-      updatedAt: DateTime.parse(json['updated_at']),
+      projectLikes: json['thought_likes'] as int? ?? 0, // Default 0 if null
+      hasLiked: json['has_liked'] as bool? ?? false, // Default false if null
+      completed: json['completed'] as bool? ?? false, // Default false if null
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
       user: json['user'] as Map<String, dynamic>?,
-      projectComments: json['thought_comments'] as List<dynamic>?,
-      connectionStatus: json['connections_status'] as String,
+      projectComments: (json['thought_comments'] as List<dynamic>?)
+              ?.map((comment) => comment as Map<String, dynamic>)
+              .toList() ??
+          [], // Provide an empty list if thought_comments is null
+      connectionStatus: json['connections_status'] as String? ?? '', // Default empty string if null
     );
   }
 

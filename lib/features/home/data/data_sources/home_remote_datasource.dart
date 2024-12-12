@@ -114,6 +114,18 @@ class HomeRemoteDataSource {
     }
   }
 
+  Future<Map<String, dynamic>> removeConnect(int userId) async {
+    final response =
+        await dioClient.post(ApiEndpoints.connectionRemove(userId));
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a map.");
+    }
+  }
+
   Future<Map<String, dynamic>> getTeam(int teamId) async {
     final response = await dioClient.get(ApiEndpoints.getTeam(teamId));
     log(response.data.toString());
@@ -141,16 +153,15 @@ class HomeRemoteDataSource {
   }
 
   Future<List<User>> getUsers() async {
-  final response = await dioClient.get(ApiEndpoints.users);
-  log(response.data.toString());
+    final response = await dioClient.get(ApiEndpoints.users);
+    log(response.data.toString());
 
-  if (response.data is List) {
-    return (response.data as List)
-        .map((item) => User.fromJson(item as Map<String, dynamic>))
-        .toList();
-  } else {
-    throw Exception("Unexpected response format: expected a list of users.");
+    if (response.data is List) {
+      return (response.data as List)
+          .map((item) => User.fromJson(item as Map<String, dynamic>))
+          .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list of users.");
+    }
   }
-}
-
 }

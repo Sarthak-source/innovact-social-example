@@ -18,6 +18,7 @@ class PostCard extends HookWidget {
   final bool showImage;
   final void Function()? onLike;
   final void Function()? onConnect;
+  final void Function()? onDisconnect;
 
   final PostType? type;
 
@@ -27,6 +28,7 @@ class PostCard extends HookWidget {
       this.showImage = false,
       this.onLike,
       this.type,
+      this.onDisconnect,
       this.onConnect});
 
   @override
@@ -86,7 +88,10 @@ class PostCard extends HookWidget {
                   ],
                 ),
                 const Spacer(), // Spacer to push buttons to the right
-                ConnectionButton(project: project, onConnect: onConnect),
+                ConnectionButton(
+                    project: project,
+                    onConnect: onConnect,
+                    onDisconnect: onDisconnect),
               ],
             ),
             const SizedBox(height: 16),

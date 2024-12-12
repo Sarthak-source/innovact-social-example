@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
-import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/controllers/home_state.dart';
@@ -12,11 +11,13 @@ class ConnectionButton extends HookWidget {
   const ConnectionButton({
     super.key,
     required this.onConnect,
+    required this.onDisconnect,
     required this.project,
   });
 
   final BaseProject? project;
   final void Function()? onConnect;
+  final void Function()? onDisconnect;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,9 @@ class ConnectionButton extends HookWidget {
           onConnect!();
           connectionStatus.value = 'pending'; // Update status locally
         } else {
-          showSnackbar('Pending request, Try again later', context);
+          connectionStatus.value = 'not connected';
+          //showSnackbar('Pending request, Try again later', context);
+          onDisconnect!();
         }
       },
       child: BlocBuilder<HomeCubit, HomeState>(builder: (context, state) {

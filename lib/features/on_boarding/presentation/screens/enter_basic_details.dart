@@ -18,8 +18,6 @@ class BasicDetailsScreen extends HookWidget {
     final firstNameController = useTextEditingController();
     final lastNameController = useTextEditingController();
     final bioController = useTextEditingController();
-    final maxCharCount = 200;
-    final minCharCount = 20;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -64,10 +62,9 @@ class BasicDetailsScreen extends HookWidget {
               children: [
                 CustomTextField(
                   controller: bioController,
-                  maxLength: maxCharCount,
+                  maxLength: 200,
                   maxLines: 5,
-                  
-                  minLength: minCharCount,
+                  minLength: 20,
                   label: "Bio",
                   hintText: "Tell people about yourself",
                 ),

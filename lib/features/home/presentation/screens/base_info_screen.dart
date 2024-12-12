@@ -23,6 +23,7 @@ class ProjectInfo extends HookWidget {
   final bool showImage;
   final void Function()? onLike;
   final void Function()? onConnect;
+  final void Function()? onDisconnect;
 
   final PostType? type;
 
@@ -31,6 +32,7 @@ class ProjectInfo extends HookWidget {
     this.project,
     this.showImage = false,
     this.onConnect,
+    this.onDisconnect,
     this.onLike,
     this.type,
   });
@@ -155,7 +157,9 @@ class ProjectInfo extends HookWidget {
                               ),
                               const Spacer(),
                               ConnectionButton(
-                                  project: project, onConnect: onConnect),
+                                  project: project,
+                                  onConnect: onConnect,
+                                  onDisconnect: onDisconnect),
                             ],
                           ),
                           const SizedBox(height: 16),

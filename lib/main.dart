@@ -22,6 +22,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: BlocProviderList.getProviders(context),
+      
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         //initialRoute: '/',

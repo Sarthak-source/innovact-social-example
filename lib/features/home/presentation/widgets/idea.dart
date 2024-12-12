@@ -48,6 +48,12 @@ class IdeasView extends StatelessWidget {
                         .read<HomeCubit>()
                         .connectIdea(idea.user!['id'], context);
                   },
+
+                  onDisconnect: () {
+                    context
+                        .read<HomeCubit>()
+                        .removeIdeaConnection(idea.user!['id'], context);
+                  },
                   onLike: () {
                     context
                         .read<HomeCubit>()

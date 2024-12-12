@@ -141,21 +141,32 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     if (currentUser != null) {
       if (currentUser.emailVerified) {
-        // If email is verified, navigate to HomeScreen
+        try {
+          final profileResponse =
+              await event.context.read<ProfileCubit>().fetchUserProfile();
 
-        await event.context
-            .read<ProfileCubit>()
-            .fetchUserProfile()
-            .then((onValue) {
-          if (event.context.mounted) {
-            Navigator.pushReplacement(
-              event.context,
-              MaterialPageRoute(builder: (context) => const BottomBar()),
-            );
+          log('Response Data fetchUserProfile: $profileResponse');
+
+          if (profileResponse != null) {
+            if (event.context.mounted) {
+              Navigator.pushReplacement(
+                event.context,
+                MaterialPageRoute(builder: (context) => const BottomBar()),
+              );
+            }
+          } else {
+            if (event.context.mounted) {
+              showSnackbar('Failed to fetch user profile. Please try again.',
+                  event.context);
+            }
           }
-        });
+        } catch (e) {
+          log('Error fetching user profile: $e');
+          if (event.context.mounted) {
+            showSnackbar('Error fetching profile data: $e', event.context);
+          }
+        }
       } else {
-        // If email is not verified, navigate to ProfileTypeScreen
         showEmailVerificationDialog(event.context);
       }
     } else {
@@ -171,25 +182,40 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     if (currentUser != null) {
       if (currentUser.emailVerified) {
-        await event.context
-            .read<ProfileCubit>()
-            .fetchUserProfile()
-            .then((onValue) {
-          if (event.context.mounted) {
-            Navigator.pushReplacement(
-              event.context,
-              MaterialPageRoute(builder: (context) => const BottomBar()),
-            );
-          }
-        });
+        try {
+          final profileResponse =
+              await event.context.read<ProfileCubit>().fetchUserProfile();
 
-        // If email is verified, navigate to HomeScreen
+          if (profileResponse != null) {
+            // If profile data is fetched successfully
+            if (event.context.mounted) {
+              Navigator.pushReplacement(
+                event.context,
+                MaterialPageRoute(builder: (context) => const BottomBar()),
+              );
+            }
+          } else {
+            // Handle the case when profile data is null
+
+            if (event.context.mounted) {
+              showSnackbar('Failed to fetch user profile. Please try again.',
+                  event.context);
+            }
+          }
+        } catch (e) {
+          log('Error fetching user profile: $e');
+          if (event.context.mounted) {
+            showSnackbar('Error fetching profile data: $e', event.context);
+          }
+        }
       } else {
         // If email is not verified, navigate to ProfileTypeScreen
-        await Navigator.pushReplacement(
-          event.context,
-          MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
-        );
+        if (event.context.mounted) {
+          await Navigator.pushReplacement(
+            event.context,
+            MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
+          );
+        }
       }
     } else {
       showSnackbar('Something went wrong', event.context);

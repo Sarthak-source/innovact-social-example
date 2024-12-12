@@ -14,11 +14,11 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   void changeTab(int index) {
     emit(state.copyWith(currentIndex: index)); // Update current index
     // Based on the tab index, load the corresponding data
-    if (index == 0) {
+    if (index == 1) {
       loadProjects(); // Load projects when index is 0
-    } else if (index == 1) {
-      loadIdeas(); // Load ideas when index is 1
     } else if (index == 2) {
+      loadIdeas(); // Load ideas when index is 1
+    } else if (index == 3) {
       loadThoughts(); // Load thoughts when index is 2
     }
   }

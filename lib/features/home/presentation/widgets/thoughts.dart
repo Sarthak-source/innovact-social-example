@@ -47,6 +47,11 @@ class ThoughtsView extends StatelessWidget {
                           .read<HomeCubit>()
                           .connectIdea(thought.user!['id'], context);
                     },
+                    onDisconnect: () {
+                    context
+                        .read<HomeCubit>()
+                        .removeIdeaConnection(thought.user!['id'], context);
+                  },
                     onLike: () {
                       context.read<HomeCubit>().likeThought(
                           thought.id, thought.projectLikes, context);

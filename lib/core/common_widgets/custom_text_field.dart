@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -13,7 +14,7 @@ class CustomTextField extends StatelessWidget {
 
   // New property for keyboard type
   final TextInputType keyboardType;
-  final int minLength;  // Minimum length for the text input
+  final int minLength; // Minimum length for the text input
 
   const CustomTextField({
     super.key,
@@ -26,7 +27,7 @@ class CustomTextField extends StatelessWidget {
     this.maxLines,
     this.maxLength, // Optional: max length can still be passed
     this.keyboardType = TextInputType.text, // Default to text if not specified
-    this.minLength = 20,  // Default minimum length to 20
+    this.minLength = 20, // Default minimum length to 20
   });
 
   @override
@@ -48,7 +49,15 @@ class CustomTextField extends StatelessWidget {
                 obscureText: obscureText,
                 maxLines: obscureText ? 1 : maxLines,
                 maxLength: maxLength, // Limit to maxLength
-                keyboardType: keyboardType,
+                keyboardType: keyboardType == TextInputType.number
+                    ? TextInputType.numberWithOptions(
+                        decimal: true) // For numbers with decimal
+                    : keyboardType,
+
+                inputFormatters: keyboardType == TextInputType.number
+                    ? [FilteringTextInputFormatter.digitsOnly]
+                    : null,
+
                 decoration: InputDecoration(
                   hintText: hintText,
                   hintStyle: TextStyle(
@@ -82,25 +91,15 @@ class CustomTextField extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                // Add validation for minLength here
                 onChanged: (text) {
                   if (text.length < minLength) {
-                    // You can show a warning here or disable a submit button
+                    // Handle minLength validation
                   }
                 },
               );
             },
           ),
         ),
-        // Show error message if the text is less than the minimum length
-        // if (controller.text.length < minLength)
-        //   Padding(
-        //     padding: const EdgeInsets.only(top: 8),
-        //     child: Text(
-        //       'Minimum length should be $minLength characters.',
-        //       style: TextStyle(color: Colors.red, fontSize: 12),
-        //     ),
-        //   ),
       ],
     );
   }

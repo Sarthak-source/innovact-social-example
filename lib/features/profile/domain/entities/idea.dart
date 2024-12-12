@@ -25,21 +25,21 @@ class Ideas extends BaseProject {
       title: json['title'] as String,
       description: json['description'] as String?,
       link: json['link'] as String?,
-      projectTags: (json['idea_tags'] as List<dynamic>)
-          .map((tag) => tag['name'] as String)
-          .toList(),
-      projectLikes: json['idea_likes'] as int,
-      hasLiked: json['has_liked'] == null
-          ? false
-          : json['has_liked'] as bool, // Provide a default value if null
-      completed: json['completed'] == null
-          ? false
-          : json['completed'] as bool, // Provide a default value if null
-      createdAt: DateTime.parse(json['created_at']),
-      updatedAt: DateTime.parse(json['updated_at']),
+      projectTags: (json['idea_tags'] as List<dynamic>?)
+              ?.map((tag) => tag['name'] as String)
+              .toList() ??
+          [], // Provide an empty list if idea_tags is null
+      projectLikes: json['idea_likes'] as int? ?? 0, // Default 0 if null
+      hasLiked: json['has_liked'] as bool? ?? false, // Default false if null
+      completed: json['completed'] as bool? ?? false, // Default false if null
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
       user: json['user'] as Map<String, dynamic>?,
-      projectComments: json['idea_comments'] as List<dynamic>?,
-      connectionStatus: json['connections_status'] as String,
+      projectComments: (json['idea_comments'] as List<dynamic>?)
+              ?.map((comment) => comment as Map<String, dynamic>)
+              .toList() ??
+          [], // Provide an empty list if idea_comments is null
+      connectionStatus: json['connections_status'] as String? ?? '',
       team: json['team'] != null ? Team.fromJson(json['team']) : null,
     );
   }
@@ -58,7 +58,7 @@ class Ideas extends BaseProject {
     Map<String, dynamic>? user,
     List<dynamic>? projectComments,
     String? connectionStatus,
-    Team? team, // Team field
+    Team? team,
   }) {
     return Ideas(
       id: id ?? this.id,

@@ -382,6 +382,98 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+  Future<void> removeProjectConnection(
+      int projectId, BuildContext context) async {
+    try {
+      final response = await homeRemoteDataSource.removeConnect(projectId);
+      log("Project Connection Removed: $response");
+
+      if (context.mounted && response['success']) {
+        showSnackbar('Connection removed', context);
+      }
+
+      // Update connections for the project
+      final updatedProjects = state.projects.map((project) {
+        if (project.id == projectId) {
+          return project.copyWith(
+            connectionStatus: 'disconnected',
+          );
+        }
+        return project;
+      }).toList();
+
+      // Emit the updated state with the modified projects
+      emit(state.copyWith(projects: updatedProjects));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Failed to remove connection', context);
+      }
+
+      log("Error removing project connection: $e");
+    }
+  }
+
+  Future<void> removeIdeaConnection(int ideaId, BuildContext context) async {
+    try {
+      final response = await homeRemoteDataSource.removeConnect(ideaId);
+      log("Idea Connection Removed: $response");
+
+      if (context.mounted && response['success']) {
+        showSnackbar('Connection removed', context);
+      }
+
+      // Update connections for the idea
+      final updatedIdeas = state.ideas.map((idea) {
+        if (idea.id == ideaId) {
+          return idea.copyWith(
+            connectionStatus: 'disconnected',
+          );
+        }
+        return idea;
+      }).toList();
+
+      // Emit the updated state with the modified ideas
+      emit(state.copyWith(ideas: updatedIdeas));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Failed to remove connection', context);
+      }
+
+      log("Error removing idea connection: $e");
+    }
+  }
+
+  Future<void> removeThoughtConnection(
+      int thoughtId, BuildContext context) async {
+    try {
+      final response = await homeRemoteDataSource.removeConnect(thoughtId);
+      log("Thought Connection Removed: $response");
+
+      if (context.mounted && response['success']) {
+        showSnackbar('Connection removed', context);
+      }
+
+      // Update connections for the thought
+      final updatedThoughts = state.thoughts.map((thought) {
+        if (thought.id == thoughtId) {
+          return thought.copyWith(
+            connectionStatus: 'disconnected',
+          );
+        }
+        return thought;
+      }).toList();
+
+      // Emit the updated state with the modified thoughts
+      emit(state.copyWith(thoughts: updatedThoughts));
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar('Failed to remove connection', context);
+      }
+
+      log("Error removing thought connection: $e");
+    }
+  }
+
   Future<void> getTeam(
     int teamId,
     BuildContext context,
@@ -406,72 +498,71 @@ class HomeCubit extends Cubit<HomeState> {
 
   // Logic for joinTeam
   Future<void> joinTeam({
-  required int teamId,
-  required int roleRequirementId,
-  required PostType type,
-  required int joinId,
-  required BuildContext context,
-}) async {
-  try {
-    final response =
-        await homeRemoteDataSource.joinTeam(teamId, roleRequirementId);
-    log("join Team Response: $response");
+    required int teamId,
+    required int roleRequirementId,
+    required PostType type,
+    required int joinId,
+    required BuildContext context,
+  }) async {
+    try {
+      final response =
+          await homeRemoteDataSource.joinTeam(teamId, roleRequirementId);
+      log("join Team Response: $response");
 
-    if (response['success']) {
+      if (response['success']) {
+        if (context.mounted) {
+          showSnackbar('Request sent', context);
+        }
+
+        switch (type) {
+          case PostType.project:
+            final updatedProjects = state.projects.map((project) {
+              if (project.team?.id == teamId) {
+                // Ensure we reconstruct the entire team object
+                final updatedTeam = project.team!.copyWith(
+                  teamRequests: [...?project.team!.teamRequests, joinId],
+                );
+                return project.copyWith(team: updatedTeam);
+              }
+              return project;
+            }).toList();
+
+            emit(state.copyWith(
+              projects: updatedProjects,
+              isLoading: false,
+            ));
+            break;
+
+          case PostType.idea:
+            final updatedIdeas = state.ideas.map((idea) {
+              if (idea.team?.id == teamId) {
+                final updatedTeam = idea.team!.copyWith(
+                  teamRequests: [...?idea.team!.teamRequests, joinId],
+                );
+                return idea.copyWith(team: updatedTeam);
+              }
+              return idea;
+            }).toList();
+
+            emit(state.copyWith(
+              ideas: updatedIdeas,
+              isLoading: false,
+            ));
+            break;
+
+          default:
+            log('Unknown type');
+        }
+      } else {
+        log('No success response');
+      }
+    } catch (e) {
+      log('Error sending join request: $e');
       if (context.mounted) {
-        showSnackbar('Request sent', context);
+        showSnackbar('Something went wrong', context);
       }
-
-      switch (type) {
-        case PostType.project:
-          final updatedProjects = state.projects.map((project) {
-            if (project.team?.id == teamId) {
-              // Ensure we reconstruct the entire team object
-              final updatedTeam = project.team!.copyWith(
-                teamRequests: [...?project.team!.teamRequests, joinId],
-              );
-              return project.copyWith(team: updatedTeam);
-            }
-            return project;
-          }).toList();
-
-          emit(state.copyWith(
-            projects: updatedProjects,
-            isLoading: false,
-          ));
-          break;
-
-        case PostType.idea:
-          final updatedIdeas = state.ideas.map((idea) {
-            if (idea.team?.id == teamId) {
-              final updatedTeam = idea.team!.copyWith(
-                teamRequests: [...?idea.team!.teamRequests, joinId],
-              );
-              return idea.copyWith(team: updatedTeam);
-            }
-            return idea;
-          }).toList();
-
-          emit(state.copyWith(
-            ideas: updatedIdeas,
-            isLoading: false,
-          ));
-          break;
-
-        default:
-          log('Unknown type');
-      }
-    } else {
-      log('No success response');
-    }
-  } catch (e) {
-    log('Error sending join request: $e');
-    if (context.mounted) {
-      showSnackbar('Something went wrong', context);
     }
   }
-}
-
 
   Future<void> getUsers() async {
     emit(state.copyWith(isLoading: true, error: null));

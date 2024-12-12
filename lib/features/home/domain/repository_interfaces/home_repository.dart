@@ -17,4 +17,5 @@ abstract class HomeRepository {
   Future<Map<String, dynamic>> joinTeam(int teamId, int roleRequirementId);
   Future<Map<String, dynamic>> getTeam(int teamId);
   Future<List<User>> getUsers();
+  Future<Map<String, dynamic>> removeConnect(int userId);
 }

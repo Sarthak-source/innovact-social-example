@@ -15,29 +15,28 @@ class ProfileCubit extends Cubit<ProfileState> {
     fetchUserProfile();
   }
 
-  Future<void> fetchUserProfile() async {
+  Future<Map<String, dynamic>?> fetchUserProfile() async {
     emit(ProfileState.loading());
 
     try {
-      // Making the API request to fetch the user profile
-      await dioClient.get(ApiEndpoints.user).then((onValue) {
-        log('Response Data fetchUserProfile: ${onValue.data}');
+      final response = await dioClient.get(ApiEndpoints.user);
 
-        if (onValue.statusCode == 200 && onValue.data['success'] == true) {
-          // If the user profile exists and the request is successful
-          emit(ProfileState.loaded(onValue.data));
-        } else {
-          // If the user is not found or an error occurred
-          emit(ProfileState.error(
-              onValue.data['errorMessage'] ?? 'Unknown error occurred'));
-        }
-      });
+      log('Response Data fetchUserProfile: ${response.data}');
+
+      if (response.statusCode == 200 && response.data['success'] == true) {
+        emit(ProfileState.loaded(response.data));
+        return response.data; // Return the response data
+      } else {
+        emit(ProfileState.error(
+            response.data['errorMessage'] ?? 'Unknown error occurred'));
+        return null; // Return null on failure
+      }
     } on DioException catch (e) {
-      // Handle Dio specific errors (e.g., network errors)
       emit(ProfileState.error(e.response?.data['errorMessage'] ?? e.message));
+      return null;
     } catch (e) {
-      // Handle any other unexpected errors
       emit(ProfileState.error('An unexpected error occurred: $e'));
+      return null;
     }
   }
 

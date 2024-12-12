@@ -61,6 +61,12 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
+  Future<Map<String, dynamic>> removeConnect(int userId) async {
+    final connectResponse = await remoteDataSource.removeConnect(userId);
+    return connectResponse;
+  }
+
+  @override
   Future<Map<String, dynamic>> getTeam(int teamId) async {
     final connectResponse = await remoteDataSource.getTeam(teamId);
     return connectResponse;
