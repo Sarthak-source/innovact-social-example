@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
@@ -29,6 +30,7 @@ class ProfileScreen extends HookWidget {
   Widget build(BuildContext context) {
     final ImagePicker picker = ImagePicker();
     final image = useState<XFile?>(null);
+
     //final coins = useState<int>(110); // Initial coins count
 
     Future<void> pickImage() async {
@@ -259,6 +261,10 @@ class ProfileScreen extends HookWidget {
         MaterialPageRoute(builder: (context) => FeedbackPage()),
       );
     } else if (result == 'logout') {
+      final FlutterSecureStorage storage = FlutterSecureStorage();
+      await FirebaseAuth.instance.signOut();
+
+      await storage.write(key: 'user_token', value: null);
       if (!context.mounted) return;
       Navigator.push(
         context,
