@@ -56,7 +56,7 @@ class InterestSelectionScreen extends HookWidget {
                   ),
                   showCheckmark: false,
                   label: Text(
-                    interest,
+                    interest['interest'],
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight:
@@ -67,7 +67,9 @@ class InterestSelectionScreen extends HookWidget {
                   ),
                   selected: isSelected,
                   onSelected: (_) {
-                    context.read<UserProfileCubit>().toggleInterest(interest);
+                    context
+                        .read<UserProfileCubit>()
+                        .toggleInterest(interest, context);
                   },
                   selectedColor: const Color(0xffE3EEFF),
                   backgroundColor: Colors.grey.shade200,
@@ -94,7 +96,7 @@ class InterestSelectionScreen extends HookWidget {
                       3
                   ? () async {
                       context.read<UserProfileCubit>().logData();
-                      context.read<UserProfileCubit>().updateProfile();
+                      context.read<UserProfileCubit>().updateProfile(context);
 
                       Navigator.push(
                         context,

@@ -7,6 +7,7 @@ import 'package:inovact/core/network/network_dio.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
+import 'package:inovact/features/connections/data/data_sources/connections_api_service.dart';
 import 'package:inovact/features/connections/presentation/controllers/connections_cubit.dart';
 import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
@@ -32,7 +33,7 @@ class BlocProviderList {
         create: (_) => AuthBloc(FirebaseAuth.instance, googleSignIn),
       ),
       BlocProvider<ProfileCubit>(
-        create: (_) => ProfileCubit(dioClient),
+        create: (_) => ProfileCubit(dioClient)..fetchUserProfile(),
       ),
       BlocProvider<CreateAccountCubit>(
         create: (_) => CreateAccountCubit(
@@ -54,7 +55,9 @@ class BlocProviderList {
             profileRemoteDataSource: ProfileRemoteDataSource(dioClient)),
       ),
       BlocProvider<ConnectionsCubit>(
-        create: (_) => ConnectionsCubit(),
+        create: (_) => ConnectionsCubit(
+            connectionsRemoteDataSource:
+                ConnectionsRemoteDataSource(dioClient)),
       ),
       BlocProvider<PostBloc>(
         create: (_) => PostBloc(),

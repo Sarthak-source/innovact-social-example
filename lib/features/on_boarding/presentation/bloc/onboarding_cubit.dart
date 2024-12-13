@@ -1,6 +1,9 @@
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
 import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_state.dart';
 
@@ -10,7 +13,7 @@ class UserProfileCubit extends Cubit<UserProfileState> {
   UserProfileCubit({required this.userProfileRemoteDataSource})
       : super(const UserProfileState());
 
-  final List<String> selectedInterests = [];
+  final List<Map<String, dynamic>> selectedInterests = [];
 
   final List<Map<String, dynamic>> profileOptions = [
     {
@@ -33,14 +36,14 @@ class UserProfileCubit extends Cubit<UserProfileState> {
     },
   ];
 
-  final interests = [
-    "IOS developer",
-    "Backend engineer",
-    "Designer",
-    "Legal head",
-    "Marketer",
-    "MongoDB",
-    "Developer",
+  final List<Map<String, dynamic>> interests = [
+    {"id": 0, "interest": "IOS developer"},
+    {"id": 1, "interest": "Backend engineer"},
+    {"id": 2, "interest": "Designer"},
+    {"id": 3, "interest": "Legal head"},
+    {"id": 4, "interest": "Marketer"},
+    {"id": 5, "interest": "MongoDB"},
+    {"id": 6, "interest": "Developer"},
   ];
 
   void selectProfileType(String profileType) {
@@ -77,22 +80,27 @@ class UserProfileCubit extends Cubit<UserProfileState> {
     ));
   }
 
-  void updateInterests(List<String> newInterests) {
+  void updateInterests(List<Map<String, dynamic>> newInterests) {
     emit(state.copyWith(userInterests: newInterests));
   }
 
   // Toggle an interest selection
-  void toggleInterest(String interest) {
-    final currentInterests = List<String>.from(
-        state.userInterests); // Make a copy of the current selected interests
+  void toggleInterest(Map<String, dynamic> interest, BuildContext context) {
+    final currentInterests =
+        List<Map<String, dynamic>>.from(state.userInterests);
+
     if (currentInterests.contains(interest)) {
       currentInterests.remove(interest);
-    } else {
+    } else if (currentInterests.length < 5) {
       currentInterests.add(interest);
+    } else {
+      // Show feedback if the maximum limit is reached
+      showSnackbar("Maximum 5 interests allowed", context);
+      return; // Exit early without updating interests
     }
 
-    // Emit the updated state
-    emit(state.copyWith(userInterests: currentInterests));
+    // Use the `updateInterests` method to update the state
+    updateInterests(currentInterests);
   }
 
   void logData() {
@@ -107,7 +115,7 @@ class UserProfileCubit extends Cubit<UserProfileState> {
     log("Selected Interests: ${state.userInterests.join(', ')}");
   }
 
-  void updateProfile() async {
+  void updateProfile(BuildContext context) async {
     try {
       // Show loading indicator
       emit(state.copyWith(isLoading: true));
@@ -122,7 +130,7 @@ class UserProfileCubit extends Cubit<UserProfileState> {
         'avatar': state.avatar,
         'cognito_sub': state.cognitoSub,
         'designation': state.designation,
-        'graduation_year': state.graduationYear.toString(),
+        'graduation_year': state.graduationYear,
         'journey_start_date': state.journeyStartDate,
         'organization': state.organization,
         'organizational_role': state.organizationalRole,
@@ -140,12 +148,21 @@ class UserProfileCubit extends Cubit<UserProfileState> {
 
       log("meme user ${userData.toString()}");
 
-      // Making the API call to update user profile
+      //Making the API call to update user profile
       final response =
           await userProfileRemoteDataSource.updateUserProfile(userData);
 
       // Handle response and emit new state
       if (response.statusCode == 200) {
+        if (context.mounted) {
+          
+
+          context.read<ProfileCubit>().isProfileComplete(true);
+
+
+          context.read<ProfileCubit>().fetchUserProfile();
+        }
+
         // Successfully updated profile
         emit(state.copyWith(
           isLoading: false,

@@ -81,9 +81,17 @@ class BasicDetailsScreen extends HookWidget {
                   final lastName = lastNameController.text.trim();
                   final bio = bioController.text.trim();
 
-                  if (firstName.isEmpty || lastName.isEmpty || bio.isEmpty) {
-                    showSnackbar('All fields are required.', context);
+                  if (firstName.isEmpty) {
+                    showSnackbar('First name is required.', context);
+                  } else if (lastName.isEmpty) {
+                    showSnackbar('Last name is required.', context);
+                  } else if (bio.isEmpty) {
+                    showSnackbar('Bio is required.', context);
+                  } else if (bio.length < 5 || bio.length > 200) {
+                    showSnackbar(
+                        'Bio must be between 5 and 200 characters.', context);
                   } else {
+                    // Call cubit to update details
                     final userProfileCubit = context.read<UserProfileCubit>();
                     userProfileCubit.updateBasicDetails(
                       firstName: firstName,

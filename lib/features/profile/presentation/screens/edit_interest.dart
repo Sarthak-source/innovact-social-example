@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/custom_text_field.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
 import 'package:inovact/features/profile/presentation/widgets/edit_container.dart';
@@ -58,14 +59,24 @@ class EditInterest extends HookWidget {
                   },
                 ),
                 const SizedBox(width: 16),
-                const Icon(Icons.settings, color: Colors.black),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
+                  decoration: BoxDecoration(
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: IconButton(
+                    icon:
+                        SvgIconWidget(assetName: 'assets/settings_profile.svg'),
+                    onPressed: () {},
+                  ),
+                ),
               ],
             ),
           ),
         ],
       ),
       body: EditContainer(
-        
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -106,13 +117,13 @@ class EditInterest extends HookWidget {
                   backgroundColor: Colors.grey.shade200,
                   labelStyle: TextStyle(
                     color:
-                        isSelected ? AppColors.appButtonColors : Colors.black,
+                        isSelected ? Colors.black : AppColors.appButtonColors,
                   ),
                   side: BorderSide(
                     color: isSelected
                         ? AppColors.appButtonColors
-                        : Colors.transparent,
-                    width: 1,
+                        : Color.fromRGBO(156, 156, 156, 1),
+                    width: 0.5,
                   ),
                 );
               }).toList(),

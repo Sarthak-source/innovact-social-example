@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
 import 'package:inovact/features/profile/presentation/widgets/edit_container.dart';
 
 class FeedbackPage extends StatefulWidget {
@@ -26,23 +28,28 @@ class _FeedbackPageState extends State<FeedbackPage> {
             margin: EdgeInsets.only(right: 16),
             child: Row(
               children: [
+                CoinWidget(
+                  iconPath: "assets/profile_coin.svg", // Your icon path
+                  label: '100',
+                  //'${state.profileData!['user_point']['points']}', // The label text
+                  onPressed: () {
+                    // Define the action when the icon is pressed
+                    print("Icon pressed!");
+                  },
+                ),
+                const SizedBox(width: 16),
                 Container(
+                  margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
                   decoration: BoxDecoration(
-                    color: Colors.yellow,
-                    borderRadius: BorderRadius.circular(20),
+                    color: const Color.fromRGBO(242, 242, 242, 1),
+                    borderRadius: BorderRadius.circular(30),
                   ),
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Row(
-                    children: const [
-                      Icon(Icons.monetization_on,
-                          color: Colors.black, size: 18),
-                      SizedBox(width: 4),
-                      Text('110', style: TextStyle(color: Colors.black)),
-                    ],
+                  child: IconButton(
+                    icon:
+                        SvgIconWidget(assetName: 'assets/settings_profile.svg'),
+                    onPressed: () {},
                   ),
                 ),
-                SizedBox(width: 16),
-                Icon(Icons.settings, color: Colors.black),
               ],
             ),
           ),

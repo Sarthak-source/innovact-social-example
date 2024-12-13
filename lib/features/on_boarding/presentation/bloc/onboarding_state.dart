@@ -17,8 +17,8 @@ class UserProfileState {
   final String organizationalRole;
   final String university;
   final String website;
-  final List<String> userInterests;
-  final List<String> userSkills;
+  final List<Map<String,dynamic>> userInterests;
+  final List<Map<String,dynamic>> userSkills;
   final String role;
   final String userName;
   final String yearsOfProfessionalExperience;
@@ -70,8 +70,8 @@ class UserProfileState {
     String? organizationalRole,
     String? university,
     String? website,
-    List<String>? userInterests,
-    List<String>? userSkills,
+    List<Map<String,dynamic>>? userInterests,
+    List<Map<String,dynamic>>? userSkills,
     String? role,
     String? userName,
     String? yearsOfProfessionalExperience,

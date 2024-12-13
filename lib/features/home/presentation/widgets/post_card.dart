@@ -12,6 +12,7 @@ import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/screens/base_info_screen.dart';
 import 'package:inovact/features/home/presentation/widgets/connection_button.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card_shimmer_loader.dart';
+import 'package:shimmer/shimmer.dart';
 
 class PostCard extends HookWidget {
   final BaseProject? project;
@@ -168,18 +169,21 @@ class PostCard extends HookWidget {
                         return child; // When the image has loaded, display it
                       } else {
                         return Center(
-                          // Display a loading spinner while the image is loading
-                          child: SizedBox(
-                            height: 200,
-                            width: context.width,
-                            child: CircularProgressIndicator(
-                              value: loadingProgress.expectedTotalBytes != null
-                                  ? loadingProgress.cumulativeBytesLoaded /
-                                      (loadingProgress.expectedTotalBytes ?? 1)
-                                  : null,
+                            // Display a loading spinner while the image is loading
+                            child: SizedBox(
+                          height: context.height * 0.5,
+                          width: context.width * 0.9,
+                          child: Shimmer.fromColors(
+                            baseColor: Colors
+                                .grey[300]!, // Base color for shimmer effect
+                            highlightColor: Colors.grey[
+                                100]!, // Highlight color for shimmer effect
+                            child: Container(
+                              color: Colors.grey[
+                                  300], // Background color of the shimmer box
                             ),
                           ),
-                        );
+                        ));
                       }
                     },
                     errorBuilder: (BuildContext context, Object error,

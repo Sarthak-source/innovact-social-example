@@ -4,11 +4,13 @@ class ProfileState {
   final bool isLoading;
   final Map<String, dynamic>? profileData;
   final String? errorMessage;
+  final bool? isProfileComplete;
 
-  ProfileState({
+  ProfileState( {
     required this.isLoading,
     this.profileData,
     this.errorMessage,
+    this.isProfileComplete,
   });
 
   factory ProfileState.loading() {
@@ -16,7 +18,7 @@ class ProfileState {
     return ProfileState(isLoading: true);
   }
 
-  factory ProfileState.loaded(Map<String, dynamic> profileData) {
+  factory ProfileState.loaded(Map<String, dynamic>? profileData) {
     log('ProfileState: loaded with data: $profileData');
     return ProfileState(
       isLoading: false,
@@ -29,6 +31,14 @@ class ProfileState {
     return ProfileState(
       isLoading: false,
       errorMessage: errorMessage,
+    );
+  }
+
+  factory ProfileState.isProfileComplete(bool isProfileComplete) {
+    log('ProfileState: isProfileComplete: $isProfileComplete');
+    return ProfileState(
+      isLoading: false,
+      isProfileComplete: isProfileComplete,
     );
   }
 }

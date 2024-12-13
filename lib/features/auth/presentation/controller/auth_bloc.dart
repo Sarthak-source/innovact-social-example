@@ -12,7 +12,6 @@ import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 import 'package:inovact/features/auth/presentation/widgets/verify_email_dialog.dart';
-import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
 import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
@@ -76,15 +75,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(state.copyWith(isLoading: true, errorMessage: null));
     try {
-      await _auth
-          .signInWithEmailAndPassword(
+      UserCredential userCredential = await _auth.signInWithEmailAndPassword(
         email: event.email,
         password: event.password,
-      )
-          .then((onValue) {
-        authNavigationLogic(event);
-        emit(state.copyWith(isLoading: false, user: onValue.user));
-      });
+      );
+
+      authNavigationLogic(event);
+      emit(state.copyWith(isLoading: false, user: userCredential.user));
     } catch (e) {
       emit(state.copyWith(
           isLoading: false, errorMessage: "Login failed: ${e.toString()}"));
@@ -107,10 +104,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         idToken: googleAuth.idToken,
       );
 
-      await _auth.signInWithCredential(credential).then((onValue) {
-        authNavigationLogicForGoogleSingUp(event);
-        emit(state.copyWith(isGoogleLoading: false, user: onValue.user));
-      });
+      UserCredential userCredential =
+          await _auth.signInWithCredential(credential);
+      authNavigationLogicForGoogleSingUp(event);
+      emit(state.copyWith(isGoogleLoading: false, user: userCredential.user));
     } catch (e) {
       emit(state.copyWith(
           isGoogleLoading: false,
@@ -181,44 +178,33 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final currentUser = state.user;
 
     if (currentUser != null) {
-      if (currentUser.emailVerified) {
-        try {
-          final profileResponse =
-              await event.context.read<ProfileCubit>().fetchUserProfile();
+      try {
+        final profileResponse =
+            await event.context.read<ProfileCubit>().fetchUserProfile();
 
-          if (profileResponse != null) {
-            // If profile data is fetched successfully
-            if (event.context.mounted) {
-              Navigator.pushReplacement(
-                event.context,
-                MaterialPageRoute(builder: (context) => const BottomBar()),
-              );
-            }
-          } else {
-            // Handle the case when profile data is null
+        if (profileResponse != null) {
+          // If profile data is fetched successfully
 
-            if (event.context.mounted) {
-              showSnackbar('Failed to fetch user profile. Please try again.',
-                  event.context);
-            }
-          }
-        } catch (e) {
-          log('Error fetching user profile: $e');
           if (event.context.mounted) {
-            showSnackbar('Error fetching profile data: $e', event.context);
+            Navigator.pushReplacement(
+              event.context,
+              MaterialPageRoute(builder: (context) => const BottomBar()),
+            );
+          }
+        } else {
+          // Handle the case when profile data is null
+
+          if (event.context.mounted) {
+            showSnackbar('Failed to fetch user profile. Please try again.',
+                event.context);
           }
         }
-      } else {
-        // If email is not verified, navigate to ProfileTypeScreen
+      } catch (e) {
+        log('Error fetching user profile: $e');
         if (event.context.mounted) {
-          await Navigator.pushReplacement(
-            event.context,
-            MaterialPageRoute(builder: (context) => ProfileTypeScreen()),
-          );
+          showSnackbar('Error fetching profile data: $e', event.context);
         }
       }
-    } else {
-      showSnackbar('Something went wrong', event.context);
     }
   }
 }

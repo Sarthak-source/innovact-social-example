@@ -12,35 +12,55 @@ class ProfileCubit extends Cubit<ProfileState> {
   final DioClient dioClient;
 
   ProfileCubit(this.dioClient) : super(ProfileState.loading()) {
-    fetchUserProfile();
+    initializeProfile();
+  }
+
+  Future<void> initializeProfile() async {
+    try {
+      await fetchUserProfile();
+    } catch (e) {
+      log('Initialization failed. Retrying...');
+      Future.delayed(Duration(seconds: 5), fetchUserProfile);
+    }
   }
 
   Future<Map<String, dynamic>?> fetchUserProfile() async {
+    //emit(ProfileState.loaded(null));
     emit(ProfileState.loading());
-
     try {
       final response = await dioClient.get(ApiEndpoints.user);
-
       log('Response Data fetchUserProfile: ${response.data}');
 
-      if (response.statusCode == 200 && response.data['success'] == true) {
+      if (response.data['success'] == true) {
         emit(ProfileState.loaded(response.data));
-        return response.data; // Return the response data
+        return response.data;
       } else {
         emit(ProfileState.error(
-            response.data['errorMessage'] ?? 'Unknown error occurred'));
-        return null; // Return null on failure
+          response.data['errorMessage']?.toString() ??
+              'Unexpected error occurred',
+        ));
+        return null;
       }
     } on DioException catch (e) {
+      log('DioException: ${e.response?.data ?? e.message}');
       emit(ProfileState.error(e.response?.data['errorMessage'] ?? e.message));
       return null;
-    } catch (e) {
+    } catch (e, stackTrace) {
+      log('Unexpected error: $e\n$stackTrace');
       emit(ProfileState.error('An unexpected error occurred: $e'));
       return null;
     }
   }
 
+  void isProfileComplete(bool? setComplete) {
+    //return emit?? profileData['profile_complete'];
+
+    emit(ProfileState.isProfileComplete(
+        setComplete ?? state.profileData!['profile_complete']));
+  }
+
   void resetProfile() {
     emit(ProfileState.loading());
+    Future.delayed(Duration(milliseconds: 500), fetchUserProfile); // Reload
   }
 }
