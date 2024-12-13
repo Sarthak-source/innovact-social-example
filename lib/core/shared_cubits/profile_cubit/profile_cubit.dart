@@ -52,11 +52,8 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  void isProfileComplete(bool? setComplete) {
-    //return emit?? profileData['profile_complete'];
-
-    emit(ProfileState.isProfileComplete(
-        setComplete ?? state.profileData!['profile_complete']));
+  bool isProfileComplete(Map<String, dynamic> profileData) {
+    return profileData['profile_complete'];
   }
 
   void resetProfile() {

@@ -1,18 +1,14 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inovact/core/constants/app_colors.dart';
-import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
-import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_post_screen.dart';
 import 'package:inovact/features/connections/presentation/screens/connections_screen.dart';
 import 'package:inovact/features/groups/presentation/screens/team_screen.dart';
 import 'package:inovact/features/home/presentation/screens/home_feed_screen.dart';
 import 'package:inovact/features/messages/presentation/screens/messages_screen.dart';
-import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
 
 class BottomBar extends HookWidget {
   const BottomBar({super.key});
@@ -26,122 +22,116 @@ class BottomBar extends HookWidget {
     final List<Widget> widgetOptions = <Widget>[
       const HomePage(),
       ConnectionRequestsScreen(),
+      //ProfileScreen(),
       Step1TitleScreen(),
+      //WelcomeScreen(),
       TeamsScreen(),
+      //LoginScreen(),
       MessageListScreen(),
+      //ConfirmationScreen(),
     ];
 
-    return BlocBuilder<ProfileCubit, ProfileState>(
-        builder: (context, profileState) {
-      bool isProfileComplete =
-          context.read<ProfileCubit>().state.isProfileComplete!;
-      if (isProfileComplete) {
-        return Scaffold(
-          backgroundColor: Colors.white,
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerDocked,
-          floatingActionButton: ClipRRect(
-            borderRadius: BorderRadius.circular(40),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 7.0, sigmaY: 7.0), // Blur effect
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: BottomNavyBar(
-                  showInactiveTitle: true,
-                  selectedIndex: selectedIndex.value,
-                  showElevation: true,
-                  itemCornerRadius: 24,
-                  iconSize: 20,
-                  curve: Curves.easeIn,
-                  onItemSelected: (index) =>
-                      selectedIndex.value = index, // Update state
-                  items: <BottomNavyBarItem>[
-                    BottomNavyBarItem(
-                      icon: ReusableIcon(
-                        assetPath: "assets/bottom_icon_feed.svg",
-                        isSelected: selectedIndex.value == 0,
-                      ),
-                      title: const Text(
-                        '',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      activeTextColor: Colors.white,
-                      activeColor: AppColors.appButtonColors,
-                      textAlign: TextAlign.center,
-                    ),
-                    BottomNavyBarItem(
-                      icon: ReusableIcon(
-                        assetPath: "assets/bottom_icon_globe.svg",
-                        isSelected: selectedIndex.value == 1,
-                      ),
-                      title: const Text(
-                        '',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      activeColor: AppColors.appButtonColors,
-                      activeTextColor: Colors.white,
-                      textAlign: TextAlign.center,
-                    ),
-                    BottomNavyBarItem(
-                      icon: InkWell(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => Step1TitleScreen()),
-                          );
-                        },
-                        child: ReusableIcon(
-                          assetPath: "assets/bottom_icon_add.svg",
-                          isSelected: selectedIndex.value == 2,
-                        ),
-                      ),
-                      title: const Text(
-                        '',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      activeColor: AppColors.appButtonColors,
-                      activeTextColor: Colors.white,
-                      textAlign: TextAlign.center,
-                    ),
-                    BottomNavyBarItem(
-                      icon: ReusableIcon(
-                        assetPath: "assets/bottom_icon_ppl.svg",
-                        isSelected: selectedIndex.value == 3,
-                      ),
-                      title: const Text(
-                        '',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      activeColor: AppColors.appButtonColors,
-                      activeTextColor: Colors.white,
-                      textAlign: TextAlign.center,
-                    ),
-                    BottomNavyBarItem(
-                      icon: ReusableIcon(
-                        assetPath: "assets/bottom_icon_chat.svg",
-                        isSelected: selectedIndex.value == 4,
-                      ),
-                      title: const Text('Messages'),
-                      activeColor: AppColors.appButtonColors,
-                      activeTextColor: Colors.white,
-                      inactiveColor: Colors.black,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+    return Scaffold(
+      backgroundColor: Colors.white,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: ClipRRect(
+        borderRadius: BorderRadius.circular(40),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 7.0, sigmaY: 7.0), // Blur effect
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: BottomNavyBar(
+              showInactiveTitle: true,
+              selectedIndex: selectedIndex.value,
+              showElevation: true,
+              itemCornerRadius: 24,
+              iconSize: 20,
+              curve: Curves.easeIn,
+              onItemSelected: (index) =>
+                  selectedIndex.value = index, // Update state
+              items: <BottomNavyBarItem>[
+                BottomNavyBarItem(
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_feed.svg",
+                    isSelected: selectedIndex.value == 0,
+                  ),
+                  title: const Text(
+                    '',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                  activeTextColor: Colors.white,
+                  activeColor: AppColors.appButtonColors,
+                  textAlign: TextAlign.center,
                 ),
-              ),
+                BottomNavyBarItem(
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_globe.svg",
+                    isSelected: selectedIndex.value == 1,
+                  ),
+                  title: const Text(
+                    '',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                  activeColor: AppColors.appButtonColors,
+                  activeTextColor: Colors.white,
+                  textAlign: TextAlign.center,
+                ),
+                BottomNavyBarItem(
+                  icon: InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => Step1TitleScreen()),
+                      );
+                    },
+                    child: ReusableIcon(
+                      assetPath: "assets/bottom_icon_add.svg",
+                      isSelected: selectedIndex.value == 2,
+                    ),
+                  ),
+                  title: const Text(
+                    '',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                  activeColor: AppColors.appButtonColors,
+                  activeTextColor: Colors.white,
+                  textAlign: TextAlign.center,
+                ),
+                BottomNavyBarItem(
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_ppl.svg",
+                    isSelected: selectedIndex.value == 3,
+                  ),
+                  title: const Text(
+                    '',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                  activeColor: AppColors.appButtonColors,
+                  activeTextColor: Colors.white,
+                  textAlign: TextAlign.center,
+                ),
+                BottomNavyBarItem(
+                  icon: ReusableIcon(
+                    assetPath: "assets/bottom_icon_chat.svg",
+                    isSelected: selectedIndex.value == 4,
+                  ),
+                  title: const Text('Messages'),
+                  activeColor: AppColors.appButtonColors,
+                  activeTextColor: Colors.white,
+                  inactiveColor: Colors.black,
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
           ),
-          body: Center(
-            child: widgetOptions[
-                selectedIndex.value], // Show the corresponding screen
-          ),
-        );
-      } else {
-        return const ProfileTypeScreen();
-      }
-    });
+        ),
+      ),
+      body: Center(
+        child:
+            widgetOptions[selectedIndex.value], // Show the corresponding screen
+      ),
+    );
   }
 }
 

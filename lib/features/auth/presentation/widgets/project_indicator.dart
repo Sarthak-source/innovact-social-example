@@ -13,10 +13,13 @@ class ProgressIndicatorWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(3, (index) {
         return Container(
-          width: ((context.width/1.28)/(3)),
+          width: ((context.width / 1.28) / 3),
           height: 5,
           margin: EdgeInsets.symmetric(horizontal: 4),
-          color: index < currentStep ? AppColors.appButtonColors : Color(0xffBDD8FF),
+          decoration: BoxDecoration(
+            color: index < currentStep ? AppColors.appButtonColors : Color(0xffBDD8FF),
+            borderRadius: BorderRadius.circular(10), // Add border radius here
+          ),
         );
       }),
     );

@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
 import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_state.dart';
@@ -143,6 +142,7 @@ class UserProfileCubit extends Cubit<UserProfileState> {
         'years_of_professional_experience': state.yearsOfProfessionalExperience,
         'created_at': state.createdAt,
         'updated_at': state.updatedAt,
+        'profile_complete':true,
         //'location': state.location
       };
 
@@ -154,15 +154,6 @@ class UserProfileCubit extends Cubit<UserProfileState> {
 
       // Handle response and emit new state
       if (response.statusCode == 200) {
-        if (context.mounted) {
-          
-
-          context.read<ProfileCubit>().isProfileComplete(true);
-
-
-          context.read<ProfileCubit>().fetchUserProfile();
-        }
-
         // Successfully updated profile
         emit(state.copyWith(
           isLoading: false,

@@ -12,6 +12,7 @@ import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
 import 'package:inovact/features/auth/presentation/widgets/verify_email_dialog.dart';
+import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
 import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
@@ -146,10 +147,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
           if (profileResponse != null) {
             if (event.context.mounted) {
-              Navigator.pushReplacement(
-                event.context,
-                MaterialPageRoute(builder: (context) => const BottomBar()),
-              );
+              final isProfileComplete = event.context
+                  .read<ProfileCubit>()
+                  .isProfileComplete(profileResponse);
+
+              if (isProfileComplete) {
+                Navigator.pushReplacement(
+                  event.context,
+                  MaterialPageRoute(builder: (context) => const BottomBar()),
+                );
+              } else {
+                Navigator.pushReplacement(
+                  event.context,
+                  MaterialPageRoute(
+                      builder: (context) => const ProfileTypeScreen()),
+                );
+              }
             }
           } else {
             if (event.context.mounted) {
@@ -183,20 +196,30 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             await event.context.read<ProfileCubit>().fetchUserProfile();
 
         if (profileResponse != null) {
-          // If profile data is fetched successfully
-
           if (event.context.mounted) {
-            Navigator.pushReplacement(
-              event.context,
-              MaterialPageRoute(builder: (context) => const BottomBar()),
-            );
-          }
-        } else {
-          // Handle the case when profile data is null
+            final isProfileComplete = event.context
+                .read<ProfileCubit>()
+                .isProfileComplete(profileResponse);
 
-          if (event.context.mounted) {
-            showSnackbar('Failed to fetch user profile. Please try again.',
-                event.context);
+            if (isProfileComplete) {
+              Navigator.pushReplacement(
+                event.context,
+                MaterialPageRoute(builder: (context) => const BottomBar()),
+              );
+            } else {
+              Navigator.pushReplacement(
+                event.context,
+                MaterialPageRoute(
+                    builder: (context) => const ProfileTypeScreen()),
+              );
+            }
+          } else {
+            // Handle the case when profile data is null
+
+            if (event.context.mounted) {
+              showSnackbar('Failed to fetch user profile. Please try again.',
+                  event.context);
+            }
           }
         }
       } catch (e) {
