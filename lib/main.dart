@@ -7,10 +7,11 @@ import 'package:inovact/features/add_post/presentation/screens/add_confimation_s
 import 'package:inovact/features/add_post/presentation/screens/add_post_screen.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_skill_screen.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
+import 'package:inovact/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   //FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
   runApp(MyApp());
 }

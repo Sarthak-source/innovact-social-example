@@ -11,8 +11,11 @@ import 'profile_state.dart';
 class ProfileCubit extends Cubit<ProfileState> {
   final DioClient dioClient;
 
-  ProfileCubit(this.dioClient) : super(ProfileState.loading()) {
-    initializeProfile();
+  ProfileCubit(this.dioClient, {bool shouldInitialize = true})
+      : super(ProfileState.loading()) {
+    if (shouldInitialize) {
+      initializeProfile();
+    }
   }
 
   Future<void> initializeProfile() async {
@@ -25,22 +28,28 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   Future<Map<String, dynamic>?> fetchUserProfile() async {
-    //emit(ProfileState.loaded(null));
     emit(ProfileState.loading());
     try {
       final response = await dioClient.get(ApiEndpoints.user);
       log('Response Data fetchUserProfile: ${response.data}');
 
-      if (response.data['success'] == true) {
-        emit(ProfileState.loaded(response.data));
-        return response.data;
+      //if (response is Map<String, dynamic>) {
+      final profileData = response.data;
+
+      if (profileData['success'] == true) {
+        emit(ProfileState.loaded(profileData));
+        return profileData;
       } else {
         emit(ProfileState.error(
-          response.data['errorMessage']?.toString() ??
+          profileData['errorMessage']?.toString() ??
               'Unexpected error occurred',
         ));
         return null;
       }
+      //}
+      // else {
+      //   throw Exception('Response is not a valid map');
+      // }
     } on DioException catch (e) {
       log('DioException: ${e.response?.data ?? e.message}');
       emit(ProfileState.error(e.response?.data['errorMessage'] ?? e.message));
@@ -53,11 +62,12 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   bool isProfileComplete(Map<String, dynamic> profileData) {
-    return profileData['profile_complete'];
+    final profileComplete = profileData['profile_complete'];
+    return profileComplete ?? false;
   }
 
   void resetProfile() {
-    emit(ProfileState.loading());
-    Future.delayed(Duration(milliseconds: 500), fetchUserProfile); // Reload
+    emit(ProfileState.loaded(null));
+    Future.delayed(Duration(milliseconds: 500), fetchUserProfile);
   }
 }

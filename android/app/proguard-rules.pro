@@ -10,3 +10,6 @@
 -keep class com.google.firebase.** { *; }
 -dontwarn io.flutter.embedding.**
 -ignorewarnings
+-keepattributes *Annotation*
+-keepclassmembers class com.google.** { *; }
+-dontwarn com.google.**

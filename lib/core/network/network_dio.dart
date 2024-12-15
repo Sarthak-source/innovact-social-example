@@ -21,10 +21,18 @@ class DioClient {
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
         String? token = await _secureStorage.read(key: 'user_token');
-        if (token != null) {
-          options.headers['Authorization'] = token;
+        if (token == null) {
+          log("Token is null or invalid. Request not sent.");
+          return handler.reject(
+            DioException(
+              requestOptions: options,
+              type: DioExceptionType.cancel,
+              error: "Invalid token. Request cancelled.",
+            ),
+          );
         }
-        return handler.next(options);
+        options.headers['Authorization'] = token;
+        handler.next(options);
       },
     ));
 

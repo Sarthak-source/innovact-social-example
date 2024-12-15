@@ -15,6 +15,8 @@ import 'package:inovact/core/extensions/string_ext.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/Profile/presentation/controllers/Profile_state.dart';
+import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
+import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
 import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_cubit.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
@@ -22,6 +24,7 @@ import 'package:inovact/features/profile/presentation/screens/feedback_page.dart
 import 'package:inovact/features/profile/presentation/screens/self_about.dart';
 import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
 import 'package:inovact/features/profile/presentation/widgets/shimmer_loader.dart';
+import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
 class ProfileScreen extends HookWidget {
   const ProfileScreen({super.key});
@@ -51,7 +54,18 @@ class ProfileScreen extends HookWidget {
               elevation: 0,
             ),
             body: Center(
-                child: CircularProgressIndicator()), // Show loading indicator
+                child: CircularProgressIndicator
+                    .adaptive()), // Show loading indicator
+          );
+        } else if (state.profileData == null) {
+          return Scaffold(
+            backgroundColor: Colors.white,
+            appBar: AppBar(
+              backgroundColor: Colors.white,
+              elevation: 0,
+            ),
+            body: Center(
+                child: Text('Something went wrong')), // Show loading indicator
           );
         } else {
           //
@@ -261,11 +275,8 @@ class ProfileScreen extends HookWidget {
         MaterialPageRoute(builder: (context) => FeedbackPage()),
       );
     } else if (result == 'logout') {
-      final FlutterSecureStorage storage = FlutterSecureStorage();
-      await FirebaseAuth.instance.signOut();
-
-      await storage.write(key: 'user_token', value: null);
       if (!context.mounted) return;
+      //context.read<ProfileCubit>().resetProfile();
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => LogoutPage()),
@@ -422,11 +433,12 @@ class LogoutPage extends StatelessWidget {
   Future<void> _logoutAndRedirect(BuildContext context) async {
     try {
       await FirebaseAuth.instance.signOut();
-      context.read<ProfileCubit>().resetProfile();
       await Future.delayed(Duration(seconds: 1));
       if (context.mounted) {
+        context.read<AuthBloc>().logoutUser();
+        context.read<ProfileCubit>().resetProfile();
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => LoginView()),
+          MaterialPageRoute(builder: (context) => WelcomeScreen()),
         );
       }
     } catch (e) {

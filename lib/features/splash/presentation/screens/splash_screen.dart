@@ -20,7 +20,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(height: 20),
+            Spacer(),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -42,13 +42,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
               ],
             ),
-            SizedBox(height: 40),
-            Center(
-              child: ClipRRect(
-                borderRadius:
-                    BorderRadius.circular(8.0), // Rounded corners for the image
-                child: Image.asset('assets/splash_image.png'),
-                // Project image
+            SizedBox(height: 20,),
+            Expanded(
+              flex: 3,
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(
+                      8.0), // Rounded corners for the image
+                  child: Image.asset('assets/splash_image.png'),
+                  // Project image
+                ),
               ),
             ),
             //     //   Positioned(
@@ -153,6 +156,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
               ],
             ),
+            SizedBox(height: 20),
             // Spacer(),
           ],
         ),

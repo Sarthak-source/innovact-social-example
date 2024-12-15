@@ -24,12 +24,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   late final StreamSubscription<User?> _authStateSubscription;
 
   AuthBloc(this._auth, this._googleSignIn) : super(const AuthState()) {
+    _initializeAuthStateListener();
     on<LoginWithEmail>(_handleLoginWithEmail);
     on<LoginWithGoogle>(_handleLoginWithGoogle);
     on<SendPasswordResetEmail>(_handlePasswordResetEmail);
     on<AuthStateChanged>(_handleAuthStateChanged);
     on<TogglePasswordVisibility>(_handleTogglePasswordVisibility);
-    _initializeAuthStateListener();
   }
 
   void _initializeAuthStateListener() {
@@ -91,12 +91,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(state.copyWith(isGoogleLoading: true, errorMessage: null));
     try {
       final googleUser = await _googleSignIn.signIn();
-      if (googleUser == null) {
-        emit(state.copyWith(isGoogleLoading: false));
-        return;
-      }
+      // log(googleUser.toString());
+      // if (googleUser == null) {
+      //   emit(state.copyWith(isGoogleLoading: false));
+      //   return;
+      // }
 
-      final googleAuth = await googleUser.authentication;
+      final googleAuth = await googleUser!.authentication;
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
@@ -104,9 +105,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
       UserCredential userCredential =
           await _auth.signInWithCredential(credential);
-      authNavigationLogicForGoogleSingUp(event);
+
       emit(state.copyWith(isGoogleLoading: false, user: userCredential.user));
+      authNavigationLogicForGoogleSingUp(event);
     } catch (e) {
+
+      log("Google sign-in failed: ${e.toString()}");
+
+
       emit(state.copyWith(
           isGoogleLoading: false,
           errorMessage: "Google sign-in failed: ${e.toString()}"));
@@ -131,6 +137,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(state.copyWith(user: event.user));
   }
 
+  void logoutUser() async {
+  // Clear the stored user token from secure storage
+  await _storage.delete(key: 'user_token');
+  log('User token removed from storage');
+  
+  // Emit the state with a null user
+  add(AuthStateChanged(null));
+}
+
+
   void authNavigationLogic(LoginWithEmail event) async {
     final currentUser = state.user;
 
@@ -140,43 +156,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           event.context,
           MaterialPageRoute(builder: (context) => const BottomBar()),
         );
-        // try {
-        //   final profileResponse =
-        //       await event.context.read<ProfileCubit>().fetchUserProfile();
-
-        //   log('Response Data fetchUserProfile: $profileResponse');
-
-        //   if (profileResponse != null) {
-        //     if (event.context.mounted) {
-        //       final isProfileComplete = event.context
-        //           .read<ProfileCubit>()
-        //           .isProfileComplete(profileResponse);
-
-        //       if (isProfileComplete) {
-        //         Navigator.pushReplacement(
-        //           event.context,
-        //           MaterialPageRoute(builder: (context) => const BottomBar()),
-        //         );
-        //       } else {
-        //         Navigator.pushReplacement(
-        //           event.context,
-        //           MaterialPageRoute(
-        //               builder: (context) => const ProfileTypeScreen()),
-        //         );
-        //       }
-        //     }
-        //   } else {
-        //     if (event.context.mounted) {
-        //       showSnackbar('Failed to fetch user profile. Please try again.',
-        //           event.context);
-        //     }
-        //   }
-        // } catch (e) {
-        //   log('Error fetching user profile: $e');
-        //   if (event.context.mounted) {
-        //     showSnackbar('Error fetching profile data: $e', event.context);
-        //   }
-        // }
       } else {
         showEmailVerificationDialog(event.context);
       }
@@ -189,6 +168,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void authNavigationLogicForGoogleSingUp(LoginWithGoogle event) async {
+    log(state.user.toString());
     final currentUser = state.user;
 
     if (currentUser != null) {
@@ -196,44 +176,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         event.context,
         MaterialPageRoute(builder: (context) => const BottomBar()),
       );
-
-      // try {
-      //   final profileResponse =
-      //       await event.context.read<ProfileCubit>().fetchUserProfile();
-
-      //   if (profileResponse != null) {
-      //     if (event.context.mounted) {
-      //       final isProfileComplete = event.context
-      //           .read<ProfileCubit>()
-      //           .isProfileComplete(profileResponse);
-
-      //       if (isProfileComplete) {
-      //         Navigator.pushReplacement(
-      //           event.context,
-      //           MaterialPageRoute(builder: (context) => const BottomBar()),
-      //         );
-      //       } else {
-      //         Navigator.pushReplacement(
-      //           event.context,
-      //           MaterialPageRoute(
-      //               builder: (context) => const ProfileTypeScreen()),
-      //         );
-      //       }
-      //     } else {
-      //       // Handle the case when profile data is null
-
-      //       if (event.context.mounted) {
-      //         showSnackbar('Failed to fetch user profile. Please try again.',
-      //             event.context);
-      //       }
-      //     }
-      //   }
-      // } catch (e) {
-      //   log('Error fetching user profile: $e');
-      //   if (event.context.mounted) {
-      //     showSnackbar('Error fetching profile data: $e', event.context);
-      //   }
-      // }
     }
   }
 }

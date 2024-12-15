@@ -13,6 +13,7 @@ import 'package:inovact/features/groups/presentation/screens/team_screen.dart';
 import 'package:inovact/features/home/presentation/screens/home_feed_screen.dart';
 import 'package:inovact/features/messages/presentation/screens/messages_screen.dart';
 import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
+import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
 class BottomBar extends HookWidget {
   const BottomBar({super.key});
@@ -40,6 +41,44 @@ class BottomBar extends HookWidget {
       if (profileState.isLoading) {
         return Scaffold(
             body: Center(child: CircularProgressIndicator.adaptive()));
+      } else if (profileState.profileData == null) {
+        return Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('Something went wrong'),
+                SizedBox(height: 16.0),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: Icon(Icons.exit_to_app),
+                      onPressed: () {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (context) => WelcomeScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    
+                    TextButton(
+                      child: Text('Exit'),
+                      onPressed: () {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (context) => WelcomeScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
       } else {
         if (profileState.profileData!['profile_complete']) {
           return Scaffold(

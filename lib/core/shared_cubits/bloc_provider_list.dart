@@ -23,17 +23,15 @@ class BlocProviderList {
   static List<BlocProvider> getProviders(BuildContext context) {
     DioClient dioClient = DioClient(ApiEndpoints.baseUrl);
 
-    GoogleSignIn googleSignIn = GoogleSignIn(
-      clientId:
-          '235607756881-md3dnam71paqkusu89b5a1sr9n00har6.apps.googleusercontent.com', // Replace with CLIENT_ID from GoogleService-Info.plist
-    );
+    GoogleSignIn googleSignIn = GoogleSignIn();
 
     return [
       BlocProvider<AuthBloc>(
         create: (_) => AuthBloc(FirebaseAuth.instance, googleSignIn),
       ),
       BlocProvider<ProfileCubit>(
-        create: (_) => ProfileCubit(dioClient)..fetchUserProfile(),
+        create: (_) => ProfileCubit(dioClient),
+        //..initializeProfile(),
       ),
       BlocProvider<CreateAccountCubit>(
         create: (_) => CreateAccountCubit(
