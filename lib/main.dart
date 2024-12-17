@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/shared_cubits/bloc_provider_list.dart';
-import 'package:inovact/features/add_post/presentation/screens/add_confimation_screen.dart';
-import 'package:inovact/features/add_post/presentation/screens/add_post_screen.dart';
-import 'package:inovact/features/add_post/presentation/screens/add_skill_screen.dart';
+import 'package:inovact/features/add_post/presentation/screens/add_post_one_screen.dart';
+import 'package:inovact/features/add_post/presentation/screens/add_post_two_screen.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/firebase_options.dart';
 
@@ -27,9 +26,9 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         //initialRoute: '/',
         routes: {
-          '/title-screen': (context) => Step1TitleScreen(),
-          '/mentor-skills': (context) => Step6MentorSkillsScreen(),
-          '/confirmation': (context) => Step7ConfirmationScreen(),
+          '/post-step-one': (context) => PostStepOne(),
+          '/post-step-two': (context) => PostStepTwo(),
+          //'/confirmation': (context) => Step7ConfirmationScreen(),
         },
         theme: ThemeData(
           fontFamily: 'Roboto',

@@ -4,14 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
 import 'package:inovact/features/add_post/presentation/widgets/add_post_type.dart';
 import 'package:inovact/features/add_post/presentation/widgets/bottom_part.dart';
 import 'package:inovact/features/add_post/presentation/widgets/post_container.dart';
 import 'package:inovact/features/add_post/presentation/widgets/post_image_card.dart';
 import 'package:inovact/features/add_post/presentation/widgets/progress_indicator.dart';
 
-class Step1TitleScreen extends StatelessWidget {
-  const Step1TitleScreen({super.key});
+class PostStepOne extends StatelessWidget {
+  const PostStepOne({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +62,9 @@ class Step1TitleScreen extends StatelessWidget {
                           child: Column(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
                                 child: TextField(
-                                  
                                   controller:
                                       context.read<PostBloc>().titleController,
                                   decoration: const InputDecoration(
@@ -80,7 +82,8 @@ class Step1TitleScreen extends StatelessWidget {
 
                               if (state.title != '')
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
                                   child: TextField(
                                     controller: context
                                         .read<PostBloc>()
@@ -100,12 +103,11 @@ class Step1TitleScreen extends StatelessWidget {
 
                               if (state.isLinkFieldVisible)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 16.0,left: 12,right: 12),
+                                  padding: const EdgeInsets.only(
+                                      top: 16.0, left: 12, right: 12),
                                   child: SizedBox(
                                     height: 50,
                                     child: TextField(
-                                      
-                                      
                                       onChanged: (value) {
                                         log('messsdfsdfsdfdage');
                                         context
@@ -114,7 +116,8 @@ class Step1TitleScreen extends StatelessWidget {
                                       },
                                       decoration: InputDecoration(
                                         hintText: "Enter link URL",
-                                        contentPadding: EdgeInsets.symmetric(vertical: 10.0,horizontal:10),
+                                        contentPadding: EdgeInsets.symmetric(
+                                            vertical: 10.0, horizontal: 10),
                                         enabledBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(
                                               8.0), // Adjust the radius as needed
@@ -160,8 +163,9 @@ class Step1TitleScreen extends StatelessWidget {
                 ),
                 BottomPart(
                   onPressed: () {
-                    Navigator.pushNamed(context, '/description');
+                    Navigator.pushNamed(context, '/post-step-two');
                   },
+                  offstage: false,
                 ),
               ],
             ),

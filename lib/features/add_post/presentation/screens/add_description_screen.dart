@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
 import 'package:inovact/features/add_post/presentation/widgets/bottom_part.dart';
 
 class Step2DescriptionScreen extends StatelessWidget {
@@ -39,6 +40,7 @@ class Step2DescriptionScreen extends StatelessWidget {
             const Spacer(),
             const Spacer(),
             BottomPart(
+              offstage: false,
               onPressed: () {
                 Navigator.pushNamed(context, '/keywords');
               },
