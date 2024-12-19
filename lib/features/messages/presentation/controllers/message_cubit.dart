@@ -5,24 +5,26 @@ import 'package:inovact/features/messages/data/data_sources/messages_api_service
 import 'package:inovact/features/messages/domain/entities/message.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
 
-class MessageBloc extends Cubit<MessageState> {
+class MessageCubit extends Cubit<MessageState> {
   final MessagesSocketRepository _socketRepository;
 
-  MessageBloc(this._socketRepository) : super(MessageState()) {
+  MessageCubit(this._socketRepository) : super(MessageState()) {
     _initializeSocket();
   }
 
   void _initializeSocket() {
     _socketRepository.onPrivateMessage((data) {
-      emit(state.copyWith(messages:data));
+      emit(state.copyWith(messages: data));
     });
 
     _socketRepository.onConnectError((error) {
       log('Socket connection error: $error');
-      emit(state.copyWith(isConnected: false, error: 'Socket connection error'));
+      emit(
+          state.copyWith(isConnected: false, error: 'Socket connection error'));
     });
 
-    _socketRepository.connect(); // Ensure socket connects when ChatBloc is initialized
+    _socketRepository
+        .connect(); // Ensure socket connects when ChatBloc is initialized
   }
 
   void sendMessage(Message message) async {
@@ -33,7 +35,8 @@ class MessageBloc extends Cubit<MessageState> {
 
     try {
       _socketRepository.sendMessage(message.receiverId, message.message);
-      emit(state.copyWith(messages: [...state.messages, message], isLoading: false));
+      emit(state
+          .copyWith(messages: [...state.messages, message], isLoading: false));
     } catch (error) {
       log('Error sending message: $error');
       emit(state.copyWith(isLoading: false, error: 'Failed to send message'));
@@ -42,7 +45,8 @@ class MessageBloc extends Cubit<MessageState> {
 
   @override
   Future<void> close() {
-    _socketRepository.dispose(); // Dispose of the socket when the Bloc is closed
+    _socketRepository
+        .dispose(); // Dispose of the socket when the Bloc is closed
     return super.close();
   }
 }

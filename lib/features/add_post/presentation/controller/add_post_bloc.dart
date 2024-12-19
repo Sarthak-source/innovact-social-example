@@ -4,41 +4,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
 
-class UpdateMentorSkillsEvent extends PostEvent {
-  final String mentorSkills;
-
-  UpdateMentorSkillsEvent(this.mentorSkills);
-
-  @override
-  List<Object> get props => [mentorSkills];
-}
-
-class UpdateImageUrlEvent extends PostEvent {
-  final List<String> imageUrl;
-
-  UpdateImageUrlEvent(this.imageUrl);
-
-  @override
-  List<Object> get props => [imageUrl];
-}
-
-class UpdateLinkUrlEvent extends PostEvent {
-  final String linkUrl;
-
-  UpdateLinkUrlEvent(this.linkUrl);
-
-  @override
-  List<Object> get props => [linkUrl];
-}
-
-class ToggleLinkFieldVisibilityEvent extends PostEvent {
-  final bool isLinkFieldVisible;
-  ToggleLinkFieldVisibilityEvent(this.isLinkFieldVisible);
-
-  @override
-  List<Object> get props => [isLinkFieldVisible];
-}
-
 class PostBloc extends Bloc<PostEvent, PostState> {
   final ImagePicker _picker = ImagePicker();
   final TextEditingController titleController = TextEditingController();
@@ -99,5 +64,18 @@ class PostBloc extends Bloc<PostEvent, PostState> {
       // Handle any errors
       debugPrint('Error picking images: $e');
     }
+  }
+
+  void addKeyword(String keyword) {
+    if (keyword.isNotEmpty && !state.keywords.contains(keyword)) {
+      final updatedKeywords = [...state.keywords, keyword];
+      add(UpdateKeywordsEvent(updatedKeywords));
+    }
+  }
+
+  // Add a method to remove a keyword
+  void removeKeyword(String keyword) {
+    final updatedKeywords = state.keywords.where((k) => k != keyword).toList();
+    add(UpdateKeywordsEvent(updatedKeywords));
   }
 }

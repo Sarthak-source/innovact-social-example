@@ -4,7 +4,8 @@ import 'dart:developer';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class MessagesSocketRepository {
-  final String _serverUrl = "http://localhost:3000"; // Replace with your actual server URL
+  final String _serverUrl =
+      "http://localhost:3000"; // Replace with your actual server URL
   late io.Socket _socket;
 
   MessagesSocketRepository() {
@@ -15,7 +16,8 @@ class MessagesSocketRepository {
     final options = io.OptionBuilder()
         .setTransports(['websocket']) // Ensure you use WebSocket transport
         .setExtraHeaders({
-          'authorization': 'your_auth_token', // Replace with your authorization token
+          'authorization':
+              'your_auth_token', // Replace with your authorization token
         })
         .disableAutoConnect() // Disable auto-connect
         .build();
@@ -98,7 +100,8 @@ class MessagesSocketRepository {
       'typing': typing,
     };
 
-    _socket.emit('typing_status', jsonEncode(typingStatus)); // Emit typing status event
+    _socket.emit(
+        'typing_status', jsonEncode(typingStatus)); // Emit typing status event
   }
 
   void markAsRead(int receiverId) {
@@ -106,7 +109,8 @@ class MessagesSocketRepository {
       'senderId': receiverId,
     };
 
-    _socket.emit('read_receipt', jsonEncode(readReceipt)); // Emit read receipt event
+    _socket.emit(
+        'read_receipt', jsonEncode(readReceipt)); // Emit read receipt event
   }
 
   void onReadReceiptReceived(void Function(dynamic) listener) {

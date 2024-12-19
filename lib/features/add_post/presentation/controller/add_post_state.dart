@@ -7,10 +7,14 @@ class PostState {
   final String status;
   final String teamRole;
   final String mentorSkills;
-  final List<String> imageUrl; // New property for image URL
-  final String? linkUrl; // New property for link URL
+  final List<String> imageUrl;
+  final String? linkUrl;
   final bool isLinkFieldVisible;
   final String? type;
+  final bool isCompleted; // New property
+  final bool lookingForMembers; // New property
+  final bool lookingForMentors; // New property
+  final bool teamOnInovact; // New property
 
   const PostState({
     this.currentStep = 0,
@@ -21,10 +25,14 @@ class PostState {
     this.status = 'Just started',
     this.teamRole = '',
     this.mentorSkills = '',
-    this.imageUrl = const [], // Default empty string for image
-    this.linkUrl = '', // Default empty string for link
+    this.imageUrl = const [],
+    this.linkUrl = '',
     this.isLinkFieldVisible = false,
     this.type = '',
+    this.isCompleted = false,
+    this.lookingForMembers = false,
+    this.lookingForMentors = false,
+    this.teamOnInovact = false,
   });
 
   PostState copyWith({
@@ -40,6 +48,10 @@ class PostState {
     String? linkUrl,
     bool? isLinkFieldVisible,
     String? type,
+    bool? isCompleted,
+    bool? lookingForMembers,
+    bool? lookingForMentors,
+    bool? teamOnInovact,
   }) {
     return PostState(
       currentStep: currentStep ?? this.currentStep,
@@ -50,52 +62,55 @@ class PostState {
       status: status ?? this.status,
       teamRole: teamRole ?? this.teamRole,
       mentorSkills: mentorSkills ?? this.mentorSkills,
-      imageUrl: imageUrl ?? this.imageUrl, // Set image if provided
-      linkUrl: linkUrl ?? this.linkUrl, // Set link if provided
+      imageUrl: imageUrl ?? this.imageUrl,
+      linkUrl: linkUrl ?? this.linkUrl,
       isLinkFieldVisible: isLinkFieldVisible ?? this.isLinkFieldVisible,
       type: type ?? this.type,
+      isCompleted: isCompleted ?? this.isCompleted,
+      lookingForMembers: lookingForMembers ?? this.lookingForMembers,
+      lookingForMentors: lookingForMentors ?? this.lookingForMentors,
+      teamOnInovact: teamOnInovact ?? this.teamOnInovact,
     );
   }
 
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is PostState &&
-        other.currentStep == currentStep &&
-        other.numberOfSteps == numberOfSteps &&
-        other.title == title &&
-        other.description == description &&
-        _listEquals(other.keywords, keywords) &&
-        other.status == status &&
-        other.teamRole == teamRole &&
-        other.mentorSkills == mentorSkills &&
-        _listEquals(other.imageUrl, imageUrl) &&
-        other.type == type &&
-        other.linkUrl == linkUrl &&
-        other.isLinkFieldVisible == isLinkFieldVisible;
+  Map<String, dynamic> toJsonForProject() {
+    return {
+      "completed": isCompleted,
+      "description": description,
+      "documents": [],
+      "link": linkUrl ?? "",
+      "looking_for_members": lookingForMembers,
+      "looking_for_mentors": lookingForMentors,
+      "mentions": [],
+      "project_tags": keywords,
+      "roles_required": [],
+      "status": status,
+      "team_name": teamRole,
+      "team_on_inovact": teamOnInovact,
+      "team_id": 0,
+      "title": title,
+    };
   }
 
-  @override
-  int get hashCode {
-    return currentStep.hashCode ^
-        numberOfSteps.hashCode ^
-        type.hashCode ^
-        title.hashCode ^
-        description.hashCode ^
-        keywords.hashCode ^
-        status.hashCode ^
-        teamRole.hashCode ^
-        mentorSkills.hashCode ^
-        imageUrl.hashCode ^
-        linkUrl.hashCode ^
-        isLinkFieldVisible.hashCode;
+  Map<String, dynamic> toJsonForIdea() {
+    return {
+      "description": description,
+      "documents": [],
+      "looking_for_members": lookingForMembers,
+      "looking_for_mentors": lookingForMentors,
+      "team_on_inovact": teamOnInovact,
+      "idea_tags": keywords,
+      "roles_required": [],
+      "status": status,
+      "team_id": 0,
+      "link": linkUrl ?? "",
+      "title": title,
+    };
   }
 
-  bool _listEquals(List<String> list1, List<String> list2) {
-    if (list1.length != list2.length) return false;
-    for (int i = 0; i < list1.length; i++) {
-      if (list1[i] != list2[i]) return false;
-    }
-    return true;
+  Map<String, dynamic> toJsonForThought() {
+    return {
+      "thought": description,
+    };
   }
 }

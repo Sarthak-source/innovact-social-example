@@ -55,3 +55,39 @@ class UpdateTypeEvent extends PostEvent {
   @override
   List<Object> get props => [type];
 }
+
+
+class UpdateMentorSkillsEvent extends PostEvent {
+  final String mentorSkills;
+
+  UpdateMentorSkillsEvent(this.mentorSkills);
+
+  @override
+  List<Object> get props => [mentorSkills];
+}
+
+class UpdateImageUrlEvent extends PostEvent {
+  final List<String> imageUrl;
+
+  UpdateImageUrlEvent(this.imageUrl);
+
+  @override
+  List<Object> get props => [imageUrl];
+}
+
+class UpdateLinkUrlEvent extends PostEvent {
+  final String linkUrl;
+
+  UpdateLinkUrlEvent(this.linkUrl);
+
+  @override
+  List<Object> get props => [linkUrl];
+}
+
+class ToggleLinkFieldVisibilityEvent extends PostEvent {
+  final bool isLinkFieldVisible;
+  ToggleLinkFieldVisibilityEvent(this.isLinkFieldVisible);
+
+  @override
+  List<Object> get props => [isLinkFieldVisible];
+}

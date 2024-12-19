@@ -6,6 +6,7 @@ import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/bool_ext.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
 import 'package:inovact/features/add_post/presentation/widgets/next_button.dart';
 
