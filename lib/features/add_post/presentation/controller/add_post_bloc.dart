@@ -8,6 +8,7 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   final ImagePicker _picker = ImagePicker();
   final TextEditingController titleController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController skillsController = TextEditingController();
 
   PostBloc() : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
@@ -26,8 +27,9 @@ class PostBloc extends Bloc<PostEvent, PostState> {
       emit(state.copyWith(status: event.status));
     });
 
-    on<UpdateTeamRoleEvent>((event, emit) {
-      emit(state.copyWith(teamRole: event.teamRole));
+    on<UpdateLookingForTeamEvent>((event, emit) {
+      emit(state.copyWith(
+          lookingForMembers: event.lookingForMembers));
     });
 
     on<UpdateMentorSkillsEvent>((event, emit) {
