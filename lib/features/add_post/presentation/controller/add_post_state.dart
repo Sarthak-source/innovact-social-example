@@ -6,7 +6,9 @@ class PostState {
   final List<String> keywords;
   final String status;
   final String teamRole;
-  final String mentorSkills;
+  final List<String> mentorSkills;
+
+  final List<String> teamSkills;
   final List<String> imageUrl;
   final String? linkUrl;
   final bool isLinkFieldVisible;
@@ -24,7 +26,8 @@ class PostState {
     this.keywords = const [],
     this.status = 'Just started',
     this.teamRole = '',
-    this.mentorSkills = '',
+    this.mentorSkills = const [],
+    this.teamSkills = const [],
     this.imageUrl = const [],
     this.linkUrl = '',
     this.isLinkFieldVisible = false,
@@ -43,7 +46,8 @@ class PostState {
     List<String>? keywords,
     String? status,
     String? teamRole,
-    String? mentorSkills,
+    List<String>? mentorSkills,
+    List<String>? teamSkills,
     List<String>? imageUrl,
     String? linkUrl,
     bool? isLinkFieldVisible,
@@ -62,6 +66,7 @@ class PostState {
       status: status ?? this.status,
       teamRole: teamRole ?? this.teamRole,
       mentorSkills: mentorSkills ?? this.mentorSkills,
+      teamSkills: teamSkills ?? this.teamSkills,
       imageUrl: imageUrl ?? this.imageUrl,
       linkUrl: linkUrl ?? this.linkUrl,
       isLinkFieldVisible: isLinkFieldVisible ?? this.isLinkFieldVisible,

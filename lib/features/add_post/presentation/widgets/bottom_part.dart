@@ -52,7 +52,7 @@ class BottomPart extends StatelessWidget {
                 child: Row(
                   children: [
                     // Image pick icon
-                    InkWell(
+                    GestureDetector(
                       onTap: () => context.read<PostBloc>().pickImage(context),
                       child: SvgIconWidget(
                         assetName: 'assets/gallery.svg',
@@ -61,7 +61,7 @@ class BottomPart extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 20),
-                    InkWell(
+                    GestureDetector(
                       onTap: () {
                         bool toggled = state.isLinkFieldVisible.toggle();
                         log(toggled.toString());

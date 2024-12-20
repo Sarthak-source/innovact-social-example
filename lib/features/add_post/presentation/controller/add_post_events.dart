@@ -2,6 +2,24 @@ abstract class PostEvent {
   List<Object> get props => [];
 }
 
+class UpdateStepEvent extends PostEvent {
+  final int currentStep;
+
+  UpdateStepEvent(this.currentStep);
+
+  @override
+  List<Object> get props => [currentStep];
+}
+
+class UpdateNumberOfStepEvent extends PostEvent {
+  final int numberOfSteps;
+
+  UpdateNumberOfStepEvent(this.numberOfSteps);
+
+  @override
+  List<Object> get props => [numberOfSteps];
+}
+
 class UpdateTitleEvent extends PostEvent {
   final String title;
 
@@ -47,6 +65,15 @@ class UpdateLookingForTeamEvent extends PostEvent {
   List<Object> get props => [lookingForMembers];
 }
 
+class UpdateLookingForMentorEvent extends PostEvent {
+  final bool lookingForMentor;
+
+  UpdateLookingForMentorEvent(this.lookingForMentor);
+
+  @override
+  List<Object> get props => [lookingForMentor];
+}
+
 class UpdateTypeEvent extends PostEvent {
   final String type;
 
@@ -57,12 +84,21 @@ class UpdateTypeEvent extends PostEvent {
 }
 
 class UpdateMentorSkillsEvent extends PostEvent {
-  final String mentorSkills;
+  final List<String> mentorSkills;
 
   UpdateMentorSkillsEvent(this.mentorSkills);
 
   @override
   List<Object> get props => [mentorSkills];
+}
+
+class UpdateTeamSkillsEvent extends PostEvent {
+  final List<String> teamSkills;
+
+  UpdateTeamSkillsEvent(this.teamSkills);
+
+  @override
+  List<Object> get props => [teamSkills];
 }
 
 class UpdateImageUrlEvent extends PostEvent {

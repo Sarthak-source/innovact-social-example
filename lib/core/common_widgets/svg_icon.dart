@@ -31,8 +31,8 @@ class SvgIconWidget extends StatelessWidget {
         : svgMethod();
   }
 
-  InkWell svgMethod() {
-    return InkWell(
+  GestureDetector svgMethod() {
+    return GestureDetector(
       onTap: onTap,
       child: SvgPicture.asset(
         assetName,

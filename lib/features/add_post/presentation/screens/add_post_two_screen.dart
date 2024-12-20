@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/icon_toggle_switch.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
-import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
@@ -18,7 +17,7 @@ class PostStepTwo extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selectedStatus = useState("In progress");
+    //final selectedStatus = useState("In progress");
 
     return BlocBuilder<PostBloc, PostState>(
       builder: (context, state) {
@@ -36,13 +35,14 @@ class PostStepTwo extends HookWidget {
             padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
-                PostContainer(
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 5, left: 5, top: 10),
-                    child: SizedBox(
-                      height: context.height * 0.72,
+                Expanded(
+                  child: PostContainer(
+                    child: Padding(
+                      padding:
+                          const EdgeInsets.only(right: 5, left: 5, top: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+                        //mainAxisAlignment:state.keywords.isNotEmpty?  MainAxisAlignment.spaceAround:MainAxisAlignment.start,
                         children: [
                           // Keywords Input Section
                           Row(
@@ -53,14 +53,20 @@ class PostStepTwo extends HookWidget {
                                 padding: EdgeInsets.zero,
                                 onPressed: () {
                                   Navigator.pop(context);
+                                  context
+                                      .read<PostBloc>()
+                                      .add(UpdateStepEvent(0));
                                 },
                               ),
                             ],
                           ),
-                          const SizedBox(height: 10),
-                          ProgressIndicatorWidget(
-                            currentStep: state.currentStep,
-                            numberOfSteps: state.numberOfSteps,
+                          const SizedBox(height: 5),
+                          Hero(
+                            tag: 'step',
+                            child: ProgressIndicatorWidget(
+                              currentStep: state.currentStep,
+                              numberOfSteps: state.numberOfSteps,
+                            ),
                           ),
                           const SizedBox(height: 10),
 
@@ -73,7 +79,7 @@ class PostStepTwo extends HookWidget {
                                   "Add keywords",
                                   style: TextStyle(
                                       fontSize: 24,
-                                      fontWeight: FontWeight.bold),
+                                      fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
@@ -86,6 +92,7 @@ class PostStepTwo extends HookWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 TextField(
+                                    readOnly: (state.keywords.length == 5),
                                     controller: context
                                         .read<PostBloc>()
                                         .skillsController,
@@ -97,7 +104,7 @@ class PostStepTwo extends HookWidget {
                                       ),
                                       contentPadding:
                                           const EdgeInsets.symmetric(
-                                              vertical: 10.0, horizontal: 10),
+                                              vertical: 6.0, horizontal: 10),
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius:
                                             BorderRadius.circular(8.0),
@@ -129,11 +136,9 @@ class PostStepTwo extends HookWidget {
                                   children: state.keywords
                                       .map(
                                         (keyword) => BuildKeywordChip(
-                                          onDelete: state.keywords.length != 5
-                                              ? () => context
-                                                  .read<PostBloc>()
-                                                  .removeKeyword(keyword)
-                                              : null,
+                                          onDelete: () => context
+                                              .read<PostBloc>()
+                                              .removeKeyword(keyword),
                                           keyword: keyword,
                                         ),
                                       )
@@ -151,7 +156,7 @@ class PostStepTwo extends HookWidget {
                                         "Project status",
                                         style: TextStyle(
                                             fontSize: 24,
-                                            fontWeight: FontWeight.bold),
+                                            fontWeight: FontWeight.w500),
                                       ),
                                     ],
                                   ),
@@ -161,67 +166,86 @@ class PostStepTwo extends HookWidget {
                                 // Other UI elements
                                 Offstage(
                                   offstage: state.keywords.isEmpty,
-                                  child: Column(
-                                    children: [
-                                      buildStatusCard(
-                                        title: "Completed",
-                                        color: Color(
-                                            0xFF8AFFC8), // Replaced with your color
-                                        icon: Icons.check_circle_outline,
-                                        isSelected:
-                                            selectedStatus.value == "Completed",
-                                        onTap: () {
-                                          selectedStatus.value = "Completed";
-                                          context.read<PostBloc>().add(
-                                              UpdateStatusEvent("Completed"));
-                                        },
-                                      ),
-                                      buildStatusCard(
-                                        title: "Just started",
-                                        color: Color(
-                                            0xFFFFDA8A), // Replaced with your color
-                                        icon: Icons.extension,
-                                        isSelected: selectedStatus.value ==
-                                            "Just started",
-                                        onTap: () {
-                                          selectedStatus.value = "Just started";
-                                          context.read<PostBloc>().add(
-                                              UpdateStatusEvent(
-                                                  "Just started"));
-                                        },
-                                      ),
-                                      buildStatusCard(
-                                        title: "In progress",
-                                        color: Color(
-                                            0xFFA6AAFF), // Replaced with your color
-                                        icon: Icons.rocket_launch,
-                                        isSelected: selectedStatus.value ==
-                                            "In progress",
-                                        onTap: () {
-                                          selectedStatus.value = "In progress";
-                                          context.read<PostBloc>().add(
-                                              UpdateStatusEvent("In progress"));
-                                        },
-                                      ),
-                                      buildStatusCard(
-                                        title: "Near completion",
-                                        color: Color(
-                                            0xFFFF94DF), // Replaced with your color
-                                        icon: Icons.local_fire_department,
-                                        isSelected: selectedStatus.value ==
-                                            "Near completion",
-                                        onTap: () {
-                                          selectedStatus.value =
-                                              "Near completion";
-                                          context.read<PostBloc>().add(
-                                              UpdateStatusEvent(
-                                                  "Near completion"));
-                                        },
-                                      ),
-                                    ],
+                                  child: Flexible(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        buildStatusCard(
+                                          title: "Completed",
+                                          color: Color(
+                                              0xFF8AFFC8), // Replaced with your color
+                                          image: Image.asset(
+                                              'assets/completed.png',
+                                              height: 42,
+                                              width: 42),
+                                          isSelected:
+                                              state.status == "Completed",
+                                          onTap: () {
+                                            //selectedStatus.value = "Completed";
+                                            context.read<PostBloc>().add(
+                                                UpdateStatusEvent("Completed"));
+                                          },
+                                        ),
+                                        buildStatusCard(
+                                          title: "Just started",
+                                          color: Color(
+                                              0xFFFFDA8A), // Replaced with your color
+                                          image: Image.asset(
+                                              'assets/just_started.png',
+                                              height: 42,
+                                              width: 42),
+                                          isSelected:
+                                              state.status == "Just started",
+                                          onTap: () {
+                                            context.read<PostBloc>().add(
+                                                UpdateStatusEvent(
+                                                    "Just started"));
+                                          },
+                                        ),
+                                        buildStatusCard(
+                                          title: "In progress",
+                                          color: Color(
+                                              0xFFA6AAFF), // Replaced with your color
+                                          image: Image.asset(
+                                              'assets/in_progress.png',
+                                              height: 42,
+                                              width: 42),
+                                          isSelected:
+                                              state.status == "In progress",
+                                          onTap: () {
+                                            //selectedStatus.value =
+                                            //"In progress";
+                                            context.read<PostBloc>().add(
+                                                UpdateStatusEvent(
+                                                    "In progress"));
+                                          },
+                                        ),
+                                        buildStatusCard(
+                                          title: "Near completion",
+                                          color: Color(
+                                              0xFFFF94DF), // Replaced with your color
+                                          image: Image.asset(
+                                              'assets/near_completion.png',
+                                              height: 42,
+                                              width: 42),
+                                          isSelected:
+                                              state.status == "Near completion",
+                                          onTap: () {
+                                            //selectedStatus.value =
+                                            //"Near completion";
+                                            context.read<PostBloc>().add(
+                                                UpdateStatusEvent(
+                                                    "Near completion"));
+                                          },
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                                const SizedBox(height: 10),
+
+                                const SizedBox(height: 5),
+
                                 Offstage(
                                   offstage: (state.keywords.isEmpty),
                                   child: Row(
@@ -231,13 +255,13 @@ class PostStepTwo extends HookWidget {
                                         "Looking for a team?",
                                         style: TextStyle(
                                             fontSize: 24,
-                                            fontWeight: FontWeight.bold),
+                                            fontWeight: FontWeight.w500),
                                       ),
                                     ],
                                   ),
                                 ),
 
-                                const SizedBox(height: 10),
+                                const SizedBox(height: 5),
 
                                 Offstage(
                                   offstage: state.keywords.isEmpty,
@@ -260,8 +284,7 @@ class PostStepTwo extends HookWidget {
                                         onToggle: (value) {
                                           log('message $value');
                                           context.read<PostBloc>().add(
-                                              UpdateLookingForTeamEvent(
-                                                  value));
+                                              UpdateLookingForTeamEvent(value));
                                         },
                                       ),
                                     ],
@@ -279,11 +302,16 @@ class PostStepTwo extends HookWidget {
                 ),
 
                 // Bottom Part Navigation
-                BottomPart(
-                  offstage: true,
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/post-step-three');
-                  },
+                Hero(
+                  tag: 'next',
+                  child: BottomPart(
+                    offstage: true,
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/post-step-three');
+                      context.read<PostBloc>().add(UpdateNumberOfStepEvent(3));
+                      context.read<PostBloc>().add(UpdateStepEvent(2));
+                    },
+                  ),
                 ),
               ],
             ),
@@ -296,15 +324,15 @@ class PostStepTwo extends HookWidget {
   Widget buildStatusCard({
     required String title,
     required Color color,
-    required IconData icon,
+    required Image image,
     required bool isSelected,
     required VoidCallback onTap,
   }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(12),
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(10),
@@ -314,7 +342,8 @@ class PostStepTwo extends HookWidget {
         ),
         child: Row(
           children: [
-            Icon(icon, size: 30, color: Colors.grey.shade800),
+            image,
+            //Icon(icon, size: 30, color: Colors.grey.shade800),
             const SizedBox(width: 10),
             Text(
               title,

@@ -33,142 +33,173 @@ class PostStepOne extends StatelessWidget {
             padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
-                PostContainer(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 5, vertical: 10),
-                    child: SizedBox(
-                      height: context.height*0.72,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.close),
-                                onPressed: () {
-                                  Navigator.pop(context);
-                                },
-                              ),
-                              ShareProjectButton(),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          ProgressIndicatorWidget(
-                            currentStep: state.currentStep,
-                            numberOfSteps: state.numberOfSteps,
-                          ),
-                          const SizedBox(height: 20),
-                          SizedBox(
-                            height: context.height * 0.6,
-                            child: Column(
+                Expanded(
+                  child: PostContainer(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 10),
+                      child: SizedBox(
+                        height: context.height * 0.72,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
                               children: [
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(horizontal: 10),
-                                  child: TextField(
-                                    controller:
-                                        context.read<PostBloc>().titleController,
-                                    decoration: const InputDecoration(
-                                      hintText: "Give your project a title",
-                                      border: InputBorder.none,
-                                    ),
-                                    maxLength: 100,
-                                    onChanged: (value) {
-                                      context
-                                          .read<PostBloc>()
-                                          .add(UpdateTitleEvent(value));
-                                    },
-                                  ),
+                                IconButton(
+                                  icon: const Icon(Icons.close),
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                  },
                                 ),
-                      
-                                if (state.title != '')
+                                ShareProjectButton(),
+                              ],
+                            ),
+                            const SizedBox(height: 5),
+                            Hero(
+                              tag: 'step',
+                              child: ProgressIndicatorWidget(
+                                currentStep: state.currentStep,
+                                numberOfSteps: state.numberOfSteps,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            SizedBox(
+                              height: context.height * 0.6,
+                              child: Column(
+                                children: [
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 10),
                                     child: TextField(
                                       controller: context
                                           .read<PostBloc>()
-                                          .descriptionController,
-                                      decoration: const InputDecoration(
-                                        hintText: "Describe your project",
+                                          .titleController,
+                                      decoration: InputDecoration(
+                                        hintText:
+                                            "Give your ${state.type} a title",
+                                        hintStyle: TextStyle(
+                                            fontSize: 24,
+                                            color: Color(0xFFBDBDBD),
+                                            fontWeight: FontWeight.w500),
                                         border: InputBorder.none,
                                       ),
-                                      maxLength: 100,
+                                      maxLength: 150,
+                                      style: TextStyle(
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w500),
                                       onChanged: (value) {
                                         context
                                             .read<PostBloc>()
-                                            .add(UpdateDescriptionEvent(value));
+                                            .add(UpdateTitleEvent(value));
                                       },
                                     ),
                                   ),
-                      
-                                if (state.isLinkFieldVisible)
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 16.0, left: 12, right: 12),
-                                    child: SizedBox(
-                                      height: 50,
+
+                                  if (state.title != '')
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10),
                                       child: TextField(
+                                        controller: context
+                                            .read<PostBloc>()
+                                            .descriptionController,
+                                        decoration: const InputDecoration(
+                                          hintText: "Describe your project",
+                                          hintStyle: TextStyle(
+                                              fontSize: 20,
+                                              color: Color(0xFFBDBDBD),
+                                              fontWeight: FontWeight.w400),
+                                          border: InputBorder.none,
+                                        ),
+                                        maxLength: 500,
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500),
                                         onChanged: (value) {
-                                          log('messsdfsdfsdfdage');
-                                          context
-                                              .read<PostBloc>()
-                                              .add(UpdateLinkUrlEvent(value));
+                                          context.read<PostBloc>().add(
+                                              UpdateDescriptionEvent(value));
                                         },
-                                        decoration: InputDecoration(
-                                          hintText: "Enter link URL",
-                                          contentPadding: EdgeInsets.symmetric(
-                                              vertical: 10.0, horizontal: 10),
-                                          enabledBorder: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(
-                                                8.0), // Adjust the radius as needed
-                                            borderSide: BorderSide(
-                                              color: Color(0xFFABABAB),
-                                              width: 1.5,
+                                      ),
+                                    ),
+
+                                  if (state.isLinkFieldVisible &&
+                                      (state.type == 'Project' ||
+                                          state.type == 'Idea'))
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 16.0, left: 12, right: 12),
+                                      child: SizedBox(
+                                        height: 50,
+                                        child: TextField(
+                                          onChanged: (value) {
+                                            log('messsdfsdfsdfdage');
+                                            context
+                                                .read<PostBloc>()
+                                                .add(UpdateLinkUrlEvent(value));
+                                          },
+                                          decoration: InputDecoration(
+                                            hintText: "Enter link URL",
+                                            contentPadding:
+                                                EdgeInsets.symmetric(
+                                                    vertical: 10.0,
+                                                    horizontal: 10),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(
+                                                  8.0), // Adjust the radius as needed
+                                              borderSide: BorderSide(
+                                                color: Color(0xFFABABAB),
+                                                width: 1.5,
+                                              ),
                                             ),
-                                          ),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(
-                                                8.0), // Same radius for focused border
-                                            borderSide: BorderSide(
-                                              color: Color(0xFFABABAB),
-                                              width: 1.5,
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(
+                                                  8.0), // Same radius for focused border
+                                              borderSide: BorderSide(
+                                                color: Color(0xFFABABAB),
+                                                width: 1.5,
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                // Display the image if it exists
-                                if (state.imageUrl.isNotEmpty)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 16.0),
-                                    child: SizedBox(
-                                      height:
-                                          200, // Adjust height to fit your needs
-                                      child: ListView.builder(
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: state.imageUrl.length,
-                                        itemBuilder: (context, index) {
-                                          return PostImageCard(index: index);
-                                        },
+
+                                  // Display the image if it exists
+                                  if (state.imageUrl.isNotEmpty &&
+                                      state.type == 'Project')
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 16.0),
+                                      child: SizedBox(
+                                        height:
+                                            200, // Adjust height to fit your needs
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount: state.imageUrl.length,
+                                          itemBuilder: (context, index) {
+                                            return PostImageCard(index: index);
+                                          },
+                                        ),
                                       ),
                                     ),
-                                  ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-                BottomPart(
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/post-step-two');
-                  },
-                  offstage: false,
+                Hero(
+                  tag: 'next',
+                  child: BottomPart(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/post-step-two');
+
+                      context.read<PostBloc>().add(UpdateStepEvent(1));
+                    },
+                    offstage: false,
+                  ),
                 ),
               ],
             ),

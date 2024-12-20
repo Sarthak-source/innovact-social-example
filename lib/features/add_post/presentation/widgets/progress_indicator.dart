@@ -19,7 +19,7 @@ class ProgressIndicatorWidget extends StatelessWidget {
           height: 5,
           margin: EdgeInsets.symmetric(horizontal: 4),
           decoration: BoxDecoration(
-            color: index < currentStep
+            color: (index) <= (currentStep-1)
                 ? AppColors.appButtonColors
                 : Color(0xffBDD8FF),
             borderRadius: BorderRadius.circular(10), // Adjust radius as needed

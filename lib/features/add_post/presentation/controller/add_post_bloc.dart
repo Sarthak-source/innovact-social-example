@@ -32,8 +32,17 @@ class PostBloc extends Bloc<PostEvent, PostState> {
           lookingForMembers: event.lookingForMembers));
     });
 
+    on<UpdateLookingForMentorEvent>((event, emit) {
+      emit(state.copyWith(
+          lookingForMentors: event.lookingForMentor));
+    });
+
     on<UpdateMentorSkillsEvent>((event, emit) {
       emit(state.copyWith(mentorSkills: event.mentorSkills));
+    });
+
+    on<UpdateTeamSkillsEvent>((event, emit) {
+      emit(state.copyWith(mentorSkills: event.teamSkills));
     });
 
     on<UpdateImageUrlEvent>((event, emit) {
@@ -50,6 +59,13 @@ class PostBloc extends Bloc<PostEvent, PostState> {
 
     on<UpdateTypeEvent>((event, emit) {
       emit(state.copyWith(type: event.type));
+    });
+
+    on<UpdateStepEvent>((event, emit) {
+      emit(state.copyWith(currentStep: event.currentStep));
+    });
+    on<UpdateNumberOfStepEvent>((event, emit) {
+      emit(state.copyWith(numberOfSteps: event.numberOfSteps));
     });
   }
 
