@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
-import 'package:inovact/features/groups/presentation/widgets/upload_card.dart';
+import 'package:inovact/features/teams/presentation/widgets/upload_card.dart';
 
 class DocumentsScreen extends StatelessWidget {
   const DocumentsScreen({super.key});

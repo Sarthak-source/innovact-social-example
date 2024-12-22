@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class TeamCard extends StatelessWidget {
-  final String imagePath;
+  final String? imagePath; // Nullable for dynamic image support
   final String title;
   final String status;
   final List<String> avatars;
@@ -9,7 +9,7 @@ class TeamCard extends StatelessWidget {
 
   const TeamCard({
     super.key,
-    required this.imagePath,
+    this.imagePath,
     required this.title,
     required this.status,
     required this.avatars,
@@ -30,12 +30,27 @@ class TeamCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  imagePath,
-                  width: 110,
-                  height: 110,
-                  fit: BoxFit.cover,
-                ),
+                child: imagePath != null && imagePath!.isNotEmpty
+                    ? Image.network(
+                        imagePath!,
+                        width: 110,
+                        height: 110,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Image.asset(
+                            'assets/placeholder_image.png',
+                            width: 110,
+                            height: 110,
+                            fit: BoxFit.cover,
+                          );
+                        },
+                      )
+                    : Image.asset(
+                        'assets/placeholder_image.png',
+                        width: 110,
+                        height: 110,
+                        fit: BoxFit.cover,
+                      ),
               ),
               SizedBox(width: 16),
               Expanded(
@@ -44,8 +59,10 @@ class TeamCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style:
-                          TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
                     ),
                     SizedBox(height: 4),
                     Text(
@@ -63,7 +80,13 @@ class TeamCard extends StatelessWidget {
                             left: index * 15.0,
                             child: CircleAvatar(
                               radius: 12,
-                              backgroundImage: AssetImage(avatar),
+                              backgroundImage: avatar.isNotEmpty
+                                  ? NetworkImage(avatar)
+                                  : AssetImage('assets/placeholder_image.png')
+                                      as ImageProvider,
+                              onBackgroundImageError: (exception, stackTrace) {
+                                // Errors can be logged, but not replaced here
+                              },
                             ),
                           );
                         }).toList(),

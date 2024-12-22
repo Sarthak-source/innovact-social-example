@@ -18,6 +18,8 @@ import 'package:inovact/features/profile/data/data_sources/profile_api_service.d
 import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
 import 'package:inovact/features/sign_up/data/datasources/sign_up_remote_datasource.dart';
 import 'package:inovact/features/sign_up/presentation/bloc/sign_up_cubit.dart';
+import 'package:inovact/features/teams/data/data_sources/teams_api_service.dart';
+import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
 
 class BlocProviderList {
   static List<BlocProvider> getProviders(BuildContext context) {
@@ -62,6 +64,11 @@ class BlocProviderList {
       ),
       BlocProvider<TreeThemeCubit>(
         create: (_) => TreeThemeCubit(),
+      ),
+      BlocProvider<TeamsCubit>(
+        create: (_) => TeamsCubit(
+          TeamsRemoteDataSource(dioClient),
+        ),
       ),
     ];
   }

@@ -1,0 +1,39 @@
+import 'package:inovact/features/teams/data/data_sources/teams_api_service.dart';
+import 'package:inovact/features/teams/domain/entities/teams.dart';
+import 'package:inovact/features/teams/domain/repository_interfaces/teams_repository.dart';
+
+class TeamsRepositoryImpl implements TeamsRepository {
+  final TeamsRemoteDataSource teamsRemoteDataSource;
+
+  TeamsRepositoryImpl(this.teamsRemoteDataSource);
+
+  @override
+  Future<List<Team>> getTeams() async {
+    return await teamsRemoteDataSource.fetchTeams();
+  }
+
+  @override
+  Future<List<Team>> getTeamMembers(int teamId) async {
+    return await teamsRemoteDataSource.fetchTeamMembers(teamId);
+  }
+
+  @override
+  Future<List<dynamic>> getTeamMessages(int teamId, String timeStamp, int limit) async {
+    return await teamsRemoteDataSource.fetchTeamMessages(teamId, timeStamp, limit);
+  }
+
+  @override
+  Future<Team> addTeam(Map<String, dynamic> teamData) async {
+    return await teamsRemoteDataSource.addTeam(teamData);
+  }
+
+  @override
+  Future<String> acceptTeamRequest() async {
+    return await teamsRemoteDataSource.acceptTeamRequest();
+  }
+
+  @override
+  Future<String> rejectTeamRequest() async {
+    return await teamsRemoteDataSource.rejectTeamRequest();
+  }
+}

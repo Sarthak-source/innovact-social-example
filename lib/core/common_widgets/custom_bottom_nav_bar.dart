@@ -9,11 +9,11 @@ import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_post_one_screen.dart';
 import 'package:inovact/features/connections/presentation/screens/connections_screen.dart';
-import 'package:inovact/features/groups/presentation/screens/team_screen.dart';
 import 'package:inovact/features/home/presentation/screens/home_feed_screen.dart';
 import 'package:inovact/features/messages/presentation/screens/messages_screen.dart';
 import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
 import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
+import 'package:inovact/features/teams/presentation/screens/team_screen.dart';
 
 class BottomBar extends HookWidget {
   const BottomBar({super.key});
