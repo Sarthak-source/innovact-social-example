@@ -1,3 +1,6 @@
+import 'package:inovact/features/add_post/domain/entities/documents.dart';
+import 'package:inovact/features/add_post/domain/entities/team_roles.dart';
+
 class PostState {
   final int currentStep;
   final int numberOfSteps;
@@ -7,9 +10,9 @@ class PostState {
   final String status;
   final String teamRole;
   final List<String> mentorSkills;
-
+  final List<TeamRoles> teamRoleList;
   final List<String> teamSkills;
-  final List<String> imageUrl;
+  final List<DocumentModel> imageUrl;
   final String? linkUrl;
   final bool isLinkFieldVisible;
   final String? type;
@@ -27,6 +30,7 @@ class PostState {
     this.status = 'Just started',
     this.teamRole = '',
     this.mentorSkills = const [],
+    this.teamRoleList = const [],
     this.teamSkills = const [],
     this.imageUrl = const [],
     this.linkUrl = '',
@@ -48,7 +52,8 @@ class PostState {
     String? teamRole,
     List<String>? mentorSkills,
     List<String>? teamSkills,
-    List<String>? imageUrl,
+    List<DocumentModel>? imageUrl,
+    List<TeamRoles>? teamRoleList,
     String? linkUrl,
     bool? isLinkFieldVisible,
     String? type,
@@ -67,6 +72,7 @@ class PostState {
       teamRole: teamRole ?? this.teamRole,
       mentorSkills: mentorSkills ?? this.mentorSkills,
       teamSkills: teamSkills ?? this.teamSkills,
+      teamRoleList: teamRoleList ?? this.teamRoleList,
       imageUrl: imageUrl ?? this.imageUrl,
       linkUrl: linkUrl ?? this.linkUrl,
       isLinkFieldVisible: isLinkFieldVisible ?? this.isLinkFieldVisible,
@@ -82,13 +88,15 @@ class PostState {
     return {
       "completed": isCompleted,
       "description": description,
-      "documents": [],
+      "documents": imageUrl.map((doc) => doc.toJson()).toList(),
       "link": linkUrl ?? "",
       "looking_for_members": lookingForMembers,
       "looking_for_mentors": lookingForMentors,
       "mentions": [],
       "project_tags": keywords,
-      "roles_required": [],
+      "roles_required": teamRoleList.map((role) => role.toJson()).toList(),
+      "team_role_requirements":
+          teamRoleList.map((role) => role.toJson()).toList(),
       "status": status,
       "team_name": teamRole,
       "team_on_inovact": teamOnInovact,
@@ -100,12 +108,14 @@ class PostState {
   Map<String, dynamic> toJsonForIdea() {
     return {
       "description": description,
-      "documents": [],
+      "documents": imageUrl.map((doc) => doc.toJson()).toList(),
       "looking_for_members": lookingForMembers,
       "looking_for_mentors": lookingForMentors,
       "team_on_inovact": teamOnInovact,
       "idea_tags": keywords,
-      "roles_required": [],
+      "roles_required": teamRoleList.map((role) => role.toJson()).toList(),
+      "team_role_requirements":
+          teamRoleList.map((role) => role.toJson()).toList(),
       "status": status,
       "team_id": 0,
       "link": linkUrl ?? "",

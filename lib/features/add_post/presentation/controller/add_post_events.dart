@@ -1,3 +1,6 @@
+import 'package:inovact/features/add_post/domain/entities/documents.dart';
+import 'package:inovact/features/add_post/domain/entities/team_roles.dart';
+
 abstract class PostEvent {
   List<Object> get props => [];
 }
@@ -9,6 +12,32 @@ class UpdateStepEvent extends PostEvent {
 
   @override
   List<Object> get props => [currentStep];
+}
+
+class ToggleEditEvent extends PostEvent {
+  final int teamRoleId; // Identify the specific role to toggle
+
+  ToggleEditEvent(this.teamRoleId);
+}
+
+class TeamSkillEditEvent extends PostEvent {
+  final int teamRoleId; // Identify the specific role
+  final List<String> teamSkills;
+
+  TeamSkillEditEvent(this.teamRoleId, this.teamSkills);
+
+  @override
+  List<Object> get props => [teamRoleId, teamSkills];
+}
+
+class TeamTitleEditEvent extends PostEvent {
+  final int teamRoleId; // Identify the specific role
+  final String teamTitle;
+
+  TeamTitleEditEvent(this.teamRoleId, this.teamTitle);
+
+  @override
+  List<Object> get props => [teamRoleId, teamTitle];
 }
 
 class UpdateNumberOfStepEvent extends PostEvent {
@@ -83,13 +112,13 @@ class UpdateTypeEvent extends PostEvent {
   List<Object> get props => [type];
 }
 
-class UpdateMentorSkillsEvent extends PostEvent {
-  final List<String> mentorSkills;
+class UpdateTeamRoleEvent extends PostEvent {
+  final String teamTitle;
 
-  UpdateMentorSkillsEvent(this.mentorSkills);
+  UpdateTeamRoleEvent(this.teamTitle);
 
   @override
-  List<Object> get props => [mentorSkills];
+  List<Object> get props => [teamTitle];
 }
 
 class UpdateTeamSkillsEvent extends PostEvent {
@@ -101,8 +130,26 @@ class UpdateTeamSkillsEvent extends PostEvent {
   List<Object> get props => [teamSkills];
 }
 
+class UpdateMentorSkillsEvent extends PostEvent {
+  final List<String> mentorSkills;
+
+  UpdateMentorSkillsEvent(this.mentorSkills);
+
+  @override
+  List<Object> get props => [mentorSkills];
+}
+
+class UpdateTeamRolesEvent extends PostEvent {
+  final List<TeamRoles> teamRoleList;
+
+  UpdateTeamRolesEvent(this.teamRoleList);
+
+  @override
+  List<Object> get props => [teamRoleList];
+}
+
 class UpdateImageUrlEvent extends PostEvent {
-  final List<String> imageUrl;
+  final List<DocumentModel> imageUrl;
 
   UpdateImageUrlEvent(this.imageUrl);
 

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/features/add_post/domain/entities/documents.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
@@ -30,7 +31,7 @@ class PostImageCard extends StatelessWidget {
               children: [
                 // Background Image
                 Image.file(
-                  File(state.imageUrl[index]),
+                  File(state.imageUrl[index].url!),
                   height: 200, // Adjust image size as needed
                   width: context.width - 75,
                   fit: BoxFit.cover,
@@ -44,7 +45,7 @@ class PostImageCard extends StatelessWidget {
                     onTap: () {
                       log('Removing image at index: $index');
 
-                      final updatedImages = List<String>.from(state.imageUrl)
+                      final updatedImages = List<DocumentModel>.from(state.imageUrl)
                         ..removeAt(index);
                       context
                           .read<PostBloc>()
