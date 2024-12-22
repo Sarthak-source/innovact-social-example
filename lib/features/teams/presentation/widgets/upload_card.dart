@@ -33,19 +33,23 @@ class UploadCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(
-                        document['title'] ?? 'No title',
-                        style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w500),
-                      ),
-                      if (document['in_progress']!)
-                      Transform.scale(
-                        scale: 1.3,
-                        child: SvgIconWidget(
-                          assetName: 'assets/cloud_cancel.svg',
-                          filterColor: false,
+                      SizedBox(
+                        width: context.width*0.5,
+                        child: Text(
+                          document['title'] ?? 'No title',
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              fontSize: 14, fontWeight: FontWeight.w500),
                         ),
                       ),
+                      if (document['in_progress']!)
+                        Transform.scale(
+                          scale: 1.3,
+                          child: SvgIconWidget(
+                            assetName: 'assets/cloud_cancel.svg',
+                            filterColor: false,
+                          ),
+                        ),
                     ],
                   ),
                   Row(
@@ -56,12 +60,16 @@ class UploadCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 5),
-                          Text(
-                            document['subtitle'] ?? 'No subtitle',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w300,
-                              color: Color(0xFF857E95),
+                          SizedBox(
+                            width: context.width*0.4,
+                            child: Text(
+                              document['subtitle'] ?? 'No subtitle',
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w300,
+                                color: Color(0xFF857E95),
+                              ),
                             ),
                           ),
                         ],

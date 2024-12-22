@@ -54,7 +54,7 @@ class TeamsScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => TeamDetailsScreen()),
+                          builder: (context) => TeamDetailsScreen(team: team,)),
                     );
                   },
                 );

@@ -1,30 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/extensions/date_ext.dart';
+import 'package:inovact/features/teams/domain/entities/teams.dart';
+import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
+import 'package:inovact/features/teams/presentation/controllers/teams_state.dart';
 
 class ConnectionsTab extends StatelessWidget {
-  const ConnectionsTab({super.key});
+  final List<TeamMember> teamMember;
+  const ConnectionsTab({super.key, required this.teamMember});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: ListView.separated(
-        separatorBuilder: (context, index) => Divider(
-          color: Colors.grey.shade300,
-          thickness: 1,
-        ),
-        itemCount: 4,
-        itemBuilder: (context, index) {
-          return ListTile(
-            leading: CircleAvatar(
-              backgroundImage: AssetImage(
-                  'assets/splash_image.png'), // Replace with your image
+    return BlocBuilder<TeamsCubit, TeamsState>(
+      builder: (context, state) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Transform.translate(
+            offset: Offset(0, -50),
+            child: ListView.separated(
+              physics: NeverScrollableScrollPhysics(),
+              separatorBuilder: (context, index) => Divider(
+                color: Colors.grey.shade300,
+                thickness: 1,
+              ),
+              itemCount: teamMember.length,
+              itemBuilder: (context, index) {
+                final member = teamMember[index];
+                return ListTile(
+                  leading: CircleAvatar(
+                    backgroundImage: NetworkImage(
+                        member.user.avatar), // Replace with network image URL
+                  ),
+                  title:
+                      Text('${member.user.firstName} ${member.user.lastName}'),
+                  subtitle: Text(
+                    'Last seen ${parseDateTime(member.joinedDate).timeAgo()}',  // You can customize this
+                    style: TextStyle(color: Color(0xFFADB5BD), fontSize: 12),
+                  ),
+                );
+              },
             ),
-            title: Text('Shivam K'),
-            subtitle: Text('Last seen yesterday', style: TextStyle(color: Color(0xFFADB5BD),fontSize: 12),),
-            
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
