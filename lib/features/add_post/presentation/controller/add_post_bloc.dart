@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:inovact/core/constants/enums.dart';
+import 'package:inovact/features/add_post/data/data_sources/add_post_api_service.dart';
 import 'package:inovact/features/add_post/domain/entities/documents.dart';
 import 'package:inovact/features/add_post/domain/entities/team_roles.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
@@ -14,18 +16,22 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   final TextEditingController mentorSkillController = TextEditingController();
   final TextEditingController oldTeamTitleController = TextEditingController();
   final TextEditingController newTeamTitleController = TextEditingController();
-
   final TextEditingController oldTeamSkillController = TextEditingController();
-
   final TextEditingController newTeamSkillController = TextEditingController();
 
-  PostBloc() : super(const PostState()) {
+  final AddPostApiService repository;
+
+  PostBloc(this.repository) : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
       emit(state.copyWith(title: event.title));
     });
 
     on<UpdateDescriptionEvent>((event, emit) {
       emit(state.copyWith(description: event.description));
+    });
+
+    on<UpdatePostEvent>((event, emit) {
+      emit(state.copyWith(message: event.status, isPostSuccessful: true));
     });
 
     on<UpdateKeywordsEvent>((event, emit) {
@@ -79,93 +85,66 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     on<UpdateStepEvent>((event, emit) {
       emit(state.copyWith(currentStep: event.currentStep));
     });
+
     on<UpdateNumberOfStepEvent>((event, emit) {
       emit(state.copyWith(numberOfSteps: event.numberOfSteps));
     });
 
     on<ToggleEditEvent>((event, emit) {
       final updatedRoles = state.teamRoleList.map((role) {
-        // If the role matches the given ID, toggle its `edit` state
         if (role.id == event.teamRoleId) {
           oldTeamTitleController.text = role.roleName;
           return role.copyWith(
               edit: !(role.edit ?? false), roleName: role.roleName);
         }
-        // All other roles should have `edit` set to `false`
         return role.copyWith(edit: true);
       }).toList();
-
-      // Ensure only one role can be in edit mode at a time
       emit(state.copyWith(teamRoleList: updatedRoles));
     });
 
     on<TeamTitleEditEvent>((event, emit) {
       final updatedRoles = state.teamRoleList.map((role) {
-        // If the role matches the given ID, toggle its `edit` state
         if (role.id == event.teamRoleId) {
-          //oldTeamTitleController.text=role.roleName;
           return role.copyWith(
               edit: !(role.edit ?? false), roleName: event.teamTitle);
         }
-        // All other roles should have `edit` set to `false`
         return role.copyWith(edit: true);
       }).toList();
-
-      // Ensure only one role can be in edit mode at a time
       emit(state.copyWith(teamRoleList: updatedRoles));
     });
 
     on<TeamSkillEditEvent>((event, emit) {
       final updatedRoles = state.teamRoleList.map((role) {
         if (role.id == event.teamRoleId) {
-          // Start with the existing skills
           final existingSkills = role.teamRoleRequirements ?? [];
-
-          // If there are already 3 items, remove the last one before adding new ones
-          List<String> updatedSkills;
-          if (existingSkills.length >= 3) {
-            updatedSkills = [
-              ...event.teamSkills,
-              ...existingSkills.sublist(0, 2), // Keep only the first 2 items
-            ];
-          } else {
-            updatedSkills = [
-              ...event.teamSkills,
-              ...existingSkills,
-            ];
-          }
-
-          // Ensure the list size does not exceed 3 items
+          List<String> updatedSkills = existingSkills.length >= 3
+              ? [...event.teamSkills, ...existingSkills.sublist(0, 2)]
+              : [...event.teamSkills, ...existingSkills];
           final limitedSkills = updatedSkills.take(3).toList();
-
           return role.copyWith(teamRoleRequirements: limitedSkills);
         }
         return role;
       }).toList();
-
       emit(state.copyWith(teamRoleList: updatedRoles));
     });
   }
 
-  /// Pick multiple images and update state
+  // Use add() to dispatch events
   Future<void> pickImage(BuildContext context) async {
     try {
       final List<XFile> images = await _picker.pickMultiImage();
       if (images.isNotEmpty) {
         final List<DocumentModel> documentModels = images.map((image) {
           return DocumentModel(
-            id: null, // Assign null or generate a unique ID if necessary
-            name: image.name, // Use image name or a default value
-            url: image.path, // Use the file path as the URL
-            uploadedAt:
-                DateTime.now().toIso8601String(), // Use the current timestamp
+            id: null,
+            name: image.name,
+            url: image.path,
+            uploadedAt: DateTime.now().toIso8601String(),
           );
         }).toList();
-
         add(UpdateImageUrlEvent([...documentModels, ...state.imageUrl]));
       }
     } catch (e) {
-      // Handle any errors
       debugPrint('Error picking images: $e');
     }
   }
@@ -177,22 +156,54 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     }
   }
 
-  // Add a method to remove a keyword
   void removeKeyword(String keyword) {
     final updatedKeywords = state.keywords.where((k) => k != keyword).toList();
     add(UpdateKeywordsEvent(updatedKeywords));
   }
 
-  editTeamFunction(String value, TeamRoles teamRole, BuildContext context) {
+  void editTeamFunction(
+      String value, TeamRoles teamRole, BuildContext context) {
     if (value.isNotEmpty && teamRole.teamRoleRequirements!.length < 3) {
       List<String> newTeamSkills = List.from(teamRole.teamRoleRequirements!)
         ..add(value);
-
       context
           .read<PostBloc>()
           .add(TeamSkillEditEvent(teamRole.id!, newTeamSkills));
-
       context.read<PostBloc>().oldTeamSkillController.clear();
+    }
+  }
+
+  PostType postTypeFromString(String value) {
+    switch (value.toLowerCase()) {
+      case 'idea':
+        return PostType.idea;
+      case 'thought':
+        return PostType.thought;
+      case 'project':
+        return PostType.project;
+      default:
+        throw ArgumentError('Invalid PostType string value: $value');
+    }
+  }
+
+  Future<void> postContent(BuildContext context, PostType postType) async {
+    try {
+      final postData = postType == PostType.thought
+          ? state.toJsonForThought()
+          : postType == PostType.idea
+              ? state.toJsonForIdea()
+              : state.toJsonForProject();
+
+      final result = await repository.createPost(postData);
+
+      if (result['success'] == true) {
+        add(UpdatePostEvent('Post successful'));
+      } else {
+        add(UpdatePostEvent('Failed to post'));
+      }
+    } catch (e) {
+      add(UpdatePostEvent('Error posting: $e'));
+      debugPrint('Error posting: $e');
     }
   }
 }

@@ -4,6 +4,7 @@ import 'package:inovact/features/add_post/domain/entities/team_roles.dart';
 class PostState {
   final int currentStep;
   final int numberOfSteps;
+  final bool isPostSuccessful;
   final String title;
   final String description;
   final List<String> keywords;
@@ -20,8 +21,11 @@ class PostState {
   final bool lookingForMembers; // New property
   final bool lookingForMentors; // New property
   final bool teamOnInovact; // New property
+  final String? message;
 
   const PostState({
+    this.message = '',
+    this.isPostSuccessful = false,
     this.currentStep = 0,
     this.numberOfSteps = 2,
     this.title = '',
@@ -35,37 +39,40 @@ class PostState {
     this.imageUrl = const [],
     this.linkUrl = '',
     this.isLinkFieldVisible = false,
-    this.type = '',
+    this.type = 'Project',
     this.isCompleted = false,
     this.lookingForMembers = false,
     this.lookingForMentors = false,
     this.teamOnInovact = false,
   });
 
-  PostState copyWith({
-    int? currentStep,
-    int? numberOfSteps,
-    String? title,
-    String? description,
-    List<String>? keywords,
-    String? status,
-    String? teamRole,
-    List<String>? mentorSkills,
-    List<String>? teamSkills,
-    List<DocumentModel>? imageUrl,
-    List<TeamRoles>? teamRoleList,
-    String? linkUrl,
-    bool? isLinkFieldVisible,
-    String? type,
-    bool? isCompleted,
-    bool? lookingForMembers,
-    bool? lookingForMentors,
-    bool? teamOnInovact,
-  }) {
+  PostState copyWith(
+      {int? currentStep,
+      String? title,
+      bool? isPostSuccessful,
+      int? numberOfSteps,
+      String? description,
+      List<String>? keywords,
+      String? status,
+      String? teamRole,
+      List<String>? mentorSkills,
+      List<String>? teamSkills,
+      List<DocumentModel>? imageUrl,
+      List<TeamRoles>? teamRoleList,
+      String? linkUrl,
+      bool? isLinkFieldVisible,
+      String? type,
+      bool? isCompleted,
+      bool? lookingForMembers,
+      bool? lookingForMentors,
+      bool? teamOnInovact,
+      String? message}) {
     return PostState(
+      isPostSuccessful: isPostSuccessful ?? this.isPostSuccessful,
       currentStep: currentStep ?? this.currentStep,
       numberOfSteps: numberOfSteps ?? this.numberOfSteps,
       title: title ?? this.title,
+      message: message ?? this.message,
       description: description ?? this.description,
       keywords: keywords ?? this.keywords,
       status: status ?? this.status,

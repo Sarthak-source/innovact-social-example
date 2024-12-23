@@ -22,7 +22,7 @@ class ApiEndpoints {
 
   // Team Endpoints
   static const String team = "$baseUrl/team";
-    static const String request = "$baseUrl/team/request";
+  static const String request = "$baseUrl/team/request";
   static const String teamRequestAccept = "$team/request/accept";
   static const String teamRequestReject = "$team/request/reject";
   static const String teamInvite = "$team/invite";
@@ -31,7 +31,7 @@ class ApiEndpoints {
   static const String teamDocuments = "$team/documents";
   static const String teamMember = "$team/member";
   static const String teamToggleAdmin = "$team/member/toggleadmin";
-    static String getTeam(int teamId) => "$team/?team_id=$teamId";
+  static String getTeam(int teamId) => "$team/?team_id=$teamId";
 
   static String teamMessages(int teamId, String timeStamp, int limit) =>
       "$team/messages?team_id=$teamId&timeStamp=$timeStamp&limit=$limit";
@@ -60,10 +60,10 @@ class ApiEndpoints {
 
   // Notifications
   static const String notifications = "$baseUrl/notifications";
-  static const String notificationsMarkAsRead =
-      "$notifications/markasread";
+  static const String notificationsMarkAsRead = "$notifications/markasread";
 
   // Messaging
   static const String messagingPrivate = "$baseUrl/messaging/private";
-  static const String messagingUsers = "http://api.inovact.in/v1/messaging/users";
+  static const String messagingUsers =
+      "http://api.inovact.in/v1/messaging/users";
 }

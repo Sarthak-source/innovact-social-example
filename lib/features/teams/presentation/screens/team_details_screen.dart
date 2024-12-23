@@ -125,6 +125,7 @@ class TeamDetailsScreen extends HookWidget {
                         ),
                         child: DropdownButton<String>(
                           value: 'ideation',
+                          alignment: AlignmentDirectional.center,
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,

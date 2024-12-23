@@ -5,6 +5,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
+import 'package:inovact/features/add_post/data/data_sources/add_post_api_service.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:inovact/features/connections/data/data_sources/connections_api_service.dart';
@@ -60,7 +61,7 @@ class BlocProviderList {
                 ConnectionsRemoteDataSource(dioClient)),
       ),
       BlocProvider<PostBloc>(
-        create: (_) => PostBloc(),
+        create: (_) => PostBloc(AddPostApiService(dioClient)),
       ),
       BlocProvider<TreeThemeCubit>(
         create: (_) => TreeThemeCubit(),

@@ -95,7 +95,8 @@ class PostStepOne extends StatelessWidget {
                                     ),
                                   ),
 
-                                  if (state.title != '')
+                                  if ((state.title != '')&& (state.type == 'Project' ||
+                                          state.type == 'Idea'))
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 10),
@@ -195,7 +196,6 @@ class PostStepOne extends StatelessWidget {
                   child: BottomPart(
                     onPressed: () {
                       Navigator.pushNamed(context, '/post-step-two');
-
                       context.read<PostBloc>().add(UpdateStepEvent(1));
                     },
                     offstage: false,

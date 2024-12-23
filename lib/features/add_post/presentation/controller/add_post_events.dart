@@ -85,6 +85,15 @@ class UpdateStatusEvent extends PostEvent {
   List<Object> get props => [status];
 }
 
+class UpdatePostEvent extends PostEvent {
+  final String status;
+
+  UpdatePostEvent(this.status);
+
+  @override
+  List<Object> get props => [status];
+}
+
 class UpdateLookingForTeamEvent extends PostEvent {
   final bool lookingForMembers;
 

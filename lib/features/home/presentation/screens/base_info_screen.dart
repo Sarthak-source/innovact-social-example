@@ -298,10 +298,16 @@ class ProjectInfo extends HookWidget {
                                     assetName: 'assets/share.svg',
                                     size: 24.0,
                                   ),
+                                  const SizedBox(width: 16),
+                                  SvgIconWidget(
+                                    assetName: 'assets/union.svg',
+                                    size: 24.0,
+                                  ),
                                   //const Spacer(),
                                   const Spacer(),
                                   if (project?.team != null)
                                     JoinTeamButton(
+                                      postedBy: project!.user?['role'],
                                       teamId: project!.team!.id,
                                       teamRequests: project!.team!.teamRequests,
                                       teamList: project!.team!.teamMembers,
