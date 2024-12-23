@@ -6,7 +6,8 @@ class ProgressIndicatorWidget extends StatelessWidget {
   final int currentStep;
   final int numberOfSteps;
 
-  const ProgressIndicatorWidget({super.key, required this.currentStep, required this.numberOfSteps});
+  const ProgressIndicatorWidget(
+      {super.key, required this.currentStep, required this.numberOfSteps});
 
   @override
   Widget build(BuildContext context) {
@@ -14,10 +15,15 @@ class ProgressIndicatorWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(numberOfSteps, (index) {
         return Container(
-          width: ((context.width/1.28)/(numberOfSteps)),
+          width: ((context.width / 1.28) / (numberOfSteps)),
           height: 5,
           margin: EdgeInsets.symmetric(horizontal: 4),
-          color: index < currentStep ? AppColors.appButtonColors : Color(0xffBDD8FF),
+          decoration: BoxDecoration(
+            color: (index) <= (currentStep-1)
+                ? AppColors.appButtonColors
+                : Color(0xffBDD8FF),
+            borderRadius: BorderRadius.circular(10), // Adjust radius as needed
+          ),
         );
       }),
     );

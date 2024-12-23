@@ -18,85 +18,115 @@ class JoinTeamButton extends StatelessWidget {
     required this.teamRequests,
     required this.teamList,
     required this.type,
+    required this.postedBy,
   });
 
   final int? teamId;
   final List<int>? teamRequests;
   final List<User>? teamList;
   final PostType? type;
+  final String? postedBy;
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
-      Map<String, dynamic>? profileData = state.profileData;
-      final userId = profileData?['id'];
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        Map<String, dynamic>? profileData = state.profileData;
+        final userId = profileData?['id'];
+        final userRole = profileData?['role']; // Retrieve user role
+        final JoinTeamButtonState buttonState = _determineButtonState(userId);
 
-      // Determine button state
-      final JoinTeamButtonState buttonState = userId != null
-          ? (teamList?.any((user) => user.id == userId) == true
-              ? JoinTeamButtonState.inTeam
-              : (teamRequests?.contains(userId) == true
-                  ? JoinTeamButtonState.requested
-                  : JoinTeamButtonState.joinable))
-          : JoinTeamButtonState.joinable;
+        return BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, homeState) {
+            if (!_shouldShowJoinButton(userRole, postedBy)) {
+              return const SizedBox.shrink(); // Hide button if not applicable
+            }
 
-    return BlocBuilder<HomeCubit, HomeState>(builder: (context, homeState) {
-
-      //homeState.ideas.
-      
-          return Row(
-            children: [
-              TextButton(
-                onPressed: () {
-                  switch (buttonState) {
-                    case JoinTeamButtonState.inTeam:
-                      // Navigate to the team's details or members page
-                      //context.read<HomeCubit>().getTeam(teamId!, context);
-                      break;
-          
-                    case JoinTeamButtonState.requested:
-                      // Notify that a request is already pending
-                      showSnackbar('Request already sent', context);
-                      break;
-          
-                    case JoinTeamButtonState.joinable:
-                      // Request to join the team
-                      context
-                          .read<HomeCubit>()
-                          .getTeam(teamId!, context, type!, userId);
-                      break;
-                  }
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  backgroundColor: _getButtonColor(buttonState),
-                ),
-                child: Center(
-                  child: Container(
-                    width: context.width / 3.5,
-                    padding: const EdgeInsets.symmetric(vertical: 2),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgIconWidget(
-                          assetName: _getButtonIcon(buttonState),
-                          color: Colors.white,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          _getButtonText(buttonState),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
+            return Row(
+              children: [
+                TextButton(
+                  onPressed: () {
+                    switch (buttonState) {
+                      case JoinTeamButtonState.inTeam:
+                        // Navigate to the team's details or members page
+                        break;
+                      case JoinTeamButtonState.requested:
+                        // Notify that a request is already pending
+                        showSnackbar('Request already sent', context);
+                        break;
+                      case JoinTeamButtonState.joinable:
+                        // Request to join the team
+                        context
+                            .read<HomeCubit>()
+                            .getTeam(teamId!, context, type!, userId);
+                        break;
+                    }
+                  },
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: _getButtonColor(buttonState),
+                  ),
+                  child: Center(
+                    child: Container(
+                      width: context.width / 3.5,
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgIconWidget(
+                            assetName: _getButtonIcon(buttonState),
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            _getButtonText(buttonState),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          );
-        }
-      );
-    });
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  // Determine whether to show the "Join Team" button based on roles
+  bool _shouldShowJoinButton(String? userRole, String? targetRole) {
+    if (userRole == null || targetRole == null) return false;
+
+    switch (userRole.toLowerCase()) {
+      case 'student':
+        return targetRole == 'student' ||
+            targetRole == 'entrepreneur' ||
+            targetRole == 'mentor';
+      case 'entrepreneur':
+        return targetRole == 'student' ||
+            targetRole == 'entrepreneur' ||
+            targetRole == 'mentor';
+      case 'mentor':
+        return targetRole == 'student' ||
+            targetRole == 'entrepreneur' ||
+            targetRole == 'mentor';
+      default:
+        return false;
+    }
+  }
+
+  // Helper to determine button state
+  JoinTeamButtonState _determineButtonState(int? userId) {
+    if (userId != null) {
+      if (teamList?.any((user) => user.id == userId) == true) {
+        return JoinTeamButtonState.inTeam;
+      } else if (teamRequests?.contains(userId) == true) {
+        return JoinTeamButtonState.requested;
+      }
+    }
+    return JoinTeamButtonState.joinable;
   }
 
   // Helper to get button text
@@ -129,7 +159,7 @@ class JoinTeamButton extends StatelessWidget {
       case JoinTeamButtonState.inTeam:
         return AppColors.appButtonColors;
       case JoinTeamButtonState.requested:
-        return Color(0xFF797C7B);
+        return const Color(0xFF797C7B);
       case JoinTeamButtonState.joinable:
         return AppColors.appButtonColors;
     }

@@ -7,13 +7,13 @@ import 'package:inovact/core/common_widgets/bottom_animation_bar.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
-import 'package:inovact/features/add_post/presentation/screens/add_post_screen.dart';
+import 'package:inovact/features/add_post/presentation/screens/add_post_one_screen.dart';
 import 'package:inovact/features/connections/presentation/screens/connections_screen.dart';
-import 'package:inovact/features/groups/presentation/screens/team_screen.dart';
 import 'package:inovact/features/home/presentation/screens/home_feed_screen.dart';
 import 'package:inovact/features/messages/presentation/screens/messages_screen.dart';
 import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
 import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
+import 'package:inovact/features/teams/presentation/screens/team_screen.dart';
 
 class BottomBar extends HookWidget {
   const BottomBar({super.key});
@@ -28,7 +28,7 @@ class BottomBar extends HookWidget {
       const HomePage(),
       ConnectionRequestsScreen(),
       //ProfileScreen(),
-      Step1TitleScreen(),
+      PostStepOne(),
       //WelcomeScreen(),
       TeamsScreen(),
       //LoginScreen(),
@@ -134,7 +134,7 @@ class BottomBar extends HookWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => Step1TitleScreen()),
+                                  builder: (context) => PostStepOne()),
                             );
                           },
                           child: ReusableIcon(

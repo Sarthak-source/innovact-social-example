@@ -1,0 +1,10 @@
+import 'package:inovact/features/teams/domain/entities/teams.dart';
+
+abstract class TeamsRepository {
+  Future<List<Team>> getTeams();
+  Future<List<Team>> getTeamMembers(int teamId);
+  Future<List<dynamic>> getTeamMessages(int teamId, String timeStamp, int limit);
+  Future<Team> addTeam(Map<String, dynamic> teamData);
+  Future<String> acceptTeamRequest();
+  Future<String> rejectTeamRequest();
+}

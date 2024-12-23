@@ -1,0 +1,99 @@
+import 'dart:developer';
+
+import 'package:inovact/core/constants/api_constants.dart';
+import 'package:inovact/core/network/network_dio.dart';
+import 'package:inovact/features/teams/domain/entities/teams.dart';
+
+class TeamsRemoteDataSource {
+  final DioClient dioClient;
+
+  TeamsRemoteDataSource(this.dioClient);
+
+  // Fetch all teams
+  Future<List<Team>> fetchTeams() async {
+    final response = await dioClient.get(ApiEndpoints.team);
+    log("team data ${response.data.toString()}");
+
+    if (response.data is List) {
+      return (response.data as List)
+          .map((teamJson) => Team.fromJson(teamJson))
+          .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  // Fetch team members
+  Future<List<Team>> fetchTeamMembers(int teamId) async {
+    final response = await dioClient.get(ApiEndpoints.teamMember);
+    log(response.data.toString());
+
+    if (response.data is List) {
+      return (response.data as List)
+          .map((memberJson) => Team.fromJson(memberJson))
+          .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  // Fetch team messages
+  Future<List<dynamic>> fetchTeamMessages(
+      int teamId, String timeStamp, int limit) async {
+    final response = await dioClient.get(
+      ApiEndpoints.teamMessages(teamId, timeStamp, limit),
+    );
+    log(response.data.toString());
+
+    if (response.data is List) {
+      return response.data; // Assuming team messages are not strongly typed
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+
+  // Add a new team
+  Future<Team> addTeam(Map<String, dynamic> teamData) async {
+    try {
+      final response = await dioClient.post(ApiEndpoints.teamInvite, data: teamData);
+      log(response.data.toString());
+
+      if (response.statusCode == 201) {
+        return Team.fromJson(response.data);
+      } else {
+        throw Exception('Failed to add new team: ${response.data}');
+      }
+    } catch (e) {
+      throw Exception('Error adding team: $e');
+    }
+  }
+
+  // Accept a team request
+  Future<String> acceptTeamRequest() async {
+    try {
+      final response = await dioClient.post(ApiEndpoints.teamRequestAccept);
+      if (response.statusCode == 200) {
+        return 'success';
+      } else {
+        return 'failed';
+      }
+    } catch (e) {
+      throw Exception('Error accepting team request: $e');
+    }
+  }
+
+  // Reject a team request
+  Future<String> rejectTeamRequest() async {
+    try {
+      final response = await dioClient.post(ApiEndpoints.teamRequestReject);
+      if (response.statusCode == 200) {
+        return 'success';
+      } else {
+        return 'failed';
+      }
+    } catch (e) {
+      throw Exception('Error rejecting team request: $e');
+    }
+  }
+}

@@ -58,3 +58,7 @@ extension DateTimeAgo on DateTime {
 
 }
 
+DateTime parseDateTime(String dateTimeString) {
+  // Adjust the format as per your `joinedDate` string format, e.g., "YYYY-MM-DD HH:MM:SS"
+  return DateTime.parse(dateTimeString);
+}

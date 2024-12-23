@@ -24,7 +24,7 @@ class ConnectionButton extends HookWidget {
     // Using the hook to manage the connection status locally
     final connectionStatus = useState(project?.connectionStatus);
 
-    return InkWell(
+    return GestureDetector(
       onTap: () {
         if (connectionStatus.value == 'not connected') {
           onConnect!();

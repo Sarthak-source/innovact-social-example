@@ -27,12 +27,23 @@ class BuildKeywordChip extends StatelessWidget {
             color: const Color.fromRGBO(248, 248, 248, 1), // Background color
             borderRadius: BorderRadius.circular(20), // Rounded corners
           ),
-          child: Text(
+          child: keyword.length<15? Text(
             keyword,
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w300,
               color: Colors.black,
+            ),
+          ):SizedBox(
+            width: 60,
+            child: Text(
+            keyword,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w300,
+              color: Colors.black,
+            ),
             ),
           ),
         ),

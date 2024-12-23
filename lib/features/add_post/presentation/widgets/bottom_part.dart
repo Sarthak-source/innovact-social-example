@@ -6,14 +6,18 @@ import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/bool_ext.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
 import 'package:inovact/features/add_post/presentation/widgets/next_button.dart';
 
 class BottomPart extends StatelessWidget {
   final void Function()? onPressed;
+  final bool offstage;
 
   const BottomPart({
     super.key,
     required this.onPressed,
+    required this.offstage,
   });
 
   @override
@@ -43,33 +47,36 @@ class BottomPart extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  // Image pick icon
-                  InkWell(
-                    onTap: () => context.read<PostBloc>().pickImage(context),
-                    child: SvgIconWidget(
-                      assetName: 'assets/gallery.svg',
-                      color: AppColors.appButtonColors,
-                      filterColor: state.imageUrl.isNotEmpty,
+              Offstage(
+                offstage: offstage,
+                child: Row(
+                  children: [
+                    // Image pick icon
+                    GestureDetector(
+                      onTap: () => context.read<PostBloc>().pickImage(context),
+                      child: SvgIconWidget(
+                        assetName: 'assets/gallery.svg',
+                        color: AppColors.appButtonColors,
+                        filterColor: state.imageUrl.isNotEmpty,
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 20),
-                  InkWell(
-                    onTap: () {
-                      bool toggled = state.isLinkFieldVisible.toggle();
-                      log(toggled.toString());
-                      context
-                          .read<PostBloc>()
-                          .add(ToggleLinkFieldVisibilityEvent(toggled));
-                    },
-                    child: SvgIconWidget(
-                      assetName: 'assets/union.svg',
-                      color: AppColors.appButtonColors,
-                      filterColor: (state.linkUrl != ''),
+                    SizedBox(width: 20),
+                    GestureDetector(
+                      onTap: () {
+                        bool toggled = state.isLinkFieldVisible.toggle();
+                        log(toggled.toString());
+                        context
+                            .read<PostBloc>()
+                            .add(ToggleLinkFieldVisibilityEvent(toggled));
+                      },
+                      child: SvgIconWidget(
+                        assetName: 'assets/union.svg',
+                        color: AppColors.appButtonColors,
+                        filterColor: (state.linkUrl != ''),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               NextButton(
                 onPressed: onPressed,

@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/join_team_button.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
 import 'package:inovact/core/utils/snackbar.dart';
@@ -159,40 +160,43 @@ class PostCard extends HookWidget {
               Center(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8.0),
-                  child: Image.network(
-                    imageUrl, // Default image if null
-                    fit: BoxFit.cover,
-                    width: context.width,
-                    loadingBuilder: (BuildContext context, Widget child,
-                        ImageChunkEvent? loadingProgress) {
-                      if (loadingProgress == null) {
-                        return child; // When the image has loaded, display it
-                      } else {
-                        return Center(
-                            // Display a loading spinner while the image is loading
-                            child: SizedBox(
-                          height: context.height * 0.5,
-                          width: context.width * 0.9,
-                          child: Shimmer.fromColors(
-                            baseColor: Colors
-                                .grey[300]!, // Base color for shimmer effect
-                            highlightColor: Colors.grey[
-                                100]!, // Highlight color for shimmer effect
-                            child: Container(
-                              color: Colors.grey[
-                                  300], // Background color of the shimmer box
+                  child: SizedBox(
+                    height: context.height * 0.3,
+                    child: Image.network(
+                      imageUrl, // Default image if null
+                      fit: BoxFit.cover,
+                      width: context.width,
+                      loadingBuilder: (BuildContext context, Widget child,
+                          ImageChunkEvent? loadingProgress) {
+                        if (loadingProgress == null) {
+                          return child; // When the image has loaded, display it
+                        } else {
+                          return Center(
+                              // Display a loading spinner while the image is loading
+                              child: SizedBox(
+                            height: context.height * 0.5,
+                            width: context.width * 0.9,
+                            child: Shimmer.fromColors(
+                              baseColor: Colors
+                                  .grey[300]!, // Base color for shimmer effect
+                              highlightColor: Colors.grey[
+                                  100]!, // Highlight color for shimmer effect
+                              child: Container(
+                                color: Colors.grey[
+                                    300], // Background color of the shimmer box
+                              ),
                             ),
-                          ),
-                        ));
-                      }
-                    },
-                    errorBuilder: (BuildContext context, Object error,
-                        StackTrace? stackTrace) {
-                      return Image.asset('assets/place_holder_image.png',
-                          fit: BoxFit.cover,
-                          width: context
-                              .width); // Error image if the loading fails
-                    },
+                          ));
+                        }
+                      },
+                      errorBuilder: (BuildContext context, Object error,
+                          StackTrace? stackTrace) {
+                        return Image.asset('assets/place_holder_image.png',
+                            fit: BoxFit.cover,
+                            width: context
+                                .width); // Error image if the loading fails
+                      },
+                    ),
                   ),
                 ),
               ),
@@ -206,7 +210,8 @@ class PostCard extends HookWidget {
                       : 'assets/likes_outlined.svg',
                   size: 24.0,
                   onTap: isLiked.value ? null : handleLikeTap,
-                  color: Colors.black,
+                  color:
+                      isLiked.value ? AppColors.appButtonColors : Colors.black,
                 ),
                 const SizedBox(width: 8),
                 Text('${likesCount.value}'), // Use the likesCount state
@@ -222,12 +227,18 @@ class PostCard extends HookWidget {
                   assetName: 'assets/share.svg',
                   size: 24.0,
                 ),
+                const SizedBox(width: 16),
+                SvgIconWidget(
+                  assetName: 'assets/union.svg',
+                  size: 24.0,
+                ),
                 const Spacer(),
                 if (project?.team != null)
                   JoinTeamButton(
                     teamId: project!.team!.id,
                     teamRequests: project!.team!.teamRequests,
                     teamList: project!.team!.teamMembers,
+                    postedBy: project!.user?['role'],
                     type: type,
                   ),
                 if (project?.team == null) SizedBox.shrink(),

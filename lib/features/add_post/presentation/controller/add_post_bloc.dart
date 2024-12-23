@@ -1,200 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-
-class PostState {
-  final int currentStep;
-  final int numberOfSteps;
-  final String title;
-  final String description;
-  final List<String> keywords;
-  final String status;
-  final String teamRole;
-  final String mentorSkills;
-  final List<String> imageUrl; // New property for image URL
-  final String? linkUrl; // New property for link URL
-  final bool isLinkFieldVisible;
-
-  const PostState({
-    this.currentStep = 0,
-    this.numberOfSteps = 2,
-    this.title = '',
-    this.description = '',
-    this.keywords = const [],
-    this.status = 'Just started',
-    this.teamRole = '',
-    this.mentorSkills = '',
-    this.imageUrl = const [], // Default empty string for image
-    this.linkUrl = '', // Default empty string for link
-    this.isLinkFieldVisible = false,
-  });
-
-  PostState copyWith({
-    int? currentStep,
-    int? numberOfSteps,
-    String? title,
-    String? description,
-    List<String>? keywords,
-    String? status,
-    String? teamRole,
-    String? mentorSkills,
-    List<String>? imageUrl,
-    String? linkUrl,
-    bool? isLinkFieldVisible,
-  }) {
-    return PostState(
-      currentStep: currentStep ?? this.currentStep,
-      numberOfSteps: numberOfSteps ?? this.numberOfSteps,
-      title: title ?? this.title,
-      description: description ?? this.description,
-      keywords: keywords ?? this.keywords,
-      status: status ?? this.status,
-      teamRole: teamRole ?? this.teamRole,
-      mentorSkills: mentorSkills ?? this.mentorSkills,
-      imageUrl: imageUrl ?? this.imageUrl, // Set image if provided
-      linkUrl: linkUrl ?? this.linkUrl, // Set link if provided
-      isLinkFieldVisible: isLinkFieldVisible ?? this.isLinkFieldVisible,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is PostState &&
-        other.currentStep == currentStep &&
-        other.numberOfSteps == numberOfSteps &&
-        other.title == title &&
-        other.description == description &&
-        _listEquals(other.keywords, keywords) &&
-        other.status == status &&
-        other.teamRole == teamRole &&
-        other.mentorSkills == mentorSkills &&
-        _listEquals(other.imageUrl, imageUrl) &&
-
-        other.linkUrl == linkUrl &&
-        other.isLinkFieldVisible == isLinkFieldVisible;
-  }
-
-  @override
-  int get hashCode {
-    return currentStep.hashCode ^
-        numberOfSteps.hashCode ^
-        title.hashCode ^
-        description.hashCode ^
-        keywords.hashCode ^
-        status.hashCode ^
-        teamRole.hashCode ^
-        mentorSkills.hashCode ^
-        imageUrl.hashCode ^
-        linkUrl.hashCode ^
-        isLinkFieldVisible.hashCode;
-  }
-
-  bool _listEquals(List<String> list1, List<String> list2) {
-    if (list1.length != list2.length) return false;
-    for (int i = 0; i < list1.length; i++) {
-      if (list1[i] != list2[i]) return false;
-    }
-    return true;
-  }
-}
-
-abstract class PostEvent {
-  List<Object> get props => [];
-}
-
-class UpdateTitleEvent extends PostEvent {
-  final String title;
-
-  UpdateTitleEvent(this.title);
-
-  @override
-  List<Object> get props => [title];
-}
-
-class UpdateDescriptionEvent extends PostEvent {
-  final String description;
-
-  UpdateDescriptionEvent(this.description);
-
-  @override
-  List<Object> get props => [description];
-}
-
-class UpdateKeywordsEvent extends PostEvent {
-  final List<String> keywords;
-
-  UpdateKeywordsEvent(this.keywords);
-
-  @override
-  List<Object> get props => [keywords];
-}
-
-class UpdateStatusEvent extends PostEvent {
-  final String status;
-
-  UpdateStatusEvent(this.status);
-
-  @override
-  List<Object> get props => [status];
-}
-
-class UpdateTeamRoleEvent extends PostEvent {
-  final String teamRole;
-
-  UpdateTeamRoleEvent(this.teamRole);
-
-  @override
-  List<Object> get props => [teamRole];
-}
-
-class UpdateMentorSkillsEvent extends PostEvent {
-  final String mentorSkills;
-
-  UpdateMentorSkillsEvent(this.mentorSkills);
-
-  @override
-  List<Object> get props => [mentorSkills];
-}
-
-class UpdateImageUrlEvent extends PostEvent {
-  final List<String> imageUrl;
-
-  UpdateImageUrlEvent(this.imageUrl);
-
-  @override
-  List<Object> get props => [imageUrl];
-}
-
-class UpdateLinkUrlEvent extends PostEvent {
-  final String linkUrl;
-
-  UpdateLinkUrlEvent(this.linkUrl);
-
-  @override
-  List<Object> get props => [linkUrl];
-}
-
-class ToggleLinkFieldVisibilityEvent extends PostEvent {
-  final bool isLinkFieldVisible;
-  ToggleLinkFieldVisibilityEvent(this.isLinkFieldVisible);
-
-  @override
-  List<Object> get props => [isLinkFieldVisible];
-}
+import 'package:inovact/core/constants/enums.dart';
+import 'package:inovact/features/add_post/data/data_sources/add_post_api_service.dart';
+import 'package:inovact/features/add_post/domain/entities/documents.dart';
+import 'package:inovact/features/add_post/domain/entities/team_roles.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
+import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
 
 class PostBloc extends Bloc<PostEvent, PostState> {
   final ImagePicker _picker = ImagePicker();
   final TextEditingController titleController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController skillsController = TextEditingController();
+  final TextEditingController mentorSkillController = TextEditingController();
+  final TextEditingController oldTeamTitleController = TextEditingController();
+  final TextEditingController newTeamTitleController = TextEditingController();
+  final TextEditingController oldTeamSkillController = TextEditingController();
+  final TextEditingController newTeamSkillController = TextEditingController();
 
-  PostBloc() : super(const PostState()) {
+  final AddPostApiService repository;
+
+  PostBloc(this.repository) : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
       emit(state.copyWith(title: event.title));
     });
 
     on<UpdateDescriptionEvent>((event, emit) {
       emit(state.copyWith(description: event.description));
+    });
+
+    on<UpdatePostEvent>((event, emit) {
+      emit(state.copyWith(message: event.status, isPostSuccessful: true));
     });
 
     on<UpdateKeywordsEvent>((event, emit) {
@@ -205,16 +42,32 @@ class PostBloc extends Bloc<PostEvent, PostState> {
       emit(state.copyWith(status: event.status));
     });
 
+    on<UpdateLookingForTeamEvent>((event, emit) {
+      emit(state.copyWith(lookingForMembers: event.lookingForMembers));
+    });
+
     on<UpdateTeamRoleEvent>((event, emit) {
-      emit(state.copyWith(teamRole: event.teamRole));
+      emit(state.copyWith(teamRole: event.teamTitle));
+    });
+
+    on<UpdateLookingForMentorEvent>((event, emit) {
+      emit(state.copyWith(lookingForMentors: event.lookingForMentor));
     });
 
     on<UpdateMentorSkillsEvent>((event, emit) {
       emit(state.copyWith(mentorSkills: event.mentorSkills));
     });
 
+    on<UpdateTeamSkillsEvent>((event, emit) {
+      emit(state.copyWith(teamSkills: event.teamSkills));
+    });
+
     on<UpdateImageUrlEvent>((event, emit) {
       emit(state.copyWith(imageUrl: event.imageUrl));
+    });
+
+    on<UpdateTeamRolesEvent>((event, emit) {
+      emit(state.copyWith(teamRoleList: event.teamRoleList));
     });
 
     on<UpdateLinkUrlEvent>((event, emit) {
@@ -224,20 +77,133 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     on<ToggleLinkFieldVisibilityEvent>((event, emit) {
       emit(state.copyWith(isLinkFieldVisible: !state.isLinkFieldVisible));
     });
+
+    on<UpdateTypeEvent>((event, emit) {
+      emit(state.copyWith(type: event.type));
+    });
+
+    on<UpdateStepEvent>((event, emit) {
+      emit(state.copyWith(currentStep: event.currentStep));
+    });
+
+    on<UpdateNumberOfStepEvent>((event, emit) {
+      emit(state.copyWith(numberOfSteps: event.numberOfSteps));
+    });
+
+    on<ToggleEditEvent>((event, emit) {
+      final updatedRoles = state.teamRoleList.map((role) {
+        if (role.id == event.teamRoleId) {
+          oldTeamTitleController.text = role.roleName;
+          return role.copyWith(
+              edit: !(role.edit ?? false), roleName: role.roleName);
+        }
+        return role.copyWith(edit: true);
+      }).toList();
+      emit(state.copyWith(teamRoleList: updatedRoles));
+    });
+
+    on<TeamTitleEditEvent>((event, emit) {
+      final updatedRoles = state.teamRoleList.map((role) {
+        if (role.id == event.teamRoleId) {
+          return role.copyWith(
+              edit: !(role.edit ?? false), roleName: event.teamTitle);
+        }
+        return role.copyWith(edit: true);
+      }).toList();
+      emit(state.copyWith(teamRoleList: updatedRoles));
+    });
+
+    on<TeamSkillEditEvent>((event, emit) {
+      final updatedRoles = state.teamRoleList.map((role) {
+        if (role.id == event.teamRoleId) {
+          final existingSkills = role.teamRoleRequirements ?? [];
+          List<String> updatedSkills = existingSkills.length >= 3
+              ? [...event.teamSkills, ...existingSkills.sublist(0, 2)]
+              : [...event.teamSkills, ...existingSkills];
+          final limitedSkills = updatedSkills.take(3).toList();
+          return role.copyWith(teamRoleRequirements: limitedSkills);
+        }
+        return role;
+      }).toList();
+      emit(state.copyWith(teamRoleList: updatedRoles));
+    });
   }
 
-  /// Pick multiple images and update state
+  // Use add() to dispatch events
   Future<void> pickImage(BuildContext context) async {
     try {
       final List<XFile> images = await _picker.pickMultiImage();
       if (images.isNotEmpty) {
-        final List<String> imagePaths =
-            images.map((image) => image.path).toList();
-        add(UpdateImageUrlEvent([...imagePaths,...state.imageUrl]));
+        final List<DocumentModel> documentModels = images.map((image) {
+          return DocumentModel(
+            id: null,
+            name: image.name,
+            url: image.path,
+            uploadedAt: DateTime.now().toIso8601String(),
+          );
+        }).toList();
+        add(UpdateImageUrlEvent([...documentModels, ...state.imageUrl]));
       }
     } catch (e) {
-      // Handle any errors
       debugPrint('Error picking images: $e');
+    }
+  }
+
+  void addKeyword(String keyword) {
+    if (keyword.isNotEmpty && !state.keywords.contains(keyword)) {
+      final updatedKeywords = [...state.keywords, keyword];
+      add(UpdateKeywordsEvent(updatedKeywords));
+    }
+  }
+
+  void removeKeyword(String keyword) {
+    final updatedKeywords = state.keywords.where((k) => k != keyword).toList();
+    add(UpdateKeywordsEvent(updatedKeywords));
+  }
+
+  void editTeamFunction(
+      String value, TeamRoles teamRole, BuildContext context) {
+    if (value.isNotEmpty && teamRole.teamRoleRequirements!.length < 3) {
+      List<String> newTeamSkills = List.from(teamRole.teamRoleRequirements!)
+        ..add(value);
+      context
+          .read<PostBloc>()
+          .add(TeamSkillEditEvent(teamRole.id!, newTeamSkills));
+      context.read<PostBloc>().oldTeamSkillController.clear();
+    }
+  }
+
+  PostType postTypeFromString(String value) {
+    switch (value.toLowerCase()) {
+      case 'idea':
+        return PostType.idea;
+      case 'thought':
+        return PostType.thought;
+      case 'project':
+        return PostType.project;
+      default:
+        throw ArgumentError('Invalid PostType string value: $value');
+    }
+  }
+
+  Future<void> postContent(BuildContext context, PostType postType) async {
+    try {
+      final postData = postType == PostType.thought
+          ? state.toJsonForThought()
+          : postType == PostType.idea
+              ? state.toJsonForIdea()
+              : state.toJsonForProject();
+
+      final result = await repository.createPost(postData);
+
+      if (result['success'] == true) {
+        add(UpdatePostEvent('Post successful'));
+      } else {
+        add(UpdatePostEvent('Failed to post'));
+      }
+    } catch (e) {
+      add(UpdatePostEvent('Error posting: $e'));
+      debugPrint('Error posting: $e');
     }
   }
 }

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 
-class Step7ConfirmationScreen extends StatelessWidget {
-  const Step7ConfirmationScreen({super.key});
+class ConfirmationScreen extends StatelessWidget {
+  const ConfirmationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
