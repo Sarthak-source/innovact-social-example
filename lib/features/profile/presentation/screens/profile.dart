@@ -1,7 +1,10 @@
 // ignore_for_file: unused_import
 
+import 'dart:developer';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:crop_your_image/crop_your_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,6 +24,7 @@ import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
 import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_cubit.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
 import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
+import 'package:inovact/features/profile/presentation/screens/other_screen.dart';
 import 'package:inovact/features/profile/presentation/screens/self_about.dart';
 import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
 import 'package:inovact/features/profile/presentation/widgets/shimmer_loader.dart';
@@ -33,15 +37,12 @@ class ProfileScreen extends HookWidget {
   Widget build(BuildContext context) {
     final ImagePicker picker = ImagePicker();
     final image = useState<XFile?>(null);
+    final croppedImage = useState<CropResult?>(null);
+    final cropController = CropController();
 
-    //final coins = useState<int>(110); // Initial coins count
+    
 
-    Future<void> pickImage() async {
-      final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-      if (pickedFile != null) {
-        image.value = pickedFile;
-      }
-    }
+    
 
     return DefaultTabController(
       length: 4,
@@ -81,7 +82,7 @@ class ProfileScreen extends HookWidget {
                       '${state.profileData!['user_point']['points']}', // The label text
                   onPressed: () {
                     // Define the action when the icon is pressed
-                    print("Icon pressed!");
+                    log("Icon pressed!");
                   },
                 ),
                 Container(
@@ -130,16 +131,75 @@ class ProfileScreen extends HookWidget {
                                 bottom: 0,
                                 right: 0,
                                 child: GestureDetector(
-                                  onTap: pickImage,
+                                  onTap: () async {
+                                    if (image.value == null) {
+                                      // Show a message prompting the user to pick an image
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                            content: Text(
+                                                "Please select an image first")),
+                                      );
+
+                                      // Open the image picker to allow the user to choose an image
+                                      final pickedFile = await picker.pickImage(
+                                          source: ImageSource.gallery);
+
+                                      if (pickedFile != null) {
+                                        // Update the image value if an image was picked
+                                        image.value = pickedFile;
+                                      }
+                                      return;
+                                    }
+
+                                    // Open the crop UI
+                                    showModalBottomSheet(
+                                      context: context,
+                                      builder: (context) => Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: FutureBuilder<Uint8List>(
+                                          future: image.value!
+                                              .readAsBytes(), // Await the Future here
+                                          builder: (context, snapshot) {
+                                            if (snapshot.connectionState ==
+                                                ConnectionState.waiting) {
+                                              return Center(
+                                                  child:
+                                                      CircularProgressIndicator());
+                                            } else if (snapshot.hasError) {
+                                              return Center(
+                                                  child: Text(
+                                                      'Error loading image'));
+                                            } else if (snapshot.hasData) {
+                                              return Crop(
+                                                image: snapshot.data!,
+                                                controller: cropController,
+                                                onCropped: (result) {
+                                                  croppedImage.value = result;
+                                                },
+                                                withCircleUi:
+                                                    true, // Set to true for circular crop
+                                              );
+                                            } else {
+                                              return Center(
+                                                  child: Text(
+                                                      'No image data available'));
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                    );
+                                  },
                                   child: CircleAvatar(
-                                      radius: 15,
-                                      backgroundColor:
-                                          Color.fromRGBO(242, 242, 242, 1),
-                                      child: SvgIconWidget(
-                                        assetName: 'assets/edit.svg',
-                                        color: Colors.black,
-                                        size: 20,
-                                      )),
+                                    radius: 15,
+                                    backgroundColor:
+                                        Color.fromRGBO(242, 242, 242, 1),
+                                    child: SvgIconWidget(
+                                      assetName: 'assets/edit.svg',
+                                      color: Colors.black,
+                                      size: 20,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -218,9 +278,9 @@ class ProfileScreen extends HookWidget {
                   child: TabBarView(
                     children: [
                       AboutScreen(),
-                      _ProjectsScreen(),
-                      _IdeasScreen(),
-                      _ThoughtsScreen(),
+                      ProjectsScreen(),
+                      IdeasScreen(),
+                      ThoughtsScreen(),
                     ],
                   ),
                 ),
@@ -281,172 +341,6 @@ class ProfileScreen extends HookWidget {
         context,
         MaterialPageRoute(builder: (context) => LogoutPage()),
       );
-    }
-  }
-}
-
-// About Screen Widget
-
-class _ProjectsScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
-      builder: (context, state) {
-        if (state.isLoading) {
-          return ShimmerLoader();
-        }
-        if (state.error != null) {
-          return Center(child: Text('Error: ${state.error}'));
-        }
-        if (state.projects.isEmpty) {
-          return Center(child: Text('No projects available.'));
-        }
-
-        return ListView.builder(
-          itemCount: state.projects.length,
-          itemBuilder: (context, index) {
-            final project = state.projects[index];
-            final user = project.user;
-            return ListTile(
-              leading: user?['avatar'] != null
-                  ? CircleAvatar(backgroundImage: NetworkImage(user!['avatar']))
-                  : CircleAvatar(child: Icon(Icons.person)),
-              title: Text(project.title.toString()),
-              subtitle: Text(project.description ?? 'No description'),
-              trailing: Text('${user?['first_name']} ${user?['last_name']}'),
-            );
-          },
-        );
-      },
-    );
-  }
-}
-
-class _IdeasScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
-      builder: (context, state) {
-        if (state.isLoading) {
-          return ShimmerLoader();
-        }
-        if (state.error != null) {
-          return Center(child: Text('Error: ${state.error}'));
-        }
-        if (state.ideas.isEmpty) {
-          return Center(child: Text('No ideas available.'));
-        }
-
-        return ListView.builder(
-          itemCount: state.ideas.length,
-          itemBuilder: (context, index) {
-            final idea = state.ideas[index];
-            final user = idea.user;
-            return ListTile(
-              leading: user?['avatar'] != null
-                  ? CircleAvatar(backgroundImage: NetworkImage(user!['avatar']))
-                  : CircleAvatar(child: Icon(Icons.person)),
-              title: Text(idea.title.toString()),
-              subtitle: Text(idea.description ?? 'No description'),
-              trailing: Text('${user?['first_name']} ${user?['last_name']}'),
-            );
-          },
-        );
-      },
-    );
-  }
-}
-
-class _ThoughtsScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
-      builder: (context, state) {
-        if (state.isLoading) {
-          return ShimmerLoader();
-        }
-        if (state.error != null) {
-          return Center(child: Text('Error: ${state.error}'));
-        }
-        if (state.thoughts.isEmpty) {
-          return Center(child: Text('No thoughts available.'));
-        }
-
-        return ListView.builder(
-          itemCount: state.thoughts.length,
-          itemBuilder: (context, index) {
-            final thought = state.thoughts[index];
-            final user = thought.user;
-            return ListTile(
-              leading: user?['avatar'] != null
-                  ? CircleAvatar(backgroundImage: NetworkImage(user!['avatar']))
-                  : CircleAvatar(child: Icon(Icons.person)),
-              title: Text(thought.description ?? 'No description'),
-              trailing: Text('${user?['first_name']} ${user?['last_name']}'),
-            );
-          },
-        );
-      },
-    );
-  }
-}
-
-// Placeholder for Projects Screen
-
-// Dummy pages for each menu item (replace with actual pages)
-class DeactivateAccountPage extends StatelessWidget {
-  const DeactivateAccountPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Deactivate Account")),
-      body: Center(child: Text("Deactivate Account Page")),
-    );
-  }
-}
-
-class DeleteAccountPage extends StatelessWidget {
-  const DeleteAccountPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Delete Account")),
-      body: Center(child: Text("Delete Account Page")),
-    );
-  }
-}
-
-class LogoutPage extends StatelessWidget {
-  const LogoutPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    _logoutAndRedirect(context);
-    return Scaffold(
-      appBar: AppBar(title: Text("Logout")),
-      body: Center(child: Text("Logging out... Please wait.")),
-    );
-  }
-
-  Future<void> _logoutAndRedirect(BuildContext context) async {
-    try {
-      await FirebaseAuth.instance.signOut();
-      await Future.delayed(Duration(seconds: 1));
-      if (context.mounted) {
-        context.read<AuthBloc>().logoutUser();
-        context.read<ProfileCubit>().resetProfile();
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => WelcomeScreen()),
-        );
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Error logging out. Please try again.")),
-        );
-      }
     }
   }
 }
