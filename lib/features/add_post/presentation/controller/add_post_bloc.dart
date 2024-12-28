@@ -24,9 +24,9 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   final TextEditingController newTeamSkillController = TextEditingController();
 
   final AddPostApiService repository;
-  final CloudinaryService _cloudinaryService = CloudinaryService();
+  final CloudinaryService cloudinaryService;
 
-  PostBloc(this.repository) : super(const PostState()) {
+  PostBloc(this.repository,this.cloudinaryService) : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
       emit(state.copyWith(title: event.title));
     });
@@ -143,18 +143,19 @@ class PostBloc extends Bloc<PostEvent, PostState> {
         final List<DocumentModel> documentModels = [];
 
         for (final image in images) {
-          final cloudinaryResponse = await _cloudinaryService.uploadImage(
-            filePath: image.path,
+          final cloudinaryResponse = await cloudinaryService.uploadImageToCloudinary(
+            filePath: image.path, filename: image.name,
             //folder: 'posts', // Folder in Cloudinary
           );
 
-          final url = cloudinaryResponse.secureUrl; // Get the Cloudinary URL
+          final url = cloudinaryResponse; // Get the Cloudinary URL
 
           log('Cloudinary URL: $url');
 
           documentModels.add(DocumentModel(
             id: null,
             name: image.name,
+            path: image.path,
             url: url, // Set the Cloudinary URL
             uploadedAt: DateTime.now().toIso8601String(),
           ));

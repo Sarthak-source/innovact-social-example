@@ -16,7 +16,7 @@ class AddPostApiService {
       log('API Endpoint: ${ApiEndpoints.post}');
 
       final response = await dioClient.post(
-        ApiEndpoints.userPost,
+        ApiEndpoints.post,
         data: content,
       );
 
