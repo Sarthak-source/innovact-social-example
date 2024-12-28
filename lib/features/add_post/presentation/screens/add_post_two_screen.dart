@@ -247,7 +247,7 @@ class PostStepTwo extends HookWidget {
                                 const SizedBox(height: 5),
 
                                 Offstage(
-                                  offstage: (state.keywords.isEmpty),
+                                  offstage: (state.keywords.isEmpty) || (state.status == "Completed"),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
@@ -264,7 +264,7 @@ class PostStepTwo extends HookWidget {
                                 const SizedBox(height: 5),
 
                                 Offstage(
-                                  offstage: state.keywords.isEmpty,
+                                  offstage:  (state.keywords.isEmpty) || (state.status == "Completed"),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,

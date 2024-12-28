@@ -10,16 +10,32 @@ class AddPostApiService {
 
   // Create a new post
   Future<Map<String, dynamic>> createPost(Map<String, dynamic> content) async {
-    final response = await dioClient.post(
-      ApiEndpoints.userPost,
-      data: content,
-    );
-    log(response.data.toString());
+    try {
+      // Log the request being made
+      log('Creating post with content: $content');
+      log('API Endpoint: ${ApiEndpoints.post}');
 
-    if (response.data is Map<String, dynamic>) {
-      return response.data as Map<String, dynamic>;
-    } else {
-      throw Exception("Unexpected response format: expected a map.");
+      final response = await dioClient.post(
+        ApiEndpoints.userPost,
+        data: content,
+      );
+
+      // Log the raw response
+      log('Response status code: ${response.statusCode}');
+      log('Response data: ${response.data}');
+
+      if (response.data is Map<String, dynamic>) {
+        log('Response is a valid Map<String, dynamic>');
+        return response.data as Map<String, dynamic>;
+      } else {
+        log('Unexpected response format: ${response.data.runtimeType}');
+        throw Exception("Unexpected response format: expected a map.");
+      }
+    } catch (e, stackTrace) {
+      // Log any errors that occur
+      log('Error occurred in createPost: $e');
+      log('Stack trace: $stackTrace');
+      rethrow; // Re-throw the error to allow higher-level handling
     }
   }
 
@@ -27,7 +43,7 @@ class AddPostApiService {
   Future<Map<String, dynamic>> createTeamPost(
       Map<String, dynamic> content) async {
     final response = await dioClient.post(
-      ApiEndpoints.userTeam,
+      ApiEndpoints.team,
       data: content,
     );
     log(response.data.toString());
@@ -43,7 +59,7 @@ class AddPostApiService {
   Future<Map<String, dynamic>> createThought(
       Map<String, dynamic> content) async {
     final response = await dioClient.post(
-      ApiEndpoints.userThought,
+      ApiEndpoints.thoughts,
       data: content,
     );
     log(response.data.toString());

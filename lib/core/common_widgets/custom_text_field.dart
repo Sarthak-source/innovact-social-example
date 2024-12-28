@@ -9,6 +9,7 @@ class CustomTextField extends StatelessWidget {
   final bool obscureText;
   final bool showToggleIcon;
   final int? maxLines;
+  final TextStyle labelStyle;
   final int? maxLength;
   final VoidCallback? toggleVisibility;
 
@@ -27,7 +28,9 @@ class CustomTextField extends StatelessWidget {
     this.maxLines,
     this.maxLength, // Optional: max length can still be passed
     this.keyboardType = TextInputType.text, // Default to text if not specified
-    this.minLength = 20, // Default minimum length to 20
+    this.minLength = 20,
+    this.labelStyle = const TextStyle(
+        color: Color(0xff5A5961)), // Default minimum length to 20
   });
 
   @override
@@ -37,7 +40,7 @@ class CustomTextField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(color: Color(0xff5A5961)),
+          style: labelStyle,
         ),
         const SizedBox(height: 8),
         Focus(

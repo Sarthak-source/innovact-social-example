@@ -2,12 +2,14 @@ class DocumentModel {
   final int? id;
   final String? name;
   final String? url;
+  final String? path;
   final String? uploadedAt;
 
   DocumentModel({
     this.id,
     this.name,
     this.url,
+    this.path,
     this.uploadedAt,
   });
 
@@ -16,12 +18,14 @@ class DocumentModel {
     int? id,
     String? name,
     String? url,
+    String? path,
     String? uploadedAt,
   }) {
     return DocumentModel(
       id: id ?? this.id,
       name: name ?? this.name,
       url: url ?? this.url,
+      path: path ?? this.path,
       uploadedAt: uploadedAt ?? this.uploadedAt,
     );
   }

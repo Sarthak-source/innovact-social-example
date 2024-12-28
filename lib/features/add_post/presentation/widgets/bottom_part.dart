@@ -65,6 +65,7 @@ class BottomPart extends StatelessWidget {
                       onTap: () {
                         bool toggled = state.isLinkFieldVisible.toggle();
                         log(toggled.toString());
+                        context.read<PostBloc>().add(UpdateLinkUrlEvent(''));
                         context
                             .read<PostBloc>()
                             .add(ToggleLinkFieldVisibilityEvent(toggled));

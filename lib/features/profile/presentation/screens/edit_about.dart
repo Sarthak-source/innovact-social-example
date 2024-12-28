@@ -18,6 +18,8 @@ class EditAboutMe extends HookWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: SizedBox.shrink(),
+        centerTitle: false,
         title: const Text(
           'Profile',
           style: TextStyle(color: Colors.black, fontSize: 24),
@@ -38,22 +40,35 @@ class EditAboutMe extends HookWidget {
         ],
       ),
       body: EditContainer(
-        
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
+              Row(
+                
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ],
+              ),
               CustomTextField(
                 label: 'Bio',
+                labelStyle: const TextStyle(color: Colors.black, fontSize: 22,fontWeight: FontWeight.w600),
                 controller: bioController,
                 hintText: 'Describe your background',
                 maxLines: 3,
                 maxLength: 500,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               CustomTextField(
                 label: 'Education',
+                labelStyle: const TextStyle(color: Colors.black, fontSize: 22,fontWeight: FontWeight.w600),
                 controller: educationController,
                 hintText: 'B.Tech, CSE, 2025',
                 maxLines: 1,
@@ -62,9 +77,10 @@ class EditAboutMe extends HookWidget {
                 leading: Icon(Icons.cancel, color: Colors.red),
                 title: Text('IIT Kharagpur, BTech, CSE, 2025'),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               CustomTextField(
                 label: 'Location',
+                labelStyle: const TextStyle(color: Colors.black, fontSize: 22,fontWeight: FontWeight.w600),
                 controller: locationController,
                 hintText: 'Delhi, India',
                 maxLines: 1,
@@ -73,9 +89,10 @@ class EditAboutMe extends HookWidget {
                 leading: Icon(Icons.cancel, color: Colors.red),
                 title: Text('New Delhi, India'),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               CustomTextField(
                 label: 'Socials',
+                labelStyle: const TextStyle(color: Colors.black, fontSize: 22,fontWeight: FontWeight.w600),
                 controller: socialController,
                 hintText: 'https://www.link.com',
                 maxLines: 1,
@@ -116,7 +133,7 @@ class EditAboutMe extends HookWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         backgroundColor: AppColors.appButtonColors,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
                       ),
                       child: const Text(
                         'Save',

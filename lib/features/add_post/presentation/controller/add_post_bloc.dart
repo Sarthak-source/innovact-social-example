@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:inovact/core/constants/couldiary_service.dart';
 import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/features/add_post/data/data_sources/add_post_api_service.dart';
 import 'package:inovact/features/add_post/domain/entities/documents.dart';
@@ -10,6 +13,7 @@ import 'package:inovact/features/add_post/presentation/controller/add_post_state
 
 class PostBloc extends Bloc<PostEvent, PostState> {
   final ImagePicker _picker = ImagePicker();
+
   final TextEditingController titleController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController skillsController = TextEditingController();
@@ -20,6 +24,7 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   final TextEditingController newTeamSkillController = TextEditingController();
 
   final AddPostApiService repository;
+  final CloudinaryService _cloudinaryService = CloudinaryService();
 
   PostBloc(this.repository) : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
@@ -132,16 +137,30 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   // Use add() to dispatch events
   Future<void> pickImage(BuildContext context) async {
     try {
+      //final ImagePicker _picker = ImagePicker();
       final List<XFile> images = await _picker.pickMultiImage();
       if (images.isNotEmpty) {
-        final List<DocumentModel> documentModels = images.map((image) {
-          return DocumentModel(
+        final List<DocumentModel> documentModels = [];
+
+        for (final image in images) {
+          final cloudinaryResponse = await _cloudinaryService.uploadImage(
+            filePath: image.path,
+            //folder: 'posts', // Folder in Cloudinary
+          );
+
+          final url = cloudinaryResponse.secureUrl; // Get the Cloudinary URL
+
+          log('Cloudinary URL: $url');
+
+          documentModels.add(DocumentModel(
             id: null,
             name: image.name,
-            url: image.path,
+            url: url, // Set the Cloudinary URL
             uploadedAt: DateTime.now().toIso8601String(),
-          );
-        }).toList();
+          ));
+        }
+
+        // Update the state with the new document models
         add(UpdateImageUrlEvent([...documentModels, ...state.imageUrl]));
       }
     } catch (e) {
