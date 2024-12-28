@@ -15,6 +15,7 @@ class EditTeam extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    //TODO : SHOW POST AT APPRATE POLACES
     final editTeam = useState(false);
     return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
       return LayoutBuilder(
