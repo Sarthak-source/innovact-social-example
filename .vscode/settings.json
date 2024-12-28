@@ -1,8 +1,8 @@
 {
   "java.configuration.updateBuildConfiguration": "interactive",
   "java.compile.nullAnalysis.mode": "automatic",
-  "dart.flutterSdkPath": ".fvm/versions/3.24.5",
-  "cmake.sourceDirectory": "/Users/fao/Documents/inovact_flutter/linux",
+  "dart.flutterSdkPath": ".fvm/versions/3.27.1",
+  "cmake.sourceDirectory": "/Users/fao/Documents/inovact-flutter/linux",
   "cSpell.words": [
     "Mern"
   ]

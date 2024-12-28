@@ -24,6 +24,7 @@ import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
 import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_cubit.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
 import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
+import 'package:inovact/features/profile/presentation/screens/image_crop.dart';
 import 'package:inovact/features/profile/presentation/screens/other_screen.dart';
 import 'package:inovact/features/profile/presentation/screens/self_about.dart';
 import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
@@ -36,13 +37,9 @@ class ProfileScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final ImagePicker picker = ImagePicker();
-    final image = useState<XFile?>(null);
-    final croppedImage = useState<CropResult?>(null);
-    final cropController = CropController();
-
-    
-
-    
+    //final image = useState<XFile?>(null);
+    //final croppedImage = useState<CropResult?>(null);
+    //final cropController = CropController();
 
     return DefaultTabController(
       length: 4,
@@ -93,7 +90,9 @@ class ProfileScreen extends HookWidget {
                   ),
                   child: IconButton(
                     icon: SvgIconWidget(assetName: 'assets/share_profile.svg'),
-                    onPressed: () => _showPopupMenu(context),
+                    onPressed: () => context
+                        .read<ProfileScreenCubit>()
+                        .showPopupMenu(context),
                   ),
                 ),
                 Container(
@@ -105,7 +104,9 @@ class ProfileScreen extends HookWidget {
                   child: IconButton(
                     icon:
                         SvgIconWidget(assetName: 'assets/settings_profile.svg'),
-                    onPressed: () => _showPopupMenu(context),
+                    onPressed: () => context
+                        .read<ProfileScreenCubit>()
+                        .showPopupMenu(context),
                   ),
                 ),
               ],
@@ -122,9 +123,10 @@ class ProfileScreen extends HookWidget {
                             children: [
                               CircleAvatar(
                                 radius: 45,
-                                backgroundImage: image.value != null
-                                    ? FileImage(File(image.value!.path))
-                                    : NetworkImage(state.profileData!['avatar'])
+                                backgroundImage:
+
+                                    //FileImage(File(image.value!.path))
+                                    NetworkImage(state.profileData!['avatar'])
                                         as ImageProvider,
                               ),
                               Positioned(
@@ -132,62 +134,10 @@ class ProfileScreen extends HookWidget {
                                 right: 0,
                                 child: GestureDetector(
                                   onTap: () async {
-                                    if (image.value == null) {
-                                      // Show a message prompting the user to pick an image
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                            content: Text(
-                                                "Please select an image first")),
-                                      );
-
-                                      // Open the image picker to allow the user to choose an image
-                                      final pickedFile = await picker.pickImage(
-                                          source: ImageSource.gallery);
-
-                                      if (pickedFile != null) {
-                                        // Update the image value if an image was picked
-                                        image.value = pickedFile;
-                                      }
-                                      return;
-                                    }
-
-                                    // Open the crop UI
-                                    showModalBottomSheet(
-                                      context: context,
-                                      builder: (context) => Padding(
-                                        padding: const EdgeInsets.all(16.0),
-                                        child: FutureBuilder<Uint8List>(
-                                          future: image.value!
-                                              .readAsBytes(), // Await the Future here
-                                          builder: (context, snapshot) {
-                                            if (snapshot.connectionState ==
-                                                ConnectionState.waiting) {
-                                              return Center(
-                                                  child:
-                                                      CircularProgressIndicator());
-                                            } else if (snapshot.hasError) {
-                                              return Center(
-                                                  child: Text(
-                                                      'Error loading image'));
-                                            } else if (snapshot.hasData) {
-                                              return Crop(
-                                                image: snapshot.data!,
-                                                controller: cropController,
-                                                onCropped: (result) {
-                                                  croppedImage.value = result;
-                                                },
-                                                withCircleUi:
-                                                    true, // Set to true for circular crop
-                                              );
-                                            } else {
-                                              return Center(
-                                                  child: Text(
-                                                      'No image data available'));
-                                            }
-                                          },
-                                        ),
-                                      ),
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => CropSample()),
                                     );
                                   },
                                   child: CircleAvatar(
@@ -290,57 +240,5 @@ class ProfileScreen extends HookWidget {
         }
       }),
     );
-  }
-
-  void _showPopupMenu(BuildContext context) async {
-    final result = await showMenu(
-      context: context,
-      position: RelativeRect.fromLTRB(100, 80, 0, 0),
-      items: [
-        PopupMenuItem(
-          value: 'deactivate',
-          child: Text('De-activate account'),
-        ),
-        PopupMenuItem(
-          value: 'delete',
-          child: Text('Delete account'),
-        ),
-        PopupMenuItem(
-          value: 'feedback',
-          child: Text('Send feedback'),
-        ),
-        PopupMenuItem(
-          value: 'logout',
-          child: Text('Logout'),
-        ),
-      ],
-      elevation: 8.0,
-    );
-
-    // Navigate to the respective pages based on the selection
-    if (result == 'deactivate') {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => DeactivateAccountPage()),
-      );
-    } else if (result == 'delete') {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => DeleteAccountPage()),
-      );
-    } else if (result == 'feedback') {
-      if (!context.mounted) return;
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => FeedbackPage()),
-      );
-    } else if (result == 'logout') {
-      if (!context.mounted) return;
-      //context.read<ProfileCubit>().resetProfile();
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => LogoutPage()),
-      );
-    }
   }
 }
