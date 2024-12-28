@@ -45,6 +45,7 @@ class JoinTeamButton extends StatelessWidget {
             return Row(
               children: [
                 TextButton(
+                
                   onPressed: () {
                     switch (buttonState) {
                       case JoinTeamButtonState.inTeam:
@@ -68,6 +69,7 @@ class JoinTeamButton extends StatelessWidget {
                   ),
                   child: Center(
                     child: Container(
+                      height: 25,
                       width: context.width / 3.5,
                       padding: const EdgeInsets.symmetric(vertical: 2),
                       child: Row(
