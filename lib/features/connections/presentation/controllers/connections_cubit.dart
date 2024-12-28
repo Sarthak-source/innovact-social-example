@@ -9,6 +9,8 @@ class ConnectionsCubit extends Cubit<ConnectionsState> {
   ConnectionsCubit({required this.connectionsRemoteDataSource})
       : super(const ConnectionsState()) {
     loadConnections(); // Load connections initially
+    statsConnection();
+
   }
 
   // Change the selected tab
@@ -65,6 +67,16 @@ class ConnectionsCubit extends Cubit<ConnectionsState> {
     } catch (e) {
       emit(state.copyWith(
           isLoading: false, error: e.toString())); // Catch any error
+    }
+  }
+
+  statsConnection() async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final stats = await connectionsRemoteDataSource.statsConnection();
+      emit(state.copyWith(stats: stats, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
     }
   }
 }

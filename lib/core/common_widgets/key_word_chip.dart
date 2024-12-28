@@ -5,10 +5,16 @@ class BuildKeywordChip extends StatelessWidget {
     super.key,
     required this.keyword,
     this.onDelete,
+    this.textColor = Colors.black,
+    this.borderColor = const Color(0xFFEAEAEA),
+    this.backgroundColor = const Color(0xFFF8F8F8),
   });
 
   final String keyword;
   final VoidCallback? onDelete; // Optional callback for the "X" button
+  final Color textColor;
+  final Color borderColor;
+  final Color backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -22,17 +28,17 @@ class BuildKeywordChip extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border.all(
               width: 0.5,
-              color: const Color.fromRGBO(156, 156, 156, 1), // Border color
+              color: borderColor, // Border color
             ),
-            color: const Color.fromRGBO(248, 248, 248, 1), // Background color
+            color:  backgroundColor, // Background color
             borderRadius: BorderRadius.circular(20), // Rounded corners
           ),
           child: keyword.length<15? Text(
             keyword,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w300,
-              color: Colors.black,
+              color: textColor,
             ),
           ):SizedBox(
             width: 60,

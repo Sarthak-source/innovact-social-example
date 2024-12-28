@@ -29,8 +29,9 @@ class ConnectionRequestsScreen extends HookWidget {
         unselectedLabelColor: Colors.grey,
         indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
         indicatorWeight: 4.0,
-        isScrollable: true,
-        tabAlignment: TabAlignment.center,
+        //isScrollable: true,
+        
+        tabAlignment: TabAlignment.fill,
         tabs: [
           Tab(text: 'Connections'),
           Tab(text: 'Requests'),
