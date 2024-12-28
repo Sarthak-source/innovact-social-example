@@ -26,7 +26,7 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   final AddPostApiService repository;
   final CloudinaryService cloudinaryService;
 
-  PostBloc(this.repository,this.cloudinaryService) : super(const PostState()) {
+  PostBloc(this.repository, this.cloudinaryService) : super(const PostState()) {
     on<UpdateTitleEvent>((event, emit) {
       emit(state.copyWith(title: event.title));
     });
@@ -143,7 +143,8 @@ class PostBloc extends Bloc<PostEvent, PostState> {
         final List<DocumentModel> documentModels = [];
 
         for (final image in images) {
-          final cloudinaryResponse = await cloudinaryService.uploadImageToCloudinary(
+          final cloudinaryResponse =
+              await cloudinaryService.uploadImageToCloudinary(
             filePath: image.path, filename: image.name,
             //folder: 'posts', // Folder in Cloudinary
           );
@@ -194,12 +195,17 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   }
 
   PostType postTypeFromString(String value) {
+    print("Converting value to PostType: $value"); // Log the input value
+
     switch (value.toLowerCase()) {
       case 'idea':
+        print("Converted to PostType.idea");
         return PostType.idea;
       case 'thought':
+        print("Converted to PostType.thought");
         return PostType.thought;
       case 'project':
+        print("Converted to PostType.project");
         return PostType.project;
       default:
         throw ArgumentError('Invalid PostType string value: $value');
@@ -208,13 +214,27 @@ class PostBloc extends Bloc<PostEvent, PostState> {
 
   Future<void> postContent(BuildContext context, PostType postType) async {
     try {
+      // Prepare the post data based on the post type
       final postData = postType == PostType.thought
           ? state.toJsonForThought()
           : postType == PostType.idea
               ? state.toJsonForIdea()
               : state.toJsonForProject();
 
-      final result = await repository.createPost(postData);
+      log('Post data: $postData');
+
+      // Dynamically call the appropriate method based on postType
+      Map<String, dynamic> result;
+
+      if (postType == PostType.thought) {
+        result = await repository.createThought(postData); // For Thought
+      } else if (postType == PostType.idea) {
+        result = await repository.createIdeasPost(postData); // For Idea
+      } else if (postType == PostType.project) {
+        result = await repository.createPost(postData); // For Project
+      } else {
+        throw Exception('Invalid PostType: $postType');
+      }
 
       if (result['success'] == true) {
         add(UpdatePostEvent('Post successful'));

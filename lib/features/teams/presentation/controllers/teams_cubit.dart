@@ -99,7 +99,7 @@ class TeamsCubit extends Cubit<TeamsState> {
       int teamId, File file, Function(double) onProgress) async {
     try {
       emit(state.copyWith(isLoading: true)); // Set loading state
-
+      await teamsRemoteDataSource.uploadDocument(teamId, file);
       // Simulate the upload process with progress updates
       // In a real case, this would be replaced with your upload logic
       double progress = 0.0;

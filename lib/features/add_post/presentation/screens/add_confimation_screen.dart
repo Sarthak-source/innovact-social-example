@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/add_post/presentation/widgets/post_container.dart';
 import 'package:inovact/features/add_post/presentation/widgets/progress_indicator.dart';
@@ -12,14 +13,14 @@ class ConfirmationScreen extends StatelessWidget {
     final state = context.watch<PostBloc>().state;
 
     return Scaffold(
-       backgroundColor: Color(0xFFF4F4F4),
+      backgroundColor: Color(0xFFF4F4F4),
       appBar: AppBar(
         title: const Text("Post"),
         centerTitle: false,
-          leadingWidth: 10,
-          leading: SizedBox.shrink(),
-          elevation: 0,
-          backgroundColor: Color(0xFFF4F4F4),
+        leadingWidth: 10,
+        leading: SizedBox.shrink(),
+        elevation: 0,
+        backgroundColor: Color(0xFFF4F4F4),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -35,6 +36,11 @@ class ConfirmationScreen extends StatelessWidget {
                       icon: const Icon(Icons.chevron_left, size: 28),
                       padding: EdgeInsets.zero,
                       onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => BottomBar()),
+                        );
+
                         // Navigator.pop(context);
                         // context
                         //     .read<PostBloc>()

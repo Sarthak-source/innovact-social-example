@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_state.dart';
@@ -67,36 +68,38 @@ class PostStepOne extends StatelessWidget {
                               height: context.height * 0.6,
                               child: Column(
                                 children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 10),
-                                    child: TextField(
-                                      controller: context
-                                          .read<PostBloc>()
-                                          .titleController,
-                                      decoration: InputDecoration(
-                                        hintText:
-                                            "Give your ${state.type} a title",
-                                        hintStyle: TextStyle(
-                                            fontSize: 24,
-                                            color: Color(0xFFBDBDBD),
-                                            fontWeight: FontWeight.w500),
-                                        border: InputBorder.none,
-                                      ),
-                                      maxLength: 150,
-                                      style: TextStyle(
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w500),
-                                      onChanged: (value) {
-                                        context
+                                  if ((state.type == 'Project' ||
+                                      state.type == 'Idea'))
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10),
+                                      child: TextField(
+                                        controller: context
                                             .read<PostBloc>()
-                                            .add(UpdateTitleEvent(value));
-                                      },
+                                            .titleController,
+                                        decoration: InputDecoration(
+                                          hintText:
+                                              "Give your ${state.type} a title",
+                                          hintStyle: TextStyle(
+                                              fontSize: 24,
+                                              color: Color(0xFFBDBDBD),
+                                              fontWeight: FontWeight.w500),
+                                          border: InputBorder.none,
+                                        ),
+                                        maxLength: 150,
+                                        style: TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.w500),
+                                        onChanged: (value) {
+                                          context
+                                              .read<PostBloc>()
+                                              .add(UpdateTitleEvent(value));
+                                        },
+                                      ),
                                     ),
-                                  ),
 
-                                  if ((state.title != '')&& (state.type == 'Project' ||
-                                          state.type == 'Idea'))
+                                  if ((state.title != '') ||
+                                      state.type == 'Thought')
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 10),
@@ -104,8 +107,8 @@ class PostStepOne extends StatelessWidget {
                                         controller: context
                                             .read<PostBloc>()
                                             .descriptionController,
-                                        decoration: const InputDecoration(
-                                          hintText: "Describe your project",
+                                        decoration:  InputDecoration(
+                                          hintText: "Describe your ${state.type}",
                                           hintStyle: TextStyle(
                                               fontSize: 20,
                                               color: Color(0xFFBDBDBD),
@@ -195,13 +198,45 @@ class PostStepOne extends StatelessWidget {
                   tag: 'next',
                   child: BottomPart(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/post-step-two');
-                      context.read<PostBloc>().add(UpdateStepEvent(1));
-                      
+                      // Retrieve the title and description values
+                      String title =
+                          context.read<PostBloc>().titleController.text;
+                      String description =
+                          context.read<PostBloc>().descriptionController.text;
+
+                      // Perform validation
+                      if (title.isEmpty && state.type != 'Thought') {
+                        // Show an error message for title using the custom showSnackbar function
+                        showSnackbar('Title is required', context);
+                        return; // Prevent navigation
+                      }
+
+                      if ((state.type == 'Project' || state.type == 'Idea') &&
+                          description.isEmpty) {
+                        // Show an error message for description using the custom showSnackbar function
+                        showSnackbar('Description is required', context);
+                        return; // Prevent navigation
+                      }
+
+                      // If validation passes, proceed based on the post type
+                      if (state.type == 'Thought') {
+                        context.read<PostBloc>().postContent(
+                              context,
+                              context
+                                  .read<PostBloc>()
+                                  .postTypeFromString(state.type ?? ''),
+                            );
+
+                        Navigator.pushNamed(context, '/confirmation');
+                        context.read<PostBloc>().add(UpdateStepEvent(2));
+                      } else {
+                        Navigator.pushNamed(context, '/post-step-two');
+                        context.read<PostBloc>().add(UpdateStepEvent(1));
+                      }
                     },
                     offstage: false,
                   ),
-                ),
+                )
               ],
             ),
           ),

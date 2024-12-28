@@ -97,7 +97,7 @@ class DocumentsScreen extends HookWidget {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 15),
+                            horizontal: 16, vertical: 14),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [

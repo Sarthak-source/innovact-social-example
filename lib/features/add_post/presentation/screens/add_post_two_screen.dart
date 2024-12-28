@@ -307,9 +307,32 @@ class PostStepTwo extends HookWidget {
                   child: BottomPart(
                     offstage: true,
                     onPressed: () {
-                      Navigator.pushNamed(context, '/post-step-three');
+
+                      if (!state.lookingForMembers) {
+
+                        context.read<PostBloc>().postContent(
+                              context,
+                              context
+                                  .read<PostBloc>()
+                                  .postTypeFromString(state.type ?? ''),
+                            );
+
+                            context.read<PostBloc>().add(UpdateStepEvent(2));
+
+                        Navigator.pushNamed(context, '/confirmation');
+
+
+                        
+                      } else {
+
+                        Navigator.pushNamed(context, '/post-step-three');
                       context.read<PostBloc>().add(UpdateNumberOfStepEvent(3));
                       context.read<PostBloc>().add(UpdateStepEvent(2));
+                        
+                      }
+
+
+                      
                     },
                   ),
                 ),
