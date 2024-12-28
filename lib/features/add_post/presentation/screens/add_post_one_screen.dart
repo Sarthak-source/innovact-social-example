@@ -197,6 +197,7 @@ class PostStepOne extends StatelessWidget {
                     onPressed: () {
                       Navigator.pushNamed(context, '/post-step-two');
                       context.read<PostBloc>().add(UpdateStepEvent(1));
+                      
                     },
                     offstage: false,
                   ),

@@ -463,6 +463,7 @@ class PostStepThree extends HookWidget {
                 child: BottomPart(
                   offstage: true,
                   onPressed: () {
+                    context.read<PostBloc>().add(UpdateStepEvent(2));
                     Navigator.pushNamed(context, '/confirmation');
                     context.read<PostBloc>().postContent(
                         context,

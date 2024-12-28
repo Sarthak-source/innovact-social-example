@@ -29,12 +29,28 @@ class ConnectionRequestsScreen extends HookWidget {
         unselectedLabelColor: Colors.grey,
         indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
         indicatorWeight: 4.0,
-        //isScrollable: true,
-        
-        tabAlignment: TabAlignment.fill,
+        isScrollable: true,
+        tabAlignment: TabAlignment.center,
         tabs: [
           Tab(text: 'Connections'),
-          Tab(text: 'Requests'),
+          Tab(
+            //text: 'Requests',
+            child: Row(
+              children: [
+                Text('Requests'),
+                SizedBox(
+                  width: 5,
+                ),
+                state.requests.isNotEmpty
+                    ? Icon(
+                        Icons.circle,
+                        color: Color(0xFFFF7575),
+                        size: 12,
+                      )
+                    : SizedBox.shrink(),
+              ],
+            ),
+          ),
         ],
       );
     }
