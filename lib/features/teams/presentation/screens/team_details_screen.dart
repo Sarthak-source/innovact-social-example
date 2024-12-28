@@ -186,7 +186,7 @@ class TeamDetailsScreen extends HookWidget {
                 children: [
                   ChatsScreen(),
                   ConnectionsTab(teamMember: team.teamMembers),
-                  DocumentsScreen(documents: team.teamDocuments),
+                  DocumentsScreen(documents: team.teamDocuments, teamId: team.id),
                   RequestsTab(teamRequests: team.teamRequests),
                 ],
               ),

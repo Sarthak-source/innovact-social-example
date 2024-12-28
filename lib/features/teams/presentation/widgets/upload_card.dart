@@ -34,7 +34,7 @@ class UploadCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       SizedBox(
-                        width: context.width*0.5,
+                        width: context.width * 0.5,
                         child: Text(
                           document['title'] ?? 'No title',
                           overflow: TextOverflow.ellipsis,
@@ -61,7 +61,7 @@ class UploadCard extends StatelessWidget {
                         children: [
                           const SizedBox(height: 5),
                           SizedBox(
-                            width: context.width*0.4,
+                            width: context.width * 0.4,
                             child: Text(
                               document['subtitle'] ?? 'No subtitle',
                               overflow: TextOverflow.ellipsis,
@@ -75,29 +75,30 @@ class UploadCard extends StatelessWidget {
                         ],
                       ),
                       SizedBox(
-                          width: context.width * 0.15,
-                          height: 20,
-                          child: !document['in_progress']
-                              ? Row(
-                                  children: [
-                                    Transform.scale(
-                                      scale: 1.3,
-                                      child: SvgIconWidget(
-                                        assetName: 'assets/remove_cloud.svg',
-                                        filterColor: false,
-                                      ),
+                        width: context.width * 0.15,
+                        height: 20,
+                        child: !document['in_progress']
+                            ? Row(
+                                children: [
+                                  Transform.scale(
+                                    scale: 1.3,
+                                    child: SvgIconWidget(
+                                      assetName: 'assets/remove_cloud.svg',
+                                      filterColor: false,
                                     ),
-                                    const SizedBox(width: 10),
-                                    Transform.scale(
-                                      scale: 1.3,
-                                      child: SvgIconWidget(
-                                        assetName: 'assets/download_cloud.svg',
-                                        filterColor: false,
-                                      ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Transform.scale(
+                                    scale: 1.3,
+                                    child: SvgIconWidget(
+                                      assetName: 'assets/download_cloud.svg',
+                                      filterColor: false,
                                     ),
-                                  ],
-                                )
-                              : SizedBox.shrink()),
+                                  ),
+                                ],
+                              )
+                            : const SizedBox.shrink(),
+                      ),
                     ],
                   ),
                   if (document['in_progress']!)
@@ -106,8 +107,14 @@ class UploadCard extends StatelessWidget {
                       child: Row(
                         children: [
                           Expanded(
-                            child: Container(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
                               height: 8,
+                              width: document['progress'] != null
+                                  ? MediaQuery.of(context).size.width *
+                                      0.6 *
+                                      document['progress']
+                                  : 0,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5),
                                 gradient: const LinearGradient(
@@ -122,9 +129,9 @@ class UploadCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 10),
-                          const Text(
-                            '58%',
-                            style: TextStyle(
+                          Text(
+                            '${(document['progress'] ?? 0) * 100}%', // Display percentage
+                            style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w300,
                               color: Color(0xFF857E95),
@@ -136,7 +143,6 @@ class UploadCard extends StatelessWidget {
                 ],
               ),
             ),
-            //const SizedBox(width: 10),
           ],
         ),
       ),

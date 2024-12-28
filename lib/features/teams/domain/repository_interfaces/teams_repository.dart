@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:inovact/features/teams/domain/entities/teams.dart';
 
 abstract class TeamsRepository {
@@ -7,4 +9,5 @@ abstract class TeamsRepository {
   Future<Team> addTeam(Map<String, dynamic> teamData);
   Future<String> acceptTeamRequest();
   Future<String> rejectTeamRequest();
+  Future<void> uploadDocument(int teamId, File file);
 }

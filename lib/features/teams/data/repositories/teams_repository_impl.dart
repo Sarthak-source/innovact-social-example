@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:inovact/features/teams/data/data_sources/teams_api_service.dart';
 import 'package:inovact/features/teams/domain/entities/teams.dart';
 import 'package:inovact/features/teams/domain/repository_interfaces/teams_repository.dart';
@@ -35,5 +37,10 @@ class TeamsRepositoryImpl implements TeamsRepository {
   @override
   Future<String> rejectTeamRequest() async {
     return await teamsRemoteDataSource.rejectTeamRequest();
+  }
+
+  @override
+  Future<void> uploadDocument(int teamId, File file) async {
+    return await teamsRemoteDataSource.uploadDocument(teamId,file);
   }
 }
