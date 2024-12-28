@@ -112,4 +112,29 @@ class TeamsRemoteDataSource {
       throw Exception('Failed to upload document: ${response.data}');
     }
   }
+
+  Future<Map<String, dynamic>> downloadFile(int documentId) async {
+    try {
+      // Create the JSON payload with the documentId
+      var jsonPayload = {
+        "documentId": documentId,
+      };
+
+      // Make the POST request
+      final response = await dioClient.post(
+        ApiEndpoints.teamDownload, // Your API endpoint for downloading
+        data: jsonPayload, // The JSON payload containing the documentId
+      );
+
+      // Check the response status code and handle accordingly
+     
+        // Return the response data in a Map if the status code is 200 (OK)
+        return response
+            .data; // This should contain the 'downloadUrl' or other necessary data
+      
+  } catch (e) {
+      // Handle any errors that occur during the request
+      throw Exception('Error downloading document: $e');
+    }
+  }
 }

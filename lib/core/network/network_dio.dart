@@ -62,6 +62,7 @@ class DioClient {
     try {
       return await _dio.post(endpoint, data: data, options: options);
     } on DioException catch (e) {
+      log('dfdfsf $e');
       handleError(e);
       rethrow;
     }

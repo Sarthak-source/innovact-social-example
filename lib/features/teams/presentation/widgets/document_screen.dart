@@ -25,6 +25,7 @@ class DocumentsScreen extends HookWidget {
     final documentItems =
         useState<List<Map<String, dynamic>>>(documents.map((document) {
       return {
+        'id': document.id,
         'title': document.name ?? 'No Name',
         'subtitle': 'Uploaded at: ${document.uploadedAt ?? 'N/A'}',
         'leading': 'assets/document_one.svg',
@@ -141,7 +142,10 @@ class DocumentsScreen extends HookWidget {
                           itemCount: documentItems.value.length,
                           itemBuilder: (context, index) {
                             final document = documentItems.value[index];
-                            return UploadCard(document: document);
+                            return UploadCard(
+                              document: document,
+                              documentId: document['id']??0,
+                            );
                           },
                         ),
                       ),

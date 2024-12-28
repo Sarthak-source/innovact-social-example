@@ -1,8 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/features/teams/data/data_sources/teams_api_service.dart';
 import 'package:inovact/features/teams/presentation/controllers/teams_state.dart';
+import 'package:path_provider/path_provider.dart';
 
 class TeamsCubit extends Cubit<TeamsState> {
   final TeamsRemoteDataSource teamsRemoteDataSource;
@@ -120,4 +123,61 @@ class TeamsCubit extends Cubit<TeamsState> {
           isLoading: false, errorMessage: 'Failed to upload document.'));
     }
   }
+
+  Future<String> downloadDocument(int documentId) async {
+  emit(state.copyWith(isLoading: true));
+
+  try {
+    // Step 1: Fetch the download URL from the server
+    final response = await teamsRemoteDataSource.downloadFile(documentId);
+
+    // Ensure the response contains the correct data
+    if (response['success'] == true) {
+      final String url = response['data']['downloadUrl']; // Correct way to access the URL
+
+      log(url);
+
+      // Check if URL is valid
+      if (url.isEmpty) {
+        throw Exception('Invalid URL');
+      }
+
+      // Step 2: Get the application documents directory on iOS
+      Directory? directory = await getApplicationDocumentsDirectory();
+
+      // Ensure the directory is not null
+      if (directory == null) {
+        throw Exception('Failed to get directory');
+      }
+
+      // Step 3: Determine the file extension from the URL
+      String fileExtension = url.split('.').last;
+
+      // Step 4: Set the file path with the correct extension
+      String savePath = '${directory.path}/document{_${DateTime.now().microsecond}}_$documentId.$fileExtension'; 
+
+      // Step 5: Ensure the directory exists and is writable
+      if (!await directory.exists()) {
+        await directory.create(recursive: true);
+      }
+
+      // Step 6: Download the file using Dio
+      Dio dio = Dio();
+      await dio.download(url, savePath);
+
+      emit(state.copyWith(
+          isLoading: false, successMessage: 'Download successful'));
+
+      // Step 7: Return the path to the saved file
+      return savePath;
+    } else {
+      throw Exception('Failed to get valid download URL');
+    }
+  } catch (e) {
+    emit(state.copyWith(
+        error: 'Failed to download document: $e', isLoading: false));
+    return Future.error('Failed to download document: $e');
+  }
+}
+
 }

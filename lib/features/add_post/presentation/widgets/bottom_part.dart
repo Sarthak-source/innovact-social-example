@@ -22,6 +22,8 @@ class BottomPart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    //TODO: IDEA AND THOUGTHS SHOULD HAVE NOT ICONS
     return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
       return Container(
         decoration: BoxDecoration(

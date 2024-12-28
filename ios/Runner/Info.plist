@@ -70,6 +70,8 @@
 				</array>
 			</dict>
 		</array>
+		<key>NSDocumentsFolderUsageDescription</key>
+        <string>Your app needs access to Documents folder</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>We need permission to save photos to your library.</string>
 		<key>NSCameraUsageDescription</key>

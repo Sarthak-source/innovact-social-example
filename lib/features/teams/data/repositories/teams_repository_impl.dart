@@ -43,4 +43,9 @@ class TeamsRepositoryImpl implements TeamsRepository {
   Future<void> uploadDocument(int teamId, File file) async {
     return await teamsRemoteDataSource.uploadDocument(teamId,file);
   }
+
+  @override
+  Future<Map<String, dynamic>> downloadDocument(int documentId) async {
+    return await teamsRemoteDataSource.downloadFile(documentId);
+  }
 }

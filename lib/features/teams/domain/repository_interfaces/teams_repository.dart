@@ -10,4 +10,5 @@ abstract class TeamsRepository {
   Future<String> acceptTeamRequest();
   Future<String> rejectTeamRequest();
   Future<void> uploadDocument(int teamId, File file);
+  Future<Map<String, dynamic>> downloadDocument(int documentId);
 }
