@@ -15,7 +15,7 @@ import 'package:inovact/features/home/data/data_sources/home_remote_datasource.d
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
 import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
-import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_cubit.dart';
+import 'package:inovact/features/on_boarding/presentation/controller/onboarding_cubit.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
 import 'package:inovact/features/sign_up/data/datasources/sign_up_remote_datasource.dart';

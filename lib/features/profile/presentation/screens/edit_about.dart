@@ -77,18 +77,18 @@ class EditAboutMe extends HookWidget {
                 leading: Icon(Icons.cancel, color: Colors.red),
                 title: Text('IIT Kharagpur, BTech, CSE, 2025'),
               ),
-              const SizedBox(height: 10),
-              CustomTextField(
-                label: 'Location',
-                labelStyle: const TextStyle(color: Colors.black, fontSize: 22,fontWeight: FontWeight.w600),
-                controller: locationController,
-                hintText: 'Delhi, India',
-                maxLines: 1,
-              ),
-              const ListTile(
-                leading: Icon(Icons.cancel, color: Colors.red),
-                title: Text('New Delhi, India'),
-              ),
+              // const SizedBox(height: 10),
+              // CustomTextField(
+              //   label: 'Location',
+              //   labelStyle: const TextStyle(color: Colors.black, fontSize: 22,fontWeight: FontWeight.w600),
+              //   controller: locationController,
+              //   hintText: 'Delhi, India',
+              //   maxLines: 1,
+              // ),
+              // const ListTile(
+              //   leading: Icon(Icons.cancel, color: Colors.red),
+              //   title: Text('New Delhi, India'),
+              // ),
               const SizedBox(height: 10),
               CustomTextField(
                 label: 'Socials',

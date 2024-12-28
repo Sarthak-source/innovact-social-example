@@ -65,10 +65,10 @@ class _EditSkillState extends State<EditSkill> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 16),
-            const Text(
-              'I am Expert in',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
+            // const Text(
+            //   'I am Expert in',
+            //   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            // ),
             const SizedBox(height: 4),
             CustomTextField(
               label: 'Skills',
@@ -80,25 +80,25 @@ class _EditSkillState extends State<EditSkill> {
               title: Text('IIT Kharagpur, BTech, CSE, 2025'),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Location',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
-            const SizedBox(height: 4),
-            CustomTextField(
-              label: 'Location',
-              controller: locationController,
-              hintText: 'Enter your location',
-            ),
-            const ListTile(
-              leading: Icon(Icons.error_outline, color: Colors.red),
-              title: Text('New Delhi, India'),
-            ),
+            // const Text(
+            //   'Location',
+            //   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            // ),
+            // const SizedBox(height: 4),
+            // CustomTextField(
+            //   label: 'Location',
+            //   controller: locationController,
+            //   hintText: 'Enter your location',
+            // ),
+            // const ListTile(
+            //   leading: Icon(Icons.error_outline, color: Colors.red),
+            //   title: Text('New Delhi, India'),
+            // ),
             const SizedBox(height: 16),
-            const Text(
-              'Socials',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
+            // const Text(
+            //   'Socials',
+            //   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            // ),
             const SizedBox(height: 4),
             CustomTextField(
               label: 'Social Links',

@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
-import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_state.dart';
+import 'package:inovact/features/on_boarding/presentation/controller/onboarding_state.dart';
 
 class UserProfileCubit extends Cubit<UserProfileState> {
   final UserProfileRemoteDataSource userProfileRemoteDataSource;

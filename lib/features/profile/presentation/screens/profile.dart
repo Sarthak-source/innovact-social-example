@@ -21,7 +21,7 @@ import 'package:inovact/features/Profile/presentation/controllers/Profile_state.
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
-import 'package:inovact/features/on_boarding/presentation/bloc/onboarding_cubit.dart';
+import 'package:inovact/features/on_boarding/presentation/controller/onboarding_cubit.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
 import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
 import 'package:inovact/features/profile/presentation/screens/image_crop.dart';
