@@ -4,12 +4,12 @@ Inovact social
 
 Inovact is a social networking platform built with Flutter, offering an engaging space for users to connect, share ideas, and collaborate. The platform integrates modern features like authentication, messaging, and real-time communication.
 
-**Project Structure**
+# **Project Structure**
 
 The Inovact project is organized into several key components that allow for modular development. 
 Below is a high-level overview of the project structure:
 
-**core/**
+# **core/**
 
 This directory contains essential components and utilities used throughout the project, including:
 
@@ -25,7 +25,7 @@ This directory contains essential components and utilities used throughout the p
 
 **`utils/`**: Utility functions for handling operations like showing dialogs, error handling, and calculating time differences.
 
-**features/**
+# **features/**
 
 Each feature in the app is contained within its own directory, following a clean architecture pattern (data, domain, presentation layers). Key features include:
 
