@@ -7,4 +7,5 @@ abstract class ProfileRepository {
   Future<List<Thoughts>> getProfileThoughts();
   Future<List<Ideas>> getProfileIdeas();
   Future<bool> updateAvatar(String avatarUrl);
+  Future<bool> updateAboutMe(String bio, String website, String githubProfile);
 }

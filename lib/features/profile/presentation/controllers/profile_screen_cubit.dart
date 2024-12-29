@@ -6,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:inovact/core/constants/couldinary_service.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
-import 'package:inovact/features/profile/presentation/controllers/profile_state.dart';
+import 'package:inovact/features/profile/presentation/controllers/profile_screen_state.dart';
 import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
 import 'package:inovact/features/profile/presentation/screens/other_screen.dart';
 
@@ -20,6 +20,10 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   }) : super(ProfileScreenState()) {
     loadProjects(); // Load projects initially
   }
+
+  final bioController = TextEditingController();
+  final educationController = TextEditingController();
+  final socialController = TextEditingController();
 
   // Change the selected tab
   void changeTab(int index) {
@@ -141,5 +145,32 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
         MaterialPageRoute(builder: (context) => LogoutPage()),
       );
     }
+  }
+
+  void updateAboutMe(
+      String bio, String website, String githubProfile, context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success = await profileRemoteDataSource.updateAboutMe(
+          bio, website, githubProfile);
+      if (success) {
+        emit(state.copyWith(isLoading: false));
+        showSnackbar('Profile updated successfully!', context);
+      } else {
+        emit(state.copyWith(
+            isLoading: false, error: 'Failed to update profile'));
+      }
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  bool isGitHubUrl(String url) {
+    return url.contains('github.com');
+  }
+
+  // Function to check if URL is Web URL (not GitHub)
+  bool isWebUrl(String url) {
+    return Uri.parse(url).isAbsolute && !isGitHubUrl(url);
   }
 }

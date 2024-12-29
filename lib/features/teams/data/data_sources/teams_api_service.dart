@@ -127,12 +127,11 @@ class TeamsRemoteDataSource {
       );
 
       // Check the response status code and handle accordingly
-     
-        // Return the response data in a Map if the status code is 200 (OK)
-        return response
-            .data; // This should contain the 'downloadUrl' or other necessary data
-      
-  } catch (e) {
+
+      // Return the response data in a Map if the status code is 200 (OK)
+      return response
+          .data; // This should contain the 'downloadUrl' or other necessary data
+    } catch (e) {
       // Handle any errors that occur during the request
       throw Exception('Error downloading document: $e');
     }

@@ -32,4 +32,12 @@ class ProfileRepositoryImpl implements ProfileRepository {
     final pickUpdated = await remoteDataSource.updateAvatar(avatarUrl);
     return pickUpdated;
   }
+
+  @override
+  Future<bool> updateAboutMe(
+      String bio, String website, String githubProfile) async {
+    final aboutMeUpdated =
+        await remoteDataSource.updateAboutMe(bio, website, githubProfile);
+    return aboutMeUpdated;
+  }
 }

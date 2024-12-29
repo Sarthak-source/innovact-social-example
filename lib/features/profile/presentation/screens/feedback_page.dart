@@ -104,7 +104,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+             const Spacer(),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
@@ -113,8 +113,11 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       backgroundColor: AppColors.appButtonColors,
-                      padding: EdgeInsets.symmetric(vertical: 16),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
                     ),
                     child: Text(
                       'Save',

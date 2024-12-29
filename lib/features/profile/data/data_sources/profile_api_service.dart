@@ -68,4 +68,26 @@ class ProfileRemoteDataSource {
       return false; // Indicate failure
     }
   }
+
+  Future<bool> updateAboutMe(
+      String bio, String website, String githubProfile) async {
+    try {
+      final payload = {
+        'bio': bio, // Pass the correct bio
+        'website': website, // Use the provided website URL
+        'github_profile': githubProfile, // Use the provided GitHub profile URL
+      };
+
+      final response = await dioClient.put(
+        ApiEndpoints.user, // Correct API endpoint
+        data: payload,
+      );
+
+      log('Avatar updated successfully: ${response.data}');
+      return true; // Indicate success
+    } catch (e, stackTrace) {
+      log('Error updating avatar: $e', stackTrace: stackTrace);
+      return false; // Indicate failure
+    }
+  }
 }
