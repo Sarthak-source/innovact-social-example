@@ -95,7 +95,7 @@ class CropSampleState extends State<CropSample> {
                                     builder: (context) => AlertDialog(
                                       title: Text('Error'),
                                       content:
-                                          Text('Failed to crop image: ${cause}'),
+                                          Text('Failed to crop image: $cause'),
                                       actions: [
                                         TextButton(
                                             onPressed: () =>

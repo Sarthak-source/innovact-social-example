@@ -16,6 +16,8 @@ import 'package:inovact/firebase_options.dart';
 void main() async {
   await dotenv.load();
   log(dotenv.env['CLOUDINARY_API_KEY'].toString());
+
+  //TODO: DROPDOWN THEME FIX
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(MyApp());

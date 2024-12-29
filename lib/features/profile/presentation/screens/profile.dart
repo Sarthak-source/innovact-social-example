@@ -36,7 +36,7 @@ class ProfileScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ImagePicker picker = ImagePicker();
+    //final ImagePicker picker = ImagePicker();
     //final image = useState<XFile?>(null);
     //final croppedImage = useState<CropResult?>(null);
     //final cropController = CropController();

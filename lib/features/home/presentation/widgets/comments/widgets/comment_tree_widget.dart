@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -38,8 +40,8 @@ class CommentTreeWidget<R, C> extends StatefulWidget {
   });
 
   @override
-  _CommentTreeWidgetState<R, C> createState() =>
-      _CommentTreeWidgetState<R, C>();
+  CommentTreeWidgetState<R, C> createState() =>
+      CommentTreeWidgetState<R, C>();
 }
 
 // class _CommentTreeWidgetState<R, C> extends State<CommentTreeWidget<R, C>> {
@@ -77,7 +79,7 @@ class CommentTreeWidget<R, C> extends StatefulWidget {
 //   }
 // }
 
-class _CommentTreeWidgetState<R, C> extends State<CommentTreeWidget<R, C>> {
+class CommentTreeWidgetState<R, C> extends State<CommentTreeWidget<R, C>> {
   @override
   void initState() {
     super.initState();

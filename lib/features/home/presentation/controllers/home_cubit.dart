@@ -188,8 +188,8 @@ class HomeCubit extends Cubit<HomeState> {
         return 'idea';
       case PostType.thought:
         return 'thought';
-      default:
-        throw Exception('Invalid PostType: $type');
+      // default:
+      //   throw Exception('Invalid PostType: $type');
     }
   }
 
@@ -263,9 +263,7 @@ class HomeCubit extends Cubit<HomeState> {
             emit(state.copyWith(thoughts: updatedThoughts, isLoading: false));
             break;
 
-          default:
-            throw Exception('Invalid type: $type');
-        }
+          }
 
         return true; // Ensure a boolean is returned
       }

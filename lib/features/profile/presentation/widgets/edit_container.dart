@@ -18,19 +18,19 @@ class EditContainer extends StatelessWidget {
           ), // Rounded corners
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.2), // Top shadow with higher opacity
+              color: Colors.grey.withValues(alpha: 0.2), // Top shadow with higher opacity
               offset: const Offset(0, -4), // Shadow on top (negative y-axis)
               blurRadius: 4, // Smoother top shadow
               spreadRadius: 1, // Slight spread on top
             ),
             BoxShadow(
-              color: Colors.grey.withOpacity(0.1), // Lighter shadow on sides
+              color: Colors.grey.withValues(alpha: 0.1), // Lighter shadow on sides
               offset: const Offset(-2, 0), // Shadow on the left side
               blurRadius: 2, // Smoother left shadow
               spreadRadius: 1, // Slight spread for the sides
             ),
             BoxShadow(
-              color: Colors.grey.withOpacity(0.1), // Same shadow for the right side
+              color: Colors.grey.withValues(alpha: 0.1), // Same shadow for the right side
               offset: const Offset(2, 0), // Shadow on the right side
               blurRadius: 2,
               spreadRadius: 1,

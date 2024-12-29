@@ -14,6 +14,7 @@ class SearchScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    //TODO: KEYWORD BY  SEARCH  AREA OF INTRESTS  AND SKILLS 
     final TextEditingController searchController = useTextEditingController();
     final filteredUsers = useState<List<User>>([]);
     final cubit = context.read<HomeCubit>();

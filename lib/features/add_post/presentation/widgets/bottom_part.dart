@@ -22,20 +22,22 @@ class BottomPart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    //TODO: IDEA AND THOUGTHS SHOULD HAVE NOT ICONS
     return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
       return Container(
         decoration: BoxDecoration(
           color: Color(0xFFF4F4F4),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.1), // Lighter shadow on sides
+              color: Colors.grey.withValues(alpha: 0.1), // Lighter shadow on sides
               offset: Offset(-2, -2), // Shadow on the left side only
               blurRadius: 1, // Smoother left shadow
               spreadRadius: 1, // Slight spread for the sides
             ),
             BoxShadow(
               color: Colors.grey
-                  .withOpacity(0.1), // Same shadow for the right side
+                  .withValues(alpha: 0.1), // Same shadow for the right side
               offset: Offset(2, -2), // Shadow on the right side only
               blurRadius: 1,
               spreadRadius: 1,
@@ -80,6 +82,7 @@ class BottomPart extends StatelessWidget {
                 ),
               ),
               NextButton(
+                
                 onPressed: onPressed,
                 //child: Text("Next"),
               ),

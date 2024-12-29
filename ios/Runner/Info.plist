@@ -70,11 +70,20 @@
 				</array>
 			</dict>
 		</array>
+		<key>NSDocumentsFolderUsageDescription</key>
+		<string>Your app needs access to Documents folder</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>We need permission to save photos to your library.</string>
 		<key>NSCameraUsageDescription</key>
 		<string>We need access to the camera for capturing photos.</string>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>We need access to your location to enhance your app experience.</string>
+		<!-- For Download Feature -->
+		<key>UISupportsDocumentBrowser</key>
+		<true />
+		<key>LSSupportsOpeningDocumentsInPlace</key>
+		<true />
+		<key>UIFileSharingEnabled</key>
+		<true />
 	</dict>
 </plist>

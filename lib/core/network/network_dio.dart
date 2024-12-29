@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
@@ -61,6 +62,7 @@ class DioClient {
     try {
       return await _dio.post(endpoint, data: data, options: options);
     } on DioException catch (e) {
+      log('dfdfsf $e');
       handleError(e);
       rethrow;
     }
@@ -86,6 +88,29 @@ class DioClient {
   }) async {
     try {
       return await _dio.delete(endpoint, data: data, options: options);
+    } on DioException catch (e) {
+      handleError(e);
+      rethrow;
+    }
+  }
+
+  // File upload method
+  Future<Response> uploadFile(String endpoint,
+      {required File file,
+      required String fieldName,
+      Map<String, dynamic>? additionalData,
+      Options? options}) async {
+    try {
+      // Create FormData
+      final formData = FormData.fromMap({
+        fieldName: await MultipartFile.fromFile(
+          file.path,
+          filename: file.path.split('/').last,
+        ),
+        ...?additionalData,
+      });
+
+      return await _dio.post(endpoint, data: formData, options: options);
     } on DioException catch (e) {
       handleError(e);
       rethrow;

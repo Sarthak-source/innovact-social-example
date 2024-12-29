@@ -15,6 +15,8 @@ class CoinWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //TODO: MAKE THIS RESPONSIVE FOR LONG TEXT
+
     return SizedBox(
       width: 120, // Adjust width based on design
       height: 30, // Adjust height based on design

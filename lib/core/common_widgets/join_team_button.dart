@@ -31,6 +31,7 @@ class JoinTeamButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) {
+        //TODO: VIEW TEAM
         Map<String, dynamic>? profileData = state.profileData;
         final userId = profileData?['id'];
         final userRole = profileData?['role']; // Retrieve user role

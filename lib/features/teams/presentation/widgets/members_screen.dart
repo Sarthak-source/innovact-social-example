@@ -11,6 +11,8 @@ class ConnectionsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    //TODO: ADMIN SHOW ONLY REOMVE MEMBER
     return BlocBuilder<TeamsCubit, TeamsState>(
       builder: (context, state) {
         return Padding(

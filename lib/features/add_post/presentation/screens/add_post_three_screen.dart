@@ -23,6 +23,14 @@ class PostStepThree extends HookWidget {
   Widget build(BuildContext context) {
     final editTitle = useState(false);
     return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
+
+
+      //TODO FIX font size and opacity, and enter role at first
+
+
+      //TODO: Vacency should start from 1
+
+
       return Scaffold(
         backgroundColor: Color(0xFFF4F4F4),
         appBar: AppBar(

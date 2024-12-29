@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/custom_text_field.dart';
@@ -55,7 +57,7 @@ class EditInterest extends HookWidget {
                   //'${state.profileData!['user_point']['points']}', // The label text
                   onPressed: () {
                     // Define the action when the icon is pressed
-                    print("Icon pressed!");
+                    log("Icon pressed!");
                   },
                 ),
                 const SizedBox(width: 16),

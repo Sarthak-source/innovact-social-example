@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
@@ -52,11 +53,11 @@ class TeamsRemoteDataSource {
     }
   }
 
-
   // Add a new team
   Future<Team> addTeam(Map<String, dynamic> teamData) async {
     try {
-      final response = await dioClient.post(ApiEndpoints.teamInvite, data: teamData);
+      final response =
+          await dioClient.post(ApiEndpoints.teamInvite, data: teamData);
       log(response.data.toString());
 
       if (response.statusCode == 201) {
@@ -94,6 +95,46 @@ class TeamsRemoteDataSource {
       }
     } catch (e) {
       throw Exception('Error rejecting team request: $e');
+    }
+  }
+
+  Future<void> uploadDocument(int teamId, File file) async {
+    final response = await dioClient.uploadFile(
+      ApiEndpoints.teamDocuments,
+      file: file,
+      fieldName: 'file',
+      additionalData: {'team_id': teamId},
+    );
+
+    log("Upload document response: ${response.data}");
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to upload document: ${response.data}');
+    }
+  }
+
+  Future<Map<String, dynamic>> downloadFile(int documentId) async {
+    try {
+      // Create the JSON payload with the documentId
+      var jsonPayload = {
+        "documentId": documentId,
+      };
+
+      // Make the POST request
+      final response = await dioClient.post(
+        ApiEndpoints.teamDownload, // Your API endpoint for downloading
+        data: jsonPayload, // The JSON payload containing the documentId
+      );
+
+      // Check the response status code and handle accordingly
+     
+        // Return the response data in a Map if the status code is 200 (OK)
+        return response
+            .data; // This should contain the 'downloadUrl' or other necessary data
+      
+  } catch (e) {
+      // Handle any errors that occur during the request
+      throw Exception('Error downloading document: $e');
     }
   }
 }
