@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/features/teams/data/data_sources/teams_api_service.dart';
 import 'package:inovact/features/teams/presentation/controllers/teams_state.dart';
@@ -124,6 +125,21 @@ class TeamsCubit extends Cubit<TeamsState> {
     }
   }
 
+  String getFileExtension(String url) {
+    // Remove the query string by splitting at '?' and taking the first part
+    String urlWithoutQuery = url.split('?').first;
+
+    // Extract the part after the last period (.)
+    String fileExtension = urlWithoutQuery.split('.').last;
+
+    // Check if the extension is valid and not empty
+    if (fileExtension.isNotEmpty && urlWithoutQuery.contains('.')) {
+      return fileExtension;
+    } else {
+      return 'No valid extension';
+    }
+  }
+
   Future<String> downloadDocument(int documentId) async {
     emit(state.copyWith(isLoading: true));
 
@@ -133,10 +149,9 @@ class TeamsCubit extends Cubit<TeamsState> {
 
       // Ensure the response contains the correct data
       if (response['success'] == true) {
-        final String url =
-            response['data']['downloadUrl']; // Correct way to access the URL
+        final String url = response['data']['downloadUrl'];
 
-        log(url);
+        log('Download URL: $url');
 
         // Check if URL is valid
         if (url.isEmpty) {
@@ -144,31 +159,60 @@ class TeamsCubit extends Cubit<TeamsState> {
         }
 
         // Step 2: Get the application documents directory on iOS
-        Directory? directory = await getApplicationDocumentsDirectory();
+        Directory directory = await getApplicationDocumentsDirectory();
 
-        // Ensure the directory is not null
-        if (directory == null) {
-          throw Exception('Failed to get directory');
-        }
-
-        // Step 3: Determine the file extension from the URL
-        String fileExtension = url.split('.').last;
-
-        // Step 4: Set the file path with the correct extension
-        String savePath =
-            '${directory.path}/document{_${DateTime.now().microsecond}}_$documentId.$fileExtension';
-
-        // Step 5: Ensure the directory exists and is writable
+        // Ensure the directory exists
         if (!await directory.exists()) {
           await directory.create(recursive: true);
         }
 
-        // Step 6: Download the file using Dio
-        Dio dio = Dio();
-        await dio.download(url, savePath);
+        // Log the directory path
+        log('Directory Path: ${directory.path}');
 
+        // Step 3: Determine the file extension from the URL
+        String fileExtension = getFileExtension(url);
+
+        log('File Extension: $fileExtension');
+
+        // Step 4: Set the file path with the correct extension
+        String savePath =
+            '${directory.path}/inovact_doc_${DateTime.now()}.$fileExtension';
+
+        // Log the save path
+        log('Save Path: $savePath');
+
+        // Step 5: Download the file using Dio
+        Dio dio = Dio();
+        await dio.download(
+          url,
+          savePath,
+          options: Options(
+            receiveTimeout: Duration(seconds: 60), // Use Duration object
+            sendTimeout: Duration(seconds: 60), // Use Duration object
+          ),
+        );
+
+        // Emit success state
         emit(state.copyWith(
             isLoading: false, successMessage: 'Download successful'));
+
+        // Step 6: Use file_picker to allow user to select the downloaded file
+        FilePickerResult? result = await FilePicker.platform.pickFiles(
+          initialDirectory:
+              savePath, // Set the initial directory to where the file was saved
+          // allowedExtensions: [
+          //   fileExtension
+          // ], // Optionally restrict to the file extension
+          withData: true,
+        );
+
+        if (result != null) {
+          // User picked a file, log the file path
+          String filePath = result.files.single.path ?? 'No path';
+          log('Picked file: $filePath');
+        } else {
+          log('No file selected');
+        }
 
         // Step 7: Return the path to the saved file
         return savePath;

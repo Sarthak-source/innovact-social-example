@@ -104,7 +104,7 @@ class BottomNavyBar extends StatelessWidget {
             var index = items.indexOf(item);
             return GestureDetector(
               onTap: () => onItemSelected(index),
-              child: _ItemWidget(
+              child: ItemWidget(
                 item: item,
                 iconSize: iconSize,
                 isSelected: index == selectedIndex,
@@ -123,7 +123,7 @@ class BottomNavyBar extends StatelessWidget {
   }
 }
 
-class _ItemWidget extends StatelessWidget {
+class ItemWidget extends StatelessWidget {
   final double iconSize;
   final bool isSelected;
   final BottomNavyBarItem item;
@@ -134,8 +134,8 @@ class _ItemWidget extends StatelessWidget {
   final Curve curve;
   final bool showInactiveTitle;
 
-  const _ItemWidget({
-    Key? key,
+  const ItemWidget({
+    super.key,
     required this.iconSize,
     required this.isSelected,
     required this.item,
@@ -145,7 +145,7 @@ class _ItemWidget extends StatelessWidget {
     required this.itemPadding,
     required this.showInactiveTitle,
     this.curve = Curves.linear,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
