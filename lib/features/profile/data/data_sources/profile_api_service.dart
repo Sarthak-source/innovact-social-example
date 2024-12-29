@@ -50,5 +50,22 @@ class ProfileRemoteDataSource {
     }
   }
 
-  
+  Future<bool> updateAvatar(String avatarUrl) async {
+    try {
+      final payload = {
+        "avatar": avatarUrl,
+      };
+
+      final response = await dioClient.put(
+        ApiEndpoints.user,
+        data: payload,
+      );
+
+      log('Avatar updated successfully: ${response.data}');
+      return true; // Indicate success
+    } catch (e, stackTrace) {
+      log('Error updating avatar: $e', stackTrace: stackTrace);
+      return false; // Indicate failure
+    }
+  }
 }

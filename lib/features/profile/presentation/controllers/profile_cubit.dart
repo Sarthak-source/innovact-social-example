@@ -1,15 +1,23 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:inovact/features/Profile/presentation/controllers/Profile_state.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:inovact/core/constants/couldinary_service.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
+import 'package:inovact/features/profile/presentation/controllers/profile_state.dart';
 import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
 import 'package:inovact/features/profile/presentation/screens/other_screen.dart';
 
 class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   final ProfileRemoteDataSource profileRemoteDataSource;
+  final CloudinaryService cloudinaryService;
 
-  ProfileScreenCubit({required this.profileRemoteDataSource})
-      : super(ProfileScreenState()) {
+  ProfileScreenCubit({
+    required this.profileRemoteDataSource,
+    required this.cloudinaryService,
+  }) : super(ProfileScreenState()) {
     loadProjects(); // Load projects initially
   }
 
@@ -23,6 +31,28 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
       loadIdeas(); // Load ideas when index is 1
     } else if (index == 3) {
       loadThoughts(); // Load thoughts when index is 2
+    }
+  }
+
+  final ImagePicker picker = ImagePicker();
+
+  pickImage(context) async {
+    final XFile? pickedImage =
+        await picker.pickImage(source: ImageSource.gallery);
+    if (pickedImage != null) {
+      String imageUrl = await cloudinaryService.uploadImageToCloudinary(
+          filePath: pickedImage.path, filename: pickedImage.name);
+
+      bool success = await profileRemoteDataSource.updateAvatar(imageUrl);
+
+      if (success) {
+        emit(state.copyWith(
+            image: pickedImage)); // Update and emit the new state
+        showSnackbar('Avatar updated successfully!', context);
+        log('Image picked: ${pickedImage.path}');
+      } else {
+        showSnackbar('Failed to update avatar. Please try again.', context);
+      }
     }
   }
 

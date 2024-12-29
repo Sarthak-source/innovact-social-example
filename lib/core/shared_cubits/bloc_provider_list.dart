@@ -55,7 +55,8 @@ class BlocProviderList {
       ),
       BlocProvider<ProfileScreenCubit>(
         create: (_) => ProfileScreenCubit(
-            profileRemoteDataSource: ProfileRemoteDataSource(dioClient)),
+            profileRemoteDataSource: ProfileRemoteDataSource(dioClient),
+            cloudinaryService: cloudinaryService),
       ),
       BlocProvider<ConnectionsCubit>(
         create: (_) => ConnectionsCubit(

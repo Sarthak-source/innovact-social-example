@@ -26,4 +26,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
     final ideasData = await remoteDataSource.fetchProfileIdeas();
     return ideasData;
   }
+
+  @override
+  Future<bool> updateAvatar(String avatarUrl) async {
+    final pickUpdated = await remoteDataSource.updateAvatar(avatarUrl);
+    return pickUpdated;
+  }
 }

@@ -11,8 +11,9 @@ class RequestsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Transform.translate(
-        offset: Offset(0, -50),
+      child: MediaQuery.removePadding(
+        removeTop: true,
+        context: context,
         child: teamRequests.isEmpty
             ? Center(
                 child: Text(
@@ -35,15 +36,19 @@ class RequestsTab extends StatelessWidget {
 
                   return ListTile(
                     leading: CircleAvatar(
-                      backgroundImage: NetworkImage(teamRequest.user.avatar), // Assuming 'avatar' exists
+                      backgroundImage: NetworkImage(
+                          teamRequest.user.avatar), // Assuming 'avatar' exists
                     ),
-                    title: Text('${teamRequest.user.firstName} ${teamRequest.user.lastName}'),
-                    subtitle: Text(teamRequest.requiredRole), // Display role of the user
+                    title: Text(
+                        '${teamRequest.user.firstName} ${teamRequest.user.lastName}'),
+                    subtitle: Text(
+                        teamRequest.requiredRole), // Display role of the user
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          icon: SvgIconWidget(assetName: 'assets/close.svg', size: 30),
+                          icon: SvgIconWidget(
+                              assetName: 'assets/close.svg', size: 30),
                           onPressed: () {
                             // Handle reject logic
                           },

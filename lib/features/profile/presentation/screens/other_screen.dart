@@ -3,10 +3,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
-import 'package:inovact/features/Profile/presentation/controllers/Profile_state.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_cubit.dart';
+import 'package:inovact/features/profile/presentation/controllers/profile_state.dart';
+import 'package:inovact/features/profile/presentation/widgets/post_card.dart';
 import 'package:inovact/features/profile/presentation/widgets/shimmer_loader.dart';
 import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
@@ -18,7 +20,16 @@ class ProjectsScreen extends StatelessWidget {
     return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
       builder: (context, state) {
         if (state.isLoading) {
-          return ShimmerLoader();
+          return MediaQuery.removePadding(
+            removeTop: true,
+            context: context,
+            child: ListView.builder(
+              itemCount: 5, // 5 ShimmerLoader widgets
+              itemBuilder: (context, index) {
+                return ShimmerLoader(); // Display ShimmerLoader for each item
+              },
+            ),
+          );
         }
         if (state.error != null) {
           return Center(child: Text('Error: ${state.error}'));
@@ -27,20 +38,32 @@ class ProjectsScreen extends StatelessWidget {
           return Center(child: Text('No projects available.'));
         }
 
-        return ListView.builder(
-          itemCount: state.projects.length,
-          itemBuilder: (context, index) {
-            final project = state.projects[index];
-            final user = project.user;
-            return ListTile(
-              leading: user?['avatar'] != null
-                  ? CircleAvatar(backgroundImage: NetworkImage(user!['avatar']))
-                  : CircleAvatar(child: Icon(Icons.person)),
-              title: Text(project.title.toString()),
-              subtitle: Text(project.description ?? 'No description'),
-              trailing: Text('${user?['first_name']} ${user?['last_name']}'),
-            );
-          },
+        return MediaQuery.removePadding(
+          removeTop: true,
+          context: context,
+          child: ListView.builder(
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: state.projects.length,
+            itemBuilder: (context, index) {
+              final project = state.projects[index];
+
+              return PostCard(
+                project: project,
+                onLike: () {
+                  // Handle onLike logic here
+                },
+                onConnect: () {
+                  // Handle onConnect logic here
+                },
+                onDisconnect: () {
+                  // Handle onDisconnect logic here
+                },
+                showImage: true, // Set this as per your requirements
+                type: PostType
+                    .project, // Assuming PostType is an Enum defining post types
+              );
+            },
+          ),
         );
       },
     );
@@ -55,7 +78,16 @@ class IdeasScreen extends StatelessWidget {
     return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
       builder: (context, state) {
         if (state.isLoading) {
-          return ShimmerLoader();
+          return MediaQuery.removePadding(
+            removeTop: true,
+            context: context,
+            child: ListView.builder(
+              itemCount: 5, // 5 ShimmerLoader widgets
+              itemBuilder: (context, index) {
+                return ShimmerLoader(); // Display ShimmerLoader for each item
+              },
+            ),
+          );
         }
         if (state.error != null) {
           return Center(child: Text('Error: ${state.error}'));
@@ -64,20 +96,32 @@ class IdeasScreen extends StatelessWidget {
           return Center(child: Text('No ideas available.'));
         }
 
-        return ListView.builder(
-          itemCount: state.ideas.length,
-          itemBuilder: (context, index) {
-            final idea = state.ideas[index];
-            final user = idea.user;
-            return ListTile(
-              leading: user?['avatar'] != null
-                  ? CircleAvatar(backgroundImage: NetworkImage(user!['avatar']))
-                  : CircleAvatar(child: Icon(Icons.person)),
-              title: Text(idea.title.toString()),
-              subtitle: Text(idea.description ?? 'No description'),
-              trailing: Text('${user?['first_name']} ${user?['last_name']}'),
-            );
-          },
+        return MediaQuery.removePadding(
+          removeTop: true,
+          context: context,
+          child: ListView.builder(
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: state.ideas.length,
+            itemBuilder: (context, index) {
+              final idea = state.ideas[index];
+
+              return PostCard(
+                project: idea,
+                onLike: () {
+                  // Handle onLike logic here
+                },
+                onConnect: () {
+                  // Handle onConnect logic here (if needed)
+                },
+                onDisconnect: () {
+                  // Handle onDisconnect logic here (if needed)
+                },
+                showImage: true, // Set this as per your requirements
+                type: PostType
+                    .idea, // Assuming PostType is an Enum for differentiating post types
+              );
+            },
+          ),
         );
       },
     );
@@ -92,7 +136,16 @@ class ThoughtsScreen extends StatelessWidget {
     return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
       builder: (context, state) {
         if (state.isLoading) {
-          return ShimmerLoader();
+          return MediaQuery.removePadding(
+            removeTop: true,
+            context: context,
+            child: ListView.builder(
+              itemCount: 5, // 5 ShimmerLoader widgets
+              itemBuilder: (context, index) {
+                return ShimmerLoader(); // Display ShimmerLoader for each item
+              },
+            ),
+          );
         }
         if (state.error != null) {
           return Center(child: Text('Error: ${state.error}'));
@@ -101,19 +154,31 @@ class ThoughtsScreen extends StatelessWidget {
           return Center(child: Text('No thoughts available.'));
         }
 
-        return ListView.builder(
-          itemCount: state.thoughts.length,
-          itemBuilder: (context, index) {
-            final thought = state.thoughts[index];
-            final user = thought.user;
-            return ListTile(
-              leading: user?['avatar'] != null
-                  ? CircleAvatar(backgroundImage: NetworkImage(user!['avatar']))
-                  : CircleAvatar(child: Icon(Icons.person)),
-              title: Text(thought.description ?? 'No description'),
-              trailing: Text('${user?['first_name']} ${user?['last_name']}'),
-            );
-          },
+        return MediaQuery.removePadding(
+          removeTop: true,
+          context: context,
+          child: ListView.builder(
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: state.thoughts.length,
+            itemBuilder: (context, index) {
+              final thought = state.thoughts[index];
+
+              return PostCard(
+                project: thought,
+                onLike: () {
+                  // Handle onLike logic here
+                },
+                onConnect: () {
+                  // Handle onConnect logic here (if needed)
+                },
+                onDisconnect: () {
+                  // Handle onDisconnect logic here (if needed)
+                },
+                showImage: false, // Adjust image visibility if needed
+                type: PostType.thought, // Assuming PostType for thoughts
+              );
+            },
+          ),
         );
       },
     );

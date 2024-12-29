@@ -6,4 +6,5 @@ abstract class ProfileRepository {
   Future<List<Project>> getProfileProjects();
   Future<List<Thoughts>> getProfileThoughts();
   Future<List<Ideas>> getProfileIdeas();
+  Future<bool> updateAvatar(String avatarUrl);
 }

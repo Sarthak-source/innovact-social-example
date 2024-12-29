@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:inovact/core/common_widgets/sliver_tab.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/features/teams/domain/entities/teams.dart';
 import 'package:inovact/features/teams/presentation/widgets/chat_screen.dart';
@@ -158,7 +159,7 @@ class TeamDetailsScreen extends HookWidget {
           // SliverPersistentHeader for TabBar
           SliverPersistentHeader(
             pinned: true,
-            delegate: _SliverAppBarDelegate(
+            delegate: SliverAppBarDelegate(
               TabBar(
                 controller: tabController,
                 labelColor: const Color.fromRGBO(15, 111, 255, 1),
@@ -198,28 +199,3 @@ class TeamDetailsScreen extends HookWidget {
   }
 }
 
-class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
-  final PreferredSizeWidget child;
-
-  _SliverAppBarDelegate(this.child);
-
-  @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: Colors.white,
-      child: child,
-    );
-  }
-
-  @override
-  double get maxExtent => child.preferredSize.height;
-
-  @override
-  double get minExtent => child.preferredSize.height;
-
-  @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {
-    return false;
-  }
-}

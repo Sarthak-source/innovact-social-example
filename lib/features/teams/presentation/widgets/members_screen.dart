@@ -17,8 +17,9 @@ class ConnectionsTab extends StatelessWidget {
       builder: (context, state) {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Transform.translate(
-            offset: Offset(0, -50),
+          child: MediaQuery.removePadding(
+            removeTop: true,
+            context: context,
             child: ListView.separated(
               physics: NeverScrollableScrollPhysics(),
               separatorBuilder: (context, index) => Divider(

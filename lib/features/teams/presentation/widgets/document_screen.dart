@@ -10,8 +10,8 @@ import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/teams/domain/entities/teams.dart';
 import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
 import 'package:inovact/features/teams/presentation/controllers/teams_state.dart';
-import 'package:inovact/features/teams/presentation/widgets/uplad_custom_paint.dart';
 import 'package:inovact/features/teams/presentation/widgets/upload_card.dart';
+import 'package:inovact/features/teams/presentation/widgets/upload_custom_paint.dart';
 
 class DocumentsScreen extends HookWidget {
   final int teamId;
@@ -136,8 +136,9 @@ class DocumentsScreen extends HookWidget {
                 // Render document items
                 documentItems.value.isEmpty
                     ? const Center(child: Text('No documents available'))
-                    : Transform.translate(
-                        offset: const Offset(0, -60),
+                    : MediaQuery.removePadding(
+                        removeTop: true,
+                        context: context,
                         child: ListView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),

@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:inovact/features/profile/domain/entities/idea.dart';
 import 'package:inovact/features/profile/domain/entities/project.dart';
 import 'package:inovact/features/profile/domain/entities/thoughts.dart';
@@ -9,19 +10,22 @@ class ProfileScreenState {
   final List<Ideas> ideas; // Loaded ideas
   final bool isLoading; // Loading indicator for fetching data
   final String? error; // Error message, if any
+  final XFile? image;
 
-  const ProfileScreenState({
+  const ProfileScreenState( {
     this.currentIndex = 0,
     this.projects = const [],
     this.thoughts = const [],
     this.ideas = const [],
     this.isLoading = false,
     this.error,
+    this.image,
   });
 
   // Copy constructor for immutability
   ProfileScreenState copyWith({
     int? currentIndex,
+    XFile? image,
     List<Project>? projects,
     List<Thoughts>? thoughts,
     List<Ideas>? ideas,
@@ -30,6 +34,7 @@ class ProfileScreenState {
   }) {
     return ProfileScreenState(
       currentIndex: currentIndex ?? this.currentIndex,
+      image: image ?? this.image,
       projects: projects ?? this.projects,
       thoughts: thoughts ?? this.thoughts,
       ideas: ideas ?? this.ideas,

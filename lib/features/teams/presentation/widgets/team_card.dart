@@ -36,11 +36,11 @@ class TeamCard extends StatelessWidget {
                   height: 110,
                   fit: BoxFit.cover,
                   errorBuilder: (BuildContext context, Object error,
-                          StackTrace? stackTrace) {
-                        return Image.asset('assets/place_holder_image.png',
-                            fit: BoxFit.cover,
-                            width: 110); // Error image if the loading fails
-                      },
+                      StackTrace? stackTrace) {
+                    return Image.asset('assets/place_holder_image.png',
+                        fit: BoxFit.cover,
+                        width: 110); // Error image if the loading fails
+                  },
                 ),
               ),
               SizedBox(width: 16),
