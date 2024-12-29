@@ -6,9 +6,10 @@ Inovact is a social networking platform built with Flutter, offering an engaging
 
 **Project Structure**
 
-The Inovact project is organized into several key components that allow for modular development. Below is a high-level overview of the project structure:
+The Inovact project is organized into several key components that allow for modular development. 
+Below is a high-level overview of the project structure:
 
-1. *core/*
+1. **core/**
 This directory contains essential components and utilities used throughout the project, including:
 
 `common_widgets/`: Contains reusable UI components, such as buttons, text fields, icons, and dialogs.
@@ -18,7 +19,7 @@ This directory contains essential components and utilities used throughout the p
 `shared_cubits/`: Shared state management logic for global data using flutter_bloc.
 `utils/`: Utility functions for handling operations like showing dialogs, error handling, and calculating time differences.
 
-2. *features/*
+2. **features/**
 Each feature in the app is contained within its own directory, following a clean architecture pattern (data, domain, presentation layers). Key features include:
 
 `add_post/`: Allows users to create and add posts.
