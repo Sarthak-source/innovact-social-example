@@ -179,7 +179,7 @@ class ProjectInfo extends HookWidget {
                                     fontSize: 15,
                                     color:
                                         const Color.fromARGB(255, 255, 255, 255)
-                                            .withOpacity(1.0),
+                                            .withValues(alpha: 0.1),
                                   ),
                                 ),
                               ),

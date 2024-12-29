@@ -15,10 +15,12 @@ class ConfirmationScreen extends HookWidget {
     // Animate progress over 5 seconds
     useEffect(() {
       final timer = Future.delayed(const Duration(seconds: 5), () {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const BottomBar()),
-        );
+        if (context.mounted) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const BottomBar()),
+          );
+        }
       });
 
       // Update progress periodically

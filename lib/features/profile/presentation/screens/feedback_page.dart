@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
@@ -34,7 +36,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   //'${state.profileData!['user_point']['points']}', // The label text
                   onPressed: () {
                     // Define the action when the icon is pressed
-                    print("Icon pressed!");
+                    log("Icon pressed!");
                   },
                 ),
                 const SizedBox(width: 16),

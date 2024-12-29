@@ -53,7 +53,7 @@ class PostImageCard extends StatelessWidget {
                     },
                     child: CircleAvatar(
                       radius: 12,
-                      backgroundColor: Colors.white.withOpacity(0.8),
+                      backgroundColor: Colors.white.withValues(alpha: 0.8),
                       child: const Icon(
                         Icons.close,
                         color: Colors.red,
@@ -79,7 +79,7 @@ class PostImageCard extends StatelessWidget {
                     style: ElevatedButton.styleFrom(
                       elevation: 2,
                       minimumSize: Size(50, 30),
-                      backgroundColor: Colors.white.withOpacity(0.8),
+                      backgroundColor: Colors.white.withValues(alpha: 0.8),
                       foregroundColor: Colors.black,
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       shape: RoundedRectangleBorder(

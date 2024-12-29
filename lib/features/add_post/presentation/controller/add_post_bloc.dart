@@ -195,17 +195,17 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   }
 
   PostType postTypeFromString(String value) {
-    print("Converting value to PostType: $value"); // Log the input value
+    log("Converting value to PostType: $value"); // Log the input value
 
     switch (value.toLowerCase()) {
       case 'idea':
-        print("Converted to PostType.idea");
+        log("Converted to PostType.idea");
         return PostType.idea;
       case 'thought':
-        print("Converted to PostType.thought");
+        log("Converted to PostType.thought");
         return PostType.thought;
       case 'project':
-        print("Converted to PostType.project");
+        log("Converted to PostType.project");
         return PostType.project;
       default:
         throw ArgumentError('Invalid PostType string value: $value');

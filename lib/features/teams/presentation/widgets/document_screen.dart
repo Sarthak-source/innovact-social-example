@@ -72,7 +72,9 @@ class DocumentsScreen extends HookWidget {
         });
       } else {
         // User canceled the picker
-        showSnackbar('No file selected', context);
+        if (context.mounted) {
+          showSnackbar('No file selected', context);
+        }
       }
     }
 
@@ -144,7 +146,7 @@ class DocumentsScreen extends HookWidget {
                             final document = documentItems.value[index];
                             return UploadCard(
                               document: document,
-                              documentId: document['id']??0,
+                              documentId: document['id'] ?? 0,
                             );
                           },
                         ),
