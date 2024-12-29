@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inovact/core/constants/api_constants.dart';
-import 'package:inovact/core/constants/couldiary_service.dart';
+import 'package:inovact/core/constants/couldinary_service.dart';
 import 'package:inovact/core/network/network_dio.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/features/add_post/data/data_sources/add_post_api_service.dart';

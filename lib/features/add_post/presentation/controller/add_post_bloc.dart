@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:inovact/core/constants/couldiary_service.dart';
+import 'package:inovact/core/constants/couldinary_service.dart';
 import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/features/add_post/data/data_sources/add_post_api_service.dart';
 import 'package:inovact/features/add_post/domain/entities/documents.dart';
