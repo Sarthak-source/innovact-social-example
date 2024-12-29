@@ -52,7 +52,7 @@ Each feature in the app is contained within its own directory, following a clean
 **`teams/:`** Manages creation and management of user teams. 👥
 
 
-**Folder structure**
+# **Folder structure**
 
 ```
 .
@@ -396,96 +396,93 @@ Each feature in the app is contained within its own directory, following a clean
 ```
 
 
-**Key Dependencies Explained**
+# **Key Dependencies Explained**
 
-The following packages are used in the Inovact project, each providing specific functionality that contributes to the app's features:
-
-1. image_picker: ^1.1.2
-Purpose: This package allows the app to access and pick images or videos from the device’s gallery or camera. It's commonly used for profile pictures, media sharing, and user-uploaded content.
+**`image_picker: ^1.1.2 📸`**
+Purpose: This package allows the app to access and pick images or videos from the device’s gallery or camera.
 Use case: Users can pick images to upload for profile pictures or share posts with media.
 
-2. flutter_svg: ^1.1.0
-Purpose: Provides support for displaying SVG (Scalable Vector Graphics) images in Flutter apps. It is useful when you want to use scalable and resolution-independent vector images.
+**`flutter_svg: ^1.1.0 🖼️`**
+Purpose: Provides support for displaying SVG (Scalable Vector Graphics) images in Flutter apps.
 Use case: Used for logos, icons, or any vector-based image assets in the app.
 
-3. firebase_core: ^3.7.0
+**`firebase_core: ^3.7.0 🔥`**
 Purpose: Initializes Firebase in the app. This is a prerequisite for using any Firebase-related services like authentication, storage, and real-time databases.
 Use case: Required for connecting the app to Firebase backend services.
 
-4. firebase_auth: ^5.3.2
+**`firebase_auth: ^5.3.2 🔑`**
 Purpose: Manages user authentication using Firebase, supporting features like email/password login, social login (Google, Facebook), and more.
 Use case: Enables user sign-up, login, and secure authentication flows.
 
-5. google_sign_in: ^6.2.2
+**`google_sign_in: ^6.2.2 📧`**
 Purpose: Handles Google Sign-In authentication, allowing users to sign in with their Google accounts.
 Use case: Users can sign in using their Google credentials instead of creating new accounts.
 
-6. url_launcher: ^6.3.1
+**`url_launcher: ^6.3.1 🌐`**
 Purpose: Allows the app to launch URLs in a browser, or other apps (email, SMS, etc.).
 Use case: Used for links within the app, such as opening external websites, email addresses, or phone numbers.
 
-7. flutter_hooks: ^0.20.5
+**`flutter_hooks: ^0.20.5 🪝`**
 Purpose: Adds hooks support to Flutter, providing a more concise and functional approach to managing state and lifecycle methods.
 Use case: Facilitates state management in a simpler, more declarative style within widget trees.
 
-8. flutter_bloc: ^8.1.6
+**`flutter_bloc: ^8.1.6 🔄`**
 Purpose: Implements the BLoC (Business Logic Component) pattern, which helps manage the state of the app in a clean and scalable way.
 Use case: Manages app state across multiple screens or components (e.g., managing authentication, user data, or UI changes).
 
-9. fluttertoast: ^8.2.8
+**`fluttertoast: ^8.2.8 🍞`**
 Purpose: Displays brief, non-intrusive messages (toasts) to users for feedback or notifications.
 Use case: Used to show notifications, like "Login successful" or "Error occurred."
 
-10. flutter_secure_storage: ^9.2.2
+**`flutter_secure_storage: ^9.2.2 🔒`**
 Purpose: Provides secure storage for sensitive data, such as user credentials, tokens, or keys, using platform-specific secure storage mechanisms.
 Use case: Securely stores user authentication tokens or other sensitive data.
 
-11. dio: ^5.7.0
+**`dio: ^5.7.0 🌐`**
 Purpose: A powerful HTTP client for making network requests with support for interceptors, global configurations, and more.
 Use case: Handles network requests, such as fetching data from an API or submitting form data.
 
-12. dio_cache_interceptor: ^3.5.0
+**`dio_cache_interceptor: ^3.5.0 💾`**
 Purpose: Integrates caching with Dio requests, storing responses locally for faster access.
 Use case: Caches API responses to reduce the number of network calls and improve app performance, especially for frequently requested data.
 
-13. shimmer: ^3.0.0
+**`shimmer: ^3.0.0 ✨`**
 Purpose: Creates shimmer effects (animated loading placeholders) for UI components, enhancing the user experience during data loading.
 Use case: Displays a shimmer effect on lists or content while data is loading, making the app feel more responsive.
 
-14. go_router: ^14.6.2
+**`go_router: ^14.6.2 🛣️`**
 Purpose: Simplifies routing and navigation within the app. It allows for declarative route definitions and supports deep linking.
 Use case: Manages navigation between screens and deep links (e.g., opening specific parts of the app directly).
 
-15. socket_io_client: ^3.0.2
+**`socket_io_client: ^3.0.2 ⚡`**
 Purpose: Implements real-time communication using Socket.IO, allowing bidirectional communication between the client and server.
 Use case: Enables real-time features like chat messaging, notifications, or live updates.
 
-16. crop_your_image: ^2.0.0
+**`crop_your_image: ^2.0.0 ✂️`**
 Purpose: Provides image cropping functionality in the app, allowing users to crop images to their desired dimensions.
 Use case: Allows users to crop their photos before uploading them, such as for profile pictures.
 
-17. cloudinary: ^1.2.0
+**`cloudinary: ^1.2.0 ☁️`**
 Purpose: Integrates Cloudinary for image and video storage and management, enabling the app to upload, transform, and serve media.
 Use case: Uploads and manages images or videos, which can be processed (e.g., resizing, filtering) and stored securely.
 
-18. flutter_dotenv: ^5.2.1
+**`flutter_dotenv: ^5.2.1 🔐`**
 Purpose: Loads environment variables from a .env file, keeping sensitive or configuration data outside the source code.
 Use case: Loads API keys or other configuration settings securely, preventing them from being hardcoded.
 
-19. file_picker: ^8.1.7
+**`file_picker: ^8.1.7 📂`**
 Purpose: Lets users select files (documents, images, etc.) from their device storage.
 Use case: Allows users to upload files to the app, such as PDFs, images, or documents.
 
-20. permission_handler: ^11.3.1
+**`permission_handler: ^11.3.1 📱`**
 Purpose: Manages and requests permissions for device features like camera, location, and storage.
 Use case: Ensures that the app has the necessary permissions to access camera, microphone, or storage.
 
-21. path_provider: ^2.1.5
+**`path_provider: ^2.1.5 📁`**
 Purpose: Provides access to commonly used directories on the device, like temporary storage or app-specific directories.
 Use case: Used for storing app-related data, such as user-uploaded files or cached data.
 
-
-**Development Dependencies**
+# **Development Dependencies**
 
 These packages are used for development and testing:
 
