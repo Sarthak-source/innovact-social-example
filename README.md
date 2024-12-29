@@ -1,6 +1,4 @@
-# Inovact
-
-Inovact social
+# Inovact social
 
 Inovact is a social networking platform built with Flutter, offering an engaging space for users to connect, share ideas, and collaborate. The platform integrates modern features like authentication, messaging, and real-time communication.
 
