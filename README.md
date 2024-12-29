@@ -9,7 +9,7 @@ Inovact is a social networking platform built with Flutter, offering an engaging
 The Inovact project is organized into several key components that allow for modular development. 
 Below is a high-level overview of the project structure:
 
-1. **core/**
+**core/**
 
 This directory contains essential components and utilities used throughout the project, including:
 
@@ -25,31 +25,31 @@ This directory contains essential components and utilities used throughout the p
 
 **`utils/`**: Utility functions for handling operations like showing dialogs, error handling, and calculating time differences.
 
-2. **features/**
+**features/**
 
 Each feature in the app is contained within its own directory, following a clean architecture pattern (data, domain, presentation layers). Key features include:
 
-`add_post/:` Allows users to create and add posts. 📝
+**`add_post/:`** Allows users to create and add posts. 📝
 
-`auth/:` Handles user authentication (login, signup). 🔐
+**`auth/:`** Handles user authentication (login, signup). 🔐
 
-`connections/:` Manages user connections and social network functionalities. 🌐
+**`connections/:`** Manages user connections and social network functionalities. 🌐
 
-`home/:` Displays the main feed of ideas, projects, and collaborations. 🏠
+**`home/:`** Displays the main feed of ideas, projects, and collaborations. 🏠
 
-`landing/:` Initial onboarding and welcome screens. 🌟
+**`landing/:`** Initial onboarding and welcome screens. 🌟
 
-`messages/:` Manages user-to-user messaging functionality. 💬
+**`messages/:`** Manages user-to-user messaging functionality. 💬
 
-`on_boarding/:` Guides new users through the app's introductory flow. 🚀
+**`on_boarding/:`** Guides new users through the app's introductory flow. 🚀
 
-`profile/:` Manages user profiles, including settings and preferences. 👤
+**`profile/:`** Manages user profiles, including settings and preferences. 👤
 
-`sign_up/:` Handles user registration and account creation. ✍️
+**`sign_up/:`** Handles user registration and account creation. ✍️
 
-`splash/:` Displays a splash screen when the app is launched. 🌊
+**`splash/:`** Displays a splash screen when the app is launched. 🌊
 
-`teams/:` Manages creation and management of user teams. 👥
+**`teams/:`** Manages creation and management of user teams. 👥
 
 
 **Folder structure**
