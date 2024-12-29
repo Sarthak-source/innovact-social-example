@@ -12,22 +12,22 @@ Below is a high-level overview of the project structure:
 This directory contains essential components and utilities used throughout the project, including:
 
 
-## **`common_widgets/`** 🧩
+**`common_widgets/`** 🧩
 Contains reusable UI components, such as buttons, text fields, icons, and dialogs.
 
-## **`constants/`** 🌍
+**`constants/`** 🌍
 Holds global constants for APIs, colors, text styles, and enums.
 
-## **`extensions/`** 🔧
+**`extensions/`** 🔧
 Contains extension methods for commonly used data types to enhance functionality.
 
-## **`network/`** 🌐
+**`network/`** 🌐
 Includes networking code to handle HTTP requests and responses, using the Dio package.
 
-## **`shared_cubits/`** 🔄
+**`shared_cubits/`** 🔄
 Shared state management logic for global data using flutter_bloc.
 
-## **`utils/`** ⚙️
+**`utils/`** ⚙️
 Utility functions for handling operations like showing dialogs, error handling, and calculating time differences.
 
 
