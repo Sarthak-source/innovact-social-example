@@ -399,86 +399,107 @@ Each feature in the app is contained within its own directory, following a clean
 # **Key Dependencies Explained**
 
 **`image_picker: ^1.1.2 📸`**
+
 Purpose: This package allows the app to access and pick images or videos from the device’s gallery or camera.
 Use case: Users can pick images to upload for profile pictures or share posts with media.
 
 **`flutter_svg: ^1.1.0 🖼️`**
+
 Purpose: Provides support for displaying SVG (Scalable Vector Graphics) images in Flutter apps.
 Use case: Used for logos, icons, or any vector-based image assets in the app.
 
 **`firebase_core: ^3.7.0 🔥`**
+
 Purpose: Initializes Firebase in the app. This is a prerequisite for using any Firebase-related services like authentication, storage, and real-time databases.
 Use case: Required for connecting the app to Firebase backend services.
 
 **`firebase_auth: ^5.3.2 🔑`**
+
 Purpose: Manages user authentication using Firebase, supporting features like email/password login, social login (Google, Facebook), and more.
 Use case: Enables user sign-up, login, and secure authentication flows.
 
 **`google_sign_in: ^6.2.2 📧`**
+
 Purpose: Handles Google Sign-In authentication, allowing users to sign in with their Google accounts.
 Use case: Users can sign in using their Google credentials instead of creating new accounts.
 
 **`url_launcher: ^6.3.1 🌐`**
+
 Purpose: Allows the app to launch URLs in a browser, or other apps (email, SMS, etc.).
 Use case: Used for links within the app, such as opening external websites, email addresses, or phone numbers.
 
 **`flutter_hooks: ^0.20.5 🪝`**
+
 Purpose: Adds hooks support to Flutter, providing a more concise and functional approach to managing state and lifecycle methods.
 Use case: Facilitates state management in a simpler, more declarative style within widget trees.
 
 **`flutter_bloc: ^8.1.6 🔄`**
+
 Purpose: Implements the BLoC (Business Logic Component) pattern, which helps manage the state of the app in a clean and scalable way.
 Use case: Manages app state across multiple screens or components (e.g., managing authentication, user data, or UI changes).
 
 **`fluttertoast: ^8.2.8 🍞`**
+
 Purpose: Displays brief, non-intrusive messages (toasts) to users for feedback or notifications.
 Use case: Used to show notifications, like "Login successful" or "Error occurred."
 
 **`flutter_secure_storage: ^9.2.2 🔒`**
+
 Purpose: Provides secure storage for sensitive data, such as user credentials, tokens, or keys, using platform-specific secure storage mechanisms.
 Use case: Securely stores user authentication tokens or other sensitive data.
 
 **`dio: ^5.7.0 🌐`**
+
 Purpose: A powerful HTTP client for making network requests with support for interceptors, global configurations, and more.
 Use case: Handles network requests, such as fetching data from an API or submitting form data.
 
 **`dio_cache_interceptor: ^3.5.0 💾`**
+
 Purpose: Integrates caching with Dio requests, storing responses locally for faster access.
 Use case: Caches API responses to reduce the number of network calls and improve app performance, especially for frequently requested data.
 
 **`shimmer: ^3.0.0 ✨`**
+
 Purpose: Creates shimmer effects (animated loading placeholders) for UI components, enhancing the user experience during data loading.
 Use case: Displays a shimmer effect on lists or content while data is loading, making the app feel more responsive.
 
 **`go_router: ^14.6.2 🛣️`**
+
 Purpose: Simplifies routing and navigation within the app. It allows for declarative route definitions and supports deep linking.
 Use case: Manages navigation between screens and deep links (e.g., opening specific parts of the app directly).
 
 **`socket_io_client: ^3.0.2 ⚡`**
+
 Purpose: Implements real-time communication using Socket.IO, allowing bidirectional communication between the client and server.
 Use case: Enables real-time features like chat messaging, notifications, or live updates.
 
 **`crop_your_image: ^2.0.0 ✂️`**
+
 Purpose: Provides image cropping functionality in the app, allowing users to crop images to their desired dimensions.
 Use case: Allows users to crop their photos before uploading them, such as for profile pictures.
 
 **`cloudinary: ^1.2.0 ☁️`**
+
 Purpose: Integrates Cloudinary for image and video storage and management, enabling the app to upload, transform, and serve media.
 Use case: Uploads and manages images or videos, which can be processed (e.g., resizing, filtering) and stored securely.
 
 **`flutter_dotenv: ^5.2.1 🔐`**
+
 Purpose: Loads environment variables from a .env file, keeping sensitive or configuration data outside the source code.
 Use case: Loads API keys or other configuration settings securely, preventing them from being hardcoded.
 
 **`file_picker: ^8.1.7 📂`**
+
 Purpose: Lets users select files (documents, images, etc.) from their device storage.
 Use case: Allows users to upload files to the app, such as PDFs, images, or documents.
 
 **`permission_handler: ^11.3.1 📱`**
+
 Purpose: Manages and requests permissions for device features like camera, location, and storage.
 Use case: Ensures that the app has the necessary permissions to access camera, microphone, or storage.
 
 **`path_provider: ^2.1.5 📁`**
+
 Purpose: Provides access to commonly used directories on the device, like temporary storage or app-specific directories.
 Use case: Used for storing app-related data, such as user-uploaded files or cached data.
 
