@@ -10,6 +10,7 @@ The Inovact project is organized into several key components that allow for modu
 Below is a high-level overview of the project structure:
 
 1. **core/**
+
 This directory contains essential components and utilities used throughout the project, including:
 
 `common_widgets/`: Contains reusable UI components, such as buttons, text fields, icons, and dialogs.
@@ -20,6 +21,7 @@ This directory contains essential components and utilities used throughout the p
 `utils/`: Utility functions for handling operations like showing dialogs, error handling, and calculating time differences.
 
 2. **features/**
+
 Each feature in the app is contained within its own directory, following a clean architecture pattern (data, domain, presentation layers). Key features include:
 
 `add_post/`: Allows users to create and add posts.
