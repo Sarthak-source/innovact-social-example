@@ -88,9 +88,16 @@ class ProfileScreen extends HookWidget {
                       },
                     ),
                     SizedBox(width: 5),
-                    _buildSettingsButton(context, 'assets/share_profile.svg'),
                     _buildSettingsButton(
-                        context, 'assets/settings_profile.svg'),
+                        context, 'assets/share_profile.svg', () {}),
+                    SizedBox(width: 5),
+                    _buildSettingsButton(
+                        context,
+                        'assets/settings_profile.svg',
+                        () => context
+                            .read<ProfileScreenCubit>()
+                            .showPopupMenu(context)),
+                    SizedBox(width: 5),
                   ],
                 ),
                 SliverList(
@@ -198,9 +205,11 @@ class ProfileScreen extends HookWidget {
                       onTap: (value) {
                         context.read<ProfileScreenCubit>().changeTab(value);
                       },
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      tabAlignment: TabAlignment.center,
                       controller: tabController,
                       labelColor: const Color.fromRGBO(15, 111, 255, 1),
-                      unselectedLabelColor: Colors.grey,
+                      //unselectedLabelColor: Colors.grey,
                       indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
                       indicatorWeight: 4.0,
                       tabs: const [
@@ -233,17 +242,14 @@ class ProfileScreen extends HookWidget {
     });
   }
 
-  Widget _buildSettingsButton(BuildContext context, String assetName) {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(0, 10, 15, 5),
-      decoration: BoxDecoration(
-        color: const Color.fromRGBO(242, 242, 242, 1),
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: IconButton(
-        icon: SvgIconWidget(assetName: assetName),
-        onPressed: () =>
-            context.read<ProfileScreenCubit>().showPopupMenu(context),
+  Widget _buildSettingsButton(
+      BuildContext context, String assetName, void Function()? onTap) {
+    return CircleAvatar(
+      radius: 20,
+      backgroundColor: Color.fromRGBO(242, 242, 242, 1),
+      child: SvgIconWidget(
+        assetName: assetName,
+        onTap: () => onTap,
       ),
     );
   }

@@ -164,6 +164,7 @@ class TeamDetailsScreen extends HookWidget {
                 controller: tabController,
                 labelColor: const Color.fromRGBO(15, 111, 255, 1),
                 unselectedLabelColor: Colors.grey,
+                indicatorSize: TabBarIndicatorSize.tab,
                 indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
                 indicatorWeight: 4.0,
                 tabs: const [
@@ -175,7 +176,6 @@ class TeamDetailsScreen extends HookWidget {
               ),
             ),
           ),
-
           // SliverFillRemaining for TabBarView
           SliverFillRemaining(
             hasScrollBody: true,
@@ -187,7 +187,8 @@ class TeamDetailsScreen extends HookWidget {
                 children: [
                   ChatsScreen(),
                   ConnectionsTab(teamMember: team.teamMembers),
-                  DocumentsScreen(documents: team.teamDocuments, teamId: team.id),
+                  DocumentsScreen(
+                      documents: team.teamDocuments, teamId: team.id),
                   RequestsTab(teamRequests: team.teamRequests),
                 ],
               ),
@@ -198,4 +199,3 @@ class TeamDetailsScreen extends HookWidget {
     );
   }
 }
-

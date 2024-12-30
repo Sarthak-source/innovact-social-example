@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:inovact/core/common_widgets/custom_text_field.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
@@ -85,12 +84,35 @@ class EditInterest extends HookWidget {
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
                 const SizedBox(height: 4),
-                CustomTextField(
-                  label: '',
-                  hintText: 'Marketing, machine learning, etc.',
-                  maxLines: 1,
-                  controller: bioController,
-                ),
+                // CustomTextField(
+                //   label: '',
+                //   hintText: 'Marketing, machine learning, etc.',
+                //   maxLines: 1,
+                //   controller: bioController,
+                // ),
+
+                TextField(
+                    readOnly: (profileScreenState.userInterests.length == 5),
+                    controller: bioController,
+                    decoration: InputDecoration(
+                      hintText: 'Marketing, machine learning, etc.',
+                      hintStyle: const TextStyle(color: Color(0xFFABABAB)),
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 6.0, horizontal: 10),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                        borderSide: const BorderSide(
+                            color: Color(0xFFABABAB), width: 1.5),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                        borderSide: const BorderSide(
+                            color: Color(0xFFABABAB), width: 1.5),
+                      ),
+                    ),
+                    onSubmitted: (value) => context
+                        .read<ProfileScreenCubit>()
+                        .toggleInterest({'interest': value}, context)),
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8.0,
