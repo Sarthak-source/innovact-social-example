@@ -11,12 +11,14 @@ class ProfileScreenState {
   final bool isLoading; // Loading indicator for fetching data
   final String? error; // Error message, if any
   final XFile? image;
+  final List<Map<String, dynamic>> skillLists;
 
-  const ProfileScreenState( {
+  const ProfileScreenState({
     this.currentIndex = 0,
     this.projects = const [],
     this.thoughts = const [],
     this.ideas = const [],
+    this.skillLists = const [],
     this.isLoading = false,
     this.error,
     this.image,
@@ -26,6 +28,7 @@ class ProfileScreenState {
   ProfileScreenState copyWith({
     int? currentIndex,
     XFile? image,
+    List<Map<String, dynamic>>? skillLists,
     List<Project>? projects,
     List<Thoughts>? thoughts,
     List<Ideas>? ideas,
@@ -35,6 +38,7 @@ class ProfileScreenState {
     return ProfileScreenState(
       currentIndex: currentIndex ?? this.currentIndex,
       image: image ?? this.image,
+      skillLists: skillLists ?? this.skillLists,
       projects: projects ?? this.projects,
       thoughts: thoughts ?? this.thoughts,
       ideas: ideas ?? this.ideas,

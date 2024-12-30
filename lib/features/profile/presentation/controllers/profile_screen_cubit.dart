@@ -25,6 +25,43 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   final educationController = TextEditingController();
   final socialController = TextEditingController();
 
+  final expertSkillController = TextEditingController();
+  final intermediateSkillController = TextEditingController();
+  final beginnerSkillController = TextEditingController();
+
+  void addSkill(String level, String skill) {
+    log('Attempting to add skill: $skill at level: $level');
+    if (skill.isNotEmpty &&
+    state.skillLists.where((item) => item["level"] == level).length < 5 &&
+    !state.skillLists.any((item) => item["level"] == level && item["skill"] == skill)) {
+    // Add skill
+    final newSkill = {"skill": skill, "level": level};
+    log('Skill added successfully: $newSkill');
+    emit(state.copyWith(skillLists: [...state.skillLists, newSkill]));
+
+    // Clear the specific text field controller
+    if (level == "Expert") {
+      expertSkillController.clear();
+    } else if (level == "Intermediate") {
+      intermediateSkillController.clear();
+    } else if (level == "Beginner") {
+      beginnerSkillController.clear();
+    }
+} else {
+    log('Failed to add skill: $skill');
+}
+
+}
+
+
+  void removeSkill(String level, String skill) {
+    emit(state.copyWith(
+        skillLists: state.skillLists
+            .where(
+                (item) => !(item["level"] == level && item["skill"] == skill))
+            .toList()));
+  }
+
   // Change the selected tab
   void changeTab(int index) {
     emit(state.copyWith(currentIndex: index)); // Update current index
@@ -182,8 +219,8 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
         emit(state.copyWith(isLoading: false));
         showSnackbar('Skills updated successfully!', context);
       } else {
-        emit(state.copyWith(
-            isLoading: false, error: 'Failed to update skills'));
+        emit(
+            state.copyWith(isLoading: false, error: 'Failed to update skills'));
       }
     } catch (e) {
       emit(state.copyWith(isLoading: false, error: e.toString()));

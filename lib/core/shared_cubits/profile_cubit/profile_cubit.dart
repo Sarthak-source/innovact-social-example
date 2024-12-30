@@ -38,6 +38,7 @@ class ProfileCubit extends Cubit<ProfileState> {
 
       if (profileData['success'] == true) {
         emit(ProfileState.loaded(profileData));
+        log("updategdd  ${profileData.toString()}");
         return profileData;
       } else {
         emit(ProfileState.error(
