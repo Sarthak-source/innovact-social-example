@@ -22,7 +22,6 @@ class BottomPart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     //TODO: IDEA AND THOUGTHS SHOULD HAVE NOT ICONS
     return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
       return Container(
@@ -30,7 +29,8 @@ class BottomPart extends StatelessWidget {
           color: Color(0xFFF4F4F4),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withValues(alpha: 0.1), // Lighter shadow on sides
+              color:
+                  Colors.grey.withValues(alpha: 0.1), // Lighter shadow on sides
               offset: Offset(-2, -2), // Shadow on the left side only
               blurRadius: 1, // Smoother left shadow
               spreadRadius: 1, // Slight spread for the sides
@@ -51,38 +51,42 @@ class BottomPart extends StatelessWidget {
             children: [
               Offstage(
                 offstage: offstage,
-                child: Row(
-                  children: [
-                    // Image pick icon
-                    GestureDetector(
-                      onTap: () => context.read<PostBloc>().pickImage(context),
-                      child: SvgIconWidget(
-                        assetName: 'assets/gallery.svg',
-                        color: AppColors.appButtonColors,
-                        filterColor: state.imageUrl.isNotEmpty,
-                      ),
-                    ),
-                    SizedBox(width: 20),
-                    GestureDetector(
-                      onTap: () {
-                        bool toggled = state.isLinkFieldVisible.toggle();
-                        log(toggled.toString());
-                        context.read<PostBloc>().add(UpdateLinkUrlEvent(''));
-                        context
-                            .read<PostBloc>()
-                            .add(ToggleLinkFieldVisibilityEvent(toggled));
-                      },
-                      child: SvgIconWidget(
-                        assetName: 'assets/union.svg',
-                        color: AppColors.appButtonColors,
-                        filterColor: (state.linkUrl != ''),
-                      ),
-                    ),
-                  ],
-                ),
+                child: state.type == 'Project'
+                    ? Row(
+                        children: [
+                          // Image pick icon
+                          GestureDetector(
+                            onTap: () =>
+                                context.read<PostBloc>().pickImage(context),
+                            child: SvgIconWidget(
+                              assetName: 'assets/gallery.svg',
+                              color: AppColors.appButtonColors,
+                              filterColor: state.imageUrl.isNotEmpty,
+                            ),
+                          ),
+                          SizedBox(width: 20),
+                          GestureDetector(
+                            onTap: () {
+                              bool toggled = state.isLinkFieldVisible.toggle();
+                              log(toggled.toString());
+                              context
+                                  .read<PostBloc>()
+                                  .add(UpdateLinkUrlEvent(''));
+                              context
+                                  .read<PostBloc>()
+                                  .add(ToggleLinkFieldVisibilityEvent(toggled));
+                            },
+                            child: SvgIconWidget(
+                              assetName: 'assets/union.svg',
+                              color: AppColors.appButtonColors,
+                              filterColor: (state.linkUrl != ''),
+                            ),
+                          ),
+                        ],
+                      )
+                    : SizedBox.shrink(),
               ),
               NextButton(
-                
                 onPressed: onPressed,
                 //child: Text("Next"),
               ),

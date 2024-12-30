@@ -28,7 +28,7 @@ class NextButton extends StatelessWidget {
         onPressed: onPressed, // Use the onPressed callback here
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Text(state.type != 'Thought' ? title ?? '' : 'Post'),
+          child: Text((state.type != 'Thought') && (state.status!='Completed') &&(state.lookingForMembers) &&(state.currentStep!=2) ? title ?? '' : 'Post'),
         ),
       );
     });
