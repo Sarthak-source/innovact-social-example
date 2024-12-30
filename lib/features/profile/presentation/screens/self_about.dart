@@ -24,6 +24,7 @@ class AboutScreen extends StatelessWidget {
       final profileData = state.profileData!;
 
       return SingleChildScrollView(
+        physics: NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,17 +58,21 @@ class AboutScreen extends StatelessWidget {
           title,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
-        IconButton(
-          icon: SvgIconWidget(
-            assetName: 'assets/edit.svg',
-            size: 20,
+        CircleAvatar(
+          radius: 18,
+          backgroundColor: Color.fromRGBO(242, 242, 242, 1),
+          child: IconButton(
+            icon: SvgIconWidget(
+              assetName: 'assets/edit.svg',
+              size: 20,
+            ),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => editScreen),
+              );
+            },
           ),
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => editScreen),
-            );
-          },
         ),
       ],
     );
@@ -137,7 +142,7 @@ class AboutScreen extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Skills', EditSkill(), context),
+          _buildSectionTitle('Skills', const EditSkill(), context),
           const SizedBox(height: 10),
           const Text(
             'No skills added yet',
@@ -147,16 +152,70 @@ class AboutScreen extends StatelessWidget {
       );
     }
 
+    // Group skills by level
+    final Map<String, List<Map<String, dynamic>>> groupedSkills = {
+      'Expert': [],
+      'Intermediate': [],
+      'Beginner': [],
+    };
+
+    for (var skill in skills) {
+      final level = skill['level'] ?? 'Unknown';
+      if (groupedSkills.containsKey(level)) {
+        groupedSkills[level]!.add(skill);
+      }
+    }
+
+    // Build skill sections based on levels
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle('Skills', EditSkill(), context),
+        _buildSectionTitle('Skills', const EditSkill(), context),
         const SizedBox(height: 10),
-        ...skills.map((skillLevel) => _buildSkillLevel(
-              skillLevel['level'] ?? 'Unknown level',
-              skillLevel['list'] ?? [],
-              skillLevel['progress'] ?? 0.0,
-            )),
+        ...groupedSkills.entries.where((entry) => entry.value.isNotEmpty).map(
+          (entry) {
+            // Calculate progress based on skill count (customize logic as needed)
+            final progress = entry.value.length / skills.length;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Skill Level Header
+                Text(
+                  entry.key,
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 6),
+
+                // Progress Indicator
+                LinearProgressIndicator(
+                  minHeight: 6,
+                  value: progress,
+                  color: AppColors.appProgressColors,
+                  backgroundColor: const Color(0xFFD4E5FF),
+                  // Adding a circular border
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                      AppColors.appProgressColors),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Skill Chips
+                Wrap(
+                  spacing: 8.0,
+                  children: entry.value
+                      .map((skill) => BuildKeywordChip(
+                            keyword: skill['skill'],
+                          ))
+                      .toList(),
+                ),
+                const SizedBox(height: 16),
+              ],
+            );
+          },
+        ),
       ],
     );
   }
@@ -196,43 +255,6 @@ class AboutScreen extends StatelessWidget {
             }
           }).toList(),
         ),
-      ],
-    );
-  }
-
-  Widget _buildSkillLevel(String level, List<String> skills, double progress) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Skill Level Title
-        Text(
-          level,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 6),
-
-        // Progress Indicator
-        LinearProgressIndicator(
-          minHeight: 6,
-          value: progress,
-          color: AppColors.appProgressColors,
-          backgroundColor: const Color(0xFFD4E5FF),
-        ),
-        const SizedBox(height: 10),
-
-        // Skills Chip Display
-        if (skills.isNotEmpty)
-          Wrap(
-            spacing: 8.0,
-            children: skills
-                .map((skill) => BuildKeywordChip(keyword: skill))
-                .toList(),
-          )
-        else
-          const Text(
-            'No specific skills listed',
-            style: TextStyle(fontSize: 14, color: Colors.grey),
-          ),
       ],
     );
   }

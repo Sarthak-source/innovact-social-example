@@ -90,4 +90,26 @@ class ProfileRemoteDataSource {
       return false; // Indicate failure
     }
   }
+
+  Future<bool> updateSkills(List<Map<String, dynamic>> userSkills) async {
+    try {
+      // Create the payload with the updated skills
+      final payload = {
+        'user_skills': userSkills, // A list of skill objects
+      };
+
+      // Make the PUT request to update the user's skills
+      final response = await dioClient.put(
+        ApiEndpoints
+            .user, // Replace with the correct API endpoint for updating skills
+        data: payload,
+      );
+
+      log('Skills updated successfully: ${response.data}');
+      return true; // Indicate success
+    } catch (e, stackTrace) {
+      log('Error updating skills: $e', stackTrace: stackTrace);
+      return false; // Indicate failure
+    }
+  }
 }

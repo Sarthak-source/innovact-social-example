@@ -173,4 +173,20 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   bool isWebUrl(String url) {
     return Uri.parse(url).isAbsolute && !isGitHubUrl(url);
   }
+
+  void updateSkills(List<Map<String, dynamic>> userSkills, context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success = await profileRemoteDataSource.updateSkills(userSkills);
+      if (success) {
+        emit(state.copyWith(isLoading: false));
+        showSnackbar('Skills updated successfully!', context);
+      } else {
+        emit(state.copyWith(
+            isLoading: false, error: 'Failed to update skills'));
+      }
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
 }

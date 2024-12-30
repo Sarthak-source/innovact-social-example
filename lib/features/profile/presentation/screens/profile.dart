@@ -62,9 +62,10 @@ class ProfileScreen extends HookWidget {
                     label:
                         '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
                     onPressed: () {
-                      print("Icon pressed!");
+                      log("Icon pressed!");
                     },
                   ),
+                  SizedBox(width: 5),
                   _buildSettingsButton(context, 'assets/share_profile.svg'),
                   _buildSettingsButton(context, 'assets/settings_profile.svg'),
                 ],

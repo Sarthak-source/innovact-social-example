@@ -40,4 +40,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
         await remoteDataSource.updateAboutMe(bio, website, githubProfile);
     return aboutMeUpdated;
   }
+
+  @override
+  Future<bool> updateSkills(List<Map<String, dynamic>> userSkills) async {
+    final skillsUpdated = await remoteDataSource.updateSkills(userSkills);
+    return skillsUpdated;
+  }
 }
