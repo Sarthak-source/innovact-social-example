@@ -32,33 +32,86 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   void addSkill(String level, String skill) {
     log('Attempting to add skill: $skill at level: $level');
     if (skill.isNotEmpty &&
-    state.skillLists.where((item) => item["level"] == level).length < 5 &&
-    !state.skillLists.any((item) => item["level"] == level && item["skill"] == skill)) {
-    // Add skill
-    final newSkill = {"skill": skill, "level": level};
-    log('Skill added successfully: $newSkill');
-    emit(state.copyWith(skillLists: [...state.skillLists, newSkill]));
+        state.skillLists.where((item) => item["level"] == level).length < 5 &&
+        !state.skillLists
+            .any((item) => item["level"] == level && item["skill"] == skill)) {
+      // Add skill
+      final newSkill = {"skill": skill, "level": level};
+      log('Skill added successfully: $newSkill');
+      emit(state.copyWith(skillLists: [...state.skillLists, newSkill]));
 
-    // Clear the specific text field controller
-    if (level == "Expert") {
-      expertSkillController.clear();
-    } else if (level == "Intermediate") {
-      intermediateSkillController.clear();
-    } else if (level == "Beginner") {
-      beginnerSkillController.clear();
+      // Clear the specific text field controller
+      if (level == "Expert") {
+        expertSkillController.clear();
+      } else if (level == "Intermediate") {
+        intermediateSkillController.clear();
+      } else if (level == "Beginner") {
+        beginnerSkillController.clear();
+      }
+    } else {
+      log('Failed to add skill: $skill');
     }
-} else {
-    log('Failed to add skill: $skill');
-}
+  }
 
-}
+  void addInterests(String interest) {
+    log('Attempting to add interest: $interest');
+    if (interest.isNotEmpty &&
+        state.userInterests
+                .where((item) => item["interest"] == interest)
+                .length <
+            5 &&
+        !state.userInterests.any((item) => item["interest"] == interest)) {
+      // Add skill
+      final newSkill = {"interest": interest};
+      log('Interests added successfully: $newSkill');
+      emit(state.copyWith(userInterests: [...state.skillLists, newSkill]));
+    } else {
+      log('Failed to add Interests: $interest');
+    }
+  }
 
+  final List<Map<String, dynamic>> interests = [
+    {"id": 0, "interest": "IOS developer"},
+    {"id": 1, "interest": "Backend engineer"},
+    {"id": 2, "interest": "Designer"},
+    {"id": 3, "interest": "Legal head"},
+    {"id": 4, "interest": "Marketer"},
+    {"id": 5, "interest": "MongoDB"},
+    {"id": 6, "interest": "Developer"},
+  ];
+
+  final List<Map<String, dynamic>> selectedInterests = [];
+
+  void toggleInterest(Map<String, dynamic> interest, BuildContext context) {
+    final currentInterests =
+        List<Map<String, dynamic>>.from(state.userInterests);
+
+    if (currentInterests.contains(interest)) {
+      currentInterests.remove(interest);
+    } else if (currentInterests.length < 5) {
+      currentInterests.add(interest);
+    } else {
+      // Show feedback if the maximum limit is reached
+      showSnackbar("Maximum 5 interests allowed", context);
+      return; // Exit early without updating interests
+    }
+
+    // Use the `updateInterests` method to update the state
+    emit(state.copyWith(userInterests: currentInterests));
+  }
 
   void removeSkill(String level, String skill) {
     emit(state.copyWith(
         skillLists: state.skillLists
             .where(
                 (item) => !(item["level"] == level && item["skill"] == skill))
+            .toList()));
+  }
+
+  void removeInterests(String interest) {
+    emit(state.copyWith(
+        userInterests: state.userInterests
+            .where((item) => !(item["interest"] == interest))
             .toList()));
   }
 
@@ -215,6 +268,22 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
     emit(state.copyWith(isLoading: true, error: null));
     try {
       final success = await profileRemoteDataSource.updateSkills(userSkills);
+      if (success) {
+        emit(state.copyWith(isLoading: false));
+        showSnackbar('Skills updated successfully!', context);
+      } else {
+        emit(
+            state.copyWith(isLoading: false, error: 'Failed to update skills'));
+      }
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  void updateInterests(List<Map<String, dynamic>> userSkills, context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success = await profileRemoteDataSource.updateInterests(userSkills);
       if (success) {
         emit(state.copyWith(isLoading: false));
         showSnackbar('Skills updated successfully!', context);

@@ -12,12 +12,14 @@ class ProfileScreenState {
   final String? error; // Error message, if any
   final XFile? image;
   final List<Map<String, dynamic>> skillLists;
+  final List<Map<String, dynamic>> userInterests;
 
   const ProfileScreenState({
     this.currentIndex = 0,
     this.projects = const [],
     this.thoughts = const [],
     this.ideas = const [],
+    this.userInterests = const [],
     this.skillLists = const [],
     this.isLoading = false,
     this.error,
@@ -34,6 +36,7 @@ class ProfileScreenState {
     List<Ideas>? ideas,
     bool? isLoading,
     String? error,
+    List<Map<String, dynamic>>? userInterests,
   }) {
     return ProfileScreenState(
       currentIndex: currentIndex ?? this.currentIndex,
@@ -42,6 +45,7 @@ class ProfileScreenState {
       projects: projects ?? this.projects,
       thoughts: thoughts ?? this.thoughts,
       ideas: ideas ?? this.ideas,
+      userInterests: userInterests ?? this.userInterests,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
     );
