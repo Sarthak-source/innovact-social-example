@@ -19,6 +19,7 @@ class EditAboutMe extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(
           leading: SizedBox.shrink(),
+          leadingWidth: 0,
           centerTitle: false,
           title: const Text(
             'Edit About Me',
@@ -42,17 +43,13 @@ class EditAboutMe extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                ],
+              GestureDetector(
+                child: const Icon(Icons.chevron_left),
+                onTap: () {
+                  Navigator.pop(context);
+                },
               ),
+              SizedBox(height: 20),
               CustomTextField(
                 label: 'Bio',
                 labelStyle: const TextStyle(

@@ -18,6 +18,9 @@ class _FeedbackPageState extends State<FeedbackPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: SizedBox.shrink(),
+        leadingWidth: 0,
+        centerTitle: false,
         title: const Text(
           'Profile',
           style: TextStyle(color: Colors.black, fontSize: 24),
@@ -58,11 +61,16 @@ class _FeedbackPageState extends State<FeedbackPage> {
         ],
       ),
       body: EditContainer(
-        
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
+            GestureDetector(
+              child: const Icon(Icons.chevron_left),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
             const SizedBox(height: 16),
             const Text(
               'Title',
@@ -104,7 +112,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 ),
               ],
             ),
-             const Spacer(),
+            const Spacer(),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [

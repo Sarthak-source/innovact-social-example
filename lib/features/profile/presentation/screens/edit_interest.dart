@@ -28,6 +28,9 @@ class EditInterest extends HookWidget {
           builder: (context, profileScreenState) {
         return Scaffold(
           appBar: AppBar(
+            leading: SizedBox.shrink(),
+            leadingWidth: 0,
+            centerTitle: false,
             title: const Text(
               'Profile',
               style: TextStyle(color: Colors.black, fontSize: 24),
@@ -71,6 +74,12 @@ class EditInterest extends HookWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                GestureDetector(
+                  child: const Icon(Icons.chevron_left),
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                ),
                 const Text(
                   'I am interested in',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
