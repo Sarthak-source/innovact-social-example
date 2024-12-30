@@ -86,6 +86,10 @@ class EditTeam extends HookWidget {
                                   .oldTeamTitleController,
                               decoration: const InputDecoration(
                                 hintText: "Enter role name",
+                                hintStyle: TextStyle(
+                                    fontSize: 24,
+                                    color: Color(0xFFBDBDBD),
+                                    fontWeight: FontWeight.w500),
                                 border: InputBorder.none,
                               ),
                               style: TextStyle(

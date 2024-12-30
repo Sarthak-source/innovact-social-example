@@ -107,8 +107,9 @@ class PostStepOne extends StatelessWidget {
                                         controller: context
                                             .read<PostBloc>()
                                             .descriptionController,
-                                        decoration:  InputDecoration(
-                                          hintText: "Describe your ${state.type}",
+                                        decoration: InputDecoration(
+                                          hintText:
+                                              "Describe your ${state.type}",
                                           hintStyle: TextStyle(
                                               fontSize: 20,
                                               color: Color(0xFFBDBDBD),
