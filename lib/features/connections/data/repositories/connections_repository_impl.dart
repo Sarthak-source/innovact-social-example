@@ -19,18 +19,6 @@ class ConnectionsRepositoryImpl implements ConnectionsRepository {
     }
   }
 
-
-  @override
-  Future<List<Connection>> getRequests() async {
-    try {
-      // Fetch connections from the API
-      return await remoteDataSource.fetchRequests();
-    } catch (e) {
-      // Handle errors if needed
-      rethrow;
-    }
-  }
-
   @override
   Future<ConnectionStatsDataModel> statsConnection() async {
     try {

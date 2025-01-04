@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/search_app_bar.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
 import 'package:inovact/features/messages/presentation/screens/message_details_screen.dart';
 
 class MessageListScreen extends StatelessWidget {
@@ -14,47 +17,58 @@ class MessageListScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
-        child: ListView.separated(
-          separatorBuilder: (context, index) => Divider(
-            color: Colors.grey.shade300,
-            thickness: 1,
-          ),
-          itemCount: 5,
-          itemBuilder: (context, index) {
-            return ListTile(
-              leading: CircleAvatar(
-                backgroundImage: AssetImage('assets/confirmation_image.png'),
-                radius: 25,
-              ),
-              title: Text(
-                'Athalia Putri',
-                style: TextStyle(fontSize: 14),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  index == 0 ? "Thanks man" : "Have you seen the file?",
-                  style: TextStyle(
-                      color: index % 2 == 0
-                          ? Color(0xFF0F1828)
-                          : Color(0xFFADB5BD),
-                      fontSize: 12),
-                ),
-              ), // Dynamic text for demo
-              trailing: index % 2 == 0
-                  ? Icon(Icons.circle,
-                      color: AppColors.appButtonColors, size: 14)
-                  : null, // Show unread indicator
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => MessageDetailScreen()),
+        child:  BlocBuilder<MessageCubit, MessageState>(
+            builder: (context, state) {
+              if (state.isLoading) {
+                return Center(child: CircularProgressIndicator());
+              } else if (state.error != null) {
+                return Center(child: Text(state.error!));
+              } else {
+                return ListView.separated(
+                  separatorBuilder: (context, index) => Divider(
+                    color: Colors.grey.shade300,
+                    thickness: 1,
+                  ),
+                  itemCount: state.connections.length,
+                  itemBuilder: (context, index) {
+                    final connection = state.connections[index];
+                    return ListTile(
+                      leading: CircleAvatar(
+                        backgroundImage: NetworkImage(connection.user.avatar),
+                        radius: 25,
+                      ),
+                      title: Text(
+                        connection.user.firstName, // Assuming user's first name is enough
+                        style: TextStyle(fontSize: 14),
+                      ),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          connection.latestMessage?.toString() ?? 'No message',
+                          style: TextStyle(
+                            color: index % 2 == 0
+                                ? Color(0xFF0F1828)
+                                : Color(0xFFADB5BD),
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                      trailing: connection.numberOfUnreadMessages > 0
+                          ? Icon(Icons.circle, color: AppColors.appButtonColors, size: 14)
+                          : null,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => MessageDetailScreen(receiverName: connection.user.firstName, receiverImage: connection.user.avatar)),
+                        );
+                      },
+                    );
+                  },
                 );
-              },
-            );
-          },
-        ),
+              }
+            },
+          ),
+        
       ),
     );
   }

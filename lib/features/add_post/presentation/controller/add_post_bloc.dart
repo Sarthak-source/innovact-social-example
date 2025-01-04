@@ -22,6 +22,7 @@ class PostBloc extends Bloc<PostEvent, PostState> {
   final TextEditingController newTeamTitleController = TextEditingController();
   final TextEditingController oldTeamSkillController = TextEditingController();
   final TextEditingController newTeamSkillController = TextEditingController();
+  final TextEditingController vacancyController = TextEditingController(text: '1');
 
   final AddPostApiService repository;
   final CloudinaryService cloudinaryService;
@@ -245,5 +246,11 @@ class PostBloc extends Bloc<PostEvent, PostState> {
       add(UpdatePostEvent('Error posting: $e'));
       debugPrint('Error posting: $e');
     }
+  }
+
+  void updateVacancyValue(int change) {
+    final currentValue = int.tryParse(vacancyController.text) ?? 1;
+    vacancyController.text = (currentValue + change).toString();
+    //emit(state.copyWith(vacancy: vacancyController.text));  // Optional, update state if needed
   }
 }

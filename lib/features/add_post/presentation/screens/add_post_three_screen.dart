@@ -286,21 +286,44 @@ class PostStepThree extends HookWidget {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           // TextField for integer input
-                                          SizedBox(
-                                            height: 30,
-                                            width: 100,
-                                            child: TextField(
-                                              decoration: InputDecoration(
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              IconButton(
+                                                  icon: Icon(Icons.remove),
+                                                  onPressed: () => context
+                                                      .read<PostBloc>()
+                                                      .updateVacancyValue(-1)),
+                                              SizedBox(
+                                                height: 30,
+                                                width: 100,
+                                                child: TextField(
+                                                  controller: context
+                                                      .read<PostBloc>()
+                                                      .vacancyController,
+
+
+                                                      decoration: InputDecoration(
                                                 border: OutlineInputBorder(),
                                                 labelText: 'Vacancy',
                                               ),
-                                              keyboardType:
-                                                  TextInputType.number,
-                                              inputFormatters: [
-                                                FilteringTextInputFormatter
-                                                    .digitsOnly
-                                              ],
-                                            ),
+                                              
+                                                  keyboardType:
+                                                      TextInputType.number,
+                                                  inputFormatters: [
+                                                    FilteringTextInputFormatter
+                                                        .digitsOnly
+                                                  ],
+                                                  textAlign: TextAlign.center,
+                                                ),
+                                              ),
+                                              IconButton(
+                                                  icon: Icon(Icons.add),
+                                                  onPressed: () => context
+                                                      .read<PostBloc>()
+                                                      .updateVacancyValue(1)),
+                                            ],
                                           ),
                                           // Spacing between TextField and button
                                           // Add Button

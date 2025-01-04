@@ -14,7 +14,7 @@ class ConnectionRequestsScreen extends HookWidget {
     final cubit = context.read<ConnectionsCubit>();
     final state = context.watch<ConnectionsCubit>().state;
     final tabController =
-        useTabController(initialLength: 3, initialIndex: state.currentIndex);
+        useTabController(initialLength: 2, initialIndex: state.currentIndex);
 
     useEffect(() {
       tabController.animateTo(state.currentIndex);

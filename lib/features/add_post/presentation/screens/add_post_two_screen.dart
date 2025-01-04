@@ -37,265 +37,267 @@ class PostStepTwo extends HookWidget {
               children: [
                 Expanded(
                   child: PostContainer(
-                    child: Padding(
-                      padding:
-                          const EdgeInsets.only(right: 5, left: 5, top: 10),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        //mainAxisAlignment:state.keywords.isNotEmpty?  MainAxisAlignment.spaceAround:MainAxisAlignment.start,
-                        children: [
-                          // Keywords Input Section
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.chevron_left, size: 28),
-                                padding: EdgeInsets.zero,
-                                onPressed: () {
-                                  Navigator.pop(context);
-                                  context
-                                      .read<PostBloc>()
-                                      .add(UpdateStepEvent(0));
-                                },
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 5),
-                          Hero(
-                            tag: 'step',
-                            child: ProgressIndicatorWidget(
-                              currentStep: state.currentStep,
-                              numberOfSteps: state.numberOfSteps,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-
-                          Padding(
-                            padding: const EdgeInsets.only(left: 22),
-                            child: Row(
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding:
+                            const EdgeInsets.only(right: 5, left: 5, top: 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          //mainAxisAlignment:state.keywords.isNotEmpty?  MainAxisAlignment.spaceAround:MainAxisAlignment.start,
+                          children: [
+                            // Keywords Input Section
+                            Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                const Text(
-                                  "Add keywords",
-                                  style: TextStyle(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w500),
+                                IconButton(
+                                  icon: const Icon(Icons.chevron_left, size: 28),
+                                  padding: EdgeInsets.zero,
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                    context
+                                        .read<PostBloc>()
+                                        .add(UpdateStepEvent(0));
+                                  },
                                 ),
                               ],
                             ),
-                          ),
-                          const SizedBox(height: 5),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 22),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TextField(
-                                    readOnly: (state.keywords.length == 5),
-                                    controller: context
-                                        .read<PostBloc>()
-                                        .skillsController,
-                                    decoration: InputDecoration(
-                                      hintText:
-                                          "Mern stack, Figma, DaVinci, etc",
-                                      hintStyle: TextStyle(
-                                        color: Color(0xFFABABAB),
-                                      ),
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                              vertical: 6.0, horizontal: 10),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                        borderSide: const BorderSide(
-                                          color: Color(0xFFABABAB),
-                                          width: 1.5,
-                                        ),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                        borderSide: const BorderSide(
-                                          color: Color(0xFFABABAB),
-                                          width: 1.5,
-                                        ),
-                                      ),
-                                    ),
-                                    onSubmitted: (v) {
-                                      context.read<PostBloc>().addKeyword(v);
-                                      context
-                                          .read<PostBloc>()
-                                          .skillsController
-                                          .clear();
-                                    }),
-                                const SizedBox(height: 12),
-
-                                Wrap(
-                                  spacing: 8.0,
-                                  children: state.keywords
-                                      .map(
-                                        (keyword) => BuildKeywordChip(
-                                          onDelete: () => context
-                                              .read<PostBloc>()
-                                              .removeKeyword(keyword),
-                                          keyword: keyword,
-                                        ),
-                                      )
-                                      .toList(),
-                                ),
-
-                                const SizedBox(height: 8),
-
-                                Offstage(
-                                  offstage: state.keywords.isEmpty,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        "Project status",
-                                        style: TextStyle(
-                                            fontSize: 24,
-                                            fontWeight: FontWeight.w500),
-                                      ),
-                                    ],
+                            const SizedBox(height: 5),
+                            Hero(
+                              tag: 'step',
+                              child: ProgressIndicatorWidget(
+                                currentStep: state.currentStep,
+                                numberOfSteps: state.numberOfSteps,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                      
+                            Padding(
+                              padding: const EdgeInsets.only(left: 22),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    "Add keywords",
+                                    style: TextStyle(
+                                        fontSize: 24,
+                                        fontWeight: FontWeight.w500),
                                   ),
-                                ),
-
-                                const SizedBox(height: 10),
-                                // Other UI elements
-                                Offstage(
-                                  offstage: state.keywords.isEmpty,
-                                  child: Flexible(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 22),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  TextField(
+                                      readOnly: (state.keywords.length == 5),
+                                      controller: context
+                                          .read<PostBloc>()
+                                          .skillsController,
+                                      decoration: InputDecoration(
+                                        hintText:
+                                            "Mern stack, Figma, DaVinci, etc",
+                                        hintStyle: TextStyle(
+                                          color: Color(0xFFABABAB),
+                                        ),
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                                vertical: 6.0, horizontal: 10),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(8.0),
+                                          borderSide: const BorderSide(
+                                            color: Color(0xFFABABAB),
+                                            width: 1.5,
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(8.0),
+                                          borderSide: const BorderSide(
+                                            color: Color(0xFFABABAB),
+                                            width: 1.5,
+                                          ),
+                                        ),
+                                      ),
+                                      onSubmitted: (v) {
+                                        context.read<PostBloc>().addKeyword(v);
+                                        context
+                                            .read<PostBloc>()
+                                            .skillsController
+                                            .clear();
+                                      }),
+                                  const SizedBox(height: 12),
+                      
+                                  Wrap(
+                                    spacing: 8.0,
+                                    children: state.keywords
+                                        .map(
+                                          (keyword) => BuildKeywordChip(
+                                            onDelete: () => context
+                                                .read<PostBloc>()
+                                                .removeKeyword(keyword),
+                                            keyword: keyword,
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
+                      
+                                  const SizedBox(height: 8),
+                      
+                                  Offstage(
+                                    offstage: state.keywords.isEmpty,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
                                       children: [
-                                        buildStatusCard(
-                                          title: "Completed",
-                                          color: Color(
-                                              0xFF8AFFC8), // Replaced with your color
-                                          image: Image.asset(
-                                              'assets/completed.png',
-                                              height: 42,
-                                              width: 42),
-                                          isSelected:
-                                              state.status == "Completed",
-                                          onTap: () {
-                                            //selectedStatus.value = "Completed";
-                                            context.read<PostBloc>().add(
-                                                UpdateStatusEvent("Completed"));
-                                          },
+                                        const Text(
+                                          "Project status",
+                                          style: TextStyle(
+                                              fontSize: 24,
+                                              fontWeight: FontWeight.w500),
                                         ),
-                                        buildStatusCard(
-                                          title: "Just started",
-                                          color: Color(
-                                              0xFFFFDA8A), // Replaced with your color
-                                          image: Image.asset(
-                                              'assets/just_started.png',
-                                              height: 42,
-                                              width: 42),
-                                          isSelected:
-                                              state.status == "Just started",
-                                          onTap: () {
-                                            context.read<PostBloc>().add(
-                                                UpdateStatusEvent(
-                                                    "Just started"));
-                                          },
+                                      ],
+                                    ),
+                                  ),
+                      
+                                  const SizedBox(height: 10),
+                                  // Other UI elements
+                                  Offstage(
+                                    offstage: state.keywords.isEmpty,
+                                   
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          buildStatusCard(
+                                            title: "Completed",
+                                            color: Color(
+                                                0xFF8AFFC8), // Replaced with your color
+                                            image: Image.asset(
+                                                'assets/completed.png',
+                                                height: 42,
+                                                width: 42),
+                                            isSelected:
+                                                state.status == "Completed",
+                                            onTap: () {
+                                              //selectedStatus.value = "Completed";
+                                              context.read<PostBloc>().add(
+                                                  UpdateStatusEvent("Completed"));
+                                            },
+                                          ),
+                                          buildStatusCard(
+                                            title: "Just started",
+                                            color: Color(
+                                                0xFFFFDA8A), // Replaced with your color
+                                            image: Image.asset(
+                                                'assets/just_started.png',
+                                                height: 42,
+                                                width: 42),
+                                            isSelected:
+                                                state.status == "Just started",
+                                            onTap: () {
+                                              context.read<PostBloc>().add(
+                                                  UpdateStatusEvent(
+                                                      "Just started"));
+                                            },
+                                          ),
+                                          buildStatusCard(
+                                            title: "In progress",
+                                            color: Color(
+                                                0xFFA6AAFF), // Replaced with your color
+                                            image: Image.asset(
+                                                'assets/in_progress.png',
+                                                height: 42,
+                                                width: 42),
+                                            isSelected:
+                                                state.status == "In progress",
+                                            onTap: () {
+                                              //selectedStatus.value =
+                                              //"In progress";
+                                              context.read<PostBloc>().add(
+                                                  UpdateStatusEvent(
+                                                      "In progress"));
+                                            },
+                                          ),
+                                          buildStatusCard(
+                                            title: "Near completion",
+                                            color: Color(
+                                                0xFFFF94DF), // Replaced with your color
+                                            image: Image.asset(
+                                                'assets/near_completion.png',
+                                                height: 42,
+                                                width: 42),
+                                            isSelected:
+                                                state.status == "Near completion",
+                                            onTap: () {
+                                              //selectedStatus.value =
+                                              //"Near completion";
+                                              context.read<PostBloc>().add(
+                                                  UpdateStatusEvent(
+                                                      "Near completion"));
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    
+                                  ),
+                      
+                                  const SizedBox(height: 5),
+                      
+                                  Offstage(
+                                    offstage: (state.keywords.isEmpty) || (state.status == "Completed"),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          "Looking for a team?",
+                                          style: TextStyle(
+                                              fontSize: 24,
+                                              fontWeight: FontWeight.w500),
                                         ),
-                                        buildStatusCard(
-                                          title: "In progress",
-                                          color: Color(
-                                              0xFFA6AAFF), // Replaced with your color
-                                          image: Image.asset(
-                                              'assets/in_progress.png',
-                                              height: 42,
-                                              width: 42),
-                                          isSelected:
-                                              state.status == "In progress",
-                                          onTap: () {
-                                            //selectedStatus.value =
-                                            //"In progress";
-                                            context.read<PostBloc>().add(
-                                                UpdateStatusEvent(
-                                                    "In progress"));
-                                          },
+                                      ],
+                                    ),
+                                  ),
+                      
+                                  const SizedBox(height: 5),
+                      
+                                  Offstage(
+                                    offstage:  (state.keywords.isEmpty) || (state.status == "Completed"),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          "Yes, I look for...",
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                              color: Color(0xFF656565)),
                                         ),
-                                        buildStatusCard(
-                                          title: "Near completion",
-                                          color: Color(
-                                              0xFFFF94DF), // Replaced with your color
-                                          image: Image.asset(
-                                              'assets/near_completion.png',
-                                              height: 42,
-                                              width: 42),
-                                          isSelected:
-                                              state.status == "Near completion",
-                                          onTap: () {
-                                            //selectedStatus.value =
-                                            //"Near completion";
+                                        SwitchWithIcon(
+                                          activeColor: Color(0xFF00A946),
+                                          value: state.lookingForMembers,
+                                          activeIcon: Icon(Icons.check),
+                                          inactiveIcon: Icon(Icons.close),
+                                          onToggle: (value) {
+                                            log('message $value');
                                             context.read<PostBloc>().add(
-                                                UpdateStatusEvent(
-                                                    "Near completion"));
+                                                UpdateLookingForTeamEvent(value));
                                           },
                                         ),
                                       ],
                                     ),
                                   ),
-                                ),
-
-                                const SizedBox(height: 5),
-
-                                Offstage(
-                                  offstage: (state.keywords.isEmpty) || (state.status == "Completed"),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        "Looking for a team?",
-                                        style: TextStyle(
-                                            fontSize: 24,
-                                            fontWeight: FontWeight.w500),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-
-                                const SizedBox(height: 5),
-
-                                Offstage(
-                                  offstage:  (state.keywords.isEmpty) || (state.status == "Completed"),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      const Text(
-                                        "Yes, I look for...",
-                                        style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                            color: Color(0xFF656565)),
-                                      ),
-                                      SwitchWithIcon(
-                                        activeColor: Color(0xFF00A946),
-                                        value: state.lookingForMembers,
-                                        activeIcon: Icon(Icons.check),
-                                        inactiveIcon: Icon(Icons.close),
-                                        onToggle: (value) {
-                                          log('message $value');
-                                          context.read<PostBloc>().add(
-                                              UpdateLookingForTeamEvent(value));
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-
-                                const SizedBox(height: 15),
-                              ],
+                      
+                                  const SizedBox(height: 15),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),

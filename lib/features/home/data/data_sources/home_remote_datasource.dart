@@ -154,7 +154,7 @@ class HomeRemoteDataSource {
 
   Future<List<User>> getUsers() async {
     final response = await dioClient.get(ApiEndpoints.users);
-    log(response.data.toString());
+    log("new world ${response.data.toString()}");
 
     if (response.data is List) {
       return (response.data as List)

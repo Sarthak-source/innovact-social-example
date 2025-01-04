@@ -2,14 +2,17 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
+import 'package:inovact/features/messages/domain/entities/connections.dart';
 import 'package:inovact/features/messages/domain/entities/message.dart';
-import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
+
+import 'message_state.dart';
 
 class MessageCubit extends Cubit<MessageState> {
   final MessagesSocketRepository _socketRepository;
 
   MessageCubit(this._socketRepository) : super(MessageState()) {
     _initializeSocket();
+    fetchMessageUsers();
   }
 
   void _initializeSocket() {
@@ -48,5 +51,20 @@ class MessageCubit extends Cubit<MessageState> {
     _socketRepository
         .dispose(); // Dispose of the socket when the Bloc is closed
     return super.close();
+  }
+
+  Future<void> fetchMessageUsers() async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final messagesData = await _socketRepository.getMessageUsers();
+      final messages = (messagesData as List)
+          .map((e) => Connection.fromJson(e))
+          .toList(); // Assuming `Message` has a `fromJson` factory method
+
+      emit(state.copyWith(connections: messages, isLoading: false));
+    } catch (error) {
+      log('Error fetching messages: $error');
+      emit(state.copyWith(isLoading: false, error: 'Failed to fetch messages'));
+    }
   }
 }

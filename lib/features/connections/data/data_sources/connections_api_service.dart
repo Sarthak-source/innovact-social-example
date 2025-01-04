@@ -13,7 +13,7 @@ class ConnectionsRemoteDataSource {
   // Fetch all connections
   Future<List<Connection>> fetchConnections() async {
     final response = await dioClient.get(ApiEndpoints.connections);
-    log(response.data.toString());
+    log("fetchConnections ${response.data.toString()}");
 
     if (response.data is List) {
       return (response.data as List)
@@ -24,23 +24,26 @@ class ConnectionsRemoteDataSource {
     }
   }
 
-  Future<List<Connection>> fetchRequests() async {
-    final response = await dioClient.get(ApiEndpoints.request);
-    log(response.data.toString());
-
-    if (response.data is List) {
-      return (response.data as List)
-          .map((connectionJson) => Connection.fromJson(connectionJson))
-          .toList();
-    } else {
-      throw Exception("Unexpected response format: expected a list.");
-    }
-  }
 
   Future<String> removeConnection(int userId) async {
     try {
       final response =
           await dioClient.post(ApiEndpoints.connectionRemove(userId));
+      if (response.statusCode == 200) {
+        return 'success'; // Return success if the request was successful
+      } else {
+        return 'failed'; // Return failed if something went wrong
+      }
+    } catch (e) {
+      throw Exception('Error removing connection: $e'); // Handle exceptions
+    }
+  }
+
+
+  Future<String> acceptConnection(int userId) async {
+    try {
+      final response =
+          await dioClient.post(ApiEndpoints.connectionAccept(userId));
       if (response.statusCode == 200) {
         return 'success'; // Return success if the request was successful
       } else {

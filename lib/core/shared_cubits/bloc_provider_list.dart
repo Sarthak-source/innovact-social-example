@@ -14,6 +14,8 @@ import 'package:inovact/features/connections/presentation/controllers/connection
 import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
+import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
 import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
 import 'package:inovact/features/on_boarding/presentation/controller/onboarding_cubit.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
@@ -22,10 +24,13 @@ import 'package:inovact/features/sign_up/data/datasources/sign_up_remote_datasou
 import 'package:inovact/features/sign_up/presentation/bloc/sign_up_cubit.dart';
 import 'package:inovact/features/teams/data/data_sources/teams_api_service.dart';
 import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class BlocProviderList {
   static List<BlocProvider> getProviders(BuildContext context) {
     DioClient dioClient = DioClient(ApiEndpoints.baseUrl);
+    final io.Socket socket = io.io('http://api.inovact.in:3002/',
+        io.OptionBuilder().setTransports(['websocket']).build());
 
     GoogleSignIn googleSignIn = GoogleSignIn();
     CloudinaryService cloudinaryService = CloudinaryService();
@@ -73,6 +78,11 @@ class BlocProviderList {
       BlocProvider<TeamsCubit>(
         create: (_) => TeamsCubit(
           TeamsRemoteDataSource(dioClient),
+        ),
+      ),
+      BlocProvider<MessageCubit>(
+        create: (_) => MessageCubit(
+          MessagesSocketRepository(dioClient, socket),
         ),
       ),
     ];

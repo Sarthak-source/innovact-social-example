@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/chat_text_field.dart';
 import 'package:inovact/core/common_widgets/message_bubble.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
 
 class MessageDetailScreen extends StatelessWidget {
-  const MessageDetailScreen({super.key});
+  final String receiverName;
+  final String receiverImage;
+
+  const MessageDetailScreen({
+    super.key,
+    required this.receiverName,
+    required this.receiverImage,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +30,10 @@ class MessageDetailScreen extends StatelessWidget {
         title: Row(
           children: [
             CircleAvatar(
-              backgroundImage: AssetImage(
-                  'assets/confirmation_image.png'), // Replace with actual image URL
+              backgroundImage: NetworkImage(receiverImage), // Replace with actual image URL
             ),
             SizedBox(width: 10),
-            Text('Shivam K'),
+            Text(receiverName),
           ],
         ),
         backgroundColor: Colors.white,
@@ -34,38 +43,45 @@ class MessageDetailScreen extends StatelessWidget {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-              padding: EdgeInsets.all(10),
-              children: [
-                MessageBubble(
-                  text: "Look what I built this week",
-                  time: "16:46",
-                  isMe: false,
-                ),
-                MessageBubble(
-                  text: "Can I come over?",
-                  time: "16:50",
-                  isMe: true,
-                ),
-                MessageBubble(
-                  text: "Of course, let me know if you're on your way",
-                  time: "16:46",
-                  isMe: false,
-                ),
-                MessageBubble(
-                  text: "K, I'm on my way",
-                  time: "16:50",
-                  isMe: true,
-                  status: "Read",
-                ),
-              ],
+            child: BlocBuilder<MessageCubit, MessageState>(
+              builder: (context, state) {
+                if (state.isLoading) {
+                  return Center(child: CircularProgressIndicator());
+                } else if (state.error != null) {
+                  return Center(child: Text('Error: ${state.error}'));
+                }
+
+                return ListView.builder(
+                  padding: EdgeInsets.all(10),
+                  itemCount: state.messages.length,
+                  itemBuilder: (context, index) {
+                    final message = state.messages[index];
+                    return MessageBubble(
+                      text: message.message,
+                      time: message.message, // Adjust based on your entity
+                      isMe: false, // Replace with your logic
+                      status: message.message, // Optional: Read/Delivered
+                    );
+                  },
+                );
+              },
             ),
           ),
-          ChatTextFiled(),
+          ChatTextFiled(
+            // onSend: (text) {
+            //   if (text.trim().isNotEmpty) {
+            //     final cubit = context.read<MessageCubit>();
+            //     cubit.sendMessage(Message(
+            //       receiverId: 123, // Replace with actual receiver ID
+            //       message: text,
+            //       timestamp: DateTime.now().toIso8601String(), // Add timestamp
+            //       isSentByMe: true,
+            //     ));
+            //   }
+            // },
+          ),
         ],
       ),
     );
   }
 }
-
-

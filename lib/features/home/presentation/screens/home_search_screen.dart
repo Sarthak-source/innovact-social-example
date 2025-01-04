@@ -28,6 +28,7 @@ class SearchScreen extends HookWidget {
                 user.firstName.toLowerCase().contains(query) ||
                 user.lastName.toLowerCase().contains(query) ||
                 user.userName.toLowerCase().contains(query))
+                
             .toList();
       });
 

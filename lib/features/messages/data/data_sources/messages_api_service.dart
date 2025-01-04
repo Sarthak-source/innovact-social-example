@@ -1,86 +1,44 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:inovact/core/constants/api_constants.dart';
+import 'package:inovact/core/network/network_dio.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class MessagesSocketRepository {
-  final String _serverUrl =
-      "http://localhost:3000"; // Replace with your actual server URL
-  late io.Socket _socket;
+  final DioClient dioClient;
+  final io.Socket socket; // Inject the socket instance
 
-  MessagesSocketRepository() {
-    _initializeSocket();
-  }
+  //final String _serverUrl = "http://api.inovact.in:3002/";
 
-  void _initializeSocket() {
-    final options = io.OptionBuilder()
-        .setTransports(['websocket']) // Ensure you use WebSocket transport
-        .setExtraHeaders({
-          'authorization':
-              'your_auth_token', // Replace with your authorization token
-        })
-        .disableAutoConnect() // Disable auto-connect
-        .build();
-
-    _socket = io.io(_serverUrl, options);
-
-    _socket.onConnect((_) {
-      log('Socket connected');
-    });
-
-    _socket.onConnectError((error) {
-      log('Socket connect error: $error');
-    });
-
-    _socket.on('private_message', (data) {
-      // Handle private messages
-      log('Private message received: $data');
-    });
-
-    _socket.on('typing_status', (data) {
-      // Handle typing status updates
-      log('Typing status received: $data');
-    });
-
-    _socket.on('read_receipt', (data) {
-      // Handle read receipt
-      log('Read receipt received: $data');
-    });
-
-    _socket.on('online_users', (data) {
-      // Handle online users
-      log('Online users received: $data');
-    });
-
-    // Add other event listeners as necessary
+  MessagesSocketRepository(this.dioClient, this.socket) {
+    connect(); // Automatically connect after the socket is initialized
   }
 
   void connect() {
-    if (!_socket.connected) {
-      _socket.connect();
+    if (!socket.connected) {
+      socket.connect(); // Use the injected socket
+      log('Socket connected');
     }
   }
 
   void disconnect() {
-    _socket.disconnect();
+    socket.disconnect();
   }
 
   bool isConnected() {
-    return _socket.connected;
+    return socket.connected;
   }
 
-  bool onConnectError(void Function(dynamic error) handler) {
-    bool hasError = false;
-    _socket.onError((error) {
+  void onConnectError(void Function(dynamic error) handler) {
+    socket.onError((error) {
       log('Socket connection error: $error');
-      hasError = true; // Set the flag indicating an error occurred
-      handler(error); // Optionally, call the provided handler
+      handler(error);
     });
-    return hasError; // Return whether an error occurred
   }
 
   void sendMessage(int receiverId, String message) {
-    _socket.emit(
+    socket.emit(
         'private_message',
         jsonEncode({
           'receiverId': receiverId,
@@ -89,7 +47,7 @@ class MessagesSocketRepository {
   }
 
   void onPrivateMessage(void Function(dynamic data) callback) {
-    _socket.on('private_message', (data) {
+    socket.on('private_message', (data) {
       callback(data);
     });
   }
@@ -100,8 +58,7 @@ class MessagesSocketRepository {
       'typing': typing,
     };
 
-    _socket.emit(
-        'typing_status', jsonEncode(typingStatus)); // Emit typing status event
+    socket.emit('typing_status', jsonEncode(typingStatus));
   }
 
   void markAsRead(int receiverId) {
@@ -109,23 +66,36 @@ class MessagesSocketRepository {
       'senderId': receiverId,
     };
 
-    _socket.emit(
-        'read_receipt', jsonEncode(readReceipt)); // Emit read receipt event
+    socket.emit('read_receipt', jsonEncode(readReceipt));
   }
 
   void onReadReceiptReceived(void Function(dynamic) listener) {
-    _socket.on('read_receipt', (data) {
-      listener(data); // Pass the read receipt data
+    socket.on('read_receipt', (data) {
+      listener(data);
     });
   }
 
   void onOnlineUsersReceived(void Function(dynamic) listener) {
-    _socket.on('online_users', (data) {
-      listener(data); // Pass the online users data
+    socket.on('online_users', (data) {
+      listener(data);
     });
   }
 
   void dispose() {
-    _socket.dispose();
+    socket.dispose();
+  }
+
+  getMessageUsers() async {
+    try {
+      final response = await dioClient.get(ApiEndpoints.messagingUsers);
+      if (response.statusCode == 200) {
+        log("Messages ${response.data.toString()}");
+        return response.data;
+      } else {
+        throw Exception('Failed to load connection statistics');
+      }
+    } catch (e) {
+      throw Exception('Error fetching connection statistics: $e');
+    }
   }
 }

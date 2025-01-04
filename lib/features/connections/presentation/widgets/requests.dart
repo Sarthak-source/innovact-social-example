@@ -55,7 +55,8 @@ class RequestsTab extends StatelessWidget {
                     IconButton(
                       icon: SvgIconWidget(assetName: 'assets/select.svg', size: 40, color: AppColors.appButtonColors),
                       onPressed: () {
-                        // Add your select button logic here
+
+                        context.read<ConnectionsCubit>().acceptConnection(user.id);
                       },
                     ),
                   ],
