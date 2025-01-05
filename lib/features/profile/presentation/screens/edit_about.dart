@@ -63,18 +63,18 @@ class EditAboutMe extends StatelessWidget {
                 maxLength: 500,
               ),
               const SizedBox(height: 10),
-              CustomTextField(
-                label: 'Education',
-                labelStyle: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w600,
-                ),
-                controller:
-                    context.read<ProfileScreenCubit>().educationController,
-                hintText: 'B.Tech, CSE, 2025',
-                maxLines: 1,
-              ),
+              // CustomTextField(
+              //   label: 'Education',
+              //   labelStyle: const TextStyle(
+              //     color: Colors.black,
+              //     fontSize: 22,
+              //     fontWeight: FontWeight.w600,
+              //   ),
+              //   controller:
+              //       context.read<ProfileScreenCubit>().educationController,
+              //   hintText: 'B.Tech, CSE, 2025',
+              //   maxLines: 1,
+              // ),
               const SizedBox(height: 10),
               CustomTextField(
                 label: 'Socials',

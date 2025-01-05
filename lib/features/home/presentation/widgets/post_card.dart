@@ -228,10 +228,14 @@ class PostCard extends HookWidget {
                   size: 24.0,
                 ),
                 const SizedBox(width: 16),
-                SvgIconWidget(
-                  assetName: 'assets/union.svg',
-                  size: 24.0,
-                ),
+                (type != PostType.thought) ||
+                        project?.link != '' ||
+                        project!.link!.isNotEmpty
+                    ? SvgIconWidget(
+                        assetName: 'assets/union.svg',
+                        size: 24.0,
+                      )
+                    : SizedBox.shrink(),
                 const Spacer(),
                 if (project?.team != null)
                   JoinTeamButton(

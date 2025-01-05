@@ -1,6 +1,7 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:inovact/core/extensions/date_ext.dart';
 import 'package:inovact/features/teams/domain/entities/teams.dart';
 import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
 import 'package:inovact/features/teams/presentation/controllers/teams_state.dart';
@@ -14,7 +15,13 @@ class ConnectionsTab extends StatelessWidget {
 
     //TODO: ADMIN SHOW ONLY REOMVE MEMBER
     return BlocBuilder<TeamsCubit, TeamsState>(
+
+
+     
+
+
       builder: (context, state) {
+        
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: MediaQuery.removePadding(
@@ -29,6 +36,8 @@ class ConnectionsTab extends StatelessWidget {
               itemCount: teamMember.length,
               itemBuilder: (context, index) {
                 final member = teamMember[index];
+
+                 log("teamMember: ${member.role}");
                 return ListTile(
                   leading: CircleAvatar(
                     backgroundImage: NetworkImage(
@@ -37,7 +46,7 @@ class ConnectionsTab extends StatelessWidget {
                   title:
                       Text('${member.user.firstName} ${member.user.lastName}'),
                   subtitle: Text(
-                    'Last seen ${parseDateTime(member.joinedDate).timeAgo()}',  // You can customize this
+                    member.role,  // You can customize this
                     style: TextStyle(color: Color(0xFFADB5BD), fontSize: 12),
                   ),
                 );

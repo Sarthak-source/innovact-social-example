@@ -11,7 +11,6 @@ import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/screens/base_info_screen.dart';
-import 'package:inovact/features/home/presentation/widgets/connection_button.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card_shimmer_loader.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -90,10 +89,10 @@ class PostCard extends HookWidget {
                   ],
                 ),
                 const Spacer(), // Spacer to push buttons to the right
-                ConnectionButton(
-                    project: project,
-                    onConnect: onConnect,
-                    onDisconnect: onDisconnect),
+                // ConnectionButton(
+                //     project: project,
+                //     onConnect: onConnect,
+                //     onDisconnect: onDisconnect),
               ],
             ),
             const SizedBox(height: 16),

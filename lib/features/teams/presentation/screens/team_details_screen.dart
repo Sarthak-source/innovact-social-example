@@ -167,6 +167,7 @@ class TeamDetailsScreen extends HookWidget {
               delegate: SliverAppBarDelegate(
                 TabBar(
                   controller: tabController,
+                  tabAlignment: TabAlignment.center,
                   labelColor: const Color.fromRGBO(15, 111, 255, 1),
                   unselectedLabelColor: Colors.grey,
                   indicatorSize: TabBarIndicatorSize.tab,
@@ -191,8 +192,9 @@ class TeamDetailsScreen extends HookWidget {
                 child: TabBarView(
                   controller: tabController,
                   children: [
-                    ChatsScreen(),
+                    
                     ConnectionsTab(teamMember: team.teamMembers),
+                    ChatsScreen(),
                     DocumentsScreen(
                         documents: team.teamDocuments, teamId: team.id),
                     isAdmin

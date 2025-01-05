@@ -22,7 +22,7 @@ class CoinWidget extends StatelessWidget {
           fontSize: 16,
           fontWeight: FontWeight.bold,
         ));
-        double totalWidth = textWidth + 40; // Add padding and icon space
+        double totalWidth = textWidth + 55; // Add padding and icon space
 
         return SizedBox(
           height: 30,

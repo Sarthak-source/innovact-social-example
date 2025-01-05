@@ -94,9 +94,9 @@ class ProfileScreen extends HookWidget {
                     _buildSettingsButton(
                         context,
                         'assets/settings_profile.svg',
-                        () => context
-                            .read<ProfileScreenCubit>()
-                            .showPopupMenu(context)),
+                        () {
+                         
+                        }),
                     SizedBox(width: 5),
                   ],
                 ),
@@ -249,7 +249,11 @@ class ProfileScreen extends HookWidget {
       backgroundColor: Color.fromRGBO(242, 242, 242, 1),
       child: SvgIconWidget(
         assetName: assetName,
-        onTap: () => onTap,
+        onTap: (){
+           context
+                            .read<ProfileScreenCubit>()
+                            .showPopupMenu(context);
+        },
       ),
     );
   }

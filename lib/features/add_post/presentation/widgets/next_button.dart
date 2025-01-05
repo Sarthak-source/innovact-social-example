@@ -28,9 +28,7 @@ class NextButton extends HookWidget {
 
         if (state.currentStep == 2 ||
             state.status == 'Completed' ||
-            state.type == 'Thought') {
-          buttonText = 'Post';
-        } else if (!state.lookingForMembers) {
+            state.type == 'Thought' ||(!state.lookingForMembers)) {
           buttonText = 'Post';
         } else {
           buttonText = title ?? 'Next';
