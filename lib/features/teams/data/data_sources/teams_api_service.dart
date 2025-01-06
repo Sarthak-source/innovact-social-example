@@ -38,6 +38,18 @@ class TeamsRemoteDataSource {
     }
   }
 
+  Future<Team> fetchOneTeam(int teamId) async {
+    final response = await dioClient.get(ApiEndpoints.getTeam(teamId));
+    log(response.data.toString());
+
+    // Check if the response data is a Map (representing a single team object).
+    if (response.data is Map<String, dynamic>) {
+      return Team.fromJson(response.data);
+    } else {
+      throw Exception("Unexpected response format: expected a JSON object.");
+    }
+  }
+
   // Fetch team messages
   Future<List<dynamic>> fetchTeamMessages(
       int teamId, String timeStamp, int limit) async {

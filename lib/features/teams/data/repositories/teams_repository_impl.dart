@@ -20,8 +20,15 @@ class TeamsRepositoryImpl implements TeamsRepository {
   }
 
   @override
-  Future<List<dynamic>> getTeamMessages(int teamId, String timeStamp, int limit) async {
-    return await teamsRemoteDataSource.fetchTeamMessages(teamId, timeStamp, limit);
+  Future<Team> getOneTeam(int teamId) async {
+    return await teamsRemoteDataSource.fetchOneTeam(teamId);
+  }
+
+  @override
+  Future<List<dynamic>> getTeamMessages(
+      int teamId, String timeStamp, int limit) async {
+    return await teamsRemoteDataSource.fetchTeamMessages(
+        teamId, timeStamp, limit);
   }
 
   @override
@@ -41,7 +48,7 @@ class TeamsRepositoryImpl implements TeamsRepository {
 
   @override
   Future<void> uploadDocument(int teamId, File file) async {
-    return await teamsRemoteDataSource.uploadDocument(teamId,file);
+    return await teamsRemoteDataSource.uploadDocument(teamId, file);
   }
 
   @override

@@ -8,7 +8,7 @@ class TeamsState {
   final String? error; // Error message, if any
   final String? successMessage; // Success message for specific actions
   final String? errorMessage; // Success message for specific actions
-
+  final Team? team;
   final double? progress; // Progress of document upload (0.0 to 1.0)
 
   const TeamsState({
@@ -19,11 +19,13 @@ class TeamsState {
     this.error,
     this.successMessage,
     this.progress,
+    this.team,
     this.errorMessage,
   });
 
   // Copy constructor for immutability
   TeamsState copyWith({
+    Team? team,
     List<Team>? teams,
     List<dynamic>? teamMembers,
     List<dynamic>? messages,
@@ -34,6 +36,7 @@ class TeamsState {
     double? progress,
   }) {
     return TeamsState(
+      team: team ?? this.team,
       teams: teams ?? this.teams,
       errorMessage: errorMessage ?? this.errorMessage,
       teamMembers: teamMembers ?? this.teamMembers,

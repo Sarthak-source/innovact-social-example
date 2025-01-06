@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -57,6 +59,8 @@ class PostCard extends HookWidget {
         }
       }
     }
+
+    log("we have tied up ${project!.link.toString()}");
 
     return Card(
       color: Colors.white,
@@ -228,9 +232,8 @@ class PostCard extends HookWidget {
                   size: 24.0,
                 ),
                 const SizedBox(width: 16),
-                (type != PostType.thought) ||
-                        project?.link != '' ||
-                        project!.link!.isNotEmpty
+                (type != PostType.thought) &&
+                        (project?.link != '' || project!.link!.isNotEmpty)
                     ? SvgIconWidget(
                         assetName: 'assets/union.svg',
                         size: 24.0,

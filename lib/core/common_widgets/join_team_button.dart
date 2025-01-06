@@ -10,6 +10,9 @@ import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/domain/entities/team.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/controllers/home_state.dart';
+import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
+import 'package:inovact/features/teams/presentation/controllers/teams_state.dart';
+import 'package:inovact/features/teams/presentation/screens/team_details_screen.dart';
 
 class JoinTeamButton extends StatelessWidget {
   const JoinTeamButton({
@@ -43,55 +46,80 @@ class JoinTeamButton extends StatelessWidget {
               return const SizedBox.shrink(); // Hide button if not applicable
             }
 
-            return Row(
-              children: [
-                TextButton(
-                
-                  onPressed: () {
-                    switch (buttonState) {
-                      case JoinTeamButtonState.inTeam:
-                        // Navigate to the team's details or members page
-                        break;
-                      case JoinTeamButtonState.requested:
-                        // Notify that a request is already pending
-                        showSnackbar('Request already sent', context);
-                        break;
-                      case JoinTeamButtonState.joinable:
-                        // Request to join the team
-                        context
-                            .read<HomeCubit>()
-                            .getTeam(teamId!, context, type!, userId);
-                        break;
-                    }
-                  },
-                  style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: _getButtonColor(buttonState),
-                  ),
-                  child: Center(
-                    child: Container(
-                      height: 25,
-                      width: context.width / 3.5,
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SvgIconWidget(
-                            assetName: _getButtonIcon(buttonState),
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            _getButtonText(buttonState),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
+            return BlocBuilder<TeamsCubit, TeamsState>(
+                builder: (context, state) {
+              return Row(
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      switch (buttonState) {
+                        case JoinTeamButtonState.inTeam:
+                          //Navigate to the team's details or members page
+                          context.read<TeamsCubit>().fetchOneTeams(teamId!);
+
+                          // Optionally, navigate to the team screen after data is loaded
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  BlocBuilder<TeamsCubit, TeamsState>(
+                                builder: (context, teamState) {
+                                  if (teamState.isLoading) {
+                                    return const Center(
+                                        child: CircularProgressIndicator());
+                                  } else if (teamState.error != null) {
+                                    return Text('error');
+                                  } else {
+                                    return TeamDetailsScreen(
+                                        team: teamState.team!);
+                                  }
+                                },
+                              ),
+                            ),
+                          );
+                          break;
+
+                        case JoinTeamButtonState.requested:
+                          // Notify that a request is already pending
+                          showSnackbar('Request already sent', context);
+                          break;
+                        case JoinTeamButtonState.joinable:
+                          // Request to join the team
+                          context
+                              .read<HomeCubit>()
+                              .getTeam(teamId!, context, type!, userId);
+                          break;
+                      }
+                    },
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: _getButtonColor(buttonState),
+                    ),
+                    child: Center(
+                      child: Container(
+                        height: 25,
+                        width: context.width / 3.5,
+                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SvgIconWidget(
+                              assetName: _getButtonIcon(buttonState),
+                              color: Colors.white,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              _getButtonText(buttonState),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            );
+                ],
+              );
+            });
           },
         );
       },

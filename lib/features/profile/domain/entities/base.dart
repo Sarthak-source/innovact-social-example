@@ -1,3 +1,4 @@
+
 import 'package:inovact/features/home/domain/entities/team.dart';
 
 class BaseProject {

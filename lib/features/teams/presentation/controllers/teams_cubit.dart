@@ -26,6 +26,17 @@ class TeamsCubit extends Cubit<TeamsState> {
     }
   }
 
+  Future<void> fetchOneTeams(int teamId) async {
+    emit(state.copyWith(isLoading: true));
+
+    try {
+      final team = await teamsRemoteDataSource.fetchOneTeam(teamId);
+      emit(state.copyWith(team: team, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(error: 'Failed to load teams: $e', isLoading: false));
+    }
+  }
+
   Future<void> fetchTeamMembers(int teamId) async {
     emit(state.copyWith(isLoading: true));
 
