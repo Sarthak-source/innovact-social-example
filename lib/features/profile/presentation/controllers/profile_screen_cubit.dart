@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inovact/core/constants/couldinary_service.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_screen_state.dart';
@@ -13,12 +14,16 @@ import 'package:inovact/features/profile/presentation/screens/other_screen.dart'
 class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   final ProfileRemoteDataSource profileRemoteDataSource;
   final CloudinaryService cloudinaryService;
+  final ProfileCubit profileCubit;
 
-  ProfileScreenCubit({
-    required this.profileRemoteDataSource,
-    required this.cloudinaryService,
-  }) : super(ProfileScreenState()) {
+  ProfileScreenCubit(
+      {required this.profileRemoteDataSource,
+      required this.cloudinaryService,
+      required this.profileCubit})
+      : super(ProfileScreenState()) {
     loadProjects(); // Load projects initially
+
+    loadProfileData();
   }
 
   final bioController = TextEditingController();
@@ -29,7 +34,49 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   final intermediateSkillController = TextEditingController();
   final beginnerSkillController = TextEditingController();
 
-  void addSkill(String level, String skill) {
+  void loadProfileData() {
+    final profileData = profileCubit.state.profileData;
+
+    if (profileData == null) {
+      // Add a listener or retry fetching the data
+      profileCubit.fetchUserProfile().then((data) {
+        if (data != null) {
+          final List<Map<String, dynamic>> prevSkillLists =
+              (data['user_skills'] as List<dynamic>)
+                  .map((e) => e as Map<String, dynamic>)
+                  .toList();
+
+          final List<Map<String, dynamic>> prevInterestsList =
+              (data['user_interests'] as List<dynamic>)
+                  .map((e) => e as Map<String, dynamic>)
+                  .toList();
+
+          emit(state.copyWith(skillLists: prevSkillLists));
+          emit(state.copyWith(userInterests: prevInterestsList));
+        } else {
+          log('Profile data is null');
+        }
+      });
+    } else {
+      final List<Map<String, dynamic>> prevSkillLists =
+          (profileData['user_skills'] as List<dynamic>)
+              .map((e) => e as Map<String, dynamic>)
+              .toList();
+
+      final List<Map<String, dynamic>> prevInterestsList =
+          (profileData['user_interests'] as List<dynamic>)
+              .map((e) => e as Map<String, dynamic>)
+              .toList();
+
+      emit(state.copyWith(skillLists: prevSkillLists));
+      emit(state.copyWith(userInterests: prevInterestsList));
+    }
+  }
+
+  void addSkill(
+    String level,
+    String skill,
+  ) {
     log('Attempting to add skill: $skill at level: $level');
     if (skill.isNotEmpty &&
         state.skillLists.where((item) => item["level"] == level).length < 5 &&
@@ -101,11 +148,19 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   }
 
   void removeSkill(String level, String skill) {
+    // Log the current skillLists before modification
+
+    log('Before removal: ${state.skillLists}');
+    log('Removing skill "$skill" at level "$level"');
+
     emit(state.copyWith(
-        skillLists: state.skillLists
-            .where(
-                (item) => !(item["level"] == level && item["skill"] == skill))
-            .toList()));
+      skillLists: state.skillLists
+          .where((item) => !(item["level"] == level && item["skill"] == skill))
+          .toList(),
+    ));
+
+    // Log the updated skillLists after modification
+    log('After removal: ${state.skillLists}');
   }
 
   void removeInterests(String interest) {

@@ -39,6 +39,13 @@ class BlocProviderList {
       BlocProvider<AuthBloc>(
         create: (_) => AuthBloc(FirebaseAuth.instance, googleSignIn),
       ),
+      BlocProvider<ProfileScreenCubit>(
+        create: (_) => ProfileScreenCubit(
+          profileRemoteDataSource: ProfileRemoteDataSource(dioClient),
+          cloudinaryService: cloudinaryService,
+          profileCubit: ProfileCubit(dioClient),
+        ),
+      ),
       BlocProvider<ProfileCubit>(
         create: (_) => ProfileCubit(dioClient),
         //..initializeProfile(),
@@ -57,11 +64,6 @@ class BlocProviderList {
       BlocProvider<HomeCubit>(
         create: (_) =>
             HomeCubit(homeRemoteDataSource: HomeRemoteDataSource(dioClient)),
-      ),
-      BlocProvider<ProfileScreenCubit>(
-        create: (_) => ProfileScreenCubit(
-            profileRemoteDataSource: ProfileRemoteDataSource(dioClient),
-            cloudinaryService: cloudinaryService),
       ),
       BlocProvider<ConnectionsCubit>(
         create: (_) => ConnectionsCubit(

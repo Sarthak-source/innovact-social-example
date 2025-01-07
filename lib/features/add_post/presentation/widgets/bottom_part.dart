@@ -50,42 +50,41 @@ class BottomPart extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Offstage(
-                offstage: offstage,
-                child: state.type == 'Project'
-                    ? Row(
-                        children: [
-                          // Image pick icon
-                          GestureDetector(
-                            onTap: () =>
-                                context.read<PostBloc>().pickImage(context),
-                            child: SvgIconWidget(
-                              assetName: 'assets/gallery.svg',
-                              color: AppColors.appButtonColors,
-                              filterColor: state.imageUrl.isNotEmpty,
-                            ),
-                          ),
-                          SizedBox(width: 20),
-                          GestureDetector(
-                            onTap: () {
-                              bool toggled = state.isLinkFieldVisible.toggle();
-                              log(toggled.toString());
-                              context
-                                  .read<PostBloc>()
-                                  .add(UpdateLinkUrlEvent(''));
-                              context
-                                  .read<PostBloc>()
-                                  .add(ToggleLinkFieldVisibilityEvent(toggled));
-                            },
-                            child: SvgIconWidget(
-                              assetName: 'assets/union.svg',
-                              color: AppColors.appButtonColors,
-                              filterColor: (state.linkUrl != ''),
-                            ),
-                          ),
-                        ],
-                      )
-                    : SizedBox.shrink(),
-              ),
+                  offstage: offstage,
+                  child: Row(
+                    children: [
+                      // Image pick icon
+                      GestureDetector(
+                        onTap: () =>
+                            context.read<PostBloc>().pickImage(context),
+                        child: SvgIconWidget(
+                          assetName: 'assets/gallery.svg',
+                          color: AppColors.appButtonColors,
+                          filterColor: state.imageUrl.isNotEmpty,
+                        ),
+                      ),
+                      SizedBox(width: 20),
+                      state.type == 'Project'
+                          ? GestureDetector(
+                              onTap: () {
+                                bool toggled =
+                                    state.isLinkFieldVisible.toggle();
+                                log(toggled.toString());
+                                context
+                                    .read<PostBloc>()
+                                    .add(UpdateLinkUrlEvent(''));
+                                context.read<PostBloc>().add(
+                                    ToggleLinkFieldVisibilityEvent(toggled));
+                              },
+                              child: SvgIconWidget(
+                                assetName: 'assets/union.svg',
+                                color: AppColors.appButtonColors,
+                                filterColor: (state.linkUrl != ''),
+                              ),
+                            )
+                          : SizedBox.shrink(),
+                    ],
+                  )),
               NextButton(
                 onPressed: onPressed,
                 //child: Text("Next"),

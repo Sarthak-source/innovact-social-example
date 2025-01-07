@@ -15,6 +15,7 @@ import 'package:inovact/features/add_post/presentation/screens/add_post_three_sc
 import 'package:inovact/features/add_post/presentation/screens/add_post_two_screen.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
+import 'package:inovact/features/profile/presentation/screens/profile.dart';
 import 'package:inovact/firebase_options.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
@@ -26,8 +27,8 @@ void main() async {
 
   final io.Socket socket = io.io(
       'http://api.inovact.in:3002/',
-      io.OptionBuilder().setTransports(['websocket'])
-        .setExtraHeaders({'authorization': token}).build());
+      io.OptionBuilder().setTransports(['websocket']).setExtraHeaders(
+          {'authorization': token}).build());
 
   //TODO: DROPDOWN THEME FIX
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +52,7 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: BlocProviderList.getProviders(context),
       child: MaterialApp(
+        //navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
         //initialRoute: '/',
         routes: {
@@ -58,6 +60,7 @@ class MyApp extends StatelessWidget {
           '/post-step-two': (context) => PostStepTwo(),
           '/post-step-three': (context) => PostStepThree(),
           '/confirmation': (context) => ConfirmationScreen(),
+          '/profile': (context) => const ProfileScreen(),
         },
         theme: ThemeData(
           fontFamily: 'Roboto',

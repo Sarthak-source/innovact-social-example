@@ -92,11 +92,7 @@ class ProfileScreen extends HookWidget {
                         context, 'assets/share_profile.svg', () {}),
                     SizedBox(width: 5),
                     _buildSettingsButton(
-                        context,
-                        'assets/settings_profile.svg',
-                        () {
-                         
-                        }),
+                        context, 'assets/settings_profile.svg', () {}),
                     SizedBox(width: 5),
                   ],
                 ),
@@ -220,7 +216,7 @@ class ProfileScreen extends HookWidget {
                       ],
                     ),
                   ),
-                  pinned: true,
+                  pinned: false,
                 ),
                 SliverFillRemaining(
                   fillOverscroll: true,
@@ -249,10 +245,8 @@ class ProfileScreen extends HookWidget {
       backgroundColor: Color.fromRGBO(242, 242, 242, 1),
       child: SvgIconWidget(
         assetName: assetName,
-        onTap: (){
-           context
-                            .read<ProfileScreenCubit>()
-                            .showPopupMenu(context);
+        onTap: () {
+          context.read<ProfileScreenCubit>().showPopupMenu(context);
         },
       ),
     );

@@ -18,11 +18,12 @@ class EditSkill extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget buildSkillInput(
-        {required String title,
-        required String level,
-        required TextEditingController controller,
-        required ProfileScreenState profileScreenState}) {
+    Widget buildSkillInput({
+      required String title,
+      required String level,
+      required TextEditingController controller,
+      required ProfileScreenState profileScreenState,
+    }) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Column(
@@ -78,6 +79,32 @@ class EditSkill extends HookWidget {
     return BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
       return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
           builder: (context, profileScreenState) {
+        final List<Map<String, dynamic>> skillLists =
+            (state.profileData!['user_skills'] as List<dynamic>)
+                .map((e) => e as Map<String, dynamic>)
+                .toList();
+
+        log(state.profileData!['user_skills'].toString());
+
+        final mutableSkillLists =
+            List<Map<String, dynamic>>.from(profileScreenState.skillLists);
+        mutableSkillLists.addAll(skillLists);
+
+        // Separate lists by skill level
+        final expertSkills = mutableSkillLists
+            .where((skill) => skill["level"] == "Expert")
+            .toList();
+        final intermediateSkills = mutableSkillLists
+            .where((skill) => skill["level"] == "Intermediate")
+            .toList();
+        final beginnerSkills = mutableSkillLists
+            .where((skill) => skill["level"] == "Beginner")
+            .toList();
+
+        log("Expert Skills: $expertSkills");
+        log("Intermediate Skills: $intermediateSkills");
+        log("Beginner Skills: $beginnerSkills");
+
         return Scaffold(
           appBar: AppBar(
             leading: SizedBox.shrink(),
@@ -137,6 +164,7 @@ class EditSkill extends HookWidget {
                   controller:
                       context.read<ProfileScreenCubit>().expertSkillController,
                   profileScreenState: profileScreenState,
+                  //prevState: expertSkills,
                 ),
                 const SizedBox(height: 16),
                 buildSkillInput(
@@ -146,6 +174,7 @@ class EditSkill extends HookWidget {
                       .read<ProfileScreenCubit>()
                       .intermediateSkillController,
                   profileScreenState: profileScreenState,
+                  //prevState: intermediateSkills,
                 ),
                 const SizedBox(height: 16),
                 buildSkillInput(
@@ -155,6 +184,7 @@ class EditSkill extends HookWidget {
                       .read<ProfileScreenCubit>()
                       .beginnerSkillController,
                   profileScreenState: profileScreenState,
+                  //prevState: beginnerSkills,
                 ),
                 const Spacer(),
                 Row(

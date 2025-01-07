@@ -7,7 +7,6 @@ import 'package:inovact/features/home/presentation/screens/home_search_screen.da
 import 'package:inovact/features/home/presentation/widgets/idea.dart';
 import 'package:inovact/features/home/presentation/widgets/projects.dart';
 import 'package:inovact/features/home/presentation/widgets/thoughts.dart';
-import 'package:inovact/features/profile/presentation/screens/profile.dart';
 
 class HomePage extends HookWidget {
   const HomePage({super.key});
@@ -40,10 +39,7 @@ class HomePage extends HookWidget {
           );
         },
         onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const ProfileScreen()),
-          );
+          Navigator.pushNamed(context, '/profile');
         },
       ),
       body: _getBodyForTab(state.currentIndex),

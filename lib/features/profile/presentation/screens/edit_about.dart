@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/custom_text_field.dart';
+import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
@@ -15,7 +16,28 @@ class EditAboutMe extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget buildSocialIcon(String asset, VoidCallback onPressed) {
+      return Container(
+        margin: const EdgeInsets.only(right: 8.0),
+        width: 38,
+        height: 38,
+        decoration: BoxDecoration(
+          color: const Color(0xFFF2F2F2),
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: IconButton(
+          icon: SvgIconWidget(
+            assetName: asset,
+            size: 22,
+          ),
+          onPressed: onPressed,
+        ),
+      );
+    }
+
     return BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
+      context.read<ProfileScreenCubit>().bioController.text =
+          state.profileData!['bio'];
       return Scaffold(
         appBar: AppBar(
           leading: SizedBox.shrink(),
@@ -93,13 +115,10 @@ class EditAboutMe extends StatelessWidget {
                   // Detect GitHub URL and show appropriate icon
                   if (context.read<ProfileScreenCubit>().isGitHubUrl(
                       context.read<ProfileScreenCubit>().socialController.text))
-                    IconButton(
-                      icon: const Icon(Icons.code, color: Colors.blue),
-                      onPressed: () {
-                        // GitHub URL tapped
-                      },
-                    ),
-                  // Detect Web URL and show appropriate icon
+                    buildSocialIcon('assets/github.svg', () {
+                      // Navigate to GitHub profile
+                    }),
+                  //Detect Web URL and show appropriate icon
                   if (context.read<ProfileScreenCubit>().isWebUrl(context
                           .read<ProfileScreenCubit>()
                           .socialController
@@ -108,22 +127,10 @@ class EditAboutMe extends StatelessWidget {
                           .read<ProfileScreenCubit>()
                           .socialController
                           .text))
-                    IconButton(
-                      icon: const Icon(Icons.public, color: Colors.blue),
-                      onPressed: () {
-                        // Web URL tapped
-                      },
-                    ),
+                    buildSocialIcon('assets/linkedin.svg', () {
+                      // Navigate to LinkedIn profile
+                    }),
                   // Cancel icon
-                  IconButton(
-                    icon: const Icon(Icons.cancel, color: Colors.red),
-                    onPressed: () {
-                      context
-                          .read<ProfileScreenCubit>()
-                          .socialController
-                          .clear();
-                    },
-                  ),
                 ],
               ),
               const Spacer(),
