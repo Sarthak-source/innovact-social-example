@@ -51,6 +51,10 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
                   .map((e) => e as Map<String, dynamic>)
                   .toList();
 
+
+          bioController.text =
+          data['bio'];
+
           emit(state.copyWith(skillLists: prevSkillLists));
           emit(state.copyWith(userInterests: prevInterestsList));
         } else {

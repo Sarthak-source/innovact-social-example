@@ -36,8 +36,7 @@ class EditAboutMe extends StatelessWidget {
     }
 
     return BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
-      context.read<ProfileScreenCubit>().bioController.text =
-          state.profileData!['bio'];
+      
       return Scaffold(
         appBar: AppBar(
           leading: SizedBox.shrink(),
