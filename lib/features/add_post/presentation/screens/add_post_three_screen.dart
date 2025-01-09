@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/icon_toggle_switch.dart';
@@ -22,6 +21,8 @@ class PostStepThree extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final editTitle = useState(false);
+    final vacancy = useState(1);
+
     return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
       //TODO FIX font size and opacity, and enter role at first
 
@@ -292,37 +293,57 @@ class PostStepThree extends HookWidget {
                                             children: [
                                               IconButton(
                                                   icon: Icon(Icons.remove),
-                                                  onPressed: () => context
-                                                      .read<PostBloc>()
-                                                      .updateVacancyValue(-1)),
+                                                  onPressed: () {
+                                                    if (vacancy.value > 1) {
+                                                      vacancy.value--;
+                                                      context
+                                                          .read<PostBloc>()
+                                                          .updateVacancyValue(
+                                                              -1);
+                                                    }
+                                                  }),
                                               SizedBox(
-                                                height: 30,
+                                                height:
+                                                    30, // Keep the height the same
                                                 width: 100,
-                                                child: TextField(
-                                                  controller: context
-                                                      .read<PostBloc>()
-                                                      .vacancyController,
-
-
-                                                      decoration: InputDecoration(
-                                                border: OutlineInputBorder(),
-                                                labelText: 'Vacancy',
-                                              ),
-                                              
-                                                  keyboardType:
-                                                      TextInputType.number,
-                                                  inputFormatters: [
-                                                    FilteringTextInputFormatter
-                                                        .digitsOnly
-                                                  ],
-                                                  textAlign: TextAlign.center,
+                                                child: Container(
+                                                  padding: EdgeInsets.symmetric(
+                                                      horizontal:
+                                                          5.0), // Removed vertical padding to prevent clipping
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: Color(
+                                                            0xFFABABAB)), // Border color of the box
+                                                    borderRadius: BorderRadius
+                                                        .all(Radius.circular(
+                                                            8.0)), // Rounded corners
+                                                    color: Color(
+                                                        0xFFEFEFEF), // Background color inside the box
+                                                  ),
+                                                  child: Align(
+                                                    alignment: Alignment
+                                                        .center, // Ensures the text is vertically centered
+                                                    child: Text(
+                                                      "vacancy: ${vacancy.value.toString()}", // Display text inside the box (could be dynamic)
+                                                      textAlign: TextAlign
+                                                          .center, // Center the text horizontally
+                                                      style: TextStyle(
+                                                        color: Colors
+                                                            .black, // Ensure text color contrasts with background
+                                                        fontSize: 16,
+                                                      ),
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
                                               IconButton(
                                                   icon: Icon(Icons.add),
-                                                  onPressed: () => context
-                                                      .read<PostBloc>()
-                                                      .updateVacancyValue(1)),
+                                                  onPressed: () {
+                                                    vacancy.value++;
+                                                    context
+                                                        .read<PostBloc>()
+                                                        .updateVacancyValue(1);
+                                                  }),
                                             ],
                                           ),
                                           // Spacing between TextField and button

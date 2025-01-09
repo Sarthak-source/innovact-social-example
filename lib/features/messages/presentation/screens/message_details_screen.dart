@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -31,6 +33,8 @@ class MessageDetailScreen extends HookWidget {
     final profileState =
         context.read<ProfileCubit>().state; // Access ProfileCubit state
     final userId = profileState.profileData?['id'];
+
+    log("senddddd ${userId.toString()}");
 
     // Fetch private messages when the widget is first built
     useEffect(() {

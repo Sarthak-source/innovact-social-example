@@ -52,7 +52,7 @@ class EditAboutMe extends StatelessWidget {
           actions: [
             CoinWidget(
               iconPath: "assets/profile_coin.svg",
-              label: '100',
+              label: '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
               onPressed: () {
                 log("Icon pressed!");
               },

@@ -44,7 +44,7 @@ class EditInterest extends HookWidget {
                   children: [
                     CoinWidget(
                       iconPath: "assets/profile_coin.svg", // Your icon path
-                      label: '100',
+                      label: '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
                       //'${state.profileData!['user_point']['points']}', // The label text
                       onPressed: () {
                         // Define the action when the icon is pressed

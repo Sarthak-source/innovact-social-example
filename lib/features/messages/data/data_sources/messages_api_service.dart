@@ -13,8 +13,6 @@ class MessagesSocketRepository {
 
   MessagesSocketRepository(this.dioClient, this.socket) {
     connect(); // Automatically connect after the socket is initialized
-
-    getPrivateMessages(2538);
   }
 
   void connect() {
@@ -40,13 +38,53 @@ class MessagesSocketRepository {
   }
 
   void sendMessage(int receiverId, String message) {
-    socket.emit(
-        'private_message',
-        jsonEncode({
-          'receiverId': receiverId,
-          'message': message,
-        }));
+  if (!socket.connected) {
+    log('Socket not connected, attempting to reconnect...');
+    
+    // Retry mechanism with a timeout
+    socket.on('connect', (_) {
+      log('Socket connected');
+      _sendPrivateMessage(receiverId, message);  // Send the message once connected
+    });
+
+    socket.on('connect_error', (error) {
+      log('Socket connection error: $error');
+      // Optionally retry connecting or show error to user
+    });
+
+    socket.on('connect_timeout', (_) {
+      log('Socket connection timed out');
+      // Optionally retry connecting or show error to user
+    });
+
+    // Try reconnecting if disconnected
+    socket.connect();
+
+    // Optionally, you can add a timeout to stop trying to connect after a certain period
+    Future.delayed(Duration(seconds: 5), () {
+      if (!socket.connected) {
+        log('Socket failed to connect after 5 seconds');
+        // Optionally show an error to the user or retry
+      }
+    });
+  } else {
+    // If already connected, send the message immediately
+    _sendPrivateMessage(receiverId, message);
   }
+}
+
+// Helper function to send the private message
+void _sendPrivateMessage(int receiverId, String message) {
+  log('Sending private message: receiverId = $receiverId, message = $message');
+  socket.emit(
+    'private_message',
+    jsonEncode({
+      'recieverId': receiverId,
+      'message': message,
+    }),
+  );
+}
+
 
   void onPrivateMessage(void Function(dynamic data) callback) {
     socket.on('private_message', (data) {

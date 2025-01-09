@@ -1,8 +1,10 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/features/profile/presentation/widgets/coin_widget.dart';
 import 'package:inovact/features/profile/presentation/widgets/edit_container.dart';
 
@@ -35,7 +37,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
               children: [
                 CoinWidget(
                   iconPath: "assets/profile_coin.svg", // Your icon path
-                  label: '100',
+                  label: '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
                   //'${state.profileData!['user_point']['points']}', // The label text
                   onPressed: () {
                     // Define the action when the icon is pressed

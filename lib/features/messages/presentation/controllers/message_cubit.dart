@@ -99,10 +99,7 @@ class MessageCubit extends Cubit<MessageState> {
   }
 
   void sendMessage(Message message) async {
-  if (!state.isConnected) {
-    emit(state.copyWith(error: 'Socket is not connected', isLoading: false));
-    return;
-  }
+  
 
   try {
     //emit(state.copyWith(isLoading: true)); // Show loading state when sending a message
