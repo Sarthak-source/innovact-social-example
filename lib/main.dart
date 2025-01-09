@@ -15,7 +15,6 @@ import 'package:inovact/features/add_post/presentation/screens/add_post_three_sc
 import 'package:inovact/features/add_post/presentation/screens/add_post_two_screen.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
-import 'package:inovact/features/messages/domain/entities/message.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
 import 'package:inovact/features/profile/presentation/screens/profile.dart';
@@ -64,11 +63,11 @@ class MyApp extends StatelessWidget {
           final messageCubit = context.read<MessageCubit>();
 
           // Listen to socket messages
-          if (messagesSocketRepository != null) {
+          if (messagesSocketRepository != null && !state.isConnected) {
             messagesSocketRepository!.onPrivateMessage((data) {
               log('Private message received in MyApp: $data');
-              final message = Message.fromJson(data);
-              messageCubit.addMessage(message); // Use method from MessageCubit
+
+              messageCubit.addMessage(data); // Use method from MessageCubit
             });
 
             messagesSocketRepository!.onConnectError((error) {

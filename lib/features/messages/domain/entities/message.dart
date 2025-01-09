@@ -1,15 +1,15 @@
 class Message {
   final int id;
-  final Sender sender;
-  final Receiver receiver;
+  final Sender? sender;
+  final Receiver? receiver;
   final String message;
   final DateTime createdAt;
   final bool isSeen;
 
   Message({
     required this.id,
-    required this.sender,
-    required this.receiver,
+    this.sender,
+    this.receiver,
     required this.message,
     required this.createdAt,
     this.isSeen = false,
@@ -29,8 +29,8 @@ class Message {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'sender': sender.toJson(),
-      'receiver': receiver.toJson(),
+      'sender': sender?.toJson(),
+      'receiver': receiver?.toJson(),
       'message': message,
       'created_at': createdAt.toIso8601String(),
       'seen': isSeen,
@@ -159,4 +159,3 @@ class Sender {
     );
   }
 }
-
