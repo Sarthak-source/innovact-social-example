@@ -13,6 +13,8 @@ class MessagesSocketRepository {
 
   MessagesSocketRepository(this.dioClient, this.socket) {
     connect(); // Automatically connect after the socket is initialized
+
+    getPrivateMessages(2538);
   }
 
   void connect() {
@@ -96,6 +98,32 @@ class MessagesSocketRepository {
       }
     } catch (e) {
       throw Exception('Error fetching connection statistics: $e');
+    }
+  }
+
+  Future<List<dynamic>> getPrivateMessages(int userId) async {
+    try {
+      final response = await dioClient.get(
+        ApiEndpoints.privateMessages(userId),
+      );
+
+      if (response.statusCode == 200) {
+        log("Private Messages: ${response.data.toString()}");
+
+        // Extract the `data` key and ensure it is a list
+        final responseData = response.data;
+        if (responseData is Map<String, dynamic> &&
+            responseData['data'] is List) {
+          return responseData['data'] as List<dynamic>;
+        } else {
+          throw Exception('Unexpected response format: ${response.data}');
+        }
+      } else {
+        throw Exception('Failed to load private messages');
+      }
+    } catch (e) {
+      log('Error fetching private messages: $e');
+      throw Exception('Error fetching private messages: $e');
     }
   }
 }

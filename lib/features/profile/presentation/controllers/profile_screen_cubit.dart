@@ -37,6 +37,8 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   void loadProfileData() {
     final profileData = profileCubit.state.profileData;
 
+    
+
     if (profileData == null) {
       // Add a listener or retry fetching the data
       profileCubit.fetchUserProfile().then((data) {

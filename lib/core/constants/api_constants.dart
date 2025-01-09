@@ -1,6 +1,7 @@
 class ApiEndpoints {
   // Base URL
   static const String baseUrl = "http://api.inovact.in:3000/v1";
+  static const String socketUrl ='http://api.inovact.in:3002/';
 
   // User Endpoints
   static const String users = "$baseUrl/users";
@@ -40,7 +41,7 @@ class ApiEndpoints {
 
   // Connections Endpoints
   static const String connections = "http://api.inovact.in:3000/v1/connections";
-    static const String requests= "http://api.inovact.in:3000/v1/requests";
+  static const String requests = "http://api.inovact.in:3000/v1/requests";
 
   static String connectionRequest(int userId) =>
       "$connections/request?user_id=$userId";
@@ -70,4 +71,7 @@ class ApiEndpoints {
   static const String messagingPrivate = "$baseUrl/messaging/private";
   static const String messagingUsers =
       "http://api.inovact.in:3000/v1/messaging/users";
+
+  static String privateMessages(int userId) =>
+      "$messagingPrivate?user_id=$userId";
 }

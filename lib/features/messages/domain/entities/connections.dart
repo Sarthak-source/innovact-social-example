@@ -27,7 +27,7 @@ class Connection {
       status: json['status'],
       user: User.fromJson(json['user']),
       userByUser2: User.fromJson(json['userByUser2']),
-      latestMessage: json['latestMessage'],
+      latestMessage: json['latestMessage']?['message']??'no new messages',
       numberOfUnreadMessages: json['numberOfUnreadMessages'],
     );
   }

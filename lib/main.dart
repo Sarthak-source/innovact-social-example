@@ -15,61 +15,87 @@ import 'package:inovact/features/add_post/presentation/screens/add_post_three_sc
 import 'package:inovact/features/add_post/presentation/screens/add_post_two_screen.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
+import 'package:inovact/features/messages/domain/entities/message.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
 import 'package:inovact/features/profile/presentation/screens/profile.dart';
 import 'package:inovact/firebase_options.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
-  log(dotenv.env['CLOUDINARY_API_KEY'].toString());
+
+  // Load secure storage token
   final FlutterSecureStorage secureStorage = FlutterSecureStorage();
   String? token = await secureStorage.read(key: 'user_token');
 
-  final io.Socket socket = io.io(
-      'http://api.inovact.in:3002/',
-      io.OptionBuilder().setTransports(['websocket']).setExtraHeaders(
-          {'authorization': token}).build());
-
-  //TODO: DROPDOWN THEME FIX
-  WidgetsFlutterBinding.ensureInitialized();
-  DioClient dioClient = DioClient(ApiEndpoints.baseUrl);
-
-  MessagesSocketRepository messagesSocketRepository =
-      MessagesSocketRepository(dioClient, socket);
-  messagesSocketRepository.connect();
-  messagesSocketRepository.onPrivateMessage((data) {
-    log('Private message received: $data');
-  });
+  // Initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(MyApp());
+
+  // Initialize socket if the token is available
+  MessagesSocketRepository? messagesSocketRepository;
+  if (token != null) {
+    final io.Socket socket = io.io(
+      ApiEndpoints.socketUrl,
+      io.OptionBuilder().setTransports(['websocket']).setExtraHeaders(
+          {'authorization': token}).build(),
+    );
+
+    DioClient dioClient = DioClient(ApiEndpoints.baseUrl);
+    messagesSocketRepository = MessagesSocketRepository(dioClient, socket);
+    messagesSocketRepository.connect();
+  }
+
+  runApp(MyApp(messagesSocketRepository: messagesSocketRepository));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final MessagesSocketRepository? messagesSocketRepository;
+
+  const MyApp({super.key, this.messagesSocketRepository});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: BlocProviderList.getProviders(context),
-      child: MaterialApp(
-        //navigatorKey: navigatorKey,
-        debugShowCheckedModeBanner: false,
-        //initialRoute: '/',
-        routes: {
-          '/post-step-one': (context) => PostStepOne(),
-          '/post-step-two': (context) => PostStepTwo(),
-          '/post-step-three': (context) => PostStepThree(),
-          '/confirmation': (context) => ConfirmationScreen(),
-          '/profile': (context) => const ProfileScreen(),
+      child: BlocBuilder<MessageCubit, MessageState>(
+        builder: (context, state) {
+          final messageCubit = context.read<MessageCubit>();
+
+          // Listen to socket messages
+          if (messagesSocketRepository != null) {
+            messagesSocketRepository!.onPrivateMessage((data) {
+              log('Private message received in MyApp: $data');
+              final message = Message.fromJson(data);
+              messageCubit.addMessage(message); // Use method from MessageCubit
+            });
+
+            messagesSocketRepository!.onConnectError((error) {
+              log('Socket connection error in MyApp: $error');
+              messageCubit.setConnectionError('Connection error'); // Use method
+            });
+          }
+
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            routes: {
+              '/post-step-one': (context) => PostStepOne(),
+              '/post-step-two': (context) => PostStepTwo(),
+              '/post-step-three': (context) => PostStepThree(),
+              '/confirmation': (context) => ConfirmationScreen(),
+              '/profile': (context) => const ProfileScreen(),
+            },
+            theme: ThemeData(
+              fontFamily: 'Roboto',
+              colorScheme:
+                  ColorScheme.fromSeed(seedColor: AppColors.appButtonColors),
+              visualDensity: VisualDensity.adaptivePlatformDensity,
+              scaffoldBackgroundColor: Colors.white,
+            ),
+            home: AuthenticationWrapper(),
+          );
         },
-        theme: ThemeData(
-          fontFamily: 'Roboto',
-          colorScheme:
-              ColorScheme.fromSeed(seedColor: AppColors.appButtonColors),
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-          scaffoldBackgroundColor: Colors.white,
-        ),
-        home: AuthenticationWrapper(),
       ),
     );
   }

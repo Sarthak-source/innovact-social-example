@@ -17,7 +17,9 @@ class MessageCubit extends Cubit<MessageState> {
 
   void _initializeSocket() {
     _socketRepository.onPrivateMessage((data) {
-      emit(state.copyWith(messages: data));
+      log('Private message received in cubit: $data');
+      // emit(state
+      //     .copyWith(messages: [...state.messages, Message.fromJson(data)]));
     });
 
     _socketRepository.onConnectError((error) {
@@ -30,6 +32,14 @@ class MessageCubit extends Cubit<MessageState> {
         .connect(); // Ensure socket connects when ChatBloc is initialized
   }
 
+  void addMessage(Message message) {
+    emit(state.copyWith(messages: [...state.messages, message]));
+  }
+
+  void setConnectionError(String error) {
+    emit(state.copyWith(isConnected: false, error: error));
+  }
+
   void sendMessage(Message message) async {
     if (!state.isConnected) {
       emit(state.copyWith(error: 'Socket is not connected'));
@@ -37,7 +47,7 @@ class MessageCubit extends Cubit<MessageState> {
     }
 
     try {
-      _socketRepository.sendMessage(message.receiverId, message.message);
+      _socketRepository.sendMessage(message.receiver.id, message.message);
       emit(state
           .copyWith(messages: [...state.messages, message], isLoading: false));
     } catch (error) {
@@ -64,6 +74,21 @@ class MessageCubit extends Cubit<MessageState> {
       emit(state.copyWith(connections: messages, isLoading: false));
     } catch (error) {
       log('Error fetching messages: $error');
+      emit(state.copyWith(isLoading: false, error: 'Failed to fetch messages'));
+    }
+  }
+
+  Future<void> fetchPrivateMessages(int userId) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final messagesData = await _socketRepository.getPrivateMessages(userId);
+      final messages = messagesData
+          .map((e) => Message.fromJson(e))
+          .toList(); // Assuming `Message` has a `fromJson` factory method
+
+      emit(state.copyWith(messages: messages, isLoading: false));
+    } catch (error) {
+      log('Error fetching private messages: $error');
       emit(state.copyWith(isLoading: false, error: 'Failed to fetch messages'));
     }
   }

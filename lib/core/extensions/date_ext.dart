@@ -24,10 +24,10 @@ extension DateTimeAgo on DateTime {
       return '${duration.inHours} hour${duration.inHours > 1 ? 's' : ''} ago';
     }
     if (duration.inMinutes > 0) {
-      return '${duration.inMinutes} minute${duration.inMinutes > 1 ? 's' : ''} ago';
+      return '${duration.inMinutes} min${duration.inMinutes > 1 ? 's' : ''} ago';
     }
     if (duration.inSeconds > 0) {
-      return '${duration.inSeconds} second${duration.inSeconds > 1 ? 's' : ''} ago';
+      return '${duration.inSeconds} sec${duration.inSeconds > 1 ? 's' : ''} ago';
     }
     return 'Just now';
   }

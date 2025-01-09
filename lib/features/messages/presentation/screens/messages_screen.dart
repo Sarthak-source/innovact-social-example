@@ -17,58 +17,63 @@ class MessageListScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
-        child:  BlocBuilder<MessageCubit, MessageState>(
-            builder: (context, state) {
-              if (state.isLoading) {
-                return Center(child: CircularProgressIndicator());
-              } else if (state.error != null) {
-                return Center(child: Text(state.error!));
-              } else {
-                return ListView.separated(
-                  separatorBuilder: (context, index) => Divider(
-                    color: Colors.grey.shade300,
-                    thickness: 1,
-                  ),
-                  itemCount: state.connections.length,
-                  itemBuilder: (context, index) {
-                    final connection = state.connections[index];
-                    return ListTile(
-                      leading: CircleAvatar(
-                        backgroundImage: NetworkImage(connection.user.avatar),
-                        radius: 25,
-                      ),
-                      title: Text(
-                        connection.user.firstName, // Assuming user's first name is enough
-                        style: TextStyle(fontSize: 14),
-                      ),
-                      subtitle: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: Text(
-                          connection.latestMessage?.toString() ?? 'No message',
-                          style: TextStyle(
-                            color: index % 2 == 0
-                                ? Color(0xFF0F1828)
-                                : Color(0xFFADB5BD),
-                            fontSize: 12,
-                          ),
+        child: BlocBuilder<MessageCubit, MessageState>(
+          builder: (context, state) {
+            if (state.isLoading) {
+              return Center(child: CircularProgressIndicator());
+            } else if (state.error != null) {
+              return Center(child: Text(state.error!));
+            } else {
+              return ListView.separated(
+                separatorBuilder: (context, index) => Divider(
+                  color: Colors.grey.shade300,
+                  thickness: 1,
+                ),
+                itemCount: state.connections.length,
+                itemBuilder: (context, index) {
+                  final connection = state.connections[index];
+                  return ListTile(
+                    leading: CircleAvatar(
+                      backgroundImage: NetworkImage(connection.user.avatar),
+                      radius: 25,
+                    ),
+                    title: Text(
+                      connection.user
+                          .firstName, // Assuming user's first name is enough
+                      style: TextStyle(fontSize: 14),
+                    ),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        connection.latestMessage?.toString() ?? 'No message',
+                        style: TextStyle(
+                          color: connection.latestMessage.toString()!='no new messages'
+                              ? Color(0xFF0F1828)
+                              : Color(0xFFADB5BD),
+                          fontSize: 12,
                         ),
                       ),
-                      trailing: connection.numberOfUnreadMessages > 0
-                          ? Icon(Icons.circle, color: AppColors.appButtonColors, size: 14)
-                          : null,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => MessageDetailScreen(receiverName: connection.user.firstName, receiverImage: connection.user.avatar)),
-                        );
-                      },
-                    );
-                  },
-                );
-              }
-            },
-          ),
-        
+                    ),
+                    trailing: connection.numberOfUnreadMessages > 0
+                        ? Icon(Icons.circle,
+                            color: AppColors.appButtonColors, size: 14)
+                        : null,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => MessageDetailScreen(
+                                receiverName: connection.user.firstName,
+                                receiverImage: connection.user.avatar,
+                                connectionId: connection.user1)),
+                      );
+                    },
+                  );
+                },
+              );
+            }
+          },
+        ),
       ),
     );
   }
