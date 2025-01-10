@@ -38,13 +38,14 @@ class MessagesSocketRepository {
   }
 
   void sendMessage(int receiverId, String message) {
+    sendPrivateMessage(receiverId, message);
   if (!socket.connected) {
     log('Socket not connected, attempting to reconnect...');
     
     // Retry mechanism with a timeout
     socket.on('connect', (_) {
       log('Socket connected');
-      _sendPrivateMessage(receiverId, message);  // Send the message once connected
+      sendPrivateMessage(receiverId, message);  // Send the message once connected
     });
 
     socket.on('connect_error', (error) {
@@ -69,12 +70,12 @@ class MessagesSocketRepository {
     });
   } else {
     // If already connected, send the message immediately
-    _sendPrivateMessage(receiverId, message);
+    sendPrivateMessage(receiverId, message);
   }
 }
 
 // Helper function to send the private message
-void _sendPrivateMessage(int receiverId, String message) {
+void sendPrivateMessage(int receiverId, String message) {
   log('Sending private message: receiverId = $receiverId, message = $message');
   socket.emit(
     'private_message',

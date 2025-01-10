@@ -18,7 +18,7 @@ class PostState {
   final bool isLinkFieldVisible;
   final String? type;
   final bool isCompleted; // New property
-  final bool lookingForMembers; // New property
+  final bool? lookingForMembers; // New property
   final bool lookingForMentors; // New property
   final bool teamOnInovact; // New property
   final String? message;
@@ -41,7 +41,7 @@ class PostState {
     this.isLinkFieldVisible = false,
     this.type = 'Project',
     this.isCompleted = false,
-    this.lookingForMembers = false,
+    this.lookingForMembers,
     this.lookingForMentors = false,
     this.teamOnInovact = false,
   });

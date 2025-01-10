@@ -14,22 +14,37 @@ class SearchScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    //TODO: KEYWORD BY  SEARCH  AREA OF INTRESTS  AND SKILLS 
     final TextEditingController searchController = useTextEditingController();
     final filteredUsers = useState<List<User>>([]);
     final cubit = context.read<HomeCubit>();
 
     useEffect(() {
-      cubit.getUsers(); // Fetch users initially
+      // Fetch users initially
+      cubit.getUsers();
+
+      // Listener to filter users based on the search query
       searchController.addListener(() {
         final query = searchController.text.toLowerCase();
-        filteredUsers.value = cubit.state.users
-            .where((user) =>
-                user.firstName.toLowerCase().contains(query) ||
-                user.lastName.toLowerCase().contains(query) ||
-                user.userName.toLowerCase().contains(query))
-                
-            .toList();
+
+        // Filtering users based on the query
+        filteredUsers.value = cubit.state.users.where((user) {
+          final matchesFirstName = user.firstName.toLowerCase().contains(query);
+          final matchesLastName = user.lastName.toLowerCase().contains(query);
+          final matchesUserName = user.userName.toLowerCase().contains(query);
+          final matchesSkills = user.skills.any((skill) => skill.skill
+              .toLowerCase()
+              .contains(query)); // Modified to match skill name
+          final matchesInterests = user.areaOfInterest.any((interest) =>
+              interest.interest
+                  .toLowerCase()
+                  .contains(query)); // Modified to match interest name
+
+          return matchesFirstName ||
+              matchesLastName ||
+              matchesUserName ||
+              matchesSkills ||
+              matchesInterests;
+        }).toList();
       });
 
       // Clean up listener on dispose
@@ -119,8 +134,14 @@ class SearchScreen extends HookWidget {
                     'Legal head',
                     'Marketer',
                   ].map((keyword) {
-                    return BuildKeywordChip(
-                      keyword: keyword,
+                    return InkWell(
+                      onTap: () {
+                        searchController.text=keyword;
+                      },
+                      child: BuildKeywordChip(
+                        keyword: keyword,
+                        
+                      ),
                     );
                   }).toList(),
                 ),

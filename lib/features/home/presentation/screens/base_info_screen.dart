@@ -174,7 +174,7 @@ class ProjectInfo extends HookWidget {
                                   color: const Color.fromRGBO(51, 168, 55, 1),
                                 ),
                                 child: Text(
-                                  "ideation",
+                                  "${project!.user!['first_name']}",
                                   style: TextStyle(
                                     fontSize: 15,
                                     color:

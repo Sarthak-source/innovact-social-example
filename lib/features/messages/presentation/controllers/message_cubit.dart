@@ -31,7 +31,7 @@ class MessageCubit extends Cubit<MessageState> {
     _socketRepository
         .connect(); // Ensure socket connects when ChatBloc is initialized
 
-        state.copyWith(isConnected: true);
+    state.copyWith(isConnected: true);
   }
 
   void addMessage(Map<String, dynamic> rawData) {
@@ -99,24 +99,21 @@ class MessageCubit extends Cubit<MessageState> {
   }
 
   void sendMessage(Message message) async {
-  
+    try {
+      //emit(state.copyWith(isLoading: true)); // Show loading state when sending a message
+      _socketRepository.sendMessage(message.receiver!.id, message.message);
 
-  try {
-    //emit(state.copyWith(isLoading: true)); // Show loading state when sending a message
-    _socketRepository.sendMessage(message.receiver!.id, message.message);
-
-    // After sending the message, add it to the state and mark the loading as complete
-    emit(state.copyWith(
-      messages: [...state.messages, message],
-      isLoading: false,
-      error: null, // Clear any previous errors
-    ));
-  } catch (error) {
-    log('Error sending message: $error');
-    emit(state.copyWith(isLoading: false, error: 'Failed to send message'));
+      // After sending the message, add it to the state and mark the loading as complete
+      emit(state.copyWith(
+        messages: [...state.messages, message],
+        isLoading: false,
+        error: null, // Clear any previous errors
+      ));
+    } catch (error) {
+      log('Error sending message: $error');
+      emit(state.copyWith(isLoading: false, error: 'Failed to send message'));
+    }
   }
-}
-
 
   @override
   Future<void> close() {

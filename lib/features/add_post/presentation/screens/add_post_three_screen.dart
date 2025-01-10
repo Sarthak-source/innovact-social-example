@@ -6,6 +6,7 @@ import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/add_post/domain/entities/team_roles.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_bloc.dart';
 import 'package:inovact/features/add_post/presentation/controller/add_post_events.dart';
@@ -95,7 +96,7 @@ class PostStepThree extends HookWidget {
                                           style: TextStyle(fontSize: 16)),
                                       SwitchWithIcon(
                                         activeColor: Color(0xFF00A946),
-                                        value: state.lookingForMembers,
+                                        value: state.lookingForMembers ?? false,
                                         activeIcon: Icon(Icons.check),
                                         inactiveIcon: Icon(Icons.close),
                                         onToggle: (value) {
@@ -112,7 +113,7 @@ class PostStepThree extends HookWidget {
 
                                   //CustomToggleSwitch(),
 
-                                  if (state.lookingForMembers) ...[
+                                  if (state.lookingForMembers ?? false) ...[
                                     Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
@@ -155,9 +156,13 @@ class PostStepThree extends HookWidget {
                                                           .read<PostBloc>()
                                                           .newTeamTitleController,
                                                       decoration:
-                                                          const InputDecoration(
-                                                        hintText:
-                                                            "Enter another role",
+                                                          InputDecoration(
+                                                        hintText: (state
+                                                                    .teamRoleList
+                                                                    .isNotEmpty &&
+                                                                editTitle.value)
+                                                            ? "Enter a role"
+                                                            : "Enter another role",
                                                         hintStyle: TextStyle(
                                                             fontSize: 24,
                                                             color: Color(
@@ -324,7 +329,7 @@ class PostStepThree extends HookWidget {
                                                     alignment: Alignment
                                                         .center, // Ensures the text is vertically centered
                                                     child: Text(
-                                                      "vacancy: ${vacancy.value.toString()}", // Display text inside the box (could be dynamic)
+                                                      "Vacancy: ${vacancy.value.toString()}", // Display text inside the box (could be dynamic)
                                                       textAlign: TextAlign
                                                           .center, // Center the text horizontally
                                                       style: TextStyle(
@@ -518,6 +523,18 @@ class PostStepThree extends HookWidget {
                 child: BottomPart(
                   offstage: true,
                   onPressed: () {
+                    if (state.teamRoleList.isEmpty) {
+                      // Show an error message for description using the custom showSnackbar function
+                      showSnackbar('Team skills is required', context);
+                      return; // Prevent navigation
+                    }
+
+                    if (state.mentorSkills.isEmpty) {
+                      // Show an error message for description using the custom showSnackbar function
+                      showSnackbar('Mentor skills is required', context);
+                      return; // Prevent navigation
+                    }
+
                     context.read<PostBloc>().add(UpdateStepEvent(2));
                     Navigator.pushNamed(context, '/confirmation');
                     context.read<PostBloc>().postContent(

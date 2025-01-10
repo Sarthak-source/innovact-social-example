@@ -91,6 +91,32 @@ class MyApp extends StatelessWidget {
                   ColorScheme.fromSeed(seedColor: AppColors.appButtonColors),
               visualDensity: VisualDensity.adaptivePlatformDensity,
               scaffoldBackgroundColor: Colors.white,
+              dropdownMenuTheme: DropdownMenuThemeData(
+                
+                //backgroundColor: Colors.white,
+                //elevation: 3,
+                inputDecorationTheme: InputDecorationTheme(
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.grey),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide:
+                        BorderSide(color: Colors.blue), // Focused border color
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.grey),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  hintStyle: TextStyle(color: Colors.grey), // Hint text color
+                  labelStyle:
+                      TextStyle(color: Colors.black), // Label text color
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                ),
+              ),
+              
             ),
             home: AuthenticationWrapper(),
           );

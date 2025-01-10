@@ -98,7 +98,7 @@ class PostStepOne extends StatelessWidget {
                                           },
                                         ),
                                       ),
-                      
+
                                     if ((state.title != '') ||
                                         state.type == 'Thought')
                                       Padding(
@@ -127,7 +127,7 @@ class PostStepOne extends StatelessWidget {
                                           },
                                         ),
                                       ),
-                      
+
                                     if (state.isLinkFieldVisible &&
                                         (state.type == 'Project' ||
                                             state.type == 'Idea'))
@@ -139,9 +139,8 @@ class PostStepOne extends StatelessWidget {
                                           child: TextField(
                                             onChanged: (value) {
                                               log('messsdfsdfsdfdage');
-                                              context
-                                                  .read<PostBloc>()
-                                                  .add(UpdateLinkUrlEvent(value));
+                                              context.read<PostBloc>().add(
+                                                  UpdateLinkUrlEvent(value));
                                             },
                                             decoration: InputDecoration(
                                               hintText: "Enter link URL",
@@ -169,12 +168,13 @@ class PostStepOne extends StatelessWidget {
                                           ),
                                         ),
                                       ),
-                      
+
                                     // Display the image if it exists
                                     if (state.imageUrl.isNotEmpty &&
                                         state.type == 'Project')
                                       Padding(
-                                        padding: const EdgeInsets.only(top: 16.0),
+                                        padding:
+                                            const EdgeInsets.only(top: 16.0),
                                         child: SizedBox(
                                           height:
                                               200, // Adjust height to fit your needs
@@ -182,7 +182,8 @@ class PostStepOne extends StatelessWidget {
                                             scrollDirection: Axis.horizontal,
                                             itemCount: state.imageUrl.length,
                                             itemBuilder: (context, index) {
-                                              return PostImageCard(index: index);
+                                              return PostImageCard(
+                                                  index: index);
                                             },
                                           ),
                                         ),
@@ -237,7 +238,7 @@ class PostStepOne extends StatelessWidget {
                         context.read<PostBloc>().add(UpdateStepEvent(1));
                       }
                     },
-                    offstage: false,
+                    offstage: state.type == 'Thought',
                   ),
                 ),
               ],

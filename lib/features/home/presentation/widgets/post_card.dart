@@ -9,6 +9,7 @@ import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
 import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
@@ -62,6 +63,8 @@ class PostCard extends HookWidget {
 
     log("we have tied up ${project!.link.toString()}");
 
+    int currentId = context.read<ProfileCubit>().state.profileData!['id'];
+
     return Card(
       color: Colors.white,
       child: Padding(
@@ -94,10 +97,12 @@ class PostCard extends HookWidget {
                   ],
                 ),
                 const Spacer(), // Spacer to push buttons to the right
-                ConnectionButton(
-                    project: project,
-                    onConnect: onConnect,
-                    onDisconnect: onDisconnect),
+                currentId != project!.user!['id']
+                    ? ConnectionButton(
+                        project: project,
+                        onConnect: onConnect,
+                        onDisconnect: onDisconnect)
+                    : SizedBox.shrink(),
               ],
             ),
             const SizedBox(height: 16),

@@ -61,6 +61,8 @@ class User {
   final String userName;
   final String role;
   final bool admin;
+  final List<UserSkill> skills; // List of UserSkill
+  final List<AreaOfInterest> areaOfInterest; // List of AreaOfInterest
   final String? avatar;
 
   User({
@@ -70,6 +72,8 @@ class User {
     required this.userName,
     required this.role,
     required this.admin,
+    required this.skills,
+    required this.areaOfInterest,
     this.avatar,
   });
 
@@ -82,6 +86,16 @@ class User {
       role: (json['role'] as String?) ?? 'Unknown',
       admin: (json['admin'] as bool?) ?? false,
       avatar: json['avatar'] as String?,
+      // Handle null case for user_skills and user_interests
+      skills: (json['user_skills'] as List?)
+              ?.map((skill) => UserSkill.fromJson(skill))
+              .toList() ??
+          [], // Default to an empty list if null
+      areaOfInterest: (json['user_interests'] as List?)
+              ?.map((interest) =>
+                  AreaOfInterest.fromJson(interest['area_of_interest']))
+              .toList() ??
+          [], // Default to an empty list if null
     );
   }
 
@@ -92,6 +106,8 @@ class User {
     String? userName,
     String? role,
     bool? admin,
+    List<UserSkill>? skills,
+    List<AreaOfInterest>? areaOfInterest,
     String? avatar,
   }) {
     return User(
@@ -101,7 +117,61 @@ class User {
       userName: userName ?? this.userName,
       role: role ?? this.role,
       admin: admin ?? this.admin,
+      skills: skills ?? this.skills,
+      areaOfInterest: areaOfInterest ?? this.areaOfInterest,
       avatar: avatar ?? this.avatar,
     );
+  }
+}
+
+class UserSkill {
+  final int id;
+  final String skill;
+  final String level;
+
+  UserSkill({
+    required this.id,
+    required this.skill,
+    required this.level,
+  });
+
+  factory UserSkill.fromJson(Map<String, dynamic> json) {
+    return UserSkill(
+      id: json['id'] as int,
+      skill: json['skill'] as String,
+      level: json['level'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'skill': skill,
+      'level': level,
+    };
+  }
+}
+
+class AreaOfInterest {
+  final int id;
+  final String interest;
+
+  AreaOfInterest({
+    required this.id,
+    required this.interest,
+  });
+
+  factory AreaOfInterest.fromJson(Map<String, dynamic> json) {
+    return AreaOfInterest(
+      id: json['id'] as int,
+      interest: json['interest'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'interest': interest,
+    };
   }
 }

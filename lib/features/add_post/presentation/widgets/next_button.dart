@@ -28,7 +28,7 @@ class NextButton extends HookWidget {
 
         if (state.currentStep == 2 ||
             state.status == 'Completed' ||
-            state.type == 'Thought' ||(!state.lookingForMembers)) {
+            state.type == 'Thought') {
           buttonText = 'Post';
         } else {
           buttonText = title ?? 'Next';
@@ -51,7 +51,10 @@ class NextButton extends HookWidget {
           onPressed: onPressed,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Text(buttonTextState.value), // Display the local buttonText
+            child: Text((state.lookingForMembers == null ||
+                    state.lookingForMembers == false)
+                ? buttonTextState.value
+                : 'Post' ), // Display the local buttonText
           ),
         );
       },
