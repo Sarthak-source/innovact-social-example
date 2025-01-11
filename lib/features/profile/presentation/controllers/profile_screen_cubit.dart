@@ -29,6 +29,7 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   final bioController = TextEditingController();
   final educationController = TextEditingController();
   final socialController = TextEditingController();
+  final githubController = TextEditingController();
 
   final expertSkillController = TextEditingController();
   final intermediateSkillController = TextEditingController();
@@ -54,8 +55,12 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
                   .toList();
 
 
-          bioController.text =
-          data['bio'];
+          githubController.text =
+          data['github_profile']??'';
+
+          bioController.text=data['bio'];
+
+          socialController.text=data['website']??'';
 
           emit(state.copyWith(skillLists: prevSkillLists));
           emit(state.copyWith(userInterests: prevInterestsList));

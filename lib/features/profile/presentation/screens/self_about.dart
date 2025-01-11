@@ -126,9 +126,12 @@ class AboutScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-                width: (context.width * 0.80),
-                child: Text(profileData['university'] ?? 'No education info',
-                    overflow: TextOverflow.ellipsis)),
+              width: (context.width * 0.80),
+              child: Text(
+                "${profileData['university'] ?? 'No education info'}, ${profileData['graduation_year'] ?? ''}",
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
             const SizedBox(height: 15),
             //Text(profileData['location'] ?? 'No location info'),
           ],

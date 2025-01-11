@@ -36,7 +36,6 @@ class EditAboutMe extends StatelessWidget {
     }
 
     return BlocBuilder<ProfileCubit, ProfileState>(builder: (context, state) {
-      
       return Scaffold(
         appBar: AppBar(
           leading: SizedBox.shrink(),
@@ -52,7 +51,8 @@ class EditAboutMe extends StatelessWidget {
           actions: [
             CoinWidget(
               iconPath: "assets/profile_coin.svg",
-              label: '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
+              label:
+                  '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
               onPressed: () {
                 log("Icon pressed!");
               },
@@ -83,7 +83,7 @@ class EditAboutMe extends StatelessWidget {
                 maxLines: 3,
                 maxLength: 500,
               ),
-              const SizedBox(height: 10),
+             
               // CustomTextField(
               //   label: 'Education',
               //   labelStyle: const TextStyle(
@@ -96,7 +96,7 @@ class EditAboutMe extends StatelessWidget {
               //   hintText: 'B.Tech, CSE, 2025',
               //   maxLines: 1,
               // ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               CustomTextField(
                 label: 'Socials',
                 labelStyle: const TextStyle(
@@ -106,6 +106,20 @@ class EditAboutMe extends StatelessWidget {
                 ),
                 controller: context.read<ProfileScreenCubit>().socialController,
                 hintText: 'https://www.link.com',
+                maxLines: 1,
+                keyboardType: TextInputType.url,
+              ),
+              const SizedBox(height: 20),
+
+              CustomTextField(
+                label: 'GitHub',
+                labelStyle: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                ),
+                controller: context.read<ProfileScreenCubit>().githubController,
+                hintText: 'https://www.gitbub.com',
                 maxLines: 1,
                 keyboardType: TextInputType.url,
               ),
@@ -150,7 +164,10 @@ class EditAboutMe extends StatelessWidget {
                                   .read<ProfileScreenCubit>()
                                   .socialController
                                   .text, // Socials
-                              '', // GitHub Profile or any other field if needed
+                              context
+                                  .read<ProfileScreenCubit>()
+                                  .githubController
+                                  .text, // GitHub Profile or any other field if needed
                               context, // Context
                             );
 

@@ -529,7 +529,7 @@ class PostStepThree extends HookWidget {
                       return; // Prevent navigation
                     }
 
-                    if (state.mentorSkills.isEmpty) {
+                    if (state.mentorSkills.isEmpty && state.lookingForMentors) {
                       // Show an error message for description using the custom showSnackbar function
                       showSnackbar('Mentor skills is required', context);
                       return; // Prevent navigation

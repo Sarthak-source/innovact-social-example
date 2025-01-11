@@ -136,16 +136,28 @@ class SearchScreen extends HookWidget {
                   ].map((keyword) {
                     return InkWell(
                       onTap: () {
-                        searchController.text=keyword;
+                        searchController.text = keyword;
                       },
                       child: BuildKeywordChip(
                         keyword: keyword,
-                        
                       ),
                     );
                   }).toList(),
                 ),
                 const SizedBox(height: 10),
+                //   CustomDropdown(
+                //   label: "Select your degree",
+                //   hint: 'Select your degree',
+                //   selectedValue: "B.Sc in Computer Science",
+                //   items: [
+                //     "B.Sc in Computer Science",
+                //     "B.A in Business Management",
+                //     // Add more degrees here
+                //   ],
+                //   onChanged: (value) {
+                //     //selectedDegree.value = value;
+                //   },
+                // ),
                 Expanded(
                   child: ListView.separated(
                     itemCount: users.length,
