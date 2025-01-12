@@ -17,6 +17,8 @@ import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
+import 'package:inovact/features/profile/presentation/screens/leader_board.dart';
+import 'package:inovact/features/profile/presentation/screens/points_screen.dart';
 import 'package:inovact/features/profile/presentation/screens/profile.dart';
 import 'package:inovact/firebase_options.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
@@ -84,6 +86,8 @@ class MyApp extends StatelessWidget {
               '/post-step-three': (context) => PostStepThree(),
               '/confirmation': (context) => ConfirmationScreen(),
               '/profile': (context) => const ProfileScreen(),
+              '/leaderboard': (context) => LeaderboardScreen(),
+              '/pointsHistoryScreen': (context) => PointsHistoryScreen(),
             },
             theme: ThemeData(
               fontFamily: 'Roboto',
@@ -92,8 +96,6 @@ class MyApp extends StatelessWidget {
               visualDensity: VisualDensity.adaptivePlatformDensity,
               scaffoldBackgroundColor: Colors.white,
               dropdownMenuTheme: DropdownMenuThemeData(
-
-                
                 //backgroundColor: Colors.white,
                 //elevation: 3,
                 //menuStyle: MenuStyle(backgroundColor:Color()),
@@ -118,7 +120,6 @@ class MyApp extends StatelessWidget {
                       EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 ),
               ),
-              
             ),
             home: AuthenticationWrapper(),
           );

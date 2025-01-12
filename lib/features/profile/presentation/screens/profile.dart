@@ -64,6 +64,20 @@ class ProfileScreen extends HookWidget {
           );
         } else {
           return Scaffold(
+            floatingActionButton: FloatingActionButton(
+              onPressed: () {
+                // Add your action here
+                log('Floating Action Button Pressed');
+                Navigator.pushNamed(context, '/leaderboard');
+              },
+              backgroundColor:
+                  Colors.transparent, // To make the FAB background invisible
+              elevation: 0,
+              child: Image.asset(
+                'assets/leader_board.png', // Ensure this is the correct path
+                fit: BoxFit.cover,
+              ), // Optional: Removes shadow if needed
+            ),
             body: CustomScrollView(
               slivers: [
                 SliverAppBar(
