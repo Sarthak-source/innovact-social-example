@@ -18,7 +18,6 @@ import 'package:inovact/features/messages/data/data_sources/messages_api_service
 import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
 import 'package:inovact/features/profile/presentation/screens/leader_board.dart';
-import 'package:inovact/features/profile/presentation/screens/points_screen.dart';
 import 'package:inovact/features/profile/presentation/screens/profile.dart';
 import 'package:inovact/firebase_options.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
@@ -87,7 +86,7 @@ class MyApp extends StatelessWidget {
               '/confirmation': (context) => ConfirmationScreen(),
               '/profile': (context) => const ProfileScreen(),
               '/leaderboard': (context) => LeaderboardScreen(),
-              '/pointsHistoryScreen': (context) => PointsHistoryScreen(),
+              
             },
             theme: ThemeData(
               fontFamily: 'Roboto',
