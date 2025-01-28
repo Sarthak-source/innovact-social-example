@@ -1,9 +1,12 @@
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
 import 'package:inovact/features/messages/domain/entities/connections.dart';
 import 'package:inovact/features/messages/domain/entities/message.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 
 import 'message_state.dart';
 
@@ -101,7 +104,7 @@ class MessageCubit extends Cubit<MessageState> {
   void sendMessage(Message message) async {
     try {
       //emit(state.copyWith(isLoading: true)); // Show loading state when sending a message
-      _socketRepository.sendMessage(message.receiver!.id, message.message);
+      //_socketRepository.sendMessage(message.receiver!.id, message.message);
 
       // After sending the message, add it to the state and mark the loading as complete
       emit(state.copyWith(
@@ -149,6 +152,44 @@ class MessageCubit extends Cubit<MessageState> {
     } catch (error) {
       log('Error fetching private messages: $error');
       emit(state.copyWith(isLoading: false, error: 'Failed to fetch messages'));
+    }
+  }
+
+  Future<void> initializeSocket(socket) async {
+    final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
+    log("Attempting to read user token from secure storage...");
+
+    try {
+      final String? token = await secureStorage.read(key: 'user_token');
+
+      if (token == null) {
+        log("No token found for socket connection.");
+        return;
+      }
+
+      log("Token found: $token. Attempting to initialize socket connection...");
+
+      socket.value = io.io(
+        ApiEndpoints.socketUrl,
+        io.OptionBuilder().setTransports(['websocket']).setExtraHeaders(
+            {'authorization': token}).build(),
+      );
+
+      log("Socket connection initialized with URL: ${ApiEndpoints.socketUrl}");
+
+      socket.value!.onConnect((_) {
+        log("Socket connected successfully!");
+      });
+
+      socket.value!.onError((data) {
+        log("Socket error: $data");
+      });
+
+      socket.value!.onDisconnect((_) {
+        log("Socket disconnected");
+      });
+    } catch (e, stackTrace) {
+      log("Error during socket initialization: $e", stackTrace: stackTrace);
     }
   }
 }

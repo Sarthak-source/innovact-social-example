@@ -11,6 +11,7 @@ import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/features/messages/domain/entities/message.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class MessageDetailScreen extends HookWidget {
   final String receiverName;
@@ -26,24 +27,30 @@ class MessageDetailScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Create a ScrollController
-    final scrollController = useMemoized(() => ScrollController());
-
-    final messageCubit = context.read<MessageCubit>(); // Access MessageCubit
-    final profileState =
-        context.read<ProfileCubit>().state; // Access ProfileCubit state
+    final socket = useState<io.Socket?>(null); // useState for socket
+    final scrollController = useScrollController(); // useScrollController hook
+    final messageCubit = context.read<MessageCubit>();
+    final profileState = context.watch<ProfileCubit>().state;
     final userId = profileState.profileData?['id'];
 
-    log("senddddd ${userId.toString()}");
+    
 
-    // Fetch private messages when the widget is first built
+    // Initialize socket connection inside useEffect
     useEffect(() {
       messageCubit.fetchPrivateMessages(connectionId);
-      return null; // No cleanup function needed
-    }, [connectionId]); // Depend on connectionId
 
-    if (profileState.profileData == null) {
-      return Center(child: CircularProgressIndicator());
+      messageCubit.initializeSocket(socket);
+
+      return () {
+        socket.value
+            ?.dispose(); // Dispose the socket connection on widget unmount
+      };
+    }, [connectionId]); // empty dependency array ensures this effect runs only once
+
+    if (userId == null) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
     }
 
     return Scaffold(
@@ -60,7 +67,7 @@ class MessageDetailScreen extends HookWidget {
             CircleAvatar(
               backgroundImage: NetworkImage(receiverImage),
             ),
-            SizedBox(width: 10),
+            const SizedBox(width: 10),
             Text(receiverName),
           ],
         ),
@@ -74,35 +81,32 @@ class MessageDetailScreen extends HookWidget {
             child: BlocBuilder<MessageCubit, MessageState>(
               builder: (context, state) {
                 if (state.isLoading) {
-                  return Center(child: CircularProgressIndicator());
+                  return const Center(child: CircularProgressIndicator());
                 } else if (state.error != null) {
                   return Center(child: Text('Error: ${state.error}'));
                 }
 
-                // Only scroll to the bottom if a new message has been added
-                if (state.messages.isNotEmpty) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    // Animate to the bottom of the list
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (scrollController.hasClients &&
+                      state.messages.isNotEmpty) {
                     scrollController.animateTo(
                       scrollController.position.maxScrollExtent,
-                      duration: Duration(
-                          milliseconds: 300), // Duration of the animation
-                      curve: Curves
-                          .easeInOut, // You can change the curve as per your preference
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
                     );
-                  });
-                }
+                  }
+                });
 
                 return ListView.builder(
-                  controller: scrollController, // Attach the ScrollController
-                  padding: EdgeInsets.all(10),
+                  controller: scrollController,
+                  padding: const EdgeInsets.all(10),
                   itemCount: state.messages.length,
                   itemBuilder: (context, index) {
                     final message = state.messages[index];
                     return MessageBubble(
                       text: message.message,
                       time: message.createdAt.timeAgo(),
-                      isMe: userId == message.sender!.id,
+                      isMe: userId == message.sender?.id,
                       status: message.isSeen ? 'seen' : 'not seen',
                     );
                   },
@@ -114,33 +118,36 @@ class MessageDetailScreen extends HookWidget {
             onSend: (text) {
               if (text.trim().isNotEmpty) {
                 final message = Message(
-                  id: DateTime.now()
-                      .millisecondsSinceEpoch, // Unique message ID
+                  id: DateTime.now().millisecondsSinceEpoch,
                   sender: Sender(
-                    id: userId, // Replace with current user's ID
-                    firstName: 'John', // Replace with current user's first name
-                    lastName: 'Doe', // Replace with current user's last name
-                    role: 'User', // Replace with current user's role
-                    avatar:
-                        'avatar_url', // Replace with current user's avatar URL
+                    id: userId,
+                    firstName: profileState.profileData?['firstName'] ?? '',
+                    lastName: profileState.profileData?['lastName'] ?? '',
+                    role: 'User',
+                    avatar: profileState.profileData?['avatar'] ?? '',
                   ),
                   receiver: Receiver(
-                    id: connectionId, // Replace with the receiver's ID
-                    firstName:
-                        'Receiver FirstName', // Replace with receiver's first name
-                    lastName:
-                        'Receiver LastName', // Replace with receiver's last name
-                    role: 'Receiver Role', // Replace with receiver's role
-                    avatar:
-                        'receiver_avatar_url', // Replace with receiver's avatar URL
+                    id: connectionId,
+                    firstName: receiverName.split(' ').first,
+                    lastName: receiverName.split(' ').last,
+                    role: 'Receiver',
+                    avatar: receiverImage,
                   ),
                   message: text.trim(),
                   createdAt: DateTime.now(),
-                  isSeen:
-                      false, // Default to false; update based on read status
+                  isSeen: false,
                 );
 
-                messageCubit.sendMessage(message);
+                if (socket.value?.connected ?? false) {
+                  socket.value!.emit('private_message', {
+                    'recieverId': message.receiver!.id,
+                    'message': message.message,
+                  });
+                  messageCubit.sendMessage(message);
+                  log("Message sent: ${message.message}");
+                } else {
+                  log("Socket is not connected.");
+                }
               }
             },
           ),

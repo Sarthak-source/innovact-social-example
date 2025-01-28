@@ -22,6 +22,13 @@ class MessagesSocketRepository {
     }
   }
 
+  void connectNew() {
+    if (!socket.connected) {
+      socket.connect(); // Use the injected socket
+      log('Socket connecteddsfdsfds');
+    }
+  }
+
   void disconnect() {
     socket.disconnect();
   }
@@ -38,54 +45,33 @@ class MessagesSocketRepository {
   }
 
   void sendMessage(int receiverId, String message) {
-    sendPrivateMessage(receiverId, message);
+  log('Attempting to send message: $message to receiverId: $receiverId');
+  
   if (!socket.connected) {
-    log('Socket not connected, attempting to reconnect...');
-    
-    // Retry mechanism with a timeout
-    socket.on('connect', (_) {
-      log('Socket connected');
-      sendPrivateMessage(receiverId, message);  // Send the message once connected
-    });
-
-    socket.on('connect_error', (error) {
-      log('Socket connection error: $error');
-      // Optionally retry connecting or show error to user
-    });
-
-    socket.on('connect_timeout', (_) {
-      log('Socket connection timed out');
-      // Optionally retry connecting or show error to user
-    });
-
-    // Try reconnecting if disconnected
+    log('Socket is disconnected. Reconnecting...');
     socket.connect();
-
-    // Optionally, you can add a timeout to stop trying to connect after a certain period
-    Future.delayed(Duration(seconds: 5), () {
-      if (!socket.connected) {
-        log('Socket failed to connect after 5 seconds');
-        // Optionally show an error to the user or retry
-      }
-    });
-  } else {
-    // If already connected, send the message immediately
-    sendPrivateMessage(receiverId, message);
+    return;
   }
+
+  socket.emitWithAck(
+    'private_message',
+    {
+      'receiverId': receiverId,
+      'message': message,
+    },
+    ack: (response) {
+      log('Server acknowledgment: $response');
+    },
+  );
+
+  socket.on('message_failed', (data) {
+    log('Message failed: $data');
+  });
 }
+
 
 // Helper function to send the private message
-void sendPrivateMessage(int receiverId, String message) {
-  log('Sending private message: receiverId = $receiverId, message = $message');
-  socket.emit(
-    'private_message',
-    jsonEncode({
-      'recieverId': receiverId,
-      'message': message,
-    }),
-  );
-}
-
+  
 
   void onPrivateMessage(void Function(dynamic data) callback) {
     socket.on('private_message', (data) {
