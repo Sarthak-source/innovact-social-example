@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hotspot/hotspot.dart';
 import 'package:inovact/core/common_widgets/search_field.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 
@@ -33,7 +34,14 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
             radius: 12,
           ),
         ),
-      ),
+      ).withHotspot(
+         hotspotSize: Size(15, 15),
+            hotspotOffset: Offset(7, 3),
+            order: 3,
+            title: '',
+            text:
+                'You can update/add your skills, bio, additional links, profile picture and other settings by clicking on this icon',
+          ),
       title: SearchField(
         onTap: onSearchTap,
       ),

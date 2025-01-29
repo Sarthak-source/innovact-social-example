@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hotspot/hotspot.dart';
 import 'package:inovact/core/common_widgets/bottom_animation_bar.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
@@ -62,7 +63,6 @@ class BottomBar extends HookWidget {
                         );
                       },
                     ),
-                    
                     TextButton(
                       child: Text('Exit'),
                       onPressed: () {
@@ -178,6 +178,12 @@ class BottomBar extends HookWidget {
                   ),
                 ),
               ),
+            ).withHotspot(
+              hotspotSize: Size(MediaQuery.of(context).size.width * 0.85, 30),
+              order: 4,
+              title: '',
+              text:
+                  'Post your projects, ideas or thoughts by tapping on this button. Also navigate different menus to chat, network and team',
             ),
             body: Center(
               child: widgetOptions[

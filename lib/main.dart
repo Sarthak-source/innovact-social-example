@@ -2,6 +2,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:hotspot/hotspot.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/shared_cubits/bloc_provider_list.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_confimation_screen.dart';
@@ -16,7 +18,7 @@ import 'package:inovact/firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
-
+  await GetStorage.init();
   // Load secure storage token
   // final FlutterSecureStorage secureStorage = FlutterSecureStorage();
   // String? token = await secureStorage.read(key: 'user_token');
@@ -38,7 +40,14 @@ void main() async {
   //   messagesSocketRepository.connect();
   // }
 
-  runApp(MyApp());
+  runApp(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: HotspotProvider(
+        child: MyApp(),
+      ),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
