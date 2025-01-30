@@ -75,4 +75,14 @@ class TeamsRepositoryImpl implements TeamsRepository {
   Future<void> rejectJoinRequest(int requestId) async {
     return await teamsRemoteDataSource.rejectJoinRequest(requestId);
   }
+  
+  @override
+  Future<void> toggledAdmin(int teamId, int userId) async{
+    return await teamsRemoteDataSource.toggleAdmin(teamId,userId);
+  }
+  
+  @override
+  Future<void> deleteMember(int teamId, int userId) async{
+     return await teamsRemoteDataSource.deleteMember(teamId,userId);
+  }
 }

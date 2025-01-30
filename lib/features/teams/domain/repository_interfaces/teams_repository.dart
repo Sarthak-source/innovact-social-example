@@ -15,6 +15,8 @@ abstract class TeamsRepository {
   Future<void> updateIdeaStatus(int ideaId, String status);
   Future<void> acceptJoinRequest(int requestId);
   Future<void> rejectJoinRequest(int requestId);
+  Future<void> toggledAdmin(int teamId,int userId);
+  Future<void> deleteMember(int teamId,int userId);
   Future<void> updateProjectStatus(int projectId, String status);
   Future<Map<String, dynamic>> downloadDocument(int documentId);
 }

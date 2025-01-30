@@ -126,6 +126,17 @@ class HomeRemoteDataSource {
       throw Exception("Unexpected response format: expected a map.");
     }
   }
+  Future<Map<String, dynamic>> withdrawConnect(int userId) async {
+    final response =
+        await dioClient.delete(ApiEndpoints.connectionRequest(userId));
+    log(response.data.toString());
+
+    if (response.data is Map<String, dynamic>) {
+      return response.data as Map<String, dynamic>;
+    } else {
+      throw Exception("Unexpected response format: expected a map.");
+    }
+  }
 
   Future<Map<String, dynamic>> getTeam(int teamId) async {
     final response = await dioClient.get(ApiEndpoints.getTeam(teamId));

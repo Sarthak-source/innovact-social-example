@@ -51,11 +51,12 @@ class TeamsScreen extends StatelessWidget {
                         .avatar) // Assuming members have an `avatar` property
                     .toList(),
                 onTap: () {
+                  context.read<TeamsCubit>().fetchOneTeams(team.id);
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                         builder: (context) => TeamDetailsScreen(
-                              team: team,
+                              
                               isIdea: team.projects.isNotEmpty ? false : true,
                             )),
                   );

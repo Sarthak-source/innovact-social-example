@@ -1,4 +1,4 @@
-// ignore_for_file: unused_import
+// ignore_for_file: unused_import, use_build_context_synchronously
 
 import 'dart:developer';
 import 'dart:io';
@@ -21,6 +21,7 @@ import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
 import 'package:inovact/features/auth/presentation/screens/login_screen.dart';
+import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/on_boarding/presentation/controller/onboarding_cubit.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_screen_cubit.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_screen_state.dart';
@@ -65,22 +66,24 @@ class ProfileScreen extends HookWidget {
           );
         } else {
           return PopScope(
-             canPop: false,
+            canPop: false,
             child: Scaffold(
-              floatingActionButton: FloatingActionButton(
-                onPressed: () {
-                  // Add your action here
-                  log('Floating Action Button Pressed');
-                  Navigator.pushNamed(context, '/leaderboard');
-                },
-                backgroundColor:
-                    Colors.transparent, // To make the FAB background invisible
-                elevation: 0,
-                child: Image.asset(
-                  'assets/leader_board.png', // Ensure this is the correct path
-                  fit: BoxFit.cover,
-                ), // Optional: Removes shadow if needed
-              ),
+              floatingActionButton: isOtherProfile
+                  ? SizedBox()
+                  : FloatingActionButton(
+                      onPressed: () {
+                        // Add your action here
+                        log('Floating Action Button Pressed');
+                        Navigator.pushNamed(context, '/leaderboard');
+                      },
+                      backgroundColor: Colors
+                          .transparent, // To make the FAB background invisible
+                      elevation: 0,
+                      child: Image.asset(
+                        'assets/leader_board.png', // Ensure this is the correct path
+                        fit: BoxFit.cover,
+                      ), // Optional: Removes shadow if needed
+                    ),
               body: CustomScrollView(
                 slivers: [
                   SliverAppBar(
@@ -97,14 +100,16 @@ class ProfileScreen extends HookWidget {
                         },
                         icon: Icon(Icons.arrow_back)),
                     actions: [
-                      CoinWidget(
-                        iconPath: "assets/profile_coin.svg",
-                        label:
-                            '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
-                        onPressed: () {
-                          log("Icon pressed!");
-                        },
-                      ),
+                      isOtherProfile
+                          ? SizedBox()
+                          : CoinWidget(
+                              iconPath: "assets/profile_coin.svg",
+                              label:
+                                  '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
+                              onPressed: () {
+                                log("Icon pressed!");
+                              },
+                            ),
                       SizedBox(width: 5),
                       isOtherProfile
                           ? SizedBox()
@@ -130,7 +135,8 @@ class ProfileScreen extends HookWidget {
                                   children: [
                                     CircleAvatar(
                                       radius: 45,
-                                      backgroundImage: profileScreenState.image !=
+                                      backgroundImage: profileScreenState
+                                                  .image !=
                                               null
                                           ? FileImage(File(
                                               profileScreenState.image!.path))
@@ -143,7 +149,6 @@ class ProfileScreen extends HookWidget {
                                       right: 0,
                                       child: GestureDetector(
                                         onTap: () async {
-                                          //HERE CLAUDE
                                           if (!isOtherProfile) {
                                             context
                                                 .read<ProfileScreenCubit>()
@@ -184,12 +189,15 @@ class ProfileScreen extends HookWidget {
                               fontSize: 16,
                             ),
                           ),
-                          const SizedBox(height: 10),
+                          Text('Connect count'),
+                          SizedBox(height: isOtherProfile ? 10 : 0),
+                          _buildConnectionLogic(state, context),
+                          SizedBox(height: isOtherProfile ? 10 : 0),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                              '',
+                                '',
                                 style: TextStyle(
                                   color: AppColors.appButtonColors,
                                   fontSize: 14,
@@ -288,5 +296,79 @@ class ProfileScreen extends HookWidget {
         },
       ),
     );
+  }
+
+  _buildConnectionLogic(ProfileState state, BuildContext context) {
+    log('CURRENT USER ID ${state.profileData!['id']}');
+    return isOtherProfile
+        ? Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              state.profileData!['connections_status'] == 'connected'
+                  ? _buildButton(
+                      isFilled: false, label: 'Message', onPressed: () {})
+                  : SizedBox(),
+                  SizedBox(
+                width:
+                    state.profileData!['connections_status'] == 'not connected'
+                        ? 0
+                        : 10,
+              ),
+              state.profileData!['connections_status'] == 'connected'
+                  ? _buildButton(
+                      isFilled: true,
+                      label: 'Disconnect',
+                      onPressed: () async {
+                        context.read<HomeCubit>().removeProjectConnection(
+                            state.profileData!['id'], context);
+                      })
+                  : SizedBox(),
+              SizedBox(
+                width:
+                    state.profileData!['connections_status'] == 'not connected'
+                        ? 0
+                        : 10,
+              ),
+              state.profileData!['connections_status'] == 'not connected'
+                  ? _buildButton(
+                      isFilled: true,
+                      label: 'Connect',
+                      onPressed: () async {
+                        await context
+                            .read<HomeCubit>()
+                            .connectProject(state.profileData!['id'], context);
+                      })
+                  : state.profileData!['connections_status']=='pending'? _buildButton(
+                      isFilled: true,
+                      label: 'Request sent',
+                      onPressed: () async {
+                        await context.read<HomeCubit>().withdrawConnection(
+                            state.profileData!['id'], context);
+                      }):SizedBox(),
+            ],
+          )
+        : SizedBox();
+  }
+
+  Widget _buildButton(
+      {required bool isFilled,
+      required void Function()? onPressed,
+      required String label}) {
+    return ElevatedButton(
+        style: ButtonStyle(
+            padding:
+                WidgetStatePropertyAll(EdgeInsets.only(left: 20, right: 20)),
+            backgroundColor: isFilled
+                ? WidgetStatePropertyAll(const Color(0xFF0f6fff))
+                : WidgetStatePropertyAll(Colors.white),
+            shape: WidgetStatePropertyAll(RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7),
+                side: BorderSide(color: const Color(0xFF0f6fff))))),
+        onPressed: onPressed,
+        child: Text(
+          label,
+          style: TextStyle(
+              color: isFilled ? Colors.white : const Color(0xFF0f6fff)),
+        ));
   }
 }

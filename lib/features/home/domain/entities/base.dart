@@ -41,7 +41,6 @@ class BaseProject {
   });
 
   factory BaseProject.fromJson(Map<String, dynamic> json) {
-    log(':::::${json['status']}:::::');
     return BaseProject(
       id: json['id'] as int,
       title: json['title'] as String?,

@@ -164,10 +164,11 @@ class TeamsCubit extends Cubit<TeamsState> {
     }
   }
 
-  Future<void> acceptJoinRequest(int requestId) async {
+  Future<void> acceptJoinRequest(int requestId, int teamId) async {
     try {
       emit(state.copyWith(isLoading: true)); // Set loading state
       await teamsRemoteDataSource.acceptJoinRequest(requestId);
+      fetchOneTeams(teamId);
 
       // handle the success
       emit(state.copyWith(
@@ -178,17 +179,45 @@ class TeamsCubit extends Cubit<TeamsState> {
     }
   }
 
-  Future<void> rejectJoinRequest(int requestId) async {
+  Future<void> rejectJoinRequest(int requestId, int teamId) async {
     try {
       emit(state.copyWith(isLoading: true)); // Set loading state
       await teamsRemoteDataSource.rejectJoinRequest(requestId);
-
+      fetchOneTeams(teamId);
       // handle the success
       emit(state.copyWith(
           isLoading: false, successMessage: 'request rejected successfuly'));
     } catch (e) {
       emit(state.copyWith(
           isLoading: false, errorMessage: 'Failed to reject request'));
+    }
+  }
+
+  Future<void> toggleAdmin(int teamId, int userId) async {
+    try {
+      emit(state.copyWith(isLoading: true)); // Set loading state
+      await teamsRemoteDataSource.toggleAdmin(teamId, userId);
+      fetchOneTeams(teamId);
+      // handle the success
+      emit(state.copyWith(
+          isLoading: false, successMessage: 'admin toggled successfully'));
+    } catch (e) {
+      emit(state.copyWith(
+          isLoading: false, errorMessage: 'admin toggled request'));
+    }
+  }
+
+  Future<void> deleteMember(int teamId, int userId) async {
+    try {
+      emit(state.copyWith(isLoading: true)); // Set loading state
+      await teamsRemoteDataSource.deleteMember(teamId, userId);
+      fetchOneTeams(teamId);
+      // handle the success
+      emit(state.copyWith(
+          isLoading: false, successMessage: 'member deleted successfully'));
+    } catch (e) {
+      emit(state.copyWith(
+          isLoading: false, errorMessage: 'member deletion failed'));
     }
   }
 

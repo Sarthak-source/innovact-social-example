@@ -85,5 +85,11 @@ class HomeRepositoryImpl implements HomeRepository {
     final connectResponse = await remoteDataSource.getUsers();
     return connectResponse;
   }
+  
+  @override
+  Future<Map<String, dynamic>> withdrawConnect(int userId) async{
+   final connectResponse = await remoteDataSource.withdrawConnect(userId);
+    return connectResponse;
+  }
 
 }

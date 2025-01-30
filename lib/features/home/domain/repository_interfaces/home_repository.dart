@@ -18,4 +18,5 @@ abstract class HomeRepository {
   Future<Map<String, dynamic>> getTeam(int teamId);
   Future<List<User>> getUsers();
   Future<Map<String, dynamic>> removeConnect(int userId);
+  Future<Map<String, dynamic>> withdrawConnect(int userId);
 }

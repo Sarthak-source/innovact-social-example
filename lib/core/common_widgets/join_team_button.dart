@@ -70,8 +70,15 @@ class JoinTeamButton extends StatelessWidget {
                                   } else if (teamState.error != null) {
                                     return Text('error');
                                   } else {
+                                    context
+                                        .read<TeamsCubit>()
+                                        .fetchTeamMembers(teamState.team!.id);
                                     return TeamDetailsScreen(
-                                        team: teamState.team!,isIdea: teamState.team!.projects.isNotEmpty?false:true,);
+                                      isIdea:
+                                          teamState.team!.projects.isNotEmpty
+                                              ? false
+                                              : true,
+                                    );
                                   }
                                 },
                               ),

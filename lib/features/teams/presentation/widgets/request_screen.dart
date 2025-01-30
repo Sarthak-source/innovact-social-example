@@ -7,7 +7,8 @@ import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart
 
 class RequestsTab extends StatelessWidget {
   final List<TeamRequest> teamRequests;
-  const RequestsTab({super.key, required this.teamRequests});
+  final int teamId;
+  const RequestsTab({super.key, required this.teamRequests,required this.teamId});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,7 @@ class RequestsTab extends StatelessWidget {
                           icon: SvgIconWidget(
                               assetName: 'assets/close.svg', size: 30),
                           onPressed: () {
-                            context.read<TeamsCubit>().rejectJoinRequest(teamRequest.id);
+                            context.read<TeamsCubit>().rejectJoinRequest(teamRequest.id,teamId);
                           },
                         ),
                         IconButton(
@@ -62,7 +63,7 @@ class RequestsTab extends StatelessWidget {
                             color: AppColors.appButtonColors,
                           ),
                           onPressed: () {
-                            context.read<TeamsCubit>().acceptJoinRequest(teamRequest.id);
+                            context.read<TeamsCubit>().acceptJoinRequest(teamRequest.id,teamId);
                           },
                         ),
                       ],

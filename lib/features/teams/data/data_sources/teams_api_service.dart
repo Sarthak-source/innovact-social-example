@@ -147,9 +147,12 @@ class TeamsRemoteDataSource {
       throw Exception('Failed to update status: ${response.data}');
     }
   }
+
   Future<void> acceptJoinRequest(int requestId) async {
-    final response = await dioClient
-        .post(ApiEndpoints.teamRequestAccept, data: {"request_id": requestId,});
+    final response =
+        await dioClient.post(ApiEndpoints.teamRequestAccept, data: {
+      "request_id": requestId,
+    });
 
     log("request accepted: ${response.data}");
 
@@ -157,14 +160,38 @@ class TeamsRemoteDataSource {
       throw Exception('Failed to accept request: ${response.data}');
     }
   }
+
   Future<void> rejectJoinRequest(int requestId) async {
-    final response = await dioClient
-        .post(ApiEndpoints.teamInviteReject, data: {"request_id": requestId,});
+    final response = await dioClient.post(ApiEndpoints.teamInviteReject, data: {
+      "request_id": requestId,
+    });
 
     log("request reject: ${response.data}");
 
     if (response.statusCode != 200) {
       throw Exception('Failed to reject request: ${response.data}');
+    }
+  }
+
+  Future<void> toggleAdmin(int teamId, int userId) async {
+    final response = await dioClient.post(ApiEndpoints.teamToggleAdmin,
+        data: {"team_id": teamId, "user_id": userId});
+
+    log("admin toggled: ${response.data}");
+
+    if (response.statusCode != 200) {
+      throw Exception('admin toggled: ${response.data}');
+    }
+  }
+
+  Future<void> deleteMember(int teamId, int userId) async {
+    final response = await dioClient.delete(ApiEndpoints.teamMember,
+        data: {"team_id": teamId, "user_id": userId});
+
+    log("member deleted: ${response.data}");
+
+    if (response.statusCode != 200) {
+      throw Exception('failed to delete member ${response.data}');
     }
   }
 
