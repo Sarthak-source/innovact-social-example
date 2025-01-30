@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/teams/domain/entities/teams.dart';
+import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
 
 class RequestsTab extends StatelessWidget {
   final List<TeamRequest> teamRequests;
@@ -50,7 +52,7 @@ class RequestsTab extends StatelessWidget {
                           icon: SvgIconWidget(
                               assetName: 'assets/close.svg', size: 30),
                           onPressed: () {
-                            // Handle reject logic
+                            context.read<TeamsCubit>().rejectJoinRequest(teamRequest.id);
                           },
                         ),
                         IconButton(
@@ -60,7 +62,7 @@ class RequestsTab extends StatelessWidget {
                             color: AppColors.appButtonColors,
                           ),
                           onPressed: () {
-                            // Handle accept logic
+                            context.read<TeamsCubit>().acceptJoinRequest(teamRequest.id);
                           },
                         ),
                       ],

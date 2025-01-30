@@ -18,6 +18,7 @@ class Project extends BaseProject {
     super.projectComments,
     required super.connectionStatus,
     super.team,
+    super.status,
   });
 
   factory Project.fromJson(Map<String, dynamic> json) {
@@ -41,6 +42,7 @@ class Project extends BaseProject {
       projectComments: json['project_comments'] as List<dynamic>?,
       connectionStatus: json['connections_status'] as String,
       team: json['team'] != null ? Team.fromJson(json['team']) : null,
+      status: json['status'] as String?,
     );
   }
 
@@ -61,6 +63,7 @@ class Project extends BaseProject {
     List<Map<String, dynamic>>? projectDocuments,
     String? connectionStatus,
     Team? team, // Team field
+    String? status, // Team field
   }) {
     return Project(
       id: id ?? this.id,
@@ -78,6 +81,7 @@ class Project extends BaseProject {
       projectDocuments: projectDocuments ?? this.projectDocuments,
       connectionStatus: connectionStatus ?? this.connectionStatus,
       team: team ?? this.team,
+      status: status ?? this.status,
     );
   }
 }

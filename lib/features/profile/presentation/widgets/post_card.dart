@@ -20,7 +20,7 @@ class PostCard extends HookWidget {
   final void Function()? onLike;
   final void Function()? onConnect;
   final void Function()? onDisconnect;
-
+  final Widget? trailing;
   final PostType? type;
 
   const PostCard(
@@ -28,6 +28,7 @@ class PostCard extends HookWidget {
       this.project,
       this.showImage = false,
       this.onLike,
+      this.trailing,
       this.type,
       this.onDisconnect,
       this.onConnect});
@@ -60,7 +61,7 @@ class PostCard extends HookWidget {
     return Card(
       color: Colors.white,
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -93,6 +94,7 @@ class PostCard extends HookWidget {
                 //     project: project,
                 //     onConnect: onConnect,
                 //     onDisconnect: onDisconnect),
+                trailing??SizedBox()
               ],
             ),
             const SizedBox(height: 16),

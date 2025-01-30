@@ -12,56 +12,59 @@ class TeamsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-        appBar: SearchAppBar(context: context),
-        body: BlocBuilder<TeamsCubit, TeamsState>(
-          builder: (context, state) {
-            if (state.isLoading) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
-            }
-
-            if (state.error != null) {
-              return Center(
-                child: Text(state.error!),
-              );
-            }
-
-            if (state.teams.isEmpty) {
-              return const Center(
-                child: Text("No teams found"),
-              );
-            }
-
-            return ListView.builder(
-              padding: const EdgeInsets.all(16.0),
-              itemCount: state.teams.length,
-              itemBuilder: (context, index) {
-                final team = state.teams[index];
-                return TeamCard(
-                  imagePath:
-                   team.avatar, // Replace with dynamic team image if available
-                  title: team.name, // Assuming Team entity has a `name` field
-                  status: team.projects.isNotEmpty
-                      ? team.projects.first.status
-                      : "No projects",
-                  avatars: team.teamMembers
-                      .map((member) => member.user
-                          .avatar) // Assuming members have an `avatar` property
-                      .toList(),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => TeamDetailsScreen(team: team,)),
-                    );
-                  },
-                );
-              },
+    return Scaffold(
+      appBar: SearchAppBar(context: context),
+      body: BlocBuilder<TeamsCubit, TeamsState>(
+        builder: (context, state) {
+          if (state.isLoading) {
+            return const Center(
+              child: CircularProgressIndicator(),
             );
-          },
-        ),
-      );
+          }
+
+          if (state.error != null) {
+            return Center(
+              child: Text(state.error!),
+            );
+          }
+
+          if (state.teams.isEmpty) {
+            return const Center(
+              child: Text("No teams found"),
+            );
+          }
+
+          return ListView.builder(
+            padding: const EdgeInsets.all(16.0),
+            itemCount: state.teams.length,
+            itemBuilder: (context, index) {
+              final team = state.teams[index];
+              return TeamCard(
+                imagePath:
+                    team.avatar, // Replace with dynamic team image if available
+                title: team.name, // Assuming Team entity has a `name` field
+                status: team.projects.isNotEmpty
+                    ? team.projects.first.status
+                    : team.ideas.first.status,
+                avatars: team.teamMembers
+                    .map((member) => member.user
+                        .avatar) // Assuming members have an `avatar` property
+                    .toList(),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => TeamDetailsScreen(
+                              team: team,
+                              isIdea: team.projects.isNotEmpty ? false : true,
+                            )),
+                  );
+                },
+              );
+            },
+          );
+        },
+      ),
+    );
   }
 }

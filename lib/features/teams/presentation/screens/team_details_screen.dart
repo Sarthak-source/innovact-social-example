@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -5,17 +7,24 @@ import 'package:inovact/core/common_widgets/sliver_tab.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
+import 'package:inovact/features/home/domain/entities/base.dart';
+import 'package:inovact/features/home/presentation/screens/base_info_screen.dart';
 import 'package:inovact/features/teams/domain/entities/teams.dart';
+import 'package:inovact/features/teams/presentation/controllers/teams_cubit.dart';
 import 'package:inovact/features/teams/presentation/widgets/chat_screen.dart';
 import 'package:inovact/features/teams/presentation/widgets/document_screen.dart';
 import 'package:inovact/features/teams/presentation/widgets/members_screen.dart';
 import 'package:inovact/features/teams/presentation/widgets/request_screen.dart';
+import 'package:inovact/features/teams/presentation/widgets/team_dropdowns.dart';
+import 'package:recase/recase.dart';
 
 class TeamDetailsScreen extends HookWidget {
   final Team team;
+  final bool isIdea;
   const TeamDetailsScreen({
     super.key,
     required this.team,
+    required this.isIdea,
   });
 
   @override
@@ -103,16 +112,11 @@ class TeamDetailsScreen extends HookWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 4),
-                                  Text(
-                                    team.description.isEmpty
-                                        ? 'No description'
-                                        : team.description,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey[600],
-                                      fontWeight: FontWeight.w300,
-                                    ),
-                                  ),
+                                  _buildDescriptionWidget(
+                                      context,
+                                      isIdea
+                                          ? team.ideas[0].description
+                                          : team.projects[0].description),
                                 ],
                               ),
                             ),
@@ -129,30 +133,17 @@ class TeamDetailsScreen extends HookWidget {
                             horizontal: 6.0,
                             vertical: 1.0,
                           ),
-                          child: DropdownButton<String>(
-                            value: 'ideation',
-                            alignment: AlignmentDirectional.center,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white,
-                            ),
-                            icon: const Icon(
-                              Icons.arrow_drop_down,
-                              color: Colors.white,
-                            ),
-                            underline: Container(),
-                            dropdownColor: const Color(0xFF33A837),
-                            items: ["ideation", "development", "completed"]
-                                .map((status) => DropdownMenuItem(
-                                      value: status,
-                                      child: Text(status),
-                                    ))
-                                .toList(),
-                            onChanged: (value) {
-                              // Handle status change
-                            },
-                          ),
+                          child: isIdea
+                              ? IdeaStatusDropdown(
+                                  initialValue: team.ideas.first.status,
+                                  onStatusChanged: (value) {
+                                    context.read<TeamsCubit>().updateIdeaStatus(team.ideas.first.id, value);
+                                  })
+                              : ProjectStatusDropdown(
+                                  initialValue: team.projects.first.status,
+                                  onStatusChanged: (value) {
+                                    context.read<TeamsCubit>().updateProjectStatus(team.projects.first.id, value);
+                                  }),
                         ),
                       ],
                     ),
@@ -192,7 +183,6 @@ class TeamDetailsScreen extends HookWidget {
                 child: TabBarView(
                   controller: tabController,
                   children: [
-                    
                     ConnectionsTab(teamMember: team.teamMembers),
                     ChatsScreen(),
                     DocumentsScreen(
@@ -208,5 +198,55 @@ class TeamDetailsScreen extends HookWidget {
         ),
       );
     });
+  }
+
+  _buildDescriptionWidget(BuildContext context, String description) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            description.length > 50
+                ? '${team.projects[0].description.substring(0, 50)}...'
+                : description.isEmpty
+                    ? 'No description'
+                    : description,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey[600],
+              fontWeight: FontWeight.w300,
+            ),
+          ),
+        ),
+        if (description.length > 50)
+          TextButton(
+            onPressed: () {
+              // Navigator.of(context).push(MaterialPageRoute(builder: (ctx) {
+              //   return ProjectInfo(
+              //       project: BaseProject(
+              //           id: team.projects[0].id,
+              //           connectionStatus: team.projects[0].status,
+              //           projectLikes: team.projects.l,
+              //           hasLiked: hasLiked,
+              //           completed: completed,
+              //           createdAt: createdAt,
+              //           updatedAt: updatedAt));
+              // }));
+            },
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Text(
+              'Read more',
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.blue,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+      ],
+    );
   }
 }

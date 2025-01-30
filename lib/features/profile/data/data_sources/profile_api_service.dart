@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:get_storage/get_storage.dart';
 import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
 import 'package:inovact/features/profile/domain/entities/idea.dart';
@@ -19,6 +20,39 @@ class ProfileRemoteDataSource {
       return (response.data as List)
           .map((projectJson) => Project.fromJson(projectJson))
           .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<void> deleteProject({required int projectId}) async {
+    final response =
+        await dioClient.delete(ApiEndpoints.deleteProject, data: {"id": projectId});
+
+    if (response.statusCode == 204) {
+      return;
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<void> deleteIdea({required ideaId}) async {
+    final response =
+        await dioClient.delete(ApiEndpoints.deleteIdea, data: {"id": ideaId});
+
+    if (response.statusCode == 204) {
+      return;
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<void> deleteThought({required thoughtId}) async {
+    final response = await dioClient
+        .delete(ApiEndpoints.deleteThought, data: {"thought_id": thoughtId});
+
+    if (response.statusCode == 204) {
+      return;
     } else {
       throw Exception("Unexpected response format: expected a list.");
     }
@@ -134,4 +168,73 @@ class ProfileRemoteDataSource {
       return false; // Indicate failure
     }
   }
+
+  Future<bool> deactivateAccount(String status, String cause) async {
+    try {
+      final payload = {"status": status, "cause": cause};
+
+      final response = await dioClient.post(
+        ApiEndpoints.userDeactivate,
+        data: payload,
+      );
+
+      log('account deactivated successfully: ${response.data}');
+      return true; // Indicate success
+    } catch (e, stackTrace) {
+      log('Error deactivating account: $e', stackTrace: stackTrace);
+      return false; // Indicate failure
+    }
+  }
+
+  Future<bool> deleteAccount(String status, String cause) async {
+    try {
+      final payload = {"cause": 'cause'};
+
+      final response = await dioClient.delete(
+        ApiEndpoints.user,
+        data: payload,
+      );
+
+      log('account deleted successfully: ${response.data}');
+      return true; // Indicate success
+    } catch (e, stackTrace) {
+      log('Error deleting account: $e', stackTrace: stackTrace);
+      return false; // Indicate failure
+    }
+  }
+
+  Future<bool> sendFeedback(String title, String body) async {
+    try {
+      final payload = {
+        "userId": GetStorage().read("user_id"),
+        "subject": title,
+        "body": body
+      };
+
+      final response = await dioClient.post(
+        ApiEndpoints.userFeedback,
+        data: payload,
+      );
+
+      log('feedback sent successfully: ${response.data}');
+      return true; // Indicate success
+    } catch (e, stackTrace) {
+      log('Error sending feedback: $e', stackTrace: stackTrace);
+      return false; // Indicate failure
+    }
+  }
+  // Future<List<String>> isConnected() async {
+  //   try {
+
+  //     final response = await dioClient.post(
+  //       ApiEndpoints.userFeedback,
+  //     );
+
+  //     log('feedback sent successfully: ${response.data}');
+  //     return true; // Indicate success
+  //   } catch (e, stackTrace) {
+  //     log('Error sending feedback: $e', stackTrace: stackTrace);
+  //     return false; // Indicate failure
+  //   }
+  // }
 }

@@ -4,6 +4,9 @@ import 'package:inovact/features/profile/domain/entities/thoughts.dart';
 
 abstract class ProfileRepository {
   Future<List<Project>> getProfileProjects();
+  Future<void> deleteProject({required int projectId});
+  Future<void> deleteIdea({required int ideaId});
+  Future<void> deleteThought({required int thoughtId});
   Future<List<Thoughts>> getProfileThoughts();
   Future<List<Ideas>> getProfileIdeas();
   Future<bool> updateAvatar(String avatarUrl);

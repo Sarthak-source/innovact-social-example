@@ -409,7 +409,7 @@ class TeamIdea {
   final String title;
   final String status;
   final String description;
-  final List<String> tags;
+  final List<Tag> tags;  // Change from List<String> to List<Tag>
 
   TeamIdea({
     required this.id,
@@ -425,7 +425,9 @@ class TeamIdea {
       title: json['title'],
       status: json['status'],
       description: json['description'],
-      tags: List<String>.from(json['tags']),
+      tags: (json['tags'] as List)
+          .map((tagJson) => Tag.fromJson(tagJson))
+          .toList(),
     );
   }
 
@@ -435,7 +437,7 @@ class TeamIdea {
       'title': title,
       'status': status,
       'description': description,
-      'tags': tags,
+      'tags': tags.map((tag) => tag.toJson()).toList(),
     };
   }
 }

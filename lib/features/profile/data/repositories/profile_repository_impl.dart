@@ -46,4 +46,24 @@ class ProfileRepositoryImpl implements ProfileRepository {
     final skillsUpdated = await remoteDataSource.updateSkills(userSkills);
     return skillsUpdated;
   }
+
+  @override
+  Future<void> deleteProject({required int projectId}) async {
+    final connectResponse =
+        await remoteDataSource.deleteProject(projectId: projectId);
+    return connectResponse;
+  }
+
+  @override
+  Future<void> deleteIdea({required int ideaId}) async {
+    final connectResponse = await remoteDataSource.deleteIdea(ideaId: ideaId);
+    return connectResponse;
+  }
+
+  @override
+  Future<void> deleteThought({required int thoughtId}) async {
+    final connectResponse =
+        await remoteDataSource.deleteThought(thoughtId: thoughtId);
+    return connectResponse;
+  }
 }

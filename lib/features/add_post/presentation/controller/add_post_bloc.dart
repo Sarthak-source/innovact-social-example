@@ -49,6 +49,7 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     });
 
     on<UpdateLookingForTeamEvent>((event, emit) {
+      log('VALUE ${event.lookingForMembers.toString()}');
       emit(state.copyWith(lookingForMembers: event.lookingForMembers));
     });
 
@@ -132,6 +133,19 @@ class PostBloc extends Bloc<PostEvent, PostState> {
         return role;
       }).toList();
       emit(state.copyWith(teamRoleList: updatedRoles));
+    });
+
+    on<EditProjectEvent>((event,emit){
+      emit(state.copyWith(
+        keywords: event.data.projectTags,
+        title: event.data.title,
+        type:'Idea',
+        status: event.data.status,
+        description: event.data.description,
+        linkUrl: event.data.link,
+        lookingForMembers: event.data.team!.lookingForMembers,
+        lookingForMentors: event.data.team!.lookingForMentors,
+      ));
     });
   }
 

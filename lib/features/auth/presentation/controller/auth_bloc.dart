@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:hotspot/hotspot.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_event.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_state.dart';
@@ -140,6 +141,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   void logoutUser() async {
   // Clear the stored user token from secure storage
   await _storage.delete(key: 'user_token');
+  await _auth.signOut();
   log('User token removed from storage');
   
   // Emit the state with a null user
@@ -154,7 +156,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       if (currentUser.emailVerified) {
         Navigator.pushReplacement(
           event.context,
-          MaterialPageRoute(builder: (context) => const BottomBar()),
+          MaterialPageRoute(builder: (context) => HotspotProvider(child: const BottomBar())),
         );
       } else {
         showEmailVerificationDialog(event.context);
@@ -174,7 +176,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     if (currentUser != null) {
       Navigator.pushReplacement(
         event.context,
-        MaterialPageRoute(builder: (context) => const BottomBar()),
+        MaterialPageRoute(builder: (context) => HotspotProvider(child: const BottomBar())),
       );
     }
   }

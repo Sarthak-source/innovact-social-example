@@ -12,6 +12,7 @@ class ShareProjectButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<PostBloc, PostState>(builder: (context, state) {
       return PopupMenuButton<String>(
+        color: Colors.white,
         initialValue: state.type ?? 'Project',
         onSelected: (value) {
           // Handle the selected option
@@ -19,9 +20,9 @@ class ShareProjectButton extends StatelessWidget {
           showSnackbar('Selected: $value', context);
         },
         itemBuilder: (BuildContext context) => [
+          PopupMenuItem(value: 'Project', child: Text('Project')),
           PopupMenuItem(value: 'Idea', child: Text('Idea')),
           PopupMenuItem(value: 'Thought', child: Text('Thought')),
-          PopupMenuItem(value: 'Project', child: Text('Project')),
         ],
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),

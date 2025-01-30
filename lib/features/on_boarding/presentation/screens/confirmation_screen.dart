@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hotspot/hotspot.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
@@ -18,7 +19,7 @@ class ConfirmationScreen extends HookWidget {
         if (context.mounted) {
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (_) => const BottomBar()),
+            MaterialPageRoute(builder: (_) => HotspotProvider(child: const BottomBar())),
           );
         }
       });

@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hotspot/hotspot.dart';
 import 'package:inovact/core/common_widgets/custom_bottom_nav_bar.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
@@ -30,7 +31,7 @@ class AuthenticationWrapper extends StatelessWidget {
           );
         } else {
           if (state.user != null) {
-            return BottomBar();
+            return HotspotProvider(child: BottomBar());
           } else {
             return WelcomeScreen();
           }

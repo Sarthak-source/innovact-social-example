@@ -85,7 +85,6 @@ class BottomPart extends StatelessWidget {
                   )),
               NextButton(
                 onPressed: onPressed,
-                //child: Text("Next"),
               ),
             ],
           ),

@@ -8,8 +8,11 @@ import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_screen_state.dart';
+import 'package:inovact/features/profile/presentation/screens/deactivate_account.dart';
+import 'package:inovact/features/profile/presentation/screens/delete_account.dart';
 import 'package:inovact/features/profile/presentation/screens/feedback_page.dart';
 import 'package:inovact/features/profile/presentation/screens/other_screen.dart';
+import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
 class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   final ProfileRemoteDataSource profileRemoteDataSource;
@@ -38,8 +41,6 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   void loadProfileData() {
     final profileData = profileCubit.state.profileData;
 
-    
-
     if (profileData == null) {
       // Add a listener or retry fetching the data
       profileCubit.fetchUserProfile().then((data) {
@@ -54,13 +55,11 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
                   .map((e) => e as Map<String, dynamic>)
                   .toList();
 
+          githubController.text = data['github_profile'] ?? '';
 
-          githubController.text =
-          data['github_profile']??'';
+          bioController.text = data['bio'];
 
-          bioController.text=data['bio'];
-
-          socialController.text=data['website']??'';
+          socialController.text = data['website'] ?? '';
 
           emit(state.copyWith(skillLists: prevSkillLists));
           emit(state.copyWith(userInterests: prevInterestsList));
@@ -227,12 +226,34 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
     }
   }
 
+  // Delete Project
+  Future<void> deleteProject(int projectId) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      await profileRemoteDataSource.deleteProject(projectId: projectId);
+      loadProjects();
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
   // Load ideas
   Future<void> loadIdeas() async {
     emit(state.copyWith(isLoading: true, error: null));
     try {
       final ideas = await profileRemoteDataSource.fetchProfileIdeas();
       emit(state.copyWith(ideas: ideas, isLoading: false));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  // Delete Idea
+  Future<void> deleteIdea(int ideaId) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      await profileRemoteDataSource.deleteIdea(ideaId: ideaId);
+      loadIdeas();
     } catch (e) {
       emit(state.copyWith(isLoading: false, error: e.toString()));
     }
@@ -249,8 +270,20 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
     }
   }
 
+  // Delete Thought
+  Future<void> deleteThought(int thoughtId) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      await profileRemoteDataSource.deleteThought(thoughtId: thoughtId);
+      loadIdeas();
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
   void showPopupMenu(BuildContext context) async {
     final result = await showMenu(
+      color: Colors.white,
       context: context,
       position: RelativeRect.fromLTRB(100, 80, 0, 0),
       items: [
@@ -356,6 +389,63 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
       } else {
         emit(
             state.copyWith(isLoading: false, error: 'Failed to update skills'));
+      }
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  void deactivateAccount(String status, String cause, context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success =
+          await profileRemoteDataSource.deactivateAccount(status, cause);
+      if (success) {
+        emit(state.copyWith(isLoading: false));
+        showSnackbar('account deactivated successfully!', context);
+        Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (ctx) => WelcomeScreen()),
+            (val) => false);
+      } else {
+        emit(state.copyWith(
+            isLoading: false, error: 'Failed to deactivate account'));
+      }
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  void deleteAccount(String status, String cause, context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success =
+          await profileRemoteDataSource.deleteAccount(status, cause);
+      if (success) {
+        emit(state.copyWith(isLoading: false));
+        showSnackbar('account deleted successfully!', context);
+        Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (ctx) => WelcomeScreen()),
+            (val) => false);
+      } else {
+        emit(state.copyWith(
+            isLoading: false, error: 'Failed to delete account'));
+      }
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  void sendFeedback(String title, String body, context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success = await profileRemoteDataSource.sendFeedback(title, body);
+      if (success) {
+        emit(state.copyWith(isLoading: false));
+        showSnackbar('feed back sent successfully!', context);
+        Navigator.of(context).pop();
+      } else {
+        emit(
+            state.copyWith(isLoading: false, error: 'Failed to send feedback'));
       }
     } catch (e) {
       emit(state.copyWith(isLoading: false, error: e.toString()));

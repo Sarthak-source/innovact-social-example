@@ -32,7 +32,8 @@ import 'package:inovact/features/profile/presentation/widgets/shimmer_loader.dar
 import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 
 class ProfileScreen extends HookWidget {
-  const ProfileScreen({super.key});
+  final bool isOtherProfile;
+  const ProfileScreen({super.key, this.isOtherProfile = false});
 
   @override
   Widget build(BuildContext context) {
@@ -63,188 +64,211 @@ class ProfileScreen extends HookWidget {
                 child: Text('Something went wrong')), // Show loading indicator
           );
         } else {
-          return Scaffold(
-            floatingActionButton: FloatingActionButton(
-              onPressed: () {
-                // Add your action here
-                log('Floating Action Button Pressed');
-                Navigator.pushNamed(context, '/leaderboard');
-              },
-              backgroundColor:
-                  Colors.transparent, // To make the FAB background invisible
-              elevation: 0,
-              child: Image.asset(
-                'assets/leader_board.png', // Ensure this is the correct path
-                fit: BoxFit.cover,
-              ), // Optional: Removes shadow if needed
-            ),
-            body: CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  elevation: 0,
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.black,
-                  pinned: true,
-                  leading: IconButton(
-                    icon: SvgIconWidget(
-                      assetName: 'assets/back_icon.svg',
-                      size: 30,
-                    ),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                  actions: [
-                    CoinWidget(
-                      iconPath: "assets/profile_coin.svg",
-                      label:
-                          '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
-                      onPressed: () {
-                        log("Icon pressed!");
-                      },
-                    ),
-                    SizedBox(width: 5),
-                    _buildSettingsButton(
-                        context, 'assets/share_profile.svg', () {}),
-                    SizedBox(width: 5),
-                    _buildSettingsButton(
-                        context, 'assets/settings_profile.svg', () {}),
-                    SizedBox(width: 5),
-                  ],
-                ),
-                SliverList(
-                  delegate: SliverChildListDelegate([
-                    Column(
-                      children: [
-                        const SizedBox(height: 30),
-                        Stack(
-                          children: [
-                            Center(
-                              child: Stack(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 45,
-                                    backgroundImage: profileScreenState.image !=
-                                            null
-                                        ? FileImage(File(
-                                            profileScreenState.image!.path))
-                                        : NetworkImage(
-                                                state.profileData!['avatar'])
-                                            as ImageProvider,
-                                  ),
-                                  Positioned(
-                                    bottom: 0,
-                                    right: 0,
-                                    child: GestureDetector(
-                                      onTap: () async {
-                                        context
-                                            .read<ProfileScreenCubit>()
-                                            .pickImage(context);
-                                      },
-                                      child: CircleAvatar(
-                                        radius: 15,
-                                        backgroundColor:
-                                            Color.fromRGBO(242, 242, 242, 1),
-                                        child: SvgIconWidget(
-                                          assetName: 'assets/edit.svg',
-                                          color: Colors.black,
-                                          size: 20,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          '${state.profileData!['first_name']} ${state.profileData!['last_name']}',
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        Text(
-                          "${state.profileData!['role']}".capitalizeWords(),
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 16,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              '152 connections | 04 teams',
-                              style: TextStyle(
-                                color: AppColors.appButtonColors,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 6,
-                              horizontal:
-                                  28), // Optional padding inside the container
-                          decoration: BoxDecoration(
-                            color: Color(
-                                0xFFFFF3DA), // Background color for the container
-                            borderRadius: BorderRadius.circular(
-                                12), // Rounded corners for the container
-                          ),
-                          child: const Text(
-                            'Earn +500 coins 🤩', // Text displayed inside the container
-                            style: TextStyle(
-                                color: Color(0xffFF9E3E),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600),
-                          ),
-                        )
-                      ],
-                    ),
-                  ]),
-                ),
-                SliverPersistentHeader(
-                  delegate: SliverAppBarDelegate(
-                    TabBar(
-                      onTap: (value) {
-                        context.read<ProfileScreenCubit>().changeTab(value);
-                      },
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      tabAlignment: TabAlignment.center,
-                      controller: tabController,
-                      labelColor: const Color.fromRGBO(15, 111, 255, 1),
-                      //unselectedLabelColor: Colors.grey,
-                      indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
-                      indicatorWeight: 4.0,
-                      tabs: const [
-                        Tab(text: 'About'),
-                        Tab(text: 'Projects'),
-                        Tab(text: 'Ideas'),
-                        Tab(text: 'Thoughts'),
-                      ],
-                    ),
-                  ),
-                  pinned: false,
-                ),
-                SliverFillRemaining(
-                  fillOverscroll: true,
-                  child: TabBarView(
-                    controller: tabController,
-                    children: [
-                      AboutScreen(),
-                      ProjectsScreen(),
-                      IdeasScreen(),
-                      ThoughtsScreen(),
+          return PopScope(
+             canPop: false,
+            child: Scaffold(
+              floatingActionButton: FloatingActionButton(
+                onPressed: () {
+                  // Add your action here
+                  log('Floating Action Button Pressed');
+                  Navigator.pushNamed(context, '/leaderboard');
+                },
+                backgroundColor:
+                    Colors.transparent, // To make the FAB background invisible
+                elevation: 0,
+                child: Image.asset(
+                  'assets/leader_board.png', // Ensure this is the correct path
+                  fit: BoxFit.cover,
+                ), // Optional: Removes shadow if needed
+              ),
+              body: CustomScrollView(
+                slivers: [
+                  SliverAppBar(
+                    elevation: 0,
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    pinned: true,
+                    leading: IconButton(
+                        onPressed: () {
+                          if (isOtherProfile) {
+                            context.read<ProfileCubit>().fetchUserProfile();
+                          }
+                          Navigator.of(context).pop();
+                        },
+                        icon: Icon(Icons.arrow_back)),
+                    actions: [
+                      CoinWidget(
+                        iconPath: "assets/profile_coin.svg",
+                        label:
+                            '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
+                        onPressed: () {
+                          log("Icon pressed!");
+                        },
+                      ),
+                      SizedBox(width: 5),
+                      isOtherProfile
+                          ? SizedBox()
+                          : _buildSettingsButton(
+                              context, 'assets/share_profile.svg', () {}),
+                      SizedBox(width: 5),
+                      isOtherProfile
+                          ? SizedBox()
+                          : _buildSettingsButton(
+                              context, 'assets/settings_profile.svg', () {}),
+                      SizedBox(width: 5),
                     ],
                   ),
-                ),
-              ],
+                  SliverList(
+                    delegate: SliverChildListDelegate([
+                      Column(
+                        children: [
+                          const SizedBox(height: 30),
+                          Stack(
+                            children: [
+                              Center(
+                                child: Stack(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 45,
+                                      backgroundImage: profileScreenState.image !=
+                                              null
+                                          ? FileImage(File(
+                                              profileScreenState.image!.path))
+                                          : NetworkImage(
+                                                  state.profileData!['avatar'])
+                                              as ImageProvider,
+                                    ),
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: GestureDetector(
+                                        onTap: () async {
+                                          //HERE CLAUDE
+                                          if (!isOtherProfile) {
+                                            context
+                                                .read<ProfileScreenCubit>()
+                                                .pickImage(context);
+                                          }
+                                        },
+                                        child: isOtherProfile
+                                            ? SizedBox()
+                                            : CircleAvatar(
+                                                radius: 15,
+                                                backgroundColor: Color.fromRGBO(
+                                                    242, 242, 242, 1),
+                                                child: SvgIconWidget(
+                                                  assetName: 'assets/edit.svg',
+                                                  color: Colors.black,
+                                                  size: 20,
+                                                ),
+                                              ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            '${state.profileData!['first_name']} ${state.profileData!['last_name']}',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            "${state.profileData!['role']}".capitalizeWords(),
+                            style: TextStyle(
+                              color: Colors.grey,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                              '',
+                                style: TextStyle(
+                                  color: AppColors.appButtonColors,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          isOtherProfile
+                              ? SizedBox()
+                              : Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 6,
+                                      horizontal:
+                                          28), // Optional padding inside the container
+                                  decoration: BoxDecoration(
+                                    color: Color(
+                                        0xFFFFF3DA), // Background color for the container
+                                    borderRadius: BorderRadius.circular(
+                                        12), // Rounded corners for the container
+                                  ),
+                                  child: const Text(
+                                    'Earn +500 coins 🤩', // Text displayed inside the container
+                                    style: TextStyle(
+                                        color: Color(0xffFF9E3E),
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600),
+                                  ),
+                                )
+                        ],
+                      ),
+                    ]),
+                  ),
+                  SliverPersistentHeader(
+                    delegate: SliverAppBarDelegate(
+                      TabBar(
+                        onTap: (value) {
+                          context.read<ProfileScreenCubit>().changeTab(value);
+                        },
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        tabAlignment: TabAlignment.center,
+                        controller: tabController,
+                        labelColor: const Color.fromRGBO(15, 111, 255, 1),
+                        //unselectedLabelColor: Colors.grey,
+                        indicatorColor: const Color.fromRGBO(15, 111, 255, 1),
+                        indicatorWeight: 4.0,
+                        tabs: const [
+                          Tab(text: 'About'),
+                          Tab(text: 'Projects'),
+                          Tab(text: 'Ideas'),
+                          Tab(text: 'Thoughts'),
+                        ],
+                      ),
+                    ),
+                    pinned: false,
+                  ),
+                  SliverFillRemaining(
+                    fillOverscroll: true,
+                    child: TabBarView(
+                      controller: tabController,
+                      children: [
+                        AboutScreen(
+                          isOtherProfile: isOtherProfile,
+                        ),
+                        ProjectsScreen(
+                          isOtherProfile: isOtherProfile,
+                        ),
+                        IdeasScreen(
+                          isOtherProfile: isOtherProfile,
+                        ),
+                        ThoughtsScreen(
+                          isOtherProfile: isOtherProfile,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         }

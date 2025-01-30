@@ -1,9 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/functions/url_launcher.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/profile/presentation/screens/edit_about.dart';
@@ -11,7 +14,8 @@ import 'package:inovact/features/profile/presentation/screens/edit_interest.dart
 import 'package:inovact/features/profile/presentation/screens/edit_skill.dart';
 
 class AboutScreen extends StatelessWidget {
-  const AboutScreen({super.key});
+  final bool isOtherProfile;
+  const AboutScreen({super.key, this.isOtherProfile = false});
 
   @override
   Widget build(BuildContext context) {
@@ -58,35 +62,44 @@ class AboutScreen extends StatelessWidget {
           title,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
-        CircleAvatar(
-          radius: 18,
-          backgroundColor: Color.fromRGBO(242, 242, 242, 1),
-          child: IconButton(
-            icon: SvgIconWidget(
-              assetName: 'assets/edit.svg',
-              size: 20,
-            ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => editScreen),
-              );
-            },
-          ),
-        ),
+        isOtherProfile
+            ? SizedBox()
+            : CircleAvatar(
+                radius: 18,
+                backgroundColor: Color.fromRGBO(242, 242, 242, 1),
+                child: IconButton(
+                  icon: SvgIconWidget(
+                    assetName: 'assets/edit.svg',
+                    size: 20,
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => editScreen),
+                    );
+                  },
+                ),
+              ),
       ],
     );
   }
 
   Widget _buildSocialLinks(Map<String, dynamic> profileData) {
+    log(profileData.toString());
     return Row(
       children: [
-        _buildSocialIcon('assets/github.svg', () {
-          // Navigate to GitHub profile
-        }),
-        _buildSocialIcon('assets/linkedin.svg', () {
-          // Navigate to LinkedIn profile
-        }),
+
+        profileData['github_profile'] == null ||
+                profileData['github_profile'].trim().isEmpty
+            ? SizedBox(): _buildSocialIcon('assets/github.svg', () {
+                launchExternalUrl(profileData['github_profile']);
+              })
+            ,
+        profileData['website'] != null && profileData['website'].isNotEmpty
+            ? _buildSocialIcon('assets/web.svg', () {
+                launchExternalUrl(profileData['website']);
+              })
+            : SizedBox(),
       ],
     );
   }

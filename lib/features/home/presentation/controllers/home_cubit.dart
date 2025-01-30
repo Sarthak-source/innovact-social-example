@@ -51,6 +51,8 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+
+
   // Load thoughts
   Future<void> loadThoughts() async {
     emit(state.copyWith(isLoading: true, error: null));

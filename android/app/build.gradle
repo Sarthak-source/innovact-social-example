@@ -1,10 +1,7 @@
 plugins {
     id "com.android.application"
-    // START: FlutterFire Configuration
-    id 'com.google.gms.google-services' // Ensure Firebase services are correctly integrated
-    // END: FlutterFire Configuration
+    id 'com.google.gms.google-services'
     id "kotlin-android"
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
 }
 
@@ -14,36 +11,46 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8
+        jvmTarget = '1.8'
     }
 
     defaultConfig {
         ndkVersion = "25.1.8937393"
         applicationId = "in.pranaydas.inovact"
-        minSdk = 23 // Updated for compatibility with Firebase
-        targetSdk = 34 // Target the latest SDK version
+        minSdk = 23
+        targetSdk = 34
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        multiDexEnabled true
     }
 
     buildTypes {
         release {
-            minifyEnabled = true // Enable code shrinking, obfuscation, and optimization
-            shrinkResources = true // Enable resource shrinking
+            minifyEnabled true
+            shrinkResources true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro" // Make sure you have this file in place
+                "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.debug // Add your release signing config here
+            signingConfig signingConfigs.debug
         }
     }
 }
 
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.2.2'
+    implementation platform('com.google.firebase:firebase-bom:32.7.0')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'androidx.multidex:multidex:2.0.1'
+}
+
 flutter {
-    source = "../.." // Adjust if needed for your Flutter source path
+    source '../..'
 }

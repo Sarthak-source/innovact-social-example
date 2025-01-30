@@ -55,7 +55,7 @@ class TeamCard extends StatelessWidget {
                     ),
                     SizedBox(height: 4),
                     Text(
-                      'Project status: $status',
+                      'Status: $status',
                       style: TextStyle(color: Colors.grey),
                     ),
                     SizedBox(height: 8),

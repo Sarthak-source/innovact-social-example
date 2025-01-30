@@ -5,9 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:inovact/core/common_widgets/join_team_button.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
+import 'package:inovact/core/common_widgets/share_button.dart';
 import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/enums.dart';
 import 'package:inovact/core/extensions/responsive_ext.dart';
+import 'package:inovact/core/functions/url_launcher.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_state.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
@@ -51,9 +53,15 @@ class ProjectInfo extends HookWidget {
 
     void handleLikeTap() {
       // Check if already liked, if not, increment likes count
-      if (!isLiked.value) {
+        if (!isLiked.value) {
         isLiked.value = true; // Set the like state to true
         likesCount.value = likesCount.value + 1; // Increment the like count
+        if (onLike != null) {
+          onLike!();
+        }
+      }else{
+        isLiked.value = false; // Set the like state to true
+        likesCount.value = likesCount.value -1; // Increment the like count
         if (onLike != null) {
           onLike!();
         }
@@ -174,13 +182,11 @@ class ProjectInfo extends HookWidget {
                                   color: const Color.fromRGBO(51, 168, 55, 1),
                                 ),
                                 child: Text(
-                                  "${project!.user!['first_name']}",
+                                  "${project!.status}",
                                   style: TextStyle(
-                                    fontSize: 15,
-                                    color:
-                                        const Color.fromARGB(255, 255, 255, 255)
-                                            .withValues(alpha: 0.1),
-                                  ),
+                                      fontSize: 15,
+                                      color: const Color.fromARGB(
+                                          255, 255, 255, 255)),
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -281,7 +287,7 @@ class ProjectInfo extends HookWidget {
                                         ? 'assets/liked.svg'
                                         : 'assets/likes_outlined.svg',
                                     size: 24.0,
-                                    onTap: isLiked.value ? null : handleLikeTap,
+                                    onTap: isLiked.value ? handleLikeTap : handleLikeTap,
                                     color: Colors.black,
                                   ),
                                   const SizedBox(width: 5),
@@ -294,15 +300,22 @@ class ProjectInfo extends HookWidget {
                                   const SizedBox(width: 5),
                                   Text('${commentsCount.value}'),
                                   const SizedBox(width: 8),
-                                  SvgIconWidget(
-                                    assetName: 'assets/share.svg',
-                                    size: 24.0,
+                                  ShareButton(
+                                    link: '',
+                                    description: '',
                                   ),
                                   const SizedBox(width: 16),
-                                  SvgIconWidget(
-                                    assetName: 'assets/union.svg',
-                                    size: 24.0,
-                                  ),
+                                  (type != PostType.thought) &&
+                                          (project?.link != '' ||
+                                              project!.link!.isNotEmpty)
+                                      ? SvgIconWidget(
+                                          onTap: () {
+                                            launchExternalUrl(project!.link!);
+                                          },
+                                          assetName: 'assets/union.svg',
+                                          size: 24.0,
+                                        )
+                                      : SizedBox.shrink(),
                                   //const Spacer(),
                                   const Spacer(),
                                   if (project?.team != null)

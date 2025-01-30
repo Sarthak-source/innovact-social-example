@@ -71,7 +71,7 @@ class JoinTeamButton extends StatelessWidget {
                                     return Text('error');
                                   } else {
                                     return TeamDetailsScreen(
-                                        team: teamState.team!);
+                                        team: teamState.team!,isIdea: teamState.team!.projects.isNotEmpty?false:true,);
                                   }
                                 },
                               ),

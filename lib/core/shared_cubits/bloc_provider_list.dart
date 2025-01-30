@@ -16,6 +16,9 @@ import 'package:inovact/features/home/presentation/controllers/home_cubit.dart';
 import 'package:inovact/features/home/presentation/widgets/comments/widgets/tree_theme_data.dart';
 import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
 import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
+import 'package:inovact/features/notifications/data/data_sources/notification_remote_detasource.dart';
+import 'package:inovact/features/notifications/data/repositories/notification_repository_impl.dart';
+import 'package:inovact/features/notifications/presentation/controller/notification_bloc.dart';
 import 'package:inovact/features/on_boarding/data/datasources/onboarding_remote_datasource.dart';
 import 'package:inovact/features/on_boarding/presentation/controller/onboarding_cubit.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
@@ -86,6 +89,11 @@ class BlocProviderList {
         create: (_) => MessageCubit(
           MessagesSocketRepository(dioClient, socket),
         ),
+      ),
+      BlocProvider<NotificationBloc>(
+        create: (_) => NotificationBloc(
+            notificationRepository: NotificationRepositoryImpl(
+                NotificationRemoteDatasource(dioClient))),
       ),
     ];
   }

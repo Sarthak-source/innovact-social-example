@@ -46,7 +46,7 @@ class ConnectionsTab extends StatelessWidget {
                   title:
                       Text('${member.user.firstName} ${member.user.lastName}'),
                   subtitle: Text(
-                    member.role,  // You can customize this
+                     member.admin?'Admin':'',   // You can customize this
                     style: TextStyle(color: Color(0xFFADB5BD), fontSize: 12),
                   ),
                 );

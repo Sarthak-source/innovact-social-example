@@ -125,6 +125,49 @@ class TeamsRemoteDataSource {
     }
   }
 
+  Future<void> updateIdeaStatus(int ideaId, String status) async {
+    log('IDEA ID $ideaId');
+    final response = await dioClient
+        .put(ApiEndpoints.idea, data: {"id": ideaId, "status": status});
+
+    log("Idea status updated: ${response.data}");
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to update statust: ${response.data}');
+    }
+  }
+
+  Future<void> updateProjectStatus(int projectId, String status) async {
+    final response = await dioClient
+        .put(ApiEndpoints.post, data: {"id": projectId, "status": status});
+
+    log("Project status updated: ${response.data}");
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to update status: ${response.data}');
+    }
+  }
+  Future<void> acceptJoinRequest(int requestId) async {
+    final response = await dioClient
+        .post(ApiEndpoints.teamRequestAccept, data: {"request_id": requestId,});
+
+    log("request accepted: ${response.data}");
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to accept request: ${response.data}');
+    }
+  }
+  Future<void> rejectJoinRequest(int requestId) async {
+    final response = await dioClient
+        .post(ApiEndpoints.teamInviteReject, data: {"request_id": requestId,});
+
+    log("request reject: ${response.data}");
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to reject request: ${response.data}');
+    }
+  }
+
   Future<Map<String, dynamic>> downloadFile(int documentId) async {
     try {
       // Create the JSON payload with the documentId

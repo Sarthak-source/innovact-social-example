@@ -1,5 +1,6 @@
 import 'package:inovact/features/add_post/domain/entities/documents.dart';
 import 'package:inovact/features/add_post/domain/entities/team_roles.dart';
+import 'package:inovact/features/profile/domain/entities/project.dart';
 
 abstract class PostEvent {
   List<Object> get props => [];
@@ -18,6 +19,12 @@ class ToggleEditEvent extends PostEvent {
   final int teamRoleId; // Identify the specific role to toggle
 
   ToggleEditEvent(this.teamRoleId);
+}
+
+class EditProjectEvent extends PostEvent {
+  final Project data;
+
+  EditProjectEvent({required this.data});
 }
 
 class TeamSkillEditEvent extends PostEvent {

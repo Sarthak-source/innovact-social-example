@@ -1,16 +1,26 @@
 class ApiEndpoints {
   // Base URL
   static const String baseUrl = "http://api.inovact.in:3000/v1";
-  static const String socketUrl ='http://api.inovact.in:3002/';
+  static const String socketUrl = 'http://api.inovact.in:3002/';
 
   // User Endpoints
   static const String users = "$baseUrl/users";
   static const String user = "$baseUrl/user";
   static const String userIdea = "$user/idea";
   static const String userPost = "$user/post";
+  static const String deleteProject = "$baseUrl/post";
+  static const String deleteIdea = "$baseUrl/idea";
+  static const String deleteThought = "$baseUrl/thoughts";
   static const String userTeam = "$user/team";
   static const String userThought = "$user/thought";
   static const String userInterest = "$user/interest";
+    static const String userFeedback = "$user/feedback";
+      static const String userDeactivate = "$user/deactivate";
+
+  // Notifications
+  static const String notifications = "$baseUrl/notifications";
+  static const String notificationsMarkAsRead = "$notifications/markasread";
+  static const String fcmToken = "$baseUrl/fcm/token";
 
   // Idea Endpoints
   static const String idea = "$baseUrl/idea";
@@ -63,9 +73,6 @@ class ApiEndpoints {
   static const String skills = "$baseUrl/skills";
   static const String comment = "$baseUrl/comment";
 
-  // Notifications
-  static const String notifications = "$baseUrl/notifications";
-  static const String notificationsMarkAsRead = "$notifications/markasread";
 
   // Messaging
   static const String messagingPrivate = "$baseUrl/messaging/private";

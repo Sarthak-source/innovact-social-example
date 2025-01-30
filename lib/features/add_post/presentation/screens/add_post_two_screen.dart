@@ -310,7 +310,7 @@ class PostStepTwo extends HookWidget {
                                           activeIcon: Icon(Icons.check),
                                           inactiveIcon: Icon(Icons.close),
                                           onToggle: (value) {
-                                            log('message $value');
+                                            // log('message $value');
                                             context.read<PostBloc>().add(
                                                 UpdateLookingForTeamEvent(
                                                     value));

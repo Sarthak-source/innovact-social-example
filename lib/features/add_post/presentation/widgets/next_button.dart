@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -23,9 +25,9 @@ class NextButton extends HookWidget {
     // Use BlocBuilder to listen to PostBloc state changes
     return BlocBuilder<PostBloc, PostState>(
       builder: (context, state) {
+        log(state.currentStep.toString());
         // Update the buttonText based on the conditions
         String buttonText = 'Next';
-
         if (state.currentStep == 2 ||
             state.status == 'Completed' ||
             state.type == 'Thought') {
@@ -36,9 +38,6 @@ class NextButton extends HookWidget {
 
         // Update the local state of the buttonText
         buttonTextState.value = buttonText;
-
-        // Log the buttonText every time it changes
-        debugPrint('Button text: ${buttonTextState.value}');
 
         return ElevatedButton(
           style: ElevatedButton.styleFrom(
@@ -51,10 +50,14 @@ class NextButton extends HookWidget {
           onPressed: onPressed,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Text((state.lookingForMembers == null ||
-                    state.lookingForMembers == false)
-                ? buttonTextState.value
-                : 'Post' ), // Display the local buttonText
+            child: Text(state.currentStep==1?"Next" :state.lookingForMembers == true
+                ? "Next"
+                : state.status == 'Completed'
+                    ? 'Post'
+                    : state.lookingForMembers == null ||
+                            state.lookingForMembers == false
+                        ? "Post"
+                        : 'Next'), // Display the local buttonText
           ),
         );
       },

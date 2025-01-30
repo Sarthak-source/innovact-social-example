@@ -3,8 +3,10 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
+import 'package:inovact/core/notifications/notification_service.dart';
 
 import 'profile_state.dart';
 
@@ -27,10 +29,17 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  Future<Map<String, dynamic>?> fetchUserProfile() async {
+  Future<Map<String, dynamic>?> fetchUserProfile({String? id}) async {
     emit(ProfileState.loading());
     try {
-      final response = await dioClient.get(ApiEndpoints.user);
+      late final Response response;
+      if (id != null) {
+        response = await dioClient.get('${ApiEndpoints.user}?id=$id');
+      } else {
+        response = await dioClient.get(ApiEndpoints.user);
+      }
+      await NotificationService().setFCMToken();
+      GetStorage().write("user_id", response.data["id"]);
       log('Response Data fetchUserProfile: ${response.data}');
 
       //if (response is Map<String, dynamic>) {

@@ -136,6 +136,62 @@ class TeamsCubit extends Cubit<TeamsState> {
     }
   }
 
+  Future<void> updateIdeaStatus(int ideaId, String status) async {
+    try {
+      emit(state.copyWith(isLoading: true)); // Set loading state
+      await teamsRemoteDataSource.updateIdeaStatus(ideaId, status);
+
+      // handle the success
+      emit(state.copyWith(
+          isLoading: false, successMessage: 'Updated successfuly'));
+    } catch (e) {
+      emit(state.copyWith(
+          isLoading: false, errorMessage: 'Failed update status'));
+    }
+  }
+
+  Future<void> updateProjectStatus(int projectId, String status) async {
+    try {
+      emit(state.copyWith(isLoading: true)); // Set loading state
+      await teamsRemoteDataSource.updateProjectStatus(projectId, status);
+
+      // handle the success
+      emit(state.copyWith(
+          isLoading: false, successMessage: 'Updated successfuly'));
+    } catch (e) {
+      emit(state.copyWith(
+          isLoading: false, errorMessage: 'Failed update status'));
+    }
+  }
+
+  Future<void> acceptJoinRequest(int requestId) async {
+    try {
+      emit(state.copyWith(isLoading: true)); // Set loading state
+      await teamsRemoteDataSource.acceptJoinRequest(requestId);
+
+      // handle the success
+      emit(state.copyWith(
+          isLoading: false, successMessage: 'request accepted successfuly'));
+    } catch (e) {
+      emit(state.copyWith(
+          isLoading: false, errorMessage: 'Failed to accept request'));
+    }
+  }
+
+  Future<void> rejectJoinRequest(int requestId) async {
+    try {
+      emit(state.copyWith(isLoading: true)); // Set loading state
+      await teamsRemoteDataSource.rejectJoinRequest(requestId);
+
+      // handle the success
+      emit(state.copyWith(
+          isLoading: false, successMessage: 'request rejected successfuly'));
+    } catch (e) {
+      emit(state.copyWith(
+          isLoading: false, errorMessage: 'Failed to reject request'));
+    }
+  }
+
   String getFileExtension(String url) {
     // Remove the query string by splitting at '?' and taking the first part
     String urlWithoutQuery = url.split('?').first;

@@ -59,7 +59,9 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
               assetName: 'assets/notification.svg',
               size: 18, // Size of the icon
             ),
-            onPressed: () {},
+            onPressed: () {
+               Navigator.pushNamed(context, '/notifications');
+            },
           ),
         ),
       ],

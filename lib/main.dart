@@ -5,12 +5,15 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hotspot/hotspot.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/notifications/notification_helper.dart';
+import 'package:inovact/core/notifications/notification_service.dart';
 import 'package:inovact/core/shared_cubits/bloc_provider_list.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_confimation_screen.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_post_one_screen.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_post_three_screen.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_post_two_screen.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
+import 'package:inovact/features/notifications/presentation/pages/notification_screen.dart';
 import 'package:inovact/features/profile/presentation/screens/leader_board.dart';
 import 'package:inovact/features/profile/presentation/screens/profile.dart';
 import 'package:inovact/firebase_options.dart';
@@ -40,13 +43,12 @@ void main() async {
   //   messagesSocketRepository.connect();
   // }
 
+    //Initialize push notifications
+  await NotificationHelper.initialize();
+  await NotificationService.initialize();
+
   runApp(
-    Directionality(
-      textDirection: TextDirection.ltr,
-      child: HotspotProvider(
-        child: MyApp(),
-      ),
-    ),
+    MyApp(),
   );
 }
 
@@ -87,6 +89,7 @@ class MyApp extends StatelessWidget {
               '/confirmation': (context) => ConfirmationScreen(),
               '/profile': (context) => const ProfileScreen(),
               '/leaderboard': (context) => LeaderboardScreen(),
+              '/notifications': (context) => NotificationScreen(),
               
             },
             theme: ThemeData(
