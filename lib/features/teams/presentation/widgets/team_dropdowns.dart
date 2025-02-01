@@ -28,7 +28,6 @@ class _IdeaStatusDropdownState extends State<IdeaStatusDropdown> {
 
   @override
   Widget build(BuildContext context) {
-    log(widget.initialValue);
     return DropdownButton<String>(
       value: currentValue,
       alignment: AlignmentDirectional.center,
@@ -39,14 +38,14 @@ class _IdeaStatusDropdownState extends State<IdeaStatusDropdown> {
       ),
       icon: const Icon(
         Icons.arrow_drop_down,
-        color: Colors.white,
+        color: Colors.black,
       ),
       underline: Container(),
-      dropdownColor: const Color(0xFF33A837),
+      dropdownColor:  Colors.white,
       items: ["Ideation", "Prototype", "MVP", "Scaling"]
           .map((status) => DropdownMenuItem(
                 value: status,
-                child: Text(status),
+                child: Text(status,style: TextStyle(color: Colors.black),),
               ))
           .toList(),
       onChanged: (value) {
@@ -87,23 +86,24 @@ class _ProjectStatusDropdownState extends State<ProjectStatusDropdown> {
   @override
   Widget build(BuildContext context) {
     return DropdownButton<String>(
+      
       value: currentValue,
       alignment: AlignmentDirectional.center,
       style: const TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w500,
-        color: Colors.white,
+        color: Colors.black,
       ),
       icon: const Icon(
         Icons.arrow_drop_down,
-        color: Colors.white,
+       color: Colors.black,
       ),
       underline: Container(),
-      dropdownColor: const Color(0xFF33A837),
+      dropdownColor:  Colors.white,
       items: ["Completed", "Just Started", "In Progress", "Near Completion"]
           .map((status) => DropdownMenuItem(
                 value: status,
-                child: Text(status),
+                child: Text(status,style: TextStyle(color: Colors.black),),
               ))
           .toList(),
       onChanged: (value) {

@@ -12,6 +12,7 @@ class CustomTextField extends StatelessWidget {
   final TextStyle labelStyle;
   final int? maxLength;
   final VoidCallback? toggleVisibility;
+  final String? Function(String?)? validator;
 
   // New property for keyboard type
   final TextInputType keyboardType;
@@ -26,6 +27,7 @@ class CustomTextField extends StatelessWidget {
     this.showToggleIcon = false,
     this.toggleVisibility,
     this.maxLines,
+    this.validator,
     this.maxLength, // Optional: max length can still be passed
     this.keyboardType = TextInputType.text, // Default to text if not specified
     this.minLength = 20,
@@ -47,7 +49,9 @@ class CustomTextField extends StatelessWidget {
           child: Builder(
             builder: (BuildContext context) {
               final bool hasFocus = Focus.of(context).hasFocus;
-              return TextField(
+              return TextFormField(
+                
+                validator: validator,
                 controller: controller,
                 obscureText: obscureText,
                 maxLines: obscureText ? 1 : maxLines,

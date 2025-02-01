@@ -88,38 +88,48 @@ class AboutScreen extends StatelessWidget {
     log(profileData.toString());
     return Row(
       children: [
-
-        profileData['github_profile'] == null ||
-                profileData['github_profile'].trim().isEmpty
-            ? SizedBox(): _buildSocialIcon('assets/github.svg', () {
-                launchExternalUrl(profileData['github_profile']);
-              })
-            ,
-        profileData['website'] != null && profileData['website'].isNotEmpty
-            ? _buildSocialIcon('assets/web.svg', () {
-                launchExternalUrl(profileData['website']);
-              })
-            : SizedBox(),
+        _buildSocialIcon('assets/github.svg', () {
+          launchExternalUrl(profileData['github_profile']);
+        },
+            profileData['github_profile'] == null ||
+                profileData['github_profile'].trim().isEmpty),
+        _buildSocialIcon('assets/web.svg', () {
+          launchExternalUrl(profileData['website']);
+        }, profileData['website'] == null || profileData['website'].isEmpty)
       ],
     );
   }
 
-  Widget _buildSocialIcon(String asset, VoidCallback onPressed) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8.0),
-      width: 38,
-      height: 38,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF2F2F2),
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: IconButton(
-        icon: SvgIconWidget(
-          assetName: asset,
-          size: 22,
+  Widget _buildSocialIcon(String asset, VoidCallback onPressed, bool isAdded) {
+    return Stack(
+      children: [
+        Container(
+          margin: const EdgeInsets.only(right: 8.0),
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            color: const Color(0xFFF2F2F2),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: IconButton(
+            icon: SvgIconWidget(
+              assetName: asset,
+              size: 22,
+            ),
+            onPressed: onPressed,
+          ),
         ),
-        onPressed: onPressed,
-      ),
+     isAdded?   Positioned(
+            child: CircleAvatar(
+          radius: 5,
+          backgroundColor: Colors.red,
+          child: Icon(
+            Icons.close,
+            color: Colors.white,
+            size: 10,
+          ),
+        )):SizedBox()
+      ],
     );
   }
 

@@ -174,6 +174,8 @@ class TeamsRemoteDataSource {
   }
 
   Future<void> toggleAdmin(int teamId, int userId) async {
+    log('USER TO MAKE ADMIN ID $userId');
+    log('TEAM TO MAKE ADMIN ID $teamId');
     final response = await dioClient.post(ApiEndpoints.teamToggleAdmin,
         data: {"team_id": teamId, "user_id": userId});
 

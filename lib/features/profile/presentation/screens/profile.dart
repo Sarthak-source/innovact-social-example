@@ -100,16 +100,14 @@ class ProfileScreen extends HookWidget {
                         },
                         icon: Icon(Icons.arrow_back)),
                     actions: [
-                      isOtherProfile
-                          ? SizedBox()
-                          : CoinWidget(
-                              iconPath: "assets/profile_coin.svg",
-                              label:
-                                  '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
-                              onPressed: () {
-                                log("Icon pressed!");
-                              },
-                            ),
+                      CoinWidget(
+                        iconPath: "assets/profile_coin.svg",
+                        label:
+                            '${context.read<ProfileCubit>().state.profileData!['user_point']['points']}',
+                        onPressed: () {
+                          log("Icon pressed!");
+                        },
+                      ),
                       SizedBox(width: 5),
                       isOtherProfile
                           ? SizedBox()
@@ -189,22 +187,21 @@ class ProfileScreen extends HookWidget {
                               fontSize: 16,
                             ),
                           ),
-                          Text('Connect count'),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            "${state.profileData!['numOfConnections']} Connections |  ${state.profileData!['teamsJoined']} Teams",
+                            style: TextStyle(
+                                color: const Color(0xFF3d8bff),
+                                fontWeight: FontWeight.bold),
+                          ),
                           SizedBox(height: isOtherProfile ? 10 : 0),
                           _buildConnectionLogic(state, context),
                           SizedBox(height: isOtherProfile ? 10 : 0),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                '',
-                                style: TextStyle(
-                                  color: AppColors.appButtonColors,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
+                            children: [],
                           ),
                           const SizedBox(height: 10),
                           isOtherProfile
@@ -299,7 +296,6 @@ class ProfileScreen extends HookWidget {
   }
 
   _buildConnectionLogic(ProfileState state, BuildContext context) {
-    log('CURRENT USER ID ${state.profileData!['id']}');
     return isOtherProfile
         ? Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -308,7 +304,7 @@ class ProfileScreen extends HookWidget {
                   ? _buildButton(
                       isFilled: false, label: 'Message', onPressed: () {})
                   : SizedBox(),
-                  SizedBox(
+              SizedBox(
                 width:
                     state.profileData!['connections_status'] == 'not connected'
                         ? 0
@@ -338,13 +334,15 @@ class ProfileScreen extends HookWidget {
                             .read<HomeCubit>()
                             .connectProject(state.profileData!['id'], context);
                       })
-                  : state.profileData!['connections_status']=='pending'? _buildButton(
-                      isFilled: true,
-                      label: 'Request sent',
-                      onPressed: () async {
-                        await context.read<HomeCubit>().withdrawConnection(
-                            state.profileData!['id'], context);
-                      }):SizedBox(),
+                  : state.profileData!['connections_status'] == 'pending'
+                      ? _buildButton(
+                          isFilled: true,
+                          label: 'Request sent',
+                          onPressed: () async {
+                            await context.read<HomeCubit>().withdrawConnection(
+                                state.profileData!['id'], context);
+                          })
+                      : SizedBox(),
             ],
           )
         : SizedBox();

@@ -57,7 +57,9 @@ class TeamDetailsScreen extends HookWidget {
         }
         return BlocBuilder<ProfileCubit, ProfileState>(
             builder: (context, state) {
-          bool isAdmin = state.profileData!['id'] == state0.team!.adminId;
+          bool isAdmin = _checkAdminStatus(
+              id: state.profileData!['id'],
+              teamMembers: state0.team!.teamMembers);
           return Scaffold(
             body: CustomScrollView(
               slivers: [
@@ -155,7 +157,7 @@ class TeamDetailsScreen extends HookWidget {
                             Container(
                               height: 25,
                               decoration: BoxDecoration(
-                                color: const Color(0xFF33A837),
+                                color: const Color.fromARGB(255, 231, 229, 229),
                                 borderRadius: BorderRadius.circular(20.0),
                               ),
                               padding: const EdgeInsets.symmetric(
@@ -222,14 +224,17 @@ class TeamDetailsScreen extends HookWidget {
                     child: TabBarView(
                       controller: tabController,
                       children: [
-                        ConnectionsTab(teamMember: state0.team!.teamMembers,teamId: state0.team!.id,),
+                        ConnectionsTab(
+                          teamMember: state0.team!.teamMembers,
+                          teamId: state0.team!.id,
+                        ),
                         ChatsScreen(),
                         DocumentsScreen(
                             documents: state0.team!.teamDocuments,
                             teamId: state0.team!.id),
                         isAdmin
                             ? RequestsTab(
-                              teamId: state0.team!.id,
+                                teamId: state0.team!.id,
                                 teamRequests: state0.team!.teamRequests)
                             : SizedBox.shrink(),
                       ],
@@ -251,7 +256,7 @@ class TeamDetailsScreen extends HookWidget {
         Expanded(
           child: Text(
             description.length > 50
-                ? '${state0.team!.projects[0].description.substring(0, 50)}...'
+                ? '${description.substring(0, 50)}...'
                 : description.isEmpty
                     ? 'No description'
                     : description,
@@ -293,5 +298,17 @@ class TeamDetailsScreen extends HookWidget {
           ),
       ],
     );
+  }
+
+  bool _checkAdminStatus(
+      {required int id, required List<TeamMember> teamMembers}) {
+        for(int i =0;i<teamMembers.length;i++){
+          if(teamMembers[i].user.id==id){
+            if(teamMembers[i].admin){
+              return true;
+            }
+          }
+        }
+    return false;
   }
 }
