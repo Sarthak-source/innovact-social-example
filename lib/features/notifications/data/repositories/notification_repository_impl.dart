@@ -17,10 +17,43 @@ class NotificationRepositoryImpl implements NotificationRepository {
 
   @override
   Future<List<NotificationEntity>> getNotifications() async {
-    try{
+    try {
       final connectResponse = await remoteDataSource.fetchNotifications();
-    return connectResponse;
-    }catch(e){
+      return connectResponse;
+    } catch (e) {
+      log(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  @override
+  Future<Ideas> fetchParticularIdea(int id) async {
+    try {
+      final connectResponse = await remoteDataSource.fetchParticularIdea(id);
+      return connectResponse;
+    } catch (e) {
+      log(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  @override
+  Future<Project> fetchParticularProject(int id) async {
+    try {
+      final connectResponse = await remoteDataSource.fetchParticularProject(id);
+      return connectResponse;
+    } catch (e) {
+      log(e.toString());
+      throw Exception(e);
+    }
+  }
+
+  @override
+  Future<Thoughts> fetchParticularThought(int id) async {
+    try {
+      final connectResponse = await remoteDataSource.fetchParticularThought(id);
+      return connectResponse;
+    } catch (e) {
       log(e.toString());
       throw Exception(e);
     }

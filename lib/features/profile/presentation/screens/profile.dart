@@ -73,7 +73,8 @@ class ProfileScreen extends HookWidget {
                   : FloatingActionButton(
                       onPressed: () {
                         // Add your action here
-                        log('Floating Action Button Pressed');
+                        context.read<ProfileScreenCubit>().fetchLeaderboard(context);
+                        context.read<ProfileScreenCubit>().fetchActivity(context);
                         Navigator.pushNamed(context, '/leaderboard');
                       },
                       backgroundColor: Colors

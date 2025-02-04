@@ -1,10 +1,14 @@
+import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hotspot/hotspot.dart';
+import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/network/network_dio.dart';
 import 'package:inovact/core/notifications/notification_helper.dart';
 import 'package:inovact/core/notifications/notification_service.dart';
 import 'package:inovact/core/shared_cubits/bloc_provider_list.dart';
@@ -13,35 +17,39 @@ import 'package:inovact/features/add_post/presentation/screens/add_post_one_scre
 import 'package:inovact/features/add_post/presentation/screens/add_post_three_screen.dart';
 import 'package:inovact/features/add_post/presentation/screens/add_post_two_screen.dart';
 import 'package:inovact/features/auth/presentation/screens/auth_wrapper.dart';
+import 'package:inovact/features/messages/data/data_sources/messages_api_service.dart';
 import 'package:inovact/features/notifications/presentation/pages/notification_screen.dart';
 import 'package:inovact/features/profile/presentation/screens/leader_board.dart';
 import 'package:inovact/features/profile/presentation/screens/profile.dart';
 import 'package:inovact/firebase_options.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
   await GetStorage.init();
   // Load secure storage token
-  // final FlutterSecureStorage secureStorage = FlutterSecureStorage();
-  // String? token = await secureStorage.read(key: 'user_token');
+  final FlutterSecureStorage secureStorage = FlutterSecureStorage();
+  String? token = await secureStorage.read(key: 'user_token');
 
   // Initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Initialize socket if the token is available
-  //MessagesSocketRepository? messagesSocketRepository;
-  // if (token != null) {
-  //   final io.Socket socket = io.io(
-  //     ApiEndpoints.socketUrl,
-  //     io.OptionBuilder().setTransports(['websocket']).setExtraHeaders(
-  //         {'authorization': token}).build(),
-  //   );
+  MessagesSocketRepository? messagesSocketRepository;
+  if (token != null) {
+    final io.Socket socket = io.io(
+      ApiEndpoints.socketUrl,
+      io.OptionBuilder().setTransports(['websocket']).setExtraHeaders(
+          {'authorization': token}).build(),
+    );
 
-  //   DioClient dioClient = DioClient(ApiEndpoints.baseUrl);
-  //   messagesSocketRepository = MessagesSocketRepository(dioClient, socket);
-  //   messagesSocketRepository.connect();
-  // }
+    DioClient dioClient = DioClient(ApiEndpoints.baseUrl);
+    messagesSocketRepository = MessagesSocketRepository(dioClient, socket);
+    messagesSocketRepository.connect();
+  }
 
     //Initialize push notifications
   await NotificationHelper.initialize();

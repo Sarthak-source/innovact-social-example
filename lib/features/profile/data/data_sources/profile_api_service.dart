@@ -3,7 +3,9 @@ import 'dart:developer';
 import 'package:get_storage/get_storage.dart';
 import 'package:inovact/core/constants/api_constants.dart';
 import 'package:inovact/core/network/network_dio.dart';
+import 'package:inovact/features/profile/domain/entities/activities.dart';
 import 'package:inovact/features/profile/domain/entities/idea.dart';
+import 'package:inovact/features/profile/domain/entities/leader_board.dart';
 import 'package:inovact/features/profile/domain/entities/project.dart';
 import 'package:inovact/features/profile/domain/entities/thoughts.dart';
 
@@ -25,9 +27,33 @@ class ProfileRemoteDataSource {
     }
   }
 
+  Future<List<LeaderBoardEntity>> fetchLeaderBoard() async {
+    final response = await dioClient.get(ApiEndpoints.leaderboard);
+
+    if (response.data['data']['leaderBoard'] is List) {
+      return (response.data['data']['leaderBoard'] as List)
+          .map((projectJson) => LeaderBoardEntity.fromJson(projectJson))
+          .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<List<ActivityEntity>> fetchActivity() async {
+    final response = await dioClient.get(ApiEndpoints.activity);
+    log('ACTIVITU DATA ${response.data.toString()}');
+    if (response.data['data'] is List) {
+      return (response.data['data'] as List)
+          .map((projectJson) => ActivityEntity.fromJson(projectJson))
+          .toList();
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
   Future<void> deleteProject({required int projectId}) async {
-    final response =
-        await dioClient.delete(ApiEndpoints.deleteProject, data: {"id": projectId});
+    final response = await dioClient
+        .delete(ApiEndpoints.deleteProject, data: {"id": projectId});
 
     if (response.statusCode == 204) {
       return;

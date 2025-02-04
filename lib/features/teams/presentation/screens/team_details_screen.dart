@@ -20,15 +20,15 @@ import 'package:inovact/features/teams/presentation/widgets/team_dropdowns.dart'
 import 'package:recase/recase.dart';
 
 class TeamDetailsScreen extends HookWidget {
-  final bool isIdea;
+  final int initialIndex;
   const TeamDetailsScreen({
     super.key,
-    required this.isIdea,
+     this.initialIndex=0,
   });
 
   @override
   Widget build(BuildContext context) {
-    final tabController = useTabController(initialLength: 4);
+    final tabController = useTabController(initialLength: 4,initialIndex: initialIndex);
 
     return BlocBuilder<TeamsCubit, TeamsState>(
       builder: (context, state0) {
@@ -142,7 +142,7 @@ class TeamDetailsScreen extends HookWidget {
                                       const SizedBox(height: 4),
                                       _buildDescriptionWidget(
                                           context,
-                                          isIdea
+                                          state0.team!.projects.isEmpty
                                               ? state0
                                                   .team!.ideas[0].description
                                               : state0.team!.projects[0]
@@ -164,7 +164,7 @@ class TeamDetailsScreen extends HookWidget {
                                 horizontal: 6.0,
                                 vertical: 1.0,
                               ),
-                              child: isIdea
+                              child: state0.team!.projects.isEmpty
                                   ? IdeaStatusDropdown(
                                       initialValue:
                                           state0.team!.ideas.first.status,
@@ -198,6 +198,7 @@ class TeamDetailsScreen extends HookWidget {
                   pinned: true,
                   delegate: SliverAppBarDelegate(
                     TabBar(
+                      
                       controller: tabController,
                       tabAlignment: TabAlignment.center,
                       labelColor: const Color.fromRGBO(15, 111, 255, 1),

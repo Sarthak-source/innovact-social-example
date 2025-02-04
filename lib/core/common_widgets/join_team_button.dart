@@ -73,12 +73,7 @@ class JoinTeamButton extends StatelessWidget {
                                     context
                                         .read<TeamsCubit>()
                                         .fetchTeamMembers(teamState.team!.id);
-                                    return TeamDetailsScreen(
-                                      isIdea:
-                                          teamState.team!.projects.isNotEmpty
-                                              ? false
-                                              : true,
-                                    );
+                                    return TeamDetailsScreen();
                                   }
                                 },
                               ),

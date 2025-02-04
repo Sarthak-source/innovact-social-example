@@ -15,7 +15,6 @@ class NotificationRemoteDatasource {
 
   Future<List<NotificationEntity>> fetchNotifications() async {
     final response = await dioClient.get(ApiEndpoints.notifications);
-    log('NOTIFICATION DATA ${response.data}');
     if (response.data["data"] is List) {
       return (response.data["data"] as List)
           .map((projectJson) => NotificationEntity.fromJson(projectJson))
@@ -25,5 +24,33 @@ class NotificationRemoteDatasource {
     }
   }
 
-  
+  Future<Project> fetchParticularProject(int id) async {
+    final response = await dioClient.get('${ApiEndpoints.post}?id=$id');
+
+    if (response.statusCode == 200) {
+      return Project.fromJson(response.data);
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<Ideas> fetchParticularIdea(int id) async {
+    final response = await dioClient.get('${ApiEndpoints.idea}?id=$id');
+
+    if (response.statusCode == 200) {
+      return Ideas.fromJson(response.data);
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
+
+  Future<Thoughts> fetchParticularThought(int id) async {
+    final response = await dioClient.get('${ApiEndpoints.thoughts}?id=$id');
+
+    if (response.statusCode == 200) {
+      return Thoughts.fromJson(response.data);
+    } else {
+      throw Exception("Unexpected response format: expected a list.");
+    }
+  }
 }

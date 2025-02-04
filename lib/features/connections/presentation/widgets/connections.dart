@@ -5,6 +5,7 @@ import 'package:inovact/core/common_widgets/svg_icon.dart';
 import 'package:inovact/core/constants/app_colors.dart';
 import 'package:inovact/features/connections/presentation/controllers/connections_cubit.dart';
 import 'package:inovact/features/connections/presentation/controllers/connections_state.dart';
+import 'package:recase/recase.dart';
 
 class ConnectionsTab extends StatelessWidget {
   const ConnectionsTab({super.key});
@@ -63,7 +64,7 @@ class ConnectionsTab extends StatelessWidget {
                         backgroundImage: NetworkImage(user.avatar),
                       ),
                       title: Text('${user.firstName} ${user.lastName}'),
-                      subtitle: Text('Role: ${user.role}',
+                      subtitle: Text(user.role.titleCase,
                           style: TextStyle(
                               color: Color(0xFFADB5BD), fontSize: 12)),
                       trailing: Row(

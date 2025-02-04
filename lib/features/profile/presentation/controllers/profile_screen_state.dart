@@ -1,5 +1,6 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:inovact/features/profile/domain/entities/idea.dart';
+import 'package:inovact/features/profile/domain/entities/leader_board.dart';
 import 'package:inovact/features/profile/domain/entities/project.dart';
 import 'package:inovact/features/profile/domain/entities/thoughts.dart';
 
@@ -13,6 +14,7 @@ class ProfileScreenState {
   final XFile? image;
   final List<Map<String, dynamic>> skillLists;
   final List<Map<String, dynamic>> userInterests;
+  final List<LeaderBoardEntity> leaderBoard;
 
   const ProfileScreenState({
     this.currentIndex = 0,
@@ -24,20 +26,21 @@ class ProfileScreenState {
     this.isLoading = false,
     this.error,
     this.image,
+    this.leaderBoard = const [],
   });
 
   // Copy constructor for immutability
-  ProfileScreenState copyWith({
-    int? currentIndex,
-    XFile? image,
-    List<Map<String, dynamic>>? skillLists,
-    List<Project>? projects,
-    List<Thoughts>? thoughts,
-    List<Ideas>? ideas,
-    bool? isLoading,
-    String? error,
-    List<Map<String, dynamic>>? userInterests,
-  }) {
+  ProfileScreenState copyWith(
+      {int? currentIndex,
+      XFile? image,
+      List<Map<String, dynamic>>? skillLists,
+      List<Project>? projects,
+      List<Thoughts>? thoughts,
+      List<Ideas>? ideas,
+      bool? isLoading,
+      String? error,
+      List<Map<String, dynamic>>? userInterests,
+      List<LeaderBoardEntity>? leaderBoard}) {
     return ProfileScreenState(
       currentIndex: currentIndex ?? this.currentIndex,
       image: image ?? this.image,
@@ -48,6 +51,7 @@ class ProfileScreenState {
       userInterests: userInterests ?? this.userInterests,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
+      leaderBoard: leaderBoard = const [],
     );
   }
 }

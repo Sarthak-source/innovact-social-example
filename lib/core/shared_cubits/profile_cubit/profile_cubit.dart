@@ -34,6 +34,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     try {
       late final Response response;
       if (id != null) {
+        log('ID NOT NULL CONDITION SERVED ID IS $id');
         response = await dioClient.get('${ApiEndpoints.user}?id=$id');
       } else {
         response = await dioClient.get(ApiEndpoints.user);

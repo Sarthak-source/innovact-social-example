@@ -22,7 +22,7 @@ class CoinWidget extends StatelessWidget {
           fontSize: 16,
           fontWeight: FontWeight.bold,
         ));
-        double totalWidth = textWidth + 55; // Add padding and icon space
+        double totalWidth = textWidth + 35; // Add padding and icon space
 
         return SizedBox(
           height: 30,
@@ -32,7 +32,7 @@ class CoinWidget extends StatelessWidget {
             children: [
               // Gradient container for the label
               Container(
-                height: 30,
+                height: 25,
                 width: totalWidth,
                 margin: const EdgeInsets.only(left: 15), // Push gradient to the right
                 decoration: BoxDecoration(
@@ -63,12 +63,12 @@ class CoinWidget extends StatelessWidget {
               ),
               // Positioned coin (SVG)
               Positioned(
-                top: -8,
+                top:2,
                 left: 18,
                 child: SvgPicture.asset(
                   iconPath,
-                  width: 42,
-                  height: 42,
+                  width: 20,
+                  height: 20,
                 ),
               ),
             ],

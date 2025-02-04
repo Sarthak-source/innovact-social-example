@@ -32,9 +32,8 @@ class ProjectsView extends StatelessWidget {
             itemCount: state.projects.length,
             itemBuilder: (context, index) {
               final project = state.projects[index];
-              log(project.completed.toString());
               return PostCard(
-                  showImage: true, // Adjust this as needed
+                  showImage: true,
                   onConnect: () {
                     context
                         .read<HomeCubit>()

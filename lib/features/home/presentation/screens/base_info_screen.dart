@@ -93,13 +93,7 @@ class ProjectInfo extends HookWidget {
 
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state0) {
-        if (state0.isLoading) {
-          return Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
-          );
-        }
+
         return Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
@@ -115,24 +109,7 @@ class ProjectInfo extends HookWidget {
                 Navigator.pop(context);
               },
             ),
-            actions: [
-              Container(
-                margin: EdgeInsets.only(right: 10),
-                width: 38, // Ensures the container is a perfect circle
-                height: 38, // Same as width
-                decoration: BoxDecoration(
-                  color: const Color.fromRGBO(242, 242, 242, 1), // Grey color
-                  shape: BoxShape.circle, // Makes it circular
-                ),
-                child: IconButton(
-                  icon: const SvgIconWidget(
-                    assetName: 'assets/notification.svg',
-                    size: 18, // Size of the icon
-                  ),
-                  onPressed: () {},
-                ),
-              ),
-            ],
+
           ),
           body: BlocBuilder<ProfileCubit, ProfileState>(
               builder: (context, state) {
@@ -192,7 +169,7 @@ class ProjectInfo extends HookWidget {
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(14),
                                       color:
-                                          const Color.fromRGBO(51, 168, 55, 1),
+                                           const Color(0xFF1271ff),
                                     ),
                                     child: Text(
                                       "${project!.status}",

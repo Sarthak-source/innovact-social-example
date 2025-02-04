@@ -17,6 +17,10 @@ class ApiEndpoints {
     static const String userFeedback = "$user/feedback";
       static const String userDeactivate = "$user/deactivate";
 
+  //Leaderboard
+   static const String leaderboard= "$baseUrl/leaderboard";
+   static const String activity = "$baseUrl/user/activities";
+
   // Notifications
   static const String notifications = "$baseUrl/notifications";
   static const String notificationsMarkAsRead = "$notifications/markasread";

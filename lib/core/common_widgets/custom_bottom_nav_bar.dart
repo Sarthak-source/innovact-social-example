@@ -18,7 +18,8 @@ import 'package:inovact/features/splash/presentation/screens/splash_screen.dart'
 import 'package:inovact/features/teams/presentation/screens/team_screen.dart';
 
 class BottomBar extends HookWidget {
-  const BottomBar({super.key});
+  final int initialIndex;
+  const BottomBar({super.key, this.initialIndex = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -66,8 +67,8 @@ class BottomBar extends HookWidget {
                     ),
                     TextButton(
                       child: Text('Exit'),
-                      onPressed: () async{
-                         context.read<AuthBloc>().logoutUser();
+                      onPressed: () async {
+                        context.read<AuthBloc>().logoutUser();
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
                             builder: (context) => WelcomeScreen(),

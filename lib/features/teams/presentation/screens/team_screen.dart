@@ -57,7 +57,7 @@ class TeamsScreen extends StatelessWidget {
                     MaterialPageRoute(
                         builder: (context) => TeamDetailsScreen(
                               
-                              isIdea: team.projects.isNotEmpty ? false : true,
+                            
                             )),
                   );
                 },

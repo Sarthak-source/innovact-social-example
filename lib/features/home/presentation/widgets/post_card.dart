@@ -79,6 +79,7 @@ class PostCard extends HookWidget {
         if (type != PostType.thought) {
           context.read<HomeCubit>().currentBaseProject(null);
           if (project != null) {
+            log(project!.id.toString());
             context.read<HomeCubit>().currentBaseProject(project);
             Navigator.push(
               context,
@@ -88,7 +89,8 @@ class PostCard extends HookWidget {
                         showImage: showImage,
                         project: project,
                         type: type,
-                      )),
+                      )
+                      ),
             );
           } else {
             showSnackbar('Something went wrong', context);

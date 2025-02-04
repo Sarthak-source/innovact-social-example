@@ -7,17 +7,20 @@ import 'package:inovact/features/connections/presentation/widgets/connections.da
 import 'package:inovact/features/connections/presentation/widgets/requests.dart';
 
 class ConnectionRequestsScreen extends HookWidget {
-  const ConnectionRequestsScreen({super.key});
+  final bool isNotification;
+  final int initialIndex;
+  const ConnectionRequestsScreen(
+      {super.key, this.isNotification = false, this.initialIndex = 0});
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ConnectionsCubit>();
     final state = context.watch<ConnectionsCubit>().state;
     final tabController =
-        useTabController(initialLength: 2, initialIndex: state.currentIndex);
+        useTabController(initialLength: 2, initialIndex: initialIndex);
 
     useEffect(() {
-      tabController.animateTo(state.currentIndex);
+      tabController.animateTo(initialIndex);
       return null;
     }, [state.currentIndex]);
 
@@ -59,6 +62,7 @@ class ConnectionRequestsScreen extends HookWidget {
       length: 2,
       child: Scaffold(
         appBar: SearchAppBar(
+            flipLeading: isNotification? true:false,
             bottom: tabBar(),
             context: context,
             tabController: tabController,

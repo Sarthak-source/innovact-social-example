@@ -48,20 +48,30 @@ class _NotificationScreenState extends State<NotificationScreen> {
                           radius: 30,
                           backgroundColor: Colors.white,
                           child: Icon(
-                            Icons
-                                .notifications, // Or use your custom notification icon
+                            Icons.notifications,
                             size: 30,
                             color: Colors.grey,
                           ),
                         ),
                       ),
-                      title: Text(context
-                          .read<NotificationBloc>()
-                          .getNotificationName(data)),
-                      trailing: CircleAvatar(
-                        radius: 3,
-                        backgroundColor: Colors.blue,
+                      title: Text(
+                        context
+                            .read<NotificationBloc>()
+                            .getNotificationName(data),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w300,
+                          fontSize: 16,
+                        ),
                       ),
+                      // trailing: CircleAvatar(
+                      //   radius: 3,
+                      //   backgroundColor: Colors.blue,
+                      // ),
+                      onTap: () async {
+                        context
+                            .read<NotificationBloc>()
+                            .handleNotificationTapAction(data, context);
+                      },
                     );
                   },
                   separatorBuilder: (context, index) {
@@ -81,11 +91,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
           },
         ),
       ),
-      // floatingActionButton: FloatingActionButton(
-      //   tooltip: 'Clear all',
-      //   onPressed: () {},
-      //   child: Icon(Icons.clear_all),
-      // ),
     );
   }
 }

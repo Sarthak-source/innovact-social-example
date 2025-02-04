@@ -7,6 +7,8 @@ import 'package:inovact/core/constants/couldinary_service.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/profile/data/data_sources/profile_api_service.dart';
+import 'package:inovact/features/profile/domain/entities/activities.dart';
+import 'package:inovact/features/profile/domain/entities/leader_board.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_screen_state.dart';
 import 'package:inovact/features/profile/presentation/screens/deactivate_account.dart';
 import 'package:inovact/features/profile/presentation/screens/delete_account.dart';
@@ -37,36 +39,37 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
   final expertSkillController = TextEditingController();
   final intermediateSkillController = TextEditingController();
   final beginnerSkillController = TextEditingController();
-
+  List<LeaderBoardEntity> leaderBoard = [];
+  List<ActivityEntity> activity = [];
   void loadProfileData() {
     final profileData = profileCubit.state.profileData;
 
     if (profileData == null) {
       // Add a listener or retry fetching the data
-      profileCubit.fetchUserProfile().then((data) {
-        if (data != null) {
-          final List<Map<String, dynamic>> prevSkillLists =
-              (data['user_skills'] as List<dynamic>)
-                  .map((e) => e as Map<String, dynamic>)
-                  .toList();
+      // profileCubit.fetchUserProfile().then((data) {
+      //   if (data != null) {
+      //     final List<Map<String, dynamic>> prevSkillLists =
+      //         (data['user_skills'] as List<dynamic>)
+      //             .map((e) => e as Map<String, dynamic>)
+      //             .toList();
 
-          final List<Map<String, dynamic>> prevInterestsList =
-              (data['user_interests'] as List<dynamic>)
-                  .map((e) => e as Map<String, dynamic>)
-                  .toList();
+      //     final List<Map<String, dynamic>> prevInterestsList =
+      //         (data['user_interests'] as List<dynamic>)
+      //             .map((e) => e as Map<String, dynamic>)
+      //             .toList();
 
-          githubController.text = data['github_profile'] ?? '';
+      //     githubController.text = data['github_profile'] ?? '';
 
-          bioController.text = data['bio'];
+      //     bioController.text = data['bio'];
 
-          socialController.text = data['website'] ?? '';
+      //     socialController.text = data['website'] ?? '';
 
-          emit(state.copyWith(skillLists: prevSkillLists));
-          emit(state.copyWith(userInterests: prevInterestsList));
-        } else {
-          log('Profile data is null');
-        }
-      });
+      //     emit(state.copyWith(skillLists: prevSkillLists));
+      //     emit(state.copyWith(userInterests: prevInterestsList));
+      //   } else {
+      //     log('Profile data is null');
+      //   }
+      // });
     } else {
       final List<Map<String, dynamic>> prevSkillLists =
           (profileData['user_skills'] as List<dynamic>)
@@ -391,6 +394,32 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
             state.copyWith(isLoading: false, error: 'Failed to update skills'));
       }
     } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  void fetchLeaderboard(context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success = await profileRemoteDataSource.fetchLeaderBoard();
+      leaderBoard.clear();
+      leaderBoard.addAll(success);
+      emit(state.copyWith(leaderBoard: success, isLoading: false, error: null));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  void fetchActivity(context) async {
+    emit(state.copyWith(isLoading: true, error: null));
+    try {
+      final success = await profileRemoteDataSource.fetchActivity();
+      activity.clear();
+      activity.addAll(success);
+      log('ACTIVITY LENGTH ${activity.length}');
+      emit(state.copyWith(isLoading: false, error: null));
+    } catch (e) {
+      log('ERROR OCCURED ${e.toString()}');
       emit(state.copyWith(isLoading: false, error: e.toString()));
     }
   }
