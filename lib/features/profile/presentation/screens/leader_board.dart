@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inovact/core/constants/app_colors.dart';
+import 'package:inovact/core/functions/date_services.dart';
 import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/features/profile/domain/entities/leader_board.dart';
 import 'package:inovact/features/profile/presentation/controllers/profile_screen_cubit.dart';
@@ -84,7 +85,7 @@ class LeaderboardScreen extends HookWidget {
                   indicatorWeight: 4.0,
                   tabs: const [
                     Tab(text: 'Leaderboard'),
-                    Tab(text: 'History'),
+                    Tab(text: 'Points History'),
                   ],
                 ),
                 Expanded(
@@ -259,18 +260,19 @@ class LeaderboardScreen extends HookWidget {
   myPoint(BuildContext context) {
     return BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
       builder: (context, state) {
-        if(state.isLoading){
-          return Center(child: CircularProgressIndicator(),);
+        if (state.isLoading) {
+          return Center(
+            child: CircularProgressIndicator(),
+          );
         }
         return Container(
           padding: EdgeInsets.only(top: 10),
           child: ListView.builder(
-            itemCount: context
-                .read<ProfileScreenCubit>()
-                .activity
-                .length,
+            itemCount: context.read<ProfileScreenCubit>().activity.length,
             itemBuilder: (context, index) {
               final data = context.read<ProfileScreenCubit>().activity[index];
+              List<String> titleSubTitle =
+                  context.read<ProfileScreenCubit>().getActivityData(data);
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),
                 child: Container(
@@ -283,77 +285,161 @@ class LeaderboardScreen extends HookWidget {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(5.0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: Column(
                       children: [
-                        Image.asset('assets/my_points.png',
-                            height: 50, width: 50),
-                        SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                data.entityTitle.titleCase,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(height: 4),
-                              Text(
-                                data.activity.title,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.grey[700],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '${data.points.toString()} Coins',
+                              titleSubTitle[0].titleCase,
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                //color: Colors.green,
                               ),
                             ),
-                            SizedBox(height: 4),
-                            Container(
-                              decoration: BoxDecoration(
-                                color:  data.direction=='positive'? Color(0x3334FF89):Color.fromARGB(51, 255, 52, 52), // Background color
-                                borderRadius: BorderRadius.circular(
-                                    8.0), // Rounded corners
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 8.0,
-                                  vertical:
-                                      4.0), // Padding for better text visibility
-                              child:  Text(
-                               data.direction=='positive'? "Earned":"Deducted",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color:  data.direction=='positive'? Color(0xFF00781A):Colors.red, // Text color
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 4),
                             Text(
-                              data.timestamp.toString().substring(0,10),
+                              '${data.points.toString()} coins',
                               style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                //color: Colors.green,
                               ),
                             ),
                           ],
                         ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              titleSubTitle[1],
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[700],
+                              ),
+                            ),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: data.direction == 'positive'
+                                    ? Color(0x3334FF89)
+                                    : Color.fromARGB(
+                                        51, 255, 52, 52), // Background color
+                                borderRadius: BorderRadius.circular(
+                                    8.0), // Rounded corners
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 5,
+                                  vertical:
+                                      4.0), // Padding for better text visibility
+                              child: Text(
+                                data.direction == 'positive'
+                                    ? "Earned"
+                                    : "Deducted",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: data.direction == 'positive'
+                                      ? Color(0xFF00781A)
+                                      : Colors.red, // Text color
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        // SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const SizedBox(),
+                            Text(
+                              DateServices.getTimeAgo(
+                                  data.timestamp.toString()),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: const Color(0xFF3d8bff),
+                              ),
+                            ),
+                          ],
+                        )
                       ],
                     ),
+                    // child: Row(
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     // Image.asset('assets/my_points.png',
+                    //     //     height: 20, width: 20),
+                    //     SizedBox(width: 16),
+                    //     Expanded(
+                    //       child: Column(
+                    //         crossAxisAlignment: CrossAxisAlignment.start,
+                    //         mainAxisAlignment: MainAxisAlignment.center,
+                    //         children: [
+                    // Text(
+                    //   titleSubTitle[0].titleCase,
+                    //   style: TextStyle(
+                    //     fontSize: 16,
+                    //     fontWeight: FontWeight.bold,
+                    //   ),
+                    // ),
+                    //           SizedBox(height: 4),
+                    // Text(
+                    //   titleSubTitle[1],
+                    //   style: TextStyle(
+                    //     fontSize: 14,
+                    //     color: Colors.grey[700],
+                    //   ),
+                    // ),
+                    //         ],
+                    //       ),
+                    //     ),
+                    //     Column(
+                    //       crossAxisAlignment: CrossAxisAlignment.end,
+                    //       children: [
+                    // Text(
+                    //   '${data.points.toString()} coins',
+                    //   style: TextStyle(
+                    //     fontSize: 14,
+                    //     fontWeight: FontWeight.w500,
+                    //     //color: Colors.green,
+                    //   ),
+                    // ),
+                    //         SizedBox(height: 4),
+                    // Container(
+                    //   decoration: BoxDecoration(
+                    //     color: data.direction == 'positive'
+                    //         ? Color(0x3334FF89)
+                    //         : Color.fromARGB(
+                    //             51, 255, 52, 52), // Background color
+                    //     borderRadius: BorderRadius.circular(
+                    //         8.0), // Rounded corners
+                    //   ),
+                    //   padding: EdgeInsets.symmetric(
+                    //       horizontal: 5,
+                    //       vertical:
+                    //           4.0), // Padding for better text visibility
+                    //   child: Text(
+                    //     data.direction == 'positive'
+                    //         ? "Earned"
+                    //         : "Deducted",
+                    //     style: TextStyle(
+                    //       fontSize: 14,
+                    //       color: data.direction == 'positive'
+                    //           ? Color(0xFF00781A)
+                    //           : Colors.red, // Text color
+                    //     ),
+                    //   ),
+                    // ),
+                    //         SizedBox(height: 4),
+                    // Text(
+                    //   DateServices.getTimeAgo(
+                    //       data.timestamp.toString()),
+                    //   style: TextStyle(
+                    //     fontSize: 12,
+                    //     color: Colors.grey,
+                    //   ),
+                    // ),
+                    //       ],
+                    //     ),
+                    //   ],
+                    // ),
                   ),
                 ),
               );

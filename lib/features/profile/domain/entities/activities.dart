@@ -20,13 +20,12 @@ class ActivityEntity {
   });
 
   factory ActivityEntity.fromJson(Map<String, dynamic> json) {
-    log('EACH DATA ${json}');
     return ActivityEntity(
       id: json['id'],
       userId: json['userId'],
-      direction: json['direction'],
+      direction: json['direction']??'',
       activity: ActivityDetails.fromJson(json['activity']),
-      entityTitle: json['entityTitle'],
+      entityTitle: json['entityTitle']??'',
       points: json['points'],
       timestamp: DateTime.parse(json['timestamp']),
     );

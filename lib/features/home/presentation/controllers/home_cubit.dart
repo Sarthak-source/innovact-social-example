@@ -1,8 +1,11 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:inovact/core/constants/enums.dart';
+import 'package:inovact/core/shared_cubits/profile_cubit/profile_cubit.dart';
 import 'package:inovact/core/utils/snackbar.dart';
 import 'package:inovact/features/home/data/data_sources/home_remote_datasource.dart';
 import 'package:inovact/features/home/domain/entities/base.dart';
@@ -287,6 +290,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> connectProject(int projectId, BuildContext context) async {
     try {
       final response = await homeRemoteDataSource.connect(projectId);
+      context.read<ProfileCubit>().fetchUserProfile(id: projectId.toString(),loadingNeeded: false);
       log("Project Connected: $response");
 
       if (context.mounted && response['success']) {
@@ -318,6 +322,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> withdrawConnection(int projectId, BuildContext context) async {
     try {
       final response = await homeRemoteDataSource.withdrawConnect(projectId);
+      context.read<ProfileCubit>().fetchUserProfile(id: projectId.toString(),loadingNeeded: false);
       log("Connection withdrawn: $response");
 
       if (context.mounted && response['success']) {
@@ -417,6 +422,7 @@ class HomeCubit extends Cubit<HomeState> {
       int projectId, BuildContext context) async {
     try {
       final response = await homeRemoteDataSource.removeConnect(projectId);
+      context.read<ProfileCubit>().fetchUserProfile(id: projectId.toString(),loadingNeeded: false);
       log("Project Connection Removed: $response");
 
       if (context.mounted && response['success']) {

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:inovact/core/common_widgets/join_team_button.dart';
 import 'package:inovact/core/common_widgets/key_word_chip.dart';
 import 'package:inovact/core/common_widgets/share_button.dart';
@@ -19,6 +20,7 @@ import 'package:inovact/features/home/presentation/screens/base_info_screen.dart
 import 'package:inovact/features/home/presentation/widgets/connection_button.dart';
 import 'package:inovact/features/home/presentation/widgets/post_card_shimmer_loader.dart';
 import 'package:inovact/features/profile/presentation/screens/profile.dart';
+import 'package:recase/recase.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PostCard extends HookWidget {
@@ -61,9 +63,9 @@ class PostCard extends HookWidget {
         if (onLike != null) {
           onLike!();
         }
-      }else{
+      } else {
         isLiked.value = false; // Set the like state to true
-        likesCount.value = likesCount.value -1; // Increment the like count
+        likesCount.value = likesCount.value - 1; // Increment the like count
         if (onLike != null) {
           onLike!();
         }
@@ -89,8 +91,7 @@ class PostCard extends HookWidget {
                         showImage: showImage,
                         project: project,
                         type: type,
-                      )
-                      ),
+                      )),
             );
           } else {
             showSnackbar('Something went wrong', context);
@@ -109,11 +110,13 @@ class PostCard extends HookWidget {
                 children: [
                   InkWell(
                     onTap: () {
+                      String id1 = GetStorage().read("user_id").toString();
+                      String id2 = project!.user!['id'].toString();
                       context.read<ProfileCubit>().fetchUserProfile(
                           id: project!.user!['id'].toString());
                       Navigator.of(context).push(MaterialPageRoute(
                           builder: (ctx) => ProfileScreen(
-                                isOtherProfile: true,
+                                isOtherProfile: id1 != id2 ? true : false,
                               )));
                     },
                     child: CircleAvatar(
@@ -132,8 +135,9 @@ class PostCard extends HookWidget {
                           fontSize: 16,
                         ),
                       ),
-                      const Text(
-                        'Entrepreneur', // This can be dynamically fetched if needed
+                      Text(
+                        '${project!.user!['role']}'
+                            .titleCase, // This can be dynamically fetched if needed
                         style: TextStyle(color: Colors.grey),
                       ),
                     ],
@@ -255,14 +259,17 @@ class PostCard extends HookWidget {
                   const SizedBox(width: 8),
                   Text('${project!.projectComments?.length ?? 0}'),
                   const SizedBox(width: 8),
-                  ShareButton(link: '',description: '',),
+                  ShareButton(
+                    link: '',
+                    description: '',
+                  ),
                   const SizedBox(width: 16),
                   (type != PostType.thought) &&
                           (project?.link != '' || project!.link!.isNotEmpty)
                       ? SvgIconWidget(
-                        onTap: (){
-                          launchExternalUrl(project!.link!);
-                        },
+                          onTap: () {
+                            launchExternalUrl(project!.link!);
+                          },
                           assetName: 'assets/union.svg',
                           size: 24.0,
                         )

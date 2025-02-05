@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
 class BuildKeywordChip extends StatelessWidget {
@@ -23,33 +25,18 @@ class BuildKeywordChip extends StatelessWidget {
       children: [
         // The main chip container
         Container(
-          padding: const EdgeInsets.fromLTRB(8, 4, 8, 4), // Padding for the chip
-          margin: const EdgeInsets.all(2.5), // Margin around the chip
           decoration: BoxDecoration(
-            border: Border.all(
-              width: 0.5,
-              color: borderColor, // Border color
-            ),
-            color:  backgroundColor, // Background color
-            borderRadius: BorderRadius.circular(20), // Rounded corners
-          ),
-          child: keyword.length<15? Text(
-            keyword,
-            style:  TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w300,
-              color: textColor,
-            ),
-          ):SizedBox(
-            width: 60,
+              borderRadius: BorderRadius.circular(20),
+              color: const Color(0xFFF8F8F8)),
+          child: Padding(
+            padding:
+                const EdgeInsets.only(left: 10, right: 10, top: 3, bottom: 3),
             child: Text(
-            keyword,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w300,
-              color: Colors.black,
-            ),
+              keyword,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w300,
+              ),
             ),
           ),
         ),

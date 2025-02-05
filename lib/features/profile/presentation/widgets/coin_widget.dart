@@ -25,7 +25,7 @@ class CoinWidget extends StatelessWidget {
         double totalWidth = textWidth + 35; // Add padding and icon space
 
         return SizedBox(
-          height: 30,
+          height: 25,
            // Set width dynamically
           child: Stack(
             clipBehavior: Clip.none,

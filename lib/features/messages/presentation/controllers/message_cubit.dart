@@ -21,8 +21,8 @@ class MessageCubit extends Cubit<MessageState> {
   void _initializeSocket() {
     _socketRepository.onPrivateMessage((data) {
       log('Private message received in cubit: $data');
-      // emit(state
-      //     .copyWith(messages: [...state.messages, Message.fromJson(data)]));
+      emit(state
+          .copyWith(messages: [...state.messages, Message.fromJson(data)]));
     });
 
     _socketRepository.onConnectError((error) {

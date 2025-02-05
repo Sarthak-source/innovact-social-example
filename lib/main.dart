@@ -85,7 +85,7 @@ class MyApp extends StatelessWidget {
           //   messagesSocketRepository!.onConnectError((error) {
           //     log('Socket connection error in MyApp: $error');
           //     messageCubit.setConnectionError('Connection error'); // Use method
-          //   });
+          //   });z
           // }
 
            MaterialApp(

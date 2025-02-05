@@ -480,4 +480,105 @@ class ProfileScreenCubit extends Cubit<ProfileScreenState> {
       emit(state.copyWith(isLoading: false, error: e.toString()));
     }
   }
+
+List<String> getActivityData(ActivityEntity item) {
+  String titleText = '';
+  String subtitleText = '';
+
+  if (item.activity.identifier == 'successful-signup') {
+    titleText = 'Welcome Aboard';
+    subtitleText = "You've successfully signed";
+  } else if (item.activity.identifier == 'filing-user-skills') {
+    titleText = 'Crafting Your Profile';
+    subtitleText = "Skills listed";
+  } else if (item.activity.identifier == 'filing-user-bio') {
+    titleText = 'Crafting Your Profile';
+    subtitleText = "Bio filled";
+  } else if (item.activity.identifier == 'filing-website') {
+    titleText = 'Crafting Your Profile';
+    subtitleText = "Link added";
+  } else if (item.activity.identifier == 'filing-github') {
+    titleText = 'Crafting Your Profile';
+    subtitleText = "Github linked";
+  } else if (item.activity.identifier == 'uploading-project') {
+    if (item.direction == 'negative') {
+      titleText = 'Project Deleted';
+      subtitleText = "Project deleted";
+    } else if (item.direction == 'positive') {
+      titleText = 'Project Showcase';
+      subtitleText = "Project '${item.entityTitle}' uploaded ";
+    } else {
+      titleText = 'Project Showcase';
+      subtitleText = "Project '${item.entityTitle}' uploaded ";
+    }
+  } else if (item.activity.identifier == 'uploading-idea') {
+    if (item.direction == 'negative') {
+      titleText = 'Idea Deleted';
+      subtitleText = "Idea deleted";
+    } else if (item.direction == 'positive') {
+      titleText = 'Idea Showcase';
+      subtitleText = "Idea '${item.entityTitle}' uploaded ";
+    } else {
+      titleText = 'Idea Showcase';
+      subtitleText = "Idea '${item.entityTitle}' uploaded ";
+    }
+  } else if (item.activity.identifier == 'uploading-thoughts') {
+    if (item.direction == 'negative') {
+      titleText = item.activity.title;
+      subtitleText = "Thought shared ";
+    } else {
+      titleText = 'Thought Deleted';
+      subtitleText = "Thought deleted";
+    }
+  } else if (item.activity.identifier == 'getting-accepted-into-team') {
+    if (item.entityTitle.isEmpty) {
+      titleText = 'Team Achievements';
+      subtitleText = "Team deleted, due to post deletion";
+    } else {
+      titleText = 'Team Achievements';
+      subtitleText = "Accepted into Team '${item.entityTitle}'";
+    }
+  } else if (item.activity.identifier == 'completion-of-project-as-team') {
+    if (item.entityTitle.isEmpty) {
+      titleText = item.activity.title;
+      subtitleText = "Team deleted due to post deletion";
+    } else {
+      titleText = item.activity.title;
+      subtitleText = "Completion of '${item.entityTitle}' as a team.";
+    }
+  } else if (item.activity.identifier == 'looking-for-team-mentor') {
+    if (item.entityTitle.isEmpty) {
+      titleText = 'Seeking Collaboration';
+      subtitleText = "Looking for a mentor";
+    } else {
+      titleText = 'Seeking Collaboration';
+      subtitleText = "Looking for a mentor for '${item.entityTitle}'";
+    }
+  } else if (item.activity.identifier == 'looking-for-team-member') {
+    if (item.entityTitle.isEmpty) {
+      titleText = 'Seeking Collaboration';
+      subtitleText = "Team deleted, due to post deletion";
+    } else {
+      titleText = 'Seeking Collaboration';
+      subtitleText = "Looking for a team for '${item.entityTitle}'";
+    }
+  } else if (item.activity.identifier == 'daily-login') {
+    titleText = 'Consistent Engagement';
+    subtitleText = "Daily login";
+  } else if (item.activity.identifier == 'getting-accepted-into-first-three-projects') {
+    titleText = 'Project Recognition';
+    subtitleText = "Successfully accepted into first 3 projects";
+  } else if (item.activity.identifier == 'getting-accepted-into-first-three-ideas') {
+    titleText = 'Idea Recognition';
+    subtitleText = "Successfully accepted into first 3 ideas";
+  } else if (item.activity.identifier == 'referral') {
+    titleText = 'Building the Community';
+    subtitleText = "Referral Bonus";
+  } else {
+    titleText = item.activity.title;
+    subtitleText = "You have completed ${item.activity.title.toLowerCase()}";
+  }
+
+  return [titleText, subtitleText];
+}
 }

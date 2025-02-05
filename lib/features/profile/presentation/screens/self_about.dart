@@ -119,16 +119,18 @@ class AboutScreen extends StatelessWidget {
             onPressed: onPressed,
           ),
         ),
-     isAdded?   Positioned(
-            child: CircleAvatar(
-          radius: 5,
-          backgroundColor: Colors.red,
-          child: Icon(
-            Icons.close,
-            color: Colors.white,
-            size: 10,
-          ),
-        )):SizedBox()
+        isAdded
+            ? Positioned(
+                child: CircleAvatar(
+                radius: 5,
+                backgroundColor: Colors.red,
+                child: Icon(
+                  Icons.close,
+                  color: Colors.white,
+                  size: 10,
+                ),
+              ))
+            : SizedBox()
       ],
     );
   }

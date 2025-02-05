@@ -29,8 +29,11 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  Future<Map<String, dynamic>?> fetchUserProfile({String? id}) async {
-    emit(ProfileState.loading());
+  Future<Map<String, dynamic>?> fetchUserProfile(
+      {String? id, bool loadingNeeded = true}) async {
+    if (loadingNeeded) {
+      emit(ProfileState.loading());
+    }
     try {
       late final Response response;
       if (id != null) {
@@ -39,8 +42,11 @@ class ProfileCubit extends Cubit<ProfileState> {
       } else {
         response = await dioClient.get(ApiEndpoints.user);
       }
-      await NotificationService().setFCMToken();
-      GetStorage().write("user_id", response.data["id"]);
+
+      if (id == null) {
+        await NotificationService().setFCMToken();
+        GetStorage().write("user_id", response.data["id"]);
+      }
       log('Response Data fetchUserProfile: ${response.data}');
 
       //if (response is Map<String, dynamic>) {
