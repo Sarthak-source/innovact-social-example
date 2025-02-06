@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -12,10 +13,13 @@ import 'package:inovact/features/add_post/presentation/screens/add_post_one_scre
 import 'package:inovact/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:inovact/features/connections/presentation/screens/connections_screen.dart';
 import 'package:inovact/features/home/presentation/screens/home_feed_screen.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_cubit.dart';
+import 'package:inovact/features/messages/presentation/controllers/message_state.dart';
 import 'package:inovact/features/messages/presentation/screens/messages_screen.dart';
 import 'package:inovact/features/on_boarding/presentation/screens/profile_type.dart';
 import 'package:inovact/features/splash/presentation/screens/splash_screen.dart';
 import 'package:inovact/features/teams/presentation/screens/team_screen.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class BottomBar extends HookWidget {
   final int initialIndex;
@@ -25,6 +29,7 @@ class BottomBar extends HookWidget {
   Widget build(BuildContext context) {
     // Using `useState` to manage the selected index state
     final selectedIndex = useState(0);
+    final socket = useState<io.Socket?>(null);
 
     // List of widget options for different screens
     final List<Widget> widgetOptions = <Widget>[
@@ -39,49 +44,77 @@ class BottomBar extends HookWidget {
       //ConfirmationScreen(),
     ];
 
+    final messageCubit = context.read<MessageCubit>();
+
+    useEffect(() {
+      messageCubit.initializeSocket(socket);
+
+      return () {
+        socket.value
+            ?.dispose(); // Dispose the socket connection on widget unmount
+      };
+    }, []);
+
     return BlocBuilder<ProfileCubit, ProfileState>(
         builder: (context, profileState) {
       if (profileState.isLoading) {
         return Scaffold(
             body: Center(child: CircularProgressIndicator.adaptive()));
       } else if (profileState.profileData == null) {
-        return Scaffold(
-          body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('Something went wrong'),
-                SizedBox(height: 16.0),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      icon: Icon(Icons.exit_to_app),
-                      onPressed: () {
-                        Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(
-                            builder: (context) => WelcomeScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                    TextButton(
-                      child: Text('Exit'),
-                      onPressed: () async {
-                        context.read<AuthBloc>().logoutUser();
-                        Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(
-                            builder: (context) => WelcomeScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ],
+        return BlocBuilder<MessageCubit, MessageState>(
+            builder: (context, state) {
+          final messageCubit = context.read<MessageCubit>();
+
+          // Listen to socket messages
+          if (socket.value != null && !state.isConnected) {
+            socket.value!.on('private_message', (data) {
+              messageCubit.addMessage(data);
+            });
+
+            socket.value!.onConnectError((error) {
+              log('Socket connection error in MyApp: $error');
+              messageCubit.setConnectionError('Connection error'); // Use method
+            });
+          }
+
+          return Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Something went wrong'),
+                  SizedBox(height: 16.0),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: Icon(Icons.exit_to_app),
+                        onPressed: () {
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(
+                              builder: (context) => WelcomeScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      TextButton(
+                        child: Text('Exit'),
+                        onPressed: () async {
+                          context.read<AuthBloc>().logoutUser();
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(
+                              builder: (context) => WelcomeScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
+          );
+        });
       } else {
         if (profileState.profileData!['profile_complete']) {
           return Scaffold(
